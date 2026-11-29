@@ -260,8 +260,9 @@ below.
   - An exact one-sided permutation test on the per-point change gives p = 0.11 (1,716 splits). The points are not
     independent (two attempts per condition, windows that can overlap), so this sizes the signal; it is not a
     significance claim.
-- **Reading, for this task.** The patch that never compacted missed the same requirement as the two compacted ones, so
-  that miss does not come from compaction (E11); this does not show that compaction had no effect. Around compaction,
+- **Reading, for this task.** The same failure also occurred without compaction: the patch that never compacted missed
+  the same requirement as the two compacted ones (E11). That does not rule out that compaction contributed in the compacted
+  attempts. Around compaction,
   errors rose in 5 of 7 windows, against 2 of 6 at the same points without it: an association in two attempts per
   condition, not a measured cause. Both compacted attempts hit the 40-minute clock. This control was chosen after seeing
   the compacted windows, so it is a post-hoc check.
@@ -269,6 +270,7 @@ below.
 ## Log of changes
 - 27/11/2026: E15, a control for the errors around compactions (same windows at the phase ends of every attempt); the reading of section 1 changes, no earlier number changes.
 - 29/11/2026: E15 corrected (external review): the windows after a phase end are aligned on work calls; without compaction 14 → 9 (rose at 2 of 6), p = 0.11; the reading no longer says compaction did not change the result or that errors rose after each compaction.
+- 29/11/2026 (second external review): the reading says the same failure also occurred without compaction, not that the miss does not come from compaction.
 - 24/11/2026: E14, two harness gaps fixed for future runs; no number changes.
 - 24/11/2026: E13, after an external review of the public copy; no number changes.
 - 23/11/2026: E11, after delegated review; mandatory pass counts unchanged, three `pior` judgments recorded.

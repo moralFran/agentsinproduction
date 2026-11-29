@@ -28,8 +28,9 @@ only, before any live attempt (E8). Cloud VM: US$ 3.93 at list price.
   raises to notify the per-date subscribers; my tests did not cover removing the limit. Each of the two compacted
   patches also has its own gap in recovering a security token; with two attempts per condition, that is one
   observation, not a measured difference (E11).
-- **So, on this task, the main miss does not come from compaction:** the patch that never compacted missed the same
-  requirement as the two compacted ones (two attempts per condition). That does not show compaction had no effect. What
+- **So, on this task, the same failure also occurred without compaction:** the patch that never compacted missed the
+  same requirement as the two compacted ones (two attempts per condition). That does not rule out that compaction
+  contributed in the compacted attempts. What
   differed with compaction is below: errors rose in 5 of the 7 windows around a compaction (2 of 6 at the same points
   without it), and both compacted attempts hit the clock.
 - The review is **not strictly blind**: a diagnostic output showed the reviewer which condition one packet came from
