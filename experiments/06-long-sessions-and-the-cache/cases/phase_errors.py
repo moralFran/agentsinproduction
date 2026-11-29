@@ -3,9 +3,13 @@
 
 In the compacted runs, a compaction always lands right after a phase ends: at_call = phase end + 1. So the 20-call windows
 around it also straddle a phase change, and a new phase can bring failing test runs of its own. The runs without
-compaction end the same phases, so they get the same windows at the same points:
-  before = commands of model calls (k-21, k-1],  after = commands of model calls (k, k+20],  k = phase end + 1
-These are the same windows live_report.py uses for each compaction. An error is a command with exit code != 0, failing test
+compaction end the same phases, so they get windows at the same points, aligned on the agent's work calls:
+  before = commands of the 20 model calls before k (calls k-20 .. k-1),  k = phase end + 1
+  after  = commands of the next 20 work calls: k+1 .. k+20 when call k is the compaction (the summary runs no command),
+           k .. k+19 when call k is ordinary work (no compaction there)
+For the compactions these are the windows live_report.py uses. Correction of 29/11/2026 (external review of the A-v08 video):
+the first version used k+1 .. k+20 in both conditions, so without compaction it skipped the first work call after each phase
+end (5 commands, 1 error); without compaction 14 -> 8 became 14 -> 9. An error is a command with exit code != 0, failing test
 runs included. Windows near a run's end are shorter. Two phase ends that are close share calls, so their windows overlap.
 
 Reads the journal of the live round (results/attempts-<round>.jsonl, kept in the private audit archive). Writes
@@ -22,11 +26,15 @@ for r in rows:
     errs = lambda lo, hi: sum(1 for x in cmds if lo < x.get("call", 0) <= hi and x.get("rc", 0) != 0)
     n = lambda lo, hi: sum(1 for x in cmds if lo < x.get("call", 0) <= hi)
     comp = {k["at_call"] for k in a.get("compactions", [])}
+    role = {c["n"]: c["role"] for c in a.get("calls", [])}
     pts = []
     for p in a.get("phases", []):
         k = p["call"] + 1
+        assert (role.get(k) == "compact") == (k in comp), (r["run"], k, role.get(k))   # the summary is call k exactly when it compacted there
+        if k in comp: assert n(k - 1, k) == 0, (r["run"], k)                           # and it runs no command
+        s = k if k in comp else k - 1          # after = (s, s+20]: the next 20 work calls in both conditions
         pts.append({"at_call": k, "compacted_here": k in comp, "errors_20_before": errs(k - 21, k - 1), "commands_20_before": n(k - 21, k - 1),
-                    "errors_20_after": errs(k, k + 20), "commands_20_after": n(k, k + 20)})
+                    "errors_20_after": errs(s, s + 20), "commands_20_after": n(s, s + 20)})
         deltas.setdefault(cond, []).append(pts[-1]["errors_20_after"] - pts[-1]["errors_20_before"])
     if cond == "L2":   # the windows must be the ones of report/<round>-live.json for every compaction
         assert comp == {p["at_call"] for p in pts}, (r["run"], comp)
