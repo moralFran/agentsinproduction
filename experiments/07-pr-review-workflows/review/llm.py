@@ -57,7 +57,13 @@ def client():
 
 
 class _Ledger:
+    def __init__(self, readonly=False):
+        self.readonly = readonly
+
     def __enter__(self):
+        if not self.readonly and LEDGER.resolve() == (HERE / "ledger.json").resolve():   # public copy (05/12, 2nd review)
+            raise RuntimeError("review/ledger.json is the archived run's ledger and is read-only (status reads only); "
+                               "set V08_RUN_DIR to the run you want to change")
         if not LEDGER.exists():                       # public copy (05/12): was a default ledger with no judging reserve
             raise RuntimeError(f"no ledger at {LEDGER}: create it with `python3 review/llm.py --init --cap USD --judge-reserve USD`")
         _tlock.acquire()
@@ -70,7 +76,7 @@ class _Ledger:
 
     def __exit__(self, etype, *exc):
         try:
-            if etype is None:                         # an exception inside the block writes NOTHING (no partial changes)
+            if etype is None and not self.readonly:   # an exception inside the block writes NOTHING (no partial changes)
                 tmp = LEDGER.with_suffix(".tmp"); tmp.write_text(json.dumps(self.d, indent=1)); tmp.replace(LEDGER)
         finally:
             fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close(); _tlock.release()
@@ -89,12 +95,12 @@ def cost_of(u):
 
 
 def spent(review_id):
-    with _Ledger() as d:
+    with _Ledger(readonly=True) as d:
         return d["reviews"].get(review_id, {}).get("spent", 0.0)
 
 
 def held(review_id):
-    with _Ledger() as d:
+    with _Ledger(readonly=True) as d:
         return _held(d, review_id)
 
 
@@ -280,7 +286,7 @@ def main():
         init_ledger(a.cap, a.judge_reserve)
     if a.reconcile and (a.usd is None or not math.isfinite(a.usd) or a.usd < 0):      # NaN/inf would disable every cap check
         sys.exit("--reconcile needs --usd: the real cost checked in the Console (0 only if it really cost nothing)")
-    with _Ledger() as d:
+    with _Ledger(readonly=not a.reconcile) as d:      # public copy (05/12): --status only reads
         if a.reconcile:
             known = set(d["pending"]) | set(d["unreconciled"])
             unknown = [i for i in a.reconcile if i != "all" and i not in known]

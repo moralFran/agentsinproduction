@@ -143,9 +143,9 @@ archive. Before this was in place, moving only `ledger.json` aside left the arch
 judge votes in place: `collect.py` printed COLLECTION DONE with zero new reviews, and the new ledger had no judging
 reserve.
 
-**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 21 checks,
-printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and of the public copy
-(05/12, checks 8a-8d), then prints `ALL OK`. All pass on the public copy. It needs the
+**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 24 checks,
+printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and the two reviews of the
+public copy (05/12, checks 8a-8g), then prints `ALL OK`. All pass on the public copy. It needs the
 `smoke-celery-9604` snapshot (`python3 review/snap.py smoke-celery-9604`) and `anthropic` installed.
 
 ## Edits for the public copy
@@ -189,3 +189,18 @@ offline checks 8a-8d in `review/test_harness.py`):
   `llm.py --init --cap --judge-reserve` is the only way to create a ledger, and a missing ledger is an error (it used to
   be created on the fly with no judging reserve). `collect.py` takes the reserve from the ledger; its fallback of
   US$ 3 is gone.
+
+Second review of the public copy (05/12/2026), same terms (checks 8e-8g; the blind key and reports rebuilt from the
+archived attempts are identical, byte for byte, to `review/judge/key.json` and `reports.json`):
+- **The blind key is frozen once judging starts** (`review/judge.py`, `blind`). The votes are cached by blind id, and
+  `blind` reshuffled the ids whenever it ran: adding a review moved existing ids to other PRs, which kept their old
+  votes. Now rerunning `blind` with the same reviews changes nothing; with a changed set or content after any vote
+  exists it refuses (judge again in a new `V08_RUN_DIR`). It also refuses an incomplete set (each case needs P, A, B,
+  C and Codex) and an empty one.
+- **COLLECTION DONE only with every review** (`review/collect.py`). A pass where every run failed ended with COLLECTION
+  DONE and exit 0. Now it checks every review of the sample at the end: `INCOMPLETE` with the count and exit 1 while any
+  has no result; exit 4 when some ended as two infrastructure failures (the frozen rule keeps the second as the
+  result).
+- **The archived ledger is read-only** (`review/llm.py`). `--reconcile` without `V08_RUN_DIR` changed
+  `review/ledger.json` (it settled the 8 held calls, US$ 3.56). Any write to the archived ledger now raises; `--status`,
+  `spent()` and `held()` only read.

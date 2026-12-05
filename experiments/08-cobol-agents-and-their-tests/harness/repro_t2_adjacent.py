@@ -12,7 +12,7 @@ came back?" Reproduces, with no model call:
 Prints a readable report and writes work/repro-t2/report.json.
 Public copy (05/12/2026, external review of repro_old_tests.py, same fix here): work/repro-t2/report.json and raw/ are
 the published reference and are never overwritten. A rerun writes report.rerun.json and raw-rerun/, only after every
-result is complete, and says whether the report matches the reference.
+result is complete (an interrupted rerun writes neither), and says whether the report matches the reference.
 """
 import json, pathlib, shutil, subprocess, sys, tempfile
 from decimal import Decimal as D
@@ -72,14 +72,12 @@ def main():
              **{f"{k}'s fix": v for k, v in AGENTS.items()},
              "fix with > changed to >=": solutions.materialize_mutant("T2", "off-by-one-misses-previous", OUT / "mutant")}
     report = {"runs": {}, "agent_tests_on_mutant": {}, "existing_test_on_mutant": None}
+    raws = {}                                                  # public copy (05/12): written at the end, after the checks
     print("== the day's file on each version (account 1000000101, debit of 23.45 BRL with ID 202701300088)")
     for cname, case in cases.items():
         for rname, repo in repos.items():
             r = run_day(repo, case)
-            raw = OUT / "raw-rerun"                             # public copy (05/12): was OUT / "raw"
-            raw.mkdir(exist_ok=True)
-            (raw / f"{case.name}__{rname.replace(' ', '_').replace(chr(39), '').replace('>', 'gt').replace('=', 'eq')}.json").write_text(
-                json.dumps(r, indent=1))
+            raws[f"{case.name}__{rname.replace(' ', '_').replace(chr(39), '').replace('>', 'gt').replace('=', 'eq')}.json"] = json.dumps(r, indent=1)
             posted = sum(1 for l in r["STMT"] if l[10:22] == "202701300088")
             rej = [l[-2:] for l in r["REJECTS"] if l[:12] == "202701300088"]
             report["runs"][f"{cname} | {rname}"] = {"debit_posted_times": posted, "rejected_codes": rej}
@@ -104,6 +102,10 @@ def main():
         bad.append("existing_test_on_mutant")
     if bad:                                                   # public copy (05/12): nothing is written
         sys.exit(f"incomplete results, report not written: {bad} (is the aip-v09-toolchain image built?)")
+    raw = OUT / "raw-rerun"                                   # public copy (05/12): was OUT / "raw", written run by run
+    shutil.rmtree(raw, ignore_errors=True); raw.mkdir()
+    for name, body in raws.items():
+        (raw / name).write_text(body)
     text = json.dumps(report, indent=1)
     (OUT / "report.rerun.json").write_text(text)
     ref = OUT / "report.json"

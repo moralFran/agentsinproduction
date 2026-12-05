@@ -54,4 +54,25 @@ for cid in S["order"]:
             sys.exit(3)
     blocks.append(ledger()["spent"] - before)
     print(f"block {cid}: ${blocks[-1]:.3f}, total ${ledger()['spent']:.2f}", flush=True)
-print("COLLECTION DONE", flush=True)
+# public copy (05/12/2026, second external review): COLLECTION DONE only when every review of the sample has a result.
+# Before, a pass where every run.py failed still ended with COLLECTION DONE and exit 0, with zero reviews.
+def final(cid, cond):
+    """The summary that stands for this review (the last good attempt, else the last attempt), or None."""
+    att = sorted(paths.RUNS.glob(f"{cid}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
+    res = [json.load(open(p)) for p in att]
+    good = [r for r in res if r.get("stop") not in ("infra_error", "account_refused")]
+    return (good or res or [None])[-1]
+
+
+expected = [(cid, c) for cid in S["order"] for c in S["condition_order"][cid]]
+pending = [f"{cid}/{c}" for cid, c in expected if not done(cid, c)]
+infra = [f"{cid}/{c}" for cid, c in expected if done(cid, c) and (final(cid, c) or {}).get("stop") in (None, "infra_error")]
+if pending:
+    print(f"INCOMPLETE: {len(pending)} of {len(expected)} reviews have no result yet ({', '.join(pending[:6])}"
+          f"{' ...' if len(pending) > 6 else ''}); run collect.py again (an infrastructure failure is redone once)", flush=True)
+    sys.exit(1)
+if infra:
+    print(f"COLLECTION ENDED WITH FAILURES: {len(infra)} of {len(expected)} reviews are two infrastructure failures "
+          f"(the frozen rule keeps the second as the result): {', '.join(infra[:6])}{' ...' if len(infra) > 6 else ''}", flush=True)
+    sys.exit(4)
+print(f"COLLECTION DONE: {len(expected)} of {len(expected)} reviews have a result", flush=True)

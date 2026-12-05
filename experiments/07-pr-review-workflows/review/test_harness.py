@@ -304,4 +304,58 @@ for loc in ("pkg/evil.py:1", "evil.py", "../outside.py", ""):
     diff, code, how, files = audit_inconclusive.context("t-case", loc)
     assert "SECRET" not in code and "pkg/evil.py" not in files, (loc, files)
 print("8d ok: excerpt() and the audit's context() refuse '..', absolute paths and a symlink out of the copy")
+
+# --- second external review of the public copy (05/12) ----------------------------------------------------------
+# 8e · the blind key is frozen once judging started; an incomplete or empty set is never judged
+r8 = pathlib.Path(tempfile.mkdtemp())
+paths.RUNS, paths.CODEX_RUNS, judge.J = r8 / "runs", r8 / "codex-runs", r8 / "judge"
+paths.RUNS.mkdir(); paths.CODEX_RUNS.mkdir()
+try:
+    judge.blind(); raise SystemExit("8e: an empty set should be refused")
+except SystemExit as e:
+    assert "missing" in str(e), e
+cases8 = judge.S["bug_cases"] + judge.S["controls"]
+for case in cases8:
+    for cond in "PABC":
+        (paths.RUNS / f"{case}__{cond}__r1__a1.json").write_text(json.dumps(
+            {"attempt": 1, "complete": True, "stop": "end_turn", "report": f"review of {case} by {cond}"}))
+try:
+    judge.blind(); raise SystemExit("8e: a set without Codex should be refused")
+except SystemExit as e:
+    assert f"{len(cases8)} of {5 * len(cases8)} reviews missing" in str(e), e
+for case in cases8:
+    (paths.CODEX_RUNS / f"{case}.json").write_text(json.dumps({"exit": 0, "report": f"codex review of {case}"}))
+judge.blind()
+key0 = (judge.J / "key.json").read_text()
+judge.blind()                                                   # same reviews: nothing changes
+(judge.J / "claims.json").write_text(json.dumps({"R01": []}))   # judging started
+c0 = cases8[0]
+(paths.RUNS / f"{c0}__P__r1__a2.json").write_text(json.dumps(    # a later attempt changes one review's content
+    {"attempt": 2, "complete": True, "stop": "end_turn", "report": "a different review"}))
+try:
+    judge.blind(); raise SystemExit("8e: a changed set after judging started should be refused")
+except SystemExit as e:
+    assert "changed after judging started" in str(e), e
+assert (judge.J / "key.json").read_text() == key0
+print(f"8e ok: blind refuses an empty or incomplete set; with votes cached, a changed review is refused and the key stays")
+# 8f · a collection where every run fails is INCOMPLETE (exit 1), never COLLECTION DONE; the judge refuses it too
+code = ("import runpy, subprocess, sys, types; "
+        "subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=1, stdout='', stderr='boom'); "
+        "sys.argv = ['collect.py']; runpy.run_path('collect.py', run_name='__main__')")
+r = py(["-c", code], new)
+assert r.returncode == 1 and "INCOMPLETE" in r.stdout and "COLLECTION DONE" not in r.stdout, (r.returncode, r.stdout[-300:], r.stderr[-300:])
+r = py(["judge.py", "--stage", "blind"], new)
+assert r.returncode != 0 and "missing" in r.stderr, r.stderr[-200:]
+print("8f ok: every run failing -> INCOMPLETE, exit 1; blind refuses the empty set")
+# 8g · the archived ledger is read-only: --reconcile refuses it, --status only reads (on a copy of review/)
+arch = pathlib.Path(tempfile.mkdtemp())
+for f in ("llm.py", "paths.py", "ledger.json"):
+    shutil.copy(REVIEW / f, arch / f)
+before = (arch / "ledger.json").read_bytes()
+env = {k: v for k, v in os.environ.items() if k != "V08_RUN_DIR"}
+r = subprocess.run([sys.executable, "llm.py", "--reconcile", "all", "--usd", "0"], cwd=arch, capture_output=True, text=True, env=env)
+assert r.returncode != 0 and "read-only" in r.stderr and (arch / "ledger.json").read_bytes() == before, r.stderr[-200:]
+r = subprocess.run([sys.executable, "llm.py", "--status"], cwd=arch, capture_output=True, text=True, env=env)
+assert r.returncode == 0 and '"unreconciled": 8' in r.stdout and (arch / "ledger.json").read_bytes() == before, (r.stdout, r.stderr[-200:])
+print("8g ok: --reconcile on the archived ledger is refused and changes nothing; --status reads it (8 held calls)")
 print("ALL OK")

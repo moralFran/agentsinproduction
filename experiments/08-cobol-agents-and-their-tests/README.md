@@ -182,5 +182,7 @@ were made before them, and rerunning both reproductions gives the same reports a
   verdict per case) before writing, and write `report.rerun.json` / `raw-rerun/` instead of the published files. Before,
   with the toolchain image missing, `repro_old_tests.py` wrote null results over the published report and only then
   failed. Checked with a `docker` that always fails: nothing is written.
+- **`harness/repro_t2_adjacent.py` (second review, 05/12):** the raw outputs are kept in memory and written to
+  `raw-rerun/` at the end, with the report, so an interrupted rerun leaves neither (it used to write them run by run).
 - **`harness/run_attempt.py`:** `check_network()` stops a real attempt (not `--fake`) before anything is created when
   `aip-v09-internal` is missing or not internal.

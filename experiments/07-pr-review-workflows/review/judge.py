@@ -35,19 +35,33 @@ def final_summary(case, cond):
     return json.load(open((good or att)[-1])) if att else None
 
 
+VOTES = ("claims.json", "detect.json", "noise-sample.json", "noise.json", "noise-audit.json")   # cached by blind id
+
+
 def blind():
-    items = []
+    """Public copy (05/12/2026, second external review of the public copy): the votes are cached by blind id, so the
+    key is FROZEN once judging has started. Rerunning blind with the same reviews changes nothing; with a different set
+    or different content it refuses (adding one review reshuffles the ids, and the cached votes would then belong to
+    other PRs). It also refuses an incomplete set (every case needs P, A, B, C and Codex) and an empty one."""
+    items, missing = [], []
     for case in S["bug_cases"] + S["controls"]:
         for cond in ("P", "A", "B", "C"):
             s = final_summary(case, cond)
             if s:
                 items.append({"case": case, "condition": cond, "attempt": s["attempt"], "complete": s["complete"],
                               "stop": s["stop"], "report": s["report"]})
+            else:
+                missing.append(f"{case}/{cond}")
         cx = paths.CODEX_RUNS / f"{case}.json"
+        if not cx.exists():
+            missing.append(f"{case}/codex")
         if cx.exists():
             c = json.load(open(cx))
             items.append({"case": case, "condition": "codex", "attempt": 1, "complete": c["exit"] == 0,
                           "stop": "end_turn" if c["exit"] == 0 else f"exit {c['exit']}", "report": c["report"]})
+    if missing or not items:
+        raise SystemExit(f"blind: {len(missing)} of {len(missing) + len(items)} reviews missing ({', '.join(missing[:6])}"
+                         f"{' ...' if len(missing) > 6 else ''}): finish the collection before judging")
     random.Random(SEED).shuffle(items)
     J.mkdir(parents=True, exist_ok=True)
     key, reports = {}, {}
@@ -55,6 +69,13 @@ def blind():
         rid = f"R{i:02d}"
         key[rid] = {k: it[k] for k in ("case", "condition", "attempt", "complete", "stop")}
         reports[rid] = {"case": it["case"], "report": PATHS.sub("", it["report"] or "")}
+    if (J / "key.json").exists():
+        if json.load(open(J / "key.json")) == key and json.load(open(J / "reports.json")) == reports:
+            print(f"blind: {len(items)} reviews, key unchanged"); return
+        started = [f for f in VOTES if (J / f).exists()]
+        if started:
+            raise SystemExit(f"blind: the reviews changed after judging started ({', '.join(started)} exist): the blind ids "
+                             "would point at other reviews and keep their old votes. Judge again in a new, clean V08_RUN_DIR.")
     json.dump(key, open(J / "key.json", "w"), indent=1)                     # never given to the judge
     json.dump(reports, open(J / "reports.json", "w"), indent=1)            # case id kept (needed for the answer key)
     print(f"blind: {len(items)} reviews")
