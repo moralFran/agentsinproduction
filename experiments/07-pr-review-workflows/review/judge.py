@@ -142,17 +142,59 @@ Return JSON: {"verdict": "confirmed|refuted|inconclusive|maintenance", "reason":
 </reported_problem>"""
 
 
-def ask(review_id, role, prompt, max_out):
+NOISE_VERDICTS = ("confirmed", "refuted", "inconclusive", "maintenance")
+
+
+def _int_id(i):
+    return isinstance(i, int) and not isinstance(i, bool)
+
+
+def check_norm(res):
+    """Public copy (05/12/2026, review of the public copy): norm must return {"claims": [objects]}. A valid JSON without
+    "claims", or with non-objects in it, used to become an empty or shortened list without notice."""
+    if not isinstance(res, dict) or not isinstance(res.get("claims"), list) or not all(isinstance(c, dict) for c in res["claims"]):
+        raise JudgeOutputError(f"norm: 'claims' must be a list of objects, got {str(res)[:200]}", "SCHEMA")
+    return res
+
+
+def check_detect(res, n_claims):
+    """detect must return a verdict in yes/partial/no and claim_ids as integers 1..n (empty or null only with "no")."""
+    v = res.get("verdict") if isinstance(res, dict) else None
+    ids = res.get("claim_ids") if isinstance(res, dict) else None
+    if ids is None and v == "no":
+        ids = []
+    if v not in ("yes", "partial", "no") or not isinstance(ids, list) or not all(_int_id(i) and 1 <= i <= n_claims for i in ids) \
+            or (v != "no" and not ids):
+        raise JudgeOutputError(f"detect: verdict {v!r} / claim_ids {ids!r} (of {n_claims} claims) out of schema", "SCHEMA")
+    return res
+
+
+def check_noise(res):
+    """noise (and the post-unblinding audit) must return a verdict in its enum and a reason."""
+    if not isinstance(res, dict) or res.get("verdict") not in NOISE_VERDICTS or not isinstance(res.get("reason", ""), str):
+        raise JudgeOutputError(f"noise: verdict {res.get('verdict') if isinstance(res, dict) else res!r} out of schema", "SCHEMA")
+    return res
+
+
+def ask(review_id, role, prompt, max_out, check=None):
     """judge_call with room for thinking: Gemini counts thinking tokens toward maxOutputTokens, and on 01/12 a norm call
     with max 6000 came back cut (R11). If the output is cut (finish MAX_TOKENS), one retry with twice the room; the
-    prompt never changes, and both calls are in the ledger."""
-    try:
-        return judge_call(review_id, role, prompt, max_out=max_out)
-    except JudgeOutputError as e:
-        if e.finish != "MAX_TOKENS":
-            raise
-        print(f"  {review_id}: output cut at max {max_out}, retrying with {2 * max_out}", flush=True)
-        return judge_call(review_id, role, prompt, max_out=2 * max_out)
+    prompt never changes, and both calls are in the ledger.
+    Public copy (05/12/2026): every answer is also checked against its stage's schema (`check`); an answer that is not
+    JSON or breaks the schema gets ONE retry with the same prompt, then the stage stops with the error. Never an empty
+    list or a stored verdict outside the enum. At most one retry per item, whatever the reason."""
+    for attempt in (1, 2):
+        try:
+            res = judge_call(review_id, role, prompt, max_out=max_out)
+            return check(res) if check else res
+        except JudgeOutputError as e:
+            if attempt == 2 or e.finish not in ("MAX_TOKENS", "SCHEMA", "STOP"):    # STOP here = the output was not JSON
+                raise
+            if e.finish == "MAX_TOKENS":
+                print(f"  {review_id}: output cut at max {max_out}, retrying with {2 * max_out}", flush=True)
+                max_out *= 2
+            else:
+                print(f"  {review_id}: {e}; one retry", flush=True)
 
 
 def load(name):
@@ -169,8 +211,9 @@ def norm():
     for rid, r in reports.items():
         if rid in out:
             continue
-        res = ask(f"judge/norm/{rid}", "judge:norm", NORM % (r["report"].strip() or "(empty report)"), max_out=16000)
-        out[rid] = [c for c in res.get("claims", []) if isinstance(c, dict)]
+        res = ask(f"judge/norm/{rid}", "judge:norm", NORM % (r["report"].strip() or "(empty report)"), max_out=16000,
+                  check=check_norm)
+        out[rid] = res["claims"]                       # public copy (05/12): validated, never filtered in silence
         save("claims.json", out)
     print("norm:", len(out), "reports,", sum(len(v) for v in out.values()), "claims")
 
@@ -207,8 +250,10 @@ def detect():
         if rid in out or r["case"] not in S["bug_cases"]:
             continue
         diffs.setdefault(r["case"], fix_diff(r["case"]))
+        n = len(claims.get(rid, []))
         res = ask(f"judge/detect/{rid}", "judge:detect",
-                         DETECT % (known_defect(r["case"]), diffs[r["case"]], numbered(claims.get(rid, []))), max_out=8000)
+                         DETECT % (known_defect(r["case"]), diffs[r["case"]], numbered(claims.get(rid, []))), max_out=8000,
+                         check=lambda x, n=n: check_detect(x, n))
         out[rid] = {"verdict": res.get("verdict"), "claim_ids": res.get("claim_ids") or [], "reason": res.get("reason", "")}
         save("detect.json", out)
     print("detect:", len(out))
@@ -249,7 +294,8 @@ def noise():
         diff = (snap / "pr.diff").read_text(errors="replace")
         res = ask(f"judge/noise/{k}", "judge:noise",
                          NOISE % ((snap / "pr.md").read_text()[:4000], diff[:15000] + ("\n[... cut]" if len(diff) > 15000 else ""),
-                                  excerpt(r["case"], c.get("location", "")), json.dumps(c, indent=1)), max_out=8000)
+                                  excerpt(r["case"], c.get("location", "")), json.dumps(c, indent=1)), max_out=8000,
+                         check=check_noise)
         out[k] = {"verdict": res.get("verdict"), "reason": res.get("reason", "")}
         save("noise.json", out)
     print("noise:", len(out), "of", len(todo))

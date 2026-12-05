@@ -93,7 +93,7 @@ Equal counts do not mean the same bugs were found.
 ## Claims and noise
 Noise votes cover 2 sampled claims per review on bug cases and every claim on the 4 controls (`noise`):
 
-| Method | Claims per review | Judged | Confirmed | Maintenance | Inconclusive | Refuted | Alarms per review | Controls: claims / alarms / confirmed |
+| Method | Claims per review | Judged | Confirmed | Maintenance | Inconclusive | Refuted | Alarms among the sampled claims, per review | Controls: claims / alarms / confirmed |
 |---|---|---|---|---|---|---|---|---|
 | Plain | 9.83 | 61 | 22 | 30 | 9 | 0 | 0.50 | 33 / 4 / 10 |
 | Generalist | 3.89 | 34 | 20 | 9 | 5 | 0 | 0.28 | 11 / 0 / 6 |
@@ -101,7 +101,11 @@ Noise votes cover 2 sampled claims per review on bug cases and every claim on th
 | Ready-made skill | 4.11 | 39 | 14 | 15 | 10 | 0 | 0.56 | 11 / 0 / 5 |
 | Codex CLI review | 1.78 | 19 | 13 | 3 | 3 | 0 | 0.17 | 4 / 0 / 3 |
 
-"Alarms" means refuted + inconclusive.
+"Alarms" means refuted + inconclusive. **The alarm column counts only the sampled claims** (2 per review on a bug
+case, all on a control), divided by the 18 reviews, so it does not follow each method's volume: a review with 9.8 claims
+and one with 1.8 are measured on about the same number of claims. `analyze.py` calls the same number
+`alarms_per_review` in `review/judge/results.json` and `results.md`; that label is misleading in the same way (the
+script is left as it ran). The volume-scaled estimates are below the audit table.
 - **Frozen verdict:** no method is noisier. None has twice the alarms and at least 2 more per review. That does not
   show the noise is equal.
 - **Volume is the clearest difference:** Plain wrote 9.83 claims per review, 2.5× the generalist's 3.89.
@@ -121,7 +125,7 @@ Noise votes cover 2 sampled claims per review on bug cases and every claim on th
 - **Outcome:** **18 confirmed, 3 maintenance, 1 refuted, 10 still inconclusive.**
 - **Records:** the original votes stay in `noise.json` and in the table above.
 
-| Method | Audited | → confirmed | → maintenance | → refuted | → still inconclusive | Alarms per review after |
+| Method | Audited | → confirmed | → maintenance | → refuted | → still inconclusive | Alarms among the sampled claims, per review, after |
 |---|---|---|---|---|---|---|
 | Plain | 9 | 5 | 2 | 0 | 2 | 0.11 |
 | Generalist | 5 | 2 | 0 | 0 | 3 | 0.17 |
@@ -129,16 +133,57 @@ Noise votes cover 2 sampled claims per review on bug cases and every claim on th
 | Ready-made skill | 10 | 4 | 0 | 1 | 5 | 0.33 |
 | Codex CLI review | 3 | 3 | 0 | 0 | 0 | 0.00 |
 
+**Alarms scaled to each method's volume** (descriptive, added on 05/12/2026 after a review of the public copy; computed
+from `key.json`, `claims.json`, `detect.json`, `noise.json` and `noise-audit.json`). Two estimates, before → after the
+audit:
+- *simple*: the alarm rate among each method's judged claims × its claims per review;
+- *per review*: on each review, the alarm rate of its sampled claims × its claims not matched to the known bug (all of
+  them on a control, where every claim was judged), averaged over the 18 reviews.
+
+| Method | Sampled, per review | Scaled, simple | Scaled, per review |
+|---|---|---|---|
+| Plain | 0.50 → 0.11 | 1.45 → 0.32 | 1.56 → 0.50 |
+| Generalist | 0.28 → 0.17 | 0.57 → 0.34 | 0.36 → 0.22 |
+| Specialists | 0.28 → 0.00 | 0.51 → 0.00 | 0.47 → 0.00 |
+| Ready-made skill | 0.56 → 0.33 | 1.05 → 0.63 | 1.00 → 0.53 |
+| Codex CLI review | 0.17 → 0.00 | 0.28 → 0.00 | 0.19 → 0.00 |
+
+Scaled by volume, Plain has the most claims the judge could not settle before the audit (about 1.5 per review), and
+after the audit the methods are close (0 to about 0.6 per review). The frozen verdict does not change: no method has
+twice the alarms and at least 2 more per review, by the frozen measure or by these estimates. Both estimates rest on 2
+sampled claims per bug-case review, so they are rough.
+
+What Plain's extra claims were: of its 61 judged claims, 22 confirmed, 30 maintenance (49%), 9 inconclusive and 0
+refuted (after the audit: 27 confirmed, 32 maintenance, 2 inconclusive). For the generalist, 9 of 34 were maintenance
+(26%).
+
+**The specialists' verification step** (`extra.verified` of the attempt that counts, `paths.review_state`, in the 18
+specialist reviews): of the 115 findings the specialists sent to a verifier, 111 were confirmed, 3 refuted and 1 left
+uncertain. So the verification stage, part of what made the team cost about 7× Plain, filtered out very little: 4 of
+115 findings.
+
 **The controls are not clean.** All four Claude methods flagged the same problem on the Django admin change
 `django-ctl-21754`: the PR description promised a safety net that the diff does not add.
 - **Claims** (`review/judge/claims.json`; `key.json` maps the blind ids): Plain R35#1, Generalist R14#1,
   Specialists R70#3, Skill R11#1–2.
-  - Plain, the generalist and the skill also stated the consequence: a search that ends in a server error.
-  - The specialists' claim stops at the missing code.
+  - All four name a server error (HTTP 500) as the consequence, with different triggers (`claims.json`, `consequence`
+    and `trigger` fields):
+    - Plain R35#1: "Still causes a 500." (trigger: "Any ValueError that slips past the validation.");
+    - Generalist R14#1: "...leaving a server-error (HTTP 500) crash path open" (trigger: a `GeneratedField` searched
+      with "john");
+    - Specialists R70#3: "A ValueError from a custom field's lookup in get_search_results would still produce a 500"
+      (trigger: reading the description against the diff);
+    - Skill R11#2: "The admin shows a 500 page instead of a 'bad filter' IncorrectLookupParameters error" (trigger:
+      searching `""` on an `IntegerField(choices=..., blank=True)`, the case we reproduced; R11#1 gives the same path).
+  - Correction (05/12/2026): an earlier version of this file said Plain, the generalist and the skill stated the
+    consequence and the specialists' claim stopped at the missing code. The specialists' claim does name the 500; only
+    the skill named the exact search we reproduced.
 - **The judge:** confirmed each of these claims (`noise.json`).
 - **Our reproduction:** in a container with no network, searching `""` on an `IntegerField(choices=..., blank=True)`
   raises `ValueError("Field 'status' expected a number but got ''.")` (`review/repro/`). The reproduction calls
-  `get_search_results()` directly, not through a full HTTP request.
+  `get_search_results()` directly, not through a full HTTP request: it shows that the search raises the `ValueError`. That
+the error becomes a 500 page comes from reading the code (`ChangeList.get_queryset()` calls `get_search_results()`
+outside the `try` that turns errors into `IncorrectLookupParameters`).
 
 ## Cost and time
 Per review, from the ledger (`cost`). Codex ran on a subscription, so no API cost was measured.
@@ -181,6 +226,14 @@ not the same bugs.
   pass p ≤ 0.10. "We didn't detect a difference" is not "they are equal".
 - **The judge:** a model, from a third company, blind only in part (wording can reveal style). Its noise votes had
   limited context. The audit that gave more context came after unblinding, and its context was still capped.
+- **The noise rule had little power:** the frozen rule (twice the alarms and at least 2 more per review) was measured on
+  sampled alarms of 0.17 to 0.56 per review. With 2 sampled claims per bug-case review, "2 more per review" needs almost
+  every sampled claim of one method to be an alarm and almost none of the other's, so the rule had little chance to
+  fire at these rates. "No method is noisier" is therefore weak evidence about noise.
+- **The claim lists:** an LLM (the judge's model) turned each report into the list of claims that every later vote
+  rests on. That step was never audited for claims it dropped or added; the vote check covered votes, not the lists.
+- **Prompt injection:** PR titles, descriptions and diffs go into the reviewers' and the judge's prompts as data. There
+  were no tests with adversarial instructions in them; nothing in these cases suggests they contained any.
 - **Codex:** it changes the model too, so its row does not separate workflow from model. Its cost is not comparable.
 - **The reviewers' tools:** read-only, with no execution. Real review bots can run tests; Codex tried to and failed on
   the Go version.

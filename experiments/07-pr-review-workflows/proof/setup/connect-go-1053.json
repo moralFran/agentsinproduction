@@ -7,7 +7,9 @@
   "test_paths": [
     "connecthttp/connect_ext_test.go"
   ],
-  "expect_fail": "--- FAIL: TestClientDisconnectBeforeCancel/[\\s\\S]*?assert\\.Equal\\s+got:\\s*(?!canceled)\\w+\\s+want:\\s*canceled",
+  "expect_fail": "assert\\.Equal\\s+got:\\s*(?!canceled)\\w+\\s+want:\\s*canceled[\\s\\S]*?--- FAIL: TestClientDisconnectBeforeCancel/",
   "count": 20,
-  "notes": "#1053 is itself the fix of case connect-go-985; its own fix is #1067 (merge bdcd0d5). Regression test connecthttp/connect_ext_test.go::TestClientDisconnectBeforeCancel (connect, grpc and grpc-web subtests). #1053 removed the isClientDisconnected -> CodeCanceled mapping from wrapIfContextError (error.go) and kept it only in writeSender.Send, so server reads lost it. Timing-dependent per the case notes (request-context cancel races the failing read): 20 repetitions per state."
+  "notes": "#1053 is itself the fix of case connect-go-985; its own fix is #1067 (merge bdcd0d5). Regression test connecthttp/connect_ext_test.go::TestClientDisconnectBeforeCancel (connect, grpc and grpc-web subtests). #1053 removed the isClientDisconnected -> CodeCanceled mapping from wrapIfContextError (error.go) and kept it only in writeSender.Send, so server reads lost it. Timing-dependent per the case notes (request-context cancel races the failing read): 20 repetitions per state.",
+  "expect_fail_recorded": "--- FAIL: TestClientDisconnectBeforeCancel/[\\s\\S]*?assert\\.Equal\\s+got:\\s*(?!canceled)\\w+\\s+want:\\s*canceled",
+  "expect_fail_note": "public copy (05/12/2026): the recorded pattern (expect_fail_recorded) starts at a '--- FAIL:' summary line, which go test prints AFTER the assertion, so in a 20-repetition log each match ran into the NEXT repetition and no single repetition matched it alone. The same two parts in the order go test prints them match each of the 20 repetitions of the archived PR log, and neither the base nor the fix log."
 }

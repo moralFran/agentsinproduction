@@ -95,6 +95,7 @@ S = {"base": {"verdict": "pass", "runs": 1, "container_exit": 137}, "pr": {"verd
      "fix": {"verdict": "pass", "runs": 1, "container_exit": 137}}
 assert prove.proven(S, 20) is False
 S2 = {k: dict(v, runs=20, container_exit=0) for k, v in S.items()}
+S2["pr"]["failures"] = 20                  # public copy (05/12): proven() also requires every PR repetition to fail
 assert prove.proven(S2, 20) is True
 print("3 ok: interrupted states are not proven; complete ones are")
 
@@ -394,4 +395,72 @@ assert r.returncode == 0 and len(k9) == 90 and pick[("grpc-go-9226", "C")]["atte
     and pick[("django-22039", "C")]["attempt"] == 2 and pick[("django-22039", "C")]["stop"] == "end_turn", (r.stderr[-300:], len(k9))
 print("8h ok: first infra failure and account refusal -> INCOMPLETE 2 of 72 and blind refuses both; "
       "after a 2nd failure and a real attempt -> collector exit 4, blind judges attempt 2 of each")
+
+# --- review of the public copy and the video cut (05/12) ---------------------------------------------------------
+# 9a · prove.py: fail-expected needs EVERY repetition to fail, each with the expected reason
+rep_ = lambda body, code: f"{body}\n__V08_EXIT={code}\n"
+R = "got: internal want: canceled"
+assert "2>&1" in prove.test_cmd({"lang": "go", "test": "go test ./x"}, 3)
+assert prove.pr_verdict(prove.repetitions(rep_(R, 1) * 3, "got: internal")) == "fail-expected"
+assert prove.pr_verdict(prove.repetitions(rep_(R, 1) * 2 + rep_("ok", 0), "got: internal")) == "fail-intermittent"
+assert prove.pr_verdict(prove.repetitions(rep_(R, 1) + rep_("panic: other", 1), "got: internal")) == "fail-other"
+assert prove.pr_verdict(prove.repetitions(rep_("FAILED", 1) + "stderr: " + R, "got: internal")) == "fail-expected"   # legacy log
+S3 = {"base": {"verdict": "pass", "runs": 20, "container_exit": 0}, "fix": {"verdict": "pass", "runs": 20, "container_exit": 0},
+      "pr": {"verdict": "fail-expected", "runs": 20, "container_exit": 0, "failures": 19}}
+assert prove.proven(S3, 20) is False and prove.proven(dict(S3, pr=dict(S3["pr"], failures=20)), 20) is True
+print("9a ok: 3/3 with the reason -> fail-expected; 2/3 -> fail-intermittent (not proven); a failure without it -> "
+      "fail-other; 19/20 failures never proven")
+# 9b · judge.py: every stage's answer is checked; one retry; never an empty list or a verdict outside the enum
+real_jc = judge.judge_call
+def scripted(*answers):
+    it, calls = iter(answers), []
+    def jc(review_id, role, prompt, max_out=4096, cap=1.0):
+        calls.append(max_out); a = next(it)
+        if isinstance(a, Exception):
+            raise a
+        return a
+    judge.judge_call = jc
+    return calls
+calls = scripted({"items": []}, {"claims": [{"claim": "x"}]})
+assert judge.ask("t", "judge:norm", "p", 100, check=judge.check_norm) == {"claims": [{"claim": "x"}]} and len(calls) == 2
+for bad in ({"items": []}, {"claims": "none"}, {"claims": [{"claim": "x"}, "y"]}):
+    scripted(bad, bad)
+    try:
+        judge.ask("t", "judge:norm", "p", 100, check=judge.check_norm); raise SystemExit(f"9b: {bad} accepted")
+    except llm.JudgeOutputError as e:
+        assert e.finish == "SCHEMA"
+for bad in ({"verdict": "yes", "claim_ids": ["1"]}, {"verdict": "yes", "claim_ids": []}, {"verdict": "yes", "claim_ids": [5]},
+            {"verdict": "maybe", "claim_ids": []}, {"verdict": "partial", "claim_ids": [True]}):
+    try:
+        judge.check_detect(bad, 3); raise SystemExit(f"9b: {bad} accepted")
+    except llm.JudgeOutputError:
+        pass
+assert judge.check_detect({"verdict": "no", "claim_ids": None}, 3) and judge.check_detect({"verdict": "yes", "claim_ids": [2]}, 3)
+scripted({"verdict": "maybe"}, {"verdict": "possibly"})
+try:
+    judge.ask("t", "judge:noise", "p", 100, check=judge.check_noise); raise SystemExit("9b: verdict out of enum accepted")
+except llm.JudgeOutputError as e:
+    assert e.finish == "SCHEMA"
+calls = scripted(llm.JudgeOutputError("t: output is not JSON", "STOP"), {"verdict": "refuted", "reason": "r"})
+assert judge.ask("t", "judge:noise", "p", 100, check=judge.check_noise)["verdict"] == "refuted" and len(calls) == 2
+calls = scripted(llm.JudgeOutputError("cut", "MAX_TOKENS"), {"claims": []})
+assert judge.ask("t", "judge:norm", "p", 100, check=judge.check_norm) == {"claims": []} and calls == [100, 200]
+judge.judge_call = real_jc
+print("9b ok: missing/wrong 'claims', bad claim_ids and verdicts outside the enum are refused after one retry; "
+      "a non-JSON answer and a cut answer get one retry")
+# 9c · collect.py: on resume the next block's estimate uses the largest finished block, rebuilt from the ledger
+r10 = pathlib.Path(tempfile.mkdtemp()) / "run"
+assert py(["llm.py", "--init", "--cap", "60", "--judge-reserve", "6"], r10).returncode == 0
+(r10 / "runs").mkdir()
+first = json.load(open(REVIEW.parent / "cases" / "sample.json"))["order"][0]
+L = json.load(open(r10 / "ledger.json"))
+for cond in "PABC":
+    (r10 / "runs" / f"{first}__{cond}__r1__a1.started").write_text("t")
+    (r10 / "runs" / f"{first}__{cond}__r1__a1.json").write_text(json.dumps({"attempt": 1, "complete": True, "stop": "end_turn", "report": "r"}))
+    L["reviews"][f"{first}/{cond}/r1/a1"] = {"spent": 7.5, "calls": 1, "cap": 6}
+L["spent"] = 30.0
+(r10 / "ledger.json").write_text(json.dumps(L))
+r = py(["-c", collect_failing], r10)
+assert r.returncode == 2 and "STOP before" in r.stdout and "est 37.50" in r.stdout, (r.returncode, r.stdout[-300:])
+print("9c ok: after a restart, a finished block of US$ 30 sets the next estimate (37.50) and stops the collection under the cap")
 print("ALL OK")

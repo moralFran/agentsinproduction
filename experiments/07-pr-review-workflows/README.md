@@ -143,9 +143,9 @@ archive. Before this was in place, moving only `ledger.json` aside left the arch
 judge votes in place: `collect.py` printed COLLECTION DONE with zero new reviews, and the new ledger had no judging
 reserve.
 
-**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 25 checks,
-printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and the three reviews of the
-public copy (05/12, checks 8a-8h), then prints `ALL OK`. All pass on the public copy. It needs the
+**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 28 checks,
+printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and the reviews of the
+public copy (05/12, checks 8a-8h and 9a-9c), then prints `ALL OK`. All pass on the public copy. It needs the
 `smoke-celery-9604` snapshot (`python3 review/snap.py smoke-celery-9604`) and `anthropic` installed.
 
 ## Edits for the public copy
@@ -213,3 +213,24 @@ and `analyze.py`, `counts.py` and `blind` give the same files and output):
   still counted the review as missing. Now, for both: an account refusal is not an attempt; a first infrastructure
   failure is pending (the collector redoes it, the judge refuses to start); after a second one, that failure is the
   result.
+
+Review of the public copy and the video cut (05/12/2026), same terms (checks 9a-9c; `prove.py --check` on the archived
+logs: all 20 proofs still pass, every PR repetition failed with the expected reason; the judge's archived votes all fit
+the new schemas):
+- **A PR state is fail-expected only when every repetition fails, each with the expected reason** (`proof/prove.py`,
+  `repetitions`, `pr_verdict`, `proven`). It used to need one failing repetition and the reason anywhere in the log.
+  Failing in some repetitions, each for the expected reason, is now `fail-intermittent`, recorded and never proven.
+  Each repetition's stderr now stays in its own part of the log (`2>&1` inside the loop), and the result records
+  every repetition. `--check` reads the logs under `$V08_WORK`.
+  - `proof/setup/connect-go-1053.json`: the recorded pattern started at a `--- FAIL:` summary line, which go test
+    prints after the assertion, so in the 20-repetition log each match ran into the next repetition and no repetition
+    matched on its own. The same two parts, in the order go test prints them, match each of the 20 repetitions of the
+    archived PR log and neither the base nor the fix log. The recorded pattern is kept as `expect_fail_recorded`.
+- **The judge's answers are checked against each stage's schema** (`review/judge.py`, `check_norm`, `check_detect`,
+  `check_noise`, also used by `audit_inconclusive.py`). norm needs a `claims` list of objects; detect a verdict in
+  yes/partial/no with integer claim ids in range (empty only with "no"); noise a verdict in its four values. A valid
+  JSON without `claims` used to become an empty list, and a verdict was stored without a check. An answer that breaks
+  the schema or is not JSON gets one retry with the same prompt, then the stage stops with the error.
+- **The block estimate survives a restart** (`review/collect.py`, `finished_blocks`). The cost of each finished block
+  is rebuilt from the ledger, so the next block's estimate uses the largest finished block across runs of
+  `collect.py` (it restarted from the US$ 4 floor; in the archived run the largest block cost US$ 3.82, under it).

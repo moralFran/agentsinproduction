@@ -125,7 +125,32 @@ def setup_cmd(cfg):
 
 def test_cmd(cfg, count):
     t = cfg["test"] if cfg["lang"] == "go" else f". /src/.venv/bin/activate && {cfg['test']}"
-    return f'for i in $(seq {count}); do ( {t} ); echo "__V08_EXIT=$?"; done'
+    # public copy (05/12): 2>&1 inside the loop, so each repetition's stderr stays in its own segment of the log
+    return f'for i in $(seq {count}); do ( {t} ) 2>&1; echo "__V08_EXIT=$?"; done'
+
+
+def repetitions(text, expect):
+    """Public copy (05/12/2026, review of the public copy and the video cut): each repetition's exit code and whether
+    the expected reason appears in THAT repetition's output (it used to be searched in the whole log). Logs written
+    before 05/12 have each repetition's stderr appended after the last marker; that tail is counted with the last
+    repetition, which is exact when there is one repetition."""
+    parts = re.split(r"__V08_EXIT=(\d+)", text)
+    segs = [[parts[i], int(parts[i + 1])] for i in range(0, len(parts) - 1, 2)]
+    if segs:
+        segs[-1][0] += parts[-1]
+    return [{"exit": c, "expected_reason": bool(expect and re.search(expect, s))} for s, c in segs]
+
+
+def pr_verdict(reps):
+    """fail-expected only when EVERY repetition fails and each shows the expected reason (failures == count). A bug
+    that fails in some repetitions, each time for the expected reason, is "fail-intermittent": recorded, never proven
+    (a separate criterion would have to be written before using such a case)."""
+    fails = [r for r in reps if r["exit"] != 0]
+    if not fails:
+        return "pass"
+    if all(r["expected_reason"] for r in fails):
+        return "fail-expected" if len(fails) == len(reps) else "fail-intermittent"
+    return "fail-other"
 
 
 def main():
@@ -188,7 +213,8 @@ def main():
         (logs / f"{st}-test.log").write_text(text)
         codes = [int(x) for x in re.findall(r"__V08_EXIT=(\d+)", text)]
         fails = sum(1 for c in codes if c != 0)
-        matched = bool(cfg.get("expect_fail") and re.search(cfg["expect_fail"], text))
+        reps = repetitions(text, cfg.get("expect_fail"))          # public copy (05/12): the reason per repetition
+        matched = bool(fails) and all(r["expected_reason"] for r in reps if r["exit"] != 0)
         # external review of 29/11: a state counts only if the container ended normally AND ran every planned repetition
         complete = r.returncode == 0 and len(codes) == count
         if not complete:
@@ -196,10 +222,11 @@ def main():
         elif st in ("base", "fix"):
             verdict = "pass" if fails == 0 else ("fail" if fails == len(codes) else "mixed")
         else:
-            verdict = ("fail-expected" if fails and matched else "fail-other" if fails else "pass")
+            verdict = pr_verdict(reps)                         # public copy (05/12): was "fails and matched"
         out["states"][st] = {"sha": {"base": base, "pr": pr, "fix": pr}[st], "verdict": verdict, "runs": len(codes),
                              "expected_runs": count, "container_exit": r.returncode,
                              "failures": fails, "expected_reason_seen": matched, "adaptations": adapt,
+                             "repetitions": reps,
                              "log": str(logs / f"{st}-test.log"), "tail": text[-1200:]}
     out["proven"] = proven(out["states"], count)
     RESULTS.mkdir(exist_ok=True)
@@ -214,7 +241,9 @@ def proven(S, count):
         return s.get("verdict") != "incomplete" and s.get("runs") == count and s.get("container_exit", 0) == 0
     b, p, f = S.get("base", {}), S.get("pr", {}), S.get("fix", {})
     ok_base = b.get("verdict") == "n/a" or (b.get("verdict") == "pass" and full(b))
-    return bool(ok_base and p.get("verdict") == "fail-expected" and full(p) and f.get("verdict") == "pass" and full(f))
+    every = p.get("failures") == count                 # public copy (05/12): every repetition of the PR state failed
+    return bool(ok_base and p.get("verdict") == "fail-expected" and every and full(p)
+                and f.get("verdict") == "pass" and full(f))
 
 
 def check_all():
@@ -226,8 +255,14 @@ def check_all():
         for st, s in d["states"].items():
             if s.get("verdict") == "n/a":
                 continue
-            codes = [int(x) for x in re.findall(r"__V08_EXIT=(\d+)", pathlib.Path(s["log"]).read_text())]
+            text = pathlib.Path(s["log"].replace("$V08_WORK", str(WORK))).read_text()   # public copy: logs under $V08_WORK
+            codes = [int(x) for x in re.findall(r"__V08_EXIT=(\d+)", text)]
             ok = len(codes) == n == s["runs"] and sum(c != 0 for c in codes) == s["failures"]
+            if ok and st == "pr" and s["verdict"] == "fail-expected":   # public copy (05/12): the reason per repetition,
+                reps = repetitions(text, SETUP[d["case"]].get("expect_fail"))   # with the setup's current pattern
+                ok = pr_verdict(reps) == "fail-expected"
+                print(f"{d['case']:<22} pr: {sum(r['exit'] != 0 for r in reps)}/{len(reps)} failed, "
+                      f"{sum(r['expected_reason'] for r in reps)}/{len(reps)} with the expected reason")
             bad += not ok
             if not ok:
                 print("MISMATCH", d["case"], st, len(codes), n, s["runs"], s["failures"])

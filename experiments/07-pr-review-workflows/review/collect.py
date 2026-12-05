@@ -28,7 +28,23 @@ def done(cid, cond):
     return paths.review_state(cid, cond)[0] != "pending"
 
 
-blocks = []
+
+def finished_blocks():
+    """Public copy (05/12/2026, review of the public copy): the cost of every block already finished, rebuilt from the
+    ledger (every review id starts with its case id), so the estimate for the next block uses the largest finished
+    block across restarts. It used to be a list that started empty on each run of collect.py, so after a resume the
+    estimate fell back to the US$ 4 floor (in the archived run the largest block cost about US$ 3.82, under it)."""
+    rev = ledger()["reviews"]
+    out = []
+    for cid in S["order"]:
+        if all(done(cid, c) for c in S["condition_order"][cid]):
+            usd = sum(v.get("spent", 0.0) for k, v in rev.items() if k.split("/")[0] == cid)
+            if usd > 0:
+                out.append(usd)
+    return out
+
+
+blocks = finished_blocks()
 for cid in S["order"]:
     todo = [c for c in S["condition_order"][cid] if not done(cid, c)]
     if not todo:

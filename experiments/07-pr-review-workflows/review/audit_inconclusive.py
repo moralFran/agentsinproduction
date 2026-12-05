@@ -13,7 +13,7 @@ labelled as done after the key was opened.
 import json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from judge import NOISE, ask                     # noqa: E402
+from judge import NOISE, ask, check_noise        # noqa: E402
 from llm import BudgetExceeded                   # noqa: E402
 from snap import WORK                            # noqa: E402
 from tools import inside                         # noqa: E402
@@ -73,7 +73,8 @@ def main():
         diff, code, how, files = context(case, c.get("location", ""))
         pr = (WORK / "snapshots" / case / "pr.md").read_text()[:4000]
         try:
-            res = ask(f"judge/noise-audit/{k}", "judge:noise-audit", NOISE % (pr, diff, code, json.dumps(c, indent=1)), 8000)
+            res = ask(f"judge/noise-audit/{k}", "judge:noise-audit", NOISE % (pr, diff, code, json.dumps(c, indent=1)), 8000,
+                      check=check_noise)                                      # public copy (05/12): schema checked
         except BudgetExceeded as e:
             print("BUDGET STOP:", e); break
         out[k] = {"original": noise[k]["verdict"], "verdict": res.get("verdict"), "reason": res.get("reason", ""),
