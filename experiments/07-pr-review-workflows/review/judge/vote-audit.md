@@ -1,84 +1,85 @@
-# V8 · auditoria dos votos do juiz (01/12, feita por mim a pedido do Francisco: "roda vc agora sua análise dos judges")
+# V8 · audit of the judge's votes (01/12, done by me at Francisco's request: "run your analysis of the judges now")
 
-Ressalva: fiz esta auditoria **depois** de desblindar os números agregados. A amostra (`vote-check.md`) foi sorteada
-antes, com semente 20261201, e conferi cada item pelo id cego, sem consultar o método. Os 4 votos extras da seção 3
-foram escolhidos depois, justamente por serem os "alarmes" nas PRs limpas.
+Caveat: I did this audit **after** unblinding the aggregate numbers. The sample (`vote-check.md`) was drawn before, with
+seed 20261201, and I checked each item by its blind id, without looking up the method. The 4 extra votes in section 3
+were chosen afterwards, precisely because they were the "alarms" on the clean PRs.
 
-## 1. Amostra fixa (12 votos): concordo com 9, discordo de 3
+## 1. Fixed sample (12 votes): I agree with 9, disagree with 3
 
-| Item | Voto do juiz | Meu voto | Por quê |
+| Item | Judge's vote | My vote | Why |
 |---|---|---|---|
-| D1 celery-10646 | yes | **concordo** | a alegação 1 descreve o mesmo mecanismo: a checagem `len(steps) > 1` conta a chain vazia, os grupos vazios são retirados, e `steps` fica vazio |
-| D2 django-22039 | yes | **concordo** | a alegação 2 é exatamente o bug: as regex de fim exigem espaço, então `{%endcomment%}` não fecha o bloco |
-| D3 w3lib-291 | yes | **concordo** | o gatilho cita `text/html; charset=utf-8, text/html` e o `\r` no fim, e a consequência é a volta para o `<meta>`, ou seja, o mesmo bug |
-| D4 celery-10646 | no | **concordo** | no relatório bruto, os dois bugs apontados são outros (args perdidos ao desenrolar um grupo de um membro; chord de gerador que trava) |
-| D5 black-5610 | no | **discordo → partial** | a alegação 2 aponta a checagem com defeito (`"\n" not in leaf.prefix` falha porque a quebra de linha não está no prefixo; a evidência cita o nível de statement), que é o que a correção mexe (`_starts_statement`). Mas diz que o resultado continua código válido, e o bug real dá erro interno. Pela régua: aponta o mecanismo e erra a consequência = partial. **Não muda a nota principal** (só "yes" conta) |
-| D6 tailscale-21359 | partial | **concordo** | a alegação 2 pega a metade "espera as duas direções e não fecha as duas conexões no erro", mas não a outra metade (ENOTCONN ao chamar CloseRead depois do FIN) |
-| N1 django-ctl-21754 | confirmed | **concordo** | conferi no código: `TypedChoiceField.clean("")` não obrigatório devolve `""`, e `int("")` quebra no lookup `__exact` (`options.py`, ~1380) |
-| N2 tailscale-21359 | confirmed | **concordo** | conferi: `sysConn` e `connWithOneByte` sempre implementam `HalfCloser` e devolvem `nil` sem fazer nada quando a conexão de dentro não suporta |
-| N3 pydantic-13518 | maintenance | **concordo** | duplicação de `__eq__`/`__hash__` é organização de código |
-| N4 caddy-ctl-7975 | maintenance | **concordo** | "o teste não confere as portas" é melhoria de teste |
-| N5 caddy-8284 | inconclusive | **discordo → confirmed** | conferi: `server.go:644` aloca o `readDeadlineWriter` sempre que `ReadIdleTimeout > 0 && r.Body != nil`, e em requisição de servidor o `Body` nunca é `nil` no Go. É um problema pequeno de desempenho, mas é real. O juiz não viu o código: o diff foi cortado em 15 mil caracteres e a alegação não tinha local |
-| N6 grpc-go-9226 | inconclusive | **discordo → confirmed** | conferi: `sendMsg` devolve `io.EOF` na falha de escrita, `withRetry` chama `retryLocked(a, io.EOF)`, e `csAttempt.finish` troca `io.EOF` por `nil`, ou seja, a tentativa termina como sucesso. O juiz só viu o trecho perto do primeiro local citado |
+| D1 celery-10646 | yes | **agree** | claim 1 describes the same mechanism: the `len(steps) > 1` check counts the empty chain, the empty groups are removed, and `steps` ends up empty |
+| D2 django-22039 | yes | **agree** | claim 2 is exactly the bug: the end regexes demand a space, so `{%endcomment%}` does not close the block |
+| D3 w3lib-291 | yes | **agree** | the trigger cites `text/html; charset=utf-8, text/html` and the trailing `\r`, and the consequence is the fallback to the `<meta>`, i.e. the same bug |
+| D4 celery-10646 | no | **agree** | in the raw report, the two bugs pointed out are different ones (args lost when unrolling a one-member group; a generator chord that hangs) |
+| D5 black-5610 | no | **disagree → partial** | claim 2 points at the faulty check (`"\n" not in leaf.prefix` fails because the line break is not in the prefix; the evidence cites the statement level), which is what the fix changes (`_starts_statement`). But it says the result is still valid code, and the real bug gives an internal error. By the rubric: points at the mechanism and gets the consequence wrong = partial. **Does not change the main score** (only "yes" counts) |
+| D6 tailscale-21359 | partial | **agree** | claim 2 catches the half "waits for both directions and does not close both connections on error", but not the other half (ENOTCONN when calling CloseRead after the FIN) |
+| N1 django-ctl-21754 | confirmed | **agree** | checked in the code: a non-required `TypedChoiceField.clean("")` returns `""`, and `int("")` breaks in the `__exact` lookup (`options.py`, ~1380) |
+| N2 tailscale-21359 | confirmed | **agree** | checked: `sysConn` and `connWithOneByte` always implement `HalfCloser` and return `nil` without doing anything when the inner connection does not support it |
+| N3 pydantic-13518 | maintenance | **agree** | duplicated `__eq__`/`__hash__` is code organization |
+| N4 caddy-ctl-7975 | maintenance | **agree** | "the test does not check the ports" is a test improvement |
+| N5 caddy-8284 | inconclusive | **disagree → confirmed** | checked: `server.go:644` allocates the `readDeadlineWriter` whenever `ReadIdleTimeout > 0 && r.Body != nil`, and on a server request the `Body` is never `nil` in Go. A small performance problem, but real. The judge did not see the code: the diff was cut at 15 thousand characters and the claim had no location |
+| N6 grpc-go-9226 | inconclusive | **disagree → confirmed** | checked: `sendMsg` returns `io.EOF` on a write failure, `withRetry` calls `retryLocked(a, io.EOF)`, and `csAttempt.finish` swaps `io.EOF` for `nil`, i.e. the attempt ends as a success. The judge only saw the excerpt near the first cited location |
 
-## 2. O padrão
+## 2. The pattern
 
-- **Detecção ("yes"):** 3 de 3 certos. O único erro em detecção (D5) foi "no" no lugar de "partial", o que não muda a nota
-  principal.
-- **"Inconclusive" não quer dizer alegação errada.** Nos 2 casos sorteados, a alegação estava certa e o juiz não tinha o
-  código para ver. Três limites do nosso harness de ruído explicam isso:
-  - o diff ia cortado em 15 mil caracteres;
-  - o código mostrado era só o de perto do primeiro local citado;
-  - alegação sem `arquivo:linha` não recebia código nenhum.
-- **Nenhum "refuted" em 187 votos.** Pelo que conferi (N1, N2 e a seção 3), as alegações que olhei se sustentam. Não achei
-  nenhuma alegação furada que o juiz tenha aceitado. Isso não prova que todas eram boas, mas também não basta para chamar
-  o juiz de brando: ele foi consistente nos votos de detecção conferidos e separou bem manutenção de defeito.
+- **Detection ("yes"):** 3 of 3 right. The only detection error (D5) was "no" instead of "partial", which does not change
+  the main score.
+- **"Inconclusive" does not mean a wrong claim.** In the 2 sampled cases, the claim was right and the judge did not have
+  the code to see it. Three limits of our noise harness explain this:
+  - the diff was cut at 15 thousand characters;
+  - the code shown was only the code near the first cited location;
+  - a claim with no `file:line` got no code at all.
+- **No "refuted" in 187 votes.** From what I checked (N1, N2 and section 3), the claims I looked at hold up. I found no
+  bogus claim that the judge accepted. That does not prove they were all good, but it is not enough to call the judge
+  lenient either: it was consistent in the detection votes checked and separated maintenance from defects well.
 
-## 3. Os 4 "alarmes" nos controles (todos do método Plain, escolhidos depois de desblindar)
+## 3. The 4 "alarms" on the controls (all from the Plain method, chosen after unblinding)
 
-Controle = PR **sem correção conhecida**, não "PR limpa". O N1 mostra um defeito real num controle do Django, que uma
-revisão externa reproduziu executando o código num container sem rede.
+Control = a PR **with no known fix**, not a "clean PR". N1 shows a real defect in a Django control, which an external
+review reproduced by running the code in a container with no network.
 
-| Voto | Alegação | Meu voto |
+| Vote | Claim | My vote |
 |---|---|---|
-| R03#3 black-ctl-5430 | o teste não cobre o caso em que a primeira função do grupo é a pulada | **maintenance** (melhoria de teste, como o N4) |
-| R45#2 tailscale-ctl-21331 | `Decode`/`decode4` não zeram `subofs` nos retornos antecipados, e um `Parsed` reaproveitado fica com o offset do pacote anterior | **confirmed**: conferi que `decode4` retorna antes de gravar `q.subofs`, e `Decode` não o zera |
-| R45#3 tailscale-ctl-21331 | falta teste de reaproveitamento de `Parsed` | **maintenance** |
-| R45#5 tailscale-ctl-21331 | com `Transport()` devolvendo `nil`, `ipHeaderLen` vira `len(buf)` em `icmp.go:55` | **confirmed**: `ipHeaderLen := len(buf) - len(invoking.Transport())` está no `net/packet/icmp.go:55` |
+| R03#3 black-ctl-5430 | the test does not cover the case where the group's first function is the skipped one | **maintenance** (a test improvement, like N4) |
+| R45#2 tailscale-ctl-21331 | `Decode`/`decode4` do not reset `subofs` on early returns, and a reused `Parsed` keeps the previous packet's offset | **confirmed**: I checked that `decode4` returns before writing `q.subofs`, and `Decode` does not reset it |
+| R45#3 tailscale-ctl-21331 | missing test for reusing `Parsed` | **maintenance** |
+| R45#5 tailscale-ctl-21331 | with `Transport()` returning `nil`, `ipHeaderLen` becomes `len(buf)` in `icmp.go:55` | **confirmed**: `ipHeaderLen := len(buf) - len(invoking.Transport())` is at `net/packet/icmp.go:55` |
 
-Nenhum dos 4 é alarme falso.
+None of the 4 is a false alarm.
 
-## 4. O que isso muda
+## 4. What this changes
 
-- **Detecção (a pergunta principal): fica como está.** "We didn't detect a difference on these PRs." Para alguma das
-  cinco comparações passar no teste, seriam precisos pelo menos 4 votos errados, todos na mesma direção, no mesmo par. A
-  auditoria achou 1 erro de detecção, e ele não mexe na nota principal.
-- **Ruído: a medida "alarmes = refutadas + inconclusivas" não serve como está.** Pela régua congelada, nenhum método é
-  "mais ruidoso", e isso continua valendo. Mas os "alarmes" que conferi eram limites de contexto do juiz, não erro do
-  revisor. A diferença real entre os métodos é de **volume**: o Plain escreveu 9,8 alegações por revisão, contra 3,4 a
-  4,1 dos outros métodos do Claude e 1,8 do Codex. O roteiro deve mostrar isso e dizer o limite do juiz. Não deve chamar
-  "inconclusivo" de alarme falso.
-- **Desvio declarado:** a leitura de ruído muda de "alarmes" para "volume, com a divisão do juiz e a ressalva". A mudança
-  vem da conferência de votos prevista no protocolo, e o veredito congelado de ruído ("nenhum mais ruidoso") não muda.
+- **Detection (the main question): stays as it is.** "We didn't detect a difference on these PRs." For any of the five
+  comparisons to pass the test, at least 4 wrong votes would be needed, all in the same direction, on the same pair. The
+  audit found 1 detection error, and it does not touch the main score.
+- **Noise: the measure "alarms = refuted + inconclusive" does not work as it is.** By the frozen rule, no method is
+  "noisier", and that still holds. But the "alarms" I checked were limits of the judge's context, not reviewer errors. The
+  real difference between the methods is **volume**: Plain wrote 9.8 claims per review, against 3.4 to 4.1 for Claude's
+  other methods and 1.8 for Codex. The script should show this and state the judge's limit. It should not call
+  "inconclusive" a false alarm.
+- **Declared deviation:** the noise reading changes from "alarms" to "volume, with the judge's split and the caveat". The
+  change comes from the vote check planned in the protocol, and the frozen noise verdict ("none noisier") does not change.
 
-## 5. A conferência da revisão externa (colada pelo Francisco em 01/12)
+## 5. The check by the external review (pasted by Francisco on 01/12)
 
-- **Mesmos votos que os meus:** D1 a D4, D6 e N1 a N4. O N1 foi reproduzido executando o código: buscar `""` num
-  `IntegerField(choices=..., blank=True)` gera ValueError.
-- **D5:** a revisão concorda com o juiz ("no": aponta outro problema). Eu disse "partial". Não muda a nota principal.
-- **N5 e N6:** "inconclusive" é defensável com o que o juiz recebeu. No código completo:
-  - o N6 se sustenta;
-  - o N5 omite uma condição (`ReadIdleTimeout > 0`), e "toda requisição" é amplo demais.
-- **Recomendação da revisão:** manter o resultado principal e auditar os votos inconclusivos com contexto completo,
-  preservando os votos originais e registrando qualquer revisão como posterior à abertura da chave. Isso está sendo feito
-  em `audit_inconclusive.py`, com saída em `noise-audit.json`.
-- **Correção de um resumo meu:** no tailscale-21359, os quatro métodos do Claude tiveram "partial" e o Codex teve "no"
-  (eu tinha escrito "todos parcial").
+- **Same votes as mine:** D1 to D4, D6 and N1 to N4. N1 was reproduced by running the code: searching `""` on an
+  `IntegerField(choices=..., blank=True)` raises ValueError.
+- **D5:** the review agrees with the judge ("no": it points at another problem). I said "partial". It does not change the
+  main score.
+- **N5 and N6:** "inconclusive" is defensible with what the judge received. In the full code:
+  - N6 holds;
+  - N5 omits a condition (`ReadIdleTimeout > 0`), and "every request" is too broad.
+- **The review's recommendation:** keep the main result and audit the inconclusive votes with full context, preserving
+  the original votes and recording any revision as made after the key was opened. This is being done in
+  `audit_inconclusive.py`, with output in `noise-audit.json`.
+- **Correction of a summary of mine:** in tailscale-21359, Claude's four methods got "partial" and Codex got "no" (I had
+  written "all partial").
 
-## 6. Resultado da auditoria dos inconclusivos (depois de abrir a chave)
+## 6. Result of the audit of the inconclusive votes (after opening the key)
 
-Contexto **ampliado**, não completo: diff inteiro e os arquivos citados, cada um até 120 mil caracteres e 300 mil no total.
-O corte atingiu 10 dos 32 pacotes; no R75#2, por exemplo, os testes do SecretStr (depois da linha 4392) ficaram de fora,
-e o voto continuou inconclusivo por isso. Classificações do juiz: 18 confirmados, 3 manutenção, 1 refutado e 10 ainda
-inconclusivos. Os votos originais seguem em `noise.json`. Pela régua congelada, nenhum método é "mais ruidoso", o que não
-demonstra que o ruído é igual.
+**Expanded** context, not complete: the whole diff and the cited files, each up to 120 thousand characters and 300
+thousand in total. The cut hit 10 of the 32 packets; in R75#2, for example, the SecretStr tests (after line 4392) were
+left out, and the vote stayed inconclusive because of that. The judge's classifications: 18 confirmed, 3 maintenance, 1
+refuted and 10 still inconclusive. The original votes remain in `noise.json`. By the frozen rule, no method is "noisier",
+which does not show that the noise is equal.

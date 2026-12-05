@@ -1,22 +1,22 @@
-# V8: prova em três estados dos casos Go (29/11/2026)
+# V8: three-state proof of the Go cases (29/11/2026)
 
-Rodado com `prove.py` em Docker no Mac (`golang:1`, Go 1.27.4): dependências instaladas com rede, testes com `--network none`
-e `GOPROXY=off`. Contagem = falhas/execuções (N fixado antes de rodar). Logs em `$V08_WORK/logs/<caso>/`.
-Feito por um agente; conferido por mim em 29/11: cada `results/<caso>.json` bate com o `setup/<caso>.json` (teste, regex e contagem).
+Run with `prove.py` in Docker on the Mac (`golang:1`, Go 1.27.4): dependencies installed with network, tests with
+`--network none` and `GOPROXY=off`. Count = failures/runs (N fixed before running). Logs in `$V08_WORK/logs/<case>/`.
+Done by an agent; checked by me on 29/11: each `results/<case>.json` matches `setup/<case>.json` (test, regex and count).
 
-| caso | provado? | base | pr | fix | adaptações | escopo | observação |
+| case | proven? | base | pr | fix | adaptations | scope | note |
 |---|---|---|---|---|---|---|---|
-| connect-go-985 | sim | 0/3 | 3/3 falha esperada | 0/3 | nenhuma | subtestes close, do e read de `TestConnectionReset` (drain falha na base e com a correção: outro defeito) | piloto: `unavailable` na base e na correção, `canceled` na PR |
-| prometheus-19502 | sim | n/a | 1/1 falha esperada | 0/1 | `GOWORK=off` (o `go.work` recusa o `-mod=mod` do harness) | `TestTargetScraperZstdFeatureFlag`; falha só "disabled rejects the response" | base n/a: o zstd (`enableZstd`) nasceu na #19502 |
-| caddy-8284 | sim | 0/20 | 20/20 falha esperada | 0/20 | na base, `server_test.go` copiado inteiro da correção (o hunk conflita com um teste criado pela #8284) | só `TestServer_ServeHTTP_NoBodyClearsReadDeadline`; o outro teste usa `IdleTimeoutReader.SetReadDeadline`, criado pela #8284 | na PR o contexto é cancelado em ~0,10 s ("context canceled", 200 em vez de 204) |
-| aws-sdk-go-base-1496 | sim | 0/20 | 20/20 falha esperada | 0/20 | `GOWORK=off`; `fix_parent` d9a47ee e `fix_sha` e834e28 = código da #1503 + testes da #1502; na base, os testes copiados inteiros | os dois `...PooledBufferNotOverwritten` | taxa na PR: 20/20 execuções, os dois testes em todas (40/40); o 1º corpo é sobrescrito pelo 2º |
-| connect-go-1053 | sim | 0/20 | 20/20 falha esperada | 0/20 | nenhuma | `TestClientDisconnectBeforeCancel` (connect, grpc, grpc-web) | "got: internal, want: canceled"; saiu determinístico (ServeHTTP em processo) |
-| tailscale-21359 | sim | 0/10 | 10/10 falha esperada | 0/10 | na base, `socks5_test.go` copiado inteiro da correção | só `TestTCPBackendReset` (rodada exploratória em `explore-29-11/`: `TestTCPHalfClose` falha na base e na PR, com ENOTCONN; `...ResetMidResponse` falha na base e passa na PR) | `intro_base_sha` (35848427) é o 1º commit da PR, não 16d19a7; `net/socks5` idêntico nos dois. Falha na PR = timeout de 10 s |
-| sigstore-2355 | sim | 0/5 | 5/5 falha esperada | 0/5 | **teste adaptado escrito por nós** (`adapted/sigstore-2355/`), derivado de `TestVerifySignatureRoundTrip`, só EC, r e s distintos e de largura completa, copiado via `adapt` | só o teste adaptado (P-256/384/521) | "failed vault verification" com r‖r nas três curvas; o padding é defeito anterior, fora do caso |
-| grpc-go-9226 | sim | 0/3 | 3/3 falha esperada | 0/3 | base: `stream_test.go` copiado da correção; fix: `adapt` aplica a #9404 só em `clientconn.go`, `stream.go` e `stream_test.go` (o fallback copiava código de 7 semanas depois, que não compilava) | só `TestDefaultStreamInterceptor`; o teste xDS (filtros veem as chamadas extras, o objetivo da PR) não rodou, decidido lendo o código | elo PR→correção fraco ("foi introduzido", não "regressão"); "RecvMsg was called 2 times..., want 1 time" |
+| connect-go-985 | yes | 0/3 | 3/3 expected failure | 0/3 | none | subtests close, do and read of `TestConnectionReset` (drain fails at base and with the fix: a different defect) | pilot: `unavailable` at base and fix, `canceled` at the PR |
+| prometheus-19502 | yes | n/a | 1/1 expected failure | 0/1 | `GOWORK=off` (the `go.work` rejects the harness's `-mod=mod`) | `TestTargetScraperZstdFeatureFlag`; only "disabled rejects the response" fails | base n/a: zstd (`enableZstd`) was born in #19502 |
+| caddy-8284 | yes | 0/20 | 20/20 expected failure | 0/20 | at base, `server_test.go` copied whole from the fix (the hunk conflicts with a test created by #8284) | only `TestServer_ServeHTTP_NoBodyClearsReadDeadline`; the other test uses `IdleTimeoutReader.SetReadDeadline`, created by #8284 | at the PR the context is canceled after ~0.10 s ("context canceled", 200 instead of 204) |
+| aws-sdk-go-base-1496 | yes | 0/20 | 20/20 expected failure | 0/20 | `GOWORK=off`; `fix_parent` d9a47ee and `fix_sha` e834e28 = code of #1503 + tests of #1502; at base, the tests copied whole | both `...PooledBufferNotOverwritten` | rate at the PR: 20/20 runs, both tests in every run (40/40); the 1st body is overwritten by the 2nd |
+| connect-go-1053 | yes | 0/20 | 20/20 expected failure | 0/20 | none | `TestClientDisconnectBeforeCancel` (connect, grpc, grpc-web) | "got: internal, want: canceled"; turned out deterministic (in-process ServeHTTP) |
+| tailscale-21359 | yes | 0/10 | 10/10 expected failure | 0/10 | at base, `socks5_test.go` copied whole from the fix | only `TestTCPBackendReset` (exploratory run in `explore-29-11/`: `TestTCPHalfClose` fails at base and at the PR, with ENOTCONN; `...ResetMidResponse` fails at base and passes at the PR) | `intro_base_sha` (35848427) is the PR's 1st commit, not 16d19a7; `net/socks5` identical in both. Failure at the PR = 10 s timeout |
+| sigstore-2355 | yes | 0/5 | 5/5 expected failure | 0/5 | **adapted test written by us** (`adapted/sigstore-2355/`), derived from `TestVerifySignatureRoundTrip`, EC only, distinct full-width r and s, copied via `adapt` | only the adapted test (P-256/384/521) | "failed vault verification" with r‖r on the three curves; the padding is an earlier defect, outside the case |
+| grpc-go-9226 | yes | 0/3 | 3/3 expected failure | 0/3 | base: `stream_test.go` copied from the fix; fix: `adapt` applies #9404 only to `clientconn.go`, `stream.go` and `stream_test.go` (the fallback copied code from 7 weeks later, which did not compile) | only `TestDefaultStreamInterceptor`; the xDS test (filters see the extra calls, the PR's goal) did not run, decided by reading the code | weak PR→fix link ("was introduced", not "regression"); "RecvMsg was called 2 times..., want 1 time" |
 
-Casos não provados: nenhum.
+Cases not proven: none.
 
-**Sugestões para o `prove.py` (não aplicadas ainda):** `GOWORK=off` como padrão no Go; fallback por arquivo (ou um campo
-`fix_exclude`) em vez de copiar todos os arquivos do diff quando um trecho falha; expor a pasta da prova como variável, para
-o `adapt` não precisar de caminho absoluto.
+**Suggestions for `prove.py` (not applied yet):** `GOWORK=off` as the default for Go; a per-file fallback (or a
+`fix_exclude` field) instead of copying every file of the diff when one hunk fails; expose the proof folder as a variable,
+so `adapt` does not need an absolute path.
