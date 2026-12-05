@@ -1,0 +1,28 @@
+{
+ "review": "pydantic-13518/P/r1/a2",
+ "case": "pydantic-13518",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0691,
+ "secs": 21.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 3,
+ "tool_calls": 3,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'd request changes before merging. The `str` path has a regression: `SecretStr` equality now crashes on any non-ASCII secret.\n\n### Blocking: `SecretStr.__eq__` raises on non-ASCII strings\n\n`secrets.compare_digest` (i.e. `hmac.compare_digest`) only accepts `str` arguments if they're ASCII-only. Otherwise it raises:\n\n```python\n>>> secrets.compare_digest('p\u00e4ssword', 'p\u00e4ssword')\nTypeError: comparing strings with non-ASCII characters is not supported\n```\n\nSo after this PR:\n\n```python\nSecretStr('p\u00e4ssword') == SecretStr('p\u00e4ssword')  # TypeError instead of True\n```\n\nNon-ASCII passwords and tokens are common. Any code that compares models holding such a `SecretStr` (model `__eq__`, `in` checks on lists, test assertions, etc.) would start raising. Encode before comparing:\n\n```python\ndef __eq__(self, other: Any) -> bool:\n    if not isinstance(other, self.__class__):\n        return False\n    return secrets.compare_digest(\n        self.get_secret_value().encode('utf-8'),\n        other.get_secret_value().encode('utf-8'),\n    )\n```\n\nEncoding to UTF-8 keeps equality correct, because two `str` values are equal exactly when their UTF-8 encodings are equal. Lone surrogates can't be encoded with plain `'utf-8'`; if those need to work, use `errors='surrogatepass'`. Please add a regression test with a non-ASCII value.\n\n### Other points\n\n- **No tests.** The checklist boxes are unchecked and the diff has no test changes. The existing `SecretStr('abc') == SecretStr('abc')` (test_types.py:4462) and `SecretBytes(b'abc') == SecretBytes(b'abc')` (4803) still pass, but please add tests for:\n  - unequal values\n  - different lengths\n  - comparison with a plain `str`/`bytes` (should be `False`)\n  - non-ASCII `str` (see above)\n  - hash consistency (`len({SecretStr('a'), SecretStr('a')}) == 1`)\n- **Duplication.** The `__eq__`/`__hash__` pair is copy-pasted into both classes. It could live once on `_SecretField`, which only `SecretStr` and `SecretBytes` subclass, with the `str` case encoded first. Alternatively, add a small `_compare_digest` helper.\n- **`__hash__` redefinition.** It's needed, because defining `__eq__` in a class body sets `__hash__ = None`. It just repeats `_SecretBase.__hash__`, so a one-line comment (or `__hash__ = _SecretBase.__hash__`) would keep someone from \"cleaning it up\" later.\n- **Docs wording.** \"Constant-time comparison is achieved\" overstates it a bit, because `compare_digest` still leaks the length of the inputs. Consider saying it guards against timing attacks on the content but not the length.\n- **Asymmetry with subclasses** (existing behaviour, not new): with `isinstance(other, self.__class__)`, `SecretStr('a') == MySecret('a')` is `True` while `MySecret('a') == SecretStr('a')` is `False`. Returning `NotImplemented` for foreign types would be more idiomatic, but that's out of scope unless you want to fix it here.\n- **Doc link.** Check that the relative link `../concepts/serialization.md#field-serializers` resolves from the API reference page in the mkdocs build. The other link changes (`[repr]`, `[str]`, `[secrets.compare_digest]`) depend on the Python inventory being configured. Removing the duplicated sentence from the `SecretBytes` docstring is a good fix.\n- **Changelog / description.** The PR body is empty apart from \"Replaces #13497\". A short motivation and a note about the behaviour change would help reviewers and the changelog.",
+ "log": "$V08_WORK/reviews/pydantic-13518/P-r1-a2/log.jsonl"
+}

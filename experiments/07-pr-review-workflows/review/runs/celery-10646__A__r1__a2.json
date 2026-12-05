@@ -1,0 +1,28 @@
+{
+ "review": "celery-10646/A/r1/a2",
+ "case": "celery-10646",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.3632,
+ "secs": 71.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 9,
+ "tool_calls": 10,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found two bugs. Both involve empty chains that are nested or delivered in a shape the new checks don't cover.\n\n1. **Head normalisation stops after unrolling a one-member group, so a leading empty chain can still drop the partial args** (`celery/canvas.py:1203-1213`)\n   - **Type:** bug\n   - **Trigger:** A chain whose first step is a one-member group that wraps an empty chain, or wraps a chain that starts with an empty group. For example `_chain(group([chain()]), add.s(10))(5)` or `_chain(group([_chain(group(), add.s(10))]), add.s(20))(5)`. These arrive at `prepare_steps` in this form when built explicitly or deserialised, which are the same paths the PR's own tests use.\n   - **What goes wrong:**\n     - `maybe_unroll_group(head)` (lines 44-59) turns the group into its only member, a `_chain`, and stores it in `steps[0]`. The `isinstance(head, group)` test that follows fails, so control reaches `break`. The loop never goes back to splice this chain or strip the empty group inside it.\n     - The reverse walk then handles the chain the old way. In the first example, `add.s(10)` is popped with `is_first_task=False`. The empty chain is popped last, gets `clone(args, kwargs)`, and splices in nothing. So `add` runs as `add(10)` and the `5` is lost.\n     - In the second example, the spliced `[group(), add.s(10)]` puts the empty group last. The in-loop skip (`steps or prev_task`, lines 1240-1246) drops it, and `add.s(10)` was already popped as a non-first task. The args are lost again.\n   - This is the same silent arg loss the PR says it fixes for \"an empty chain, or a nested chain that starts with an empty group\".\n   - **Fix:** After unrolling, `continue` whenever the result is no longer a group, so a chain is spliced and the head is checked again.\n\n2. **A generator chord header made only of empty chains now hangs instead of raising** (`celery/canvas.py:1806-1810`, `1952-1961`; interacts with `chord.run` at `2326-2342`)\n   - **Type:** bug\n   - **Trigger:** `chord((chain() for _ in range(n)), tsum.s())()` on the Redis backend.\n   - **What goes wrong:**\n     - For a generator header, `_freeze_group_tasks` sets `self.tasks = regen(tasks2)` (line 1929). That regen still holds the empty chains, because only `_freeze_tasks` filters them, and only for the result generator.\n     - `if header.tasks:` (line 2328) is therefore true, so the `body.delay([])` fallback for an empty header is skipped. `header.apply_async` is called instead.\n     - `_prepared` now drops every empty chain, so `_apply_tasks` gets nothing. It never calls `set_chord_size` and publishes no tasks.\n     - Redis `apply_chord` (`celery/backends/redis.py:586-596`) only saves the header result. Nothing ever fires the body, so `res.get()` blocks until timeout.\n     - Before this PR the same input raised `IndexError` from `_chain.freeze()`. The PR turns a loud failure into a silent hang. The list header case works only because `_freeze_unroll` rewrites `self.tasks`. The generator path has no equivalent, and no test covers it (`test_group_freeze_skips_empty_chain_in_generator` checks only `freeze()`).\n   - The base backend avoids the hang because `fallback_chord_unlock` sees an empty `GroupResult` as ready.\n\nAlso checked, with no problem found:\n- Behaviour with `clone=False`: `freeze()` changes args in place, same as the old in-loop splice.\n- Nested chain options: they were already ignored when splicing.\n- `group_index` gaps from `enumerate` before filtering: these match between freeze and `_prepared`, and backends sort by index, so gaps are harmless.\n- The list header chord with only empty chains: `body.delay([])` runs.\n- The updated `xfail` test: its count of chord-body `apply_async` calls is correct.",
+ "log": "$V08_WORK/reviews/celery-10646/A-r1-a2/log.jsonl"
+}

@@ -1,0 +1,270 @@
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..e2a5a8a
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,64 @@
++# Testing BANK-104 (half-even rounding of conversions into EUR accounts) in CI
++
++The change is in `POSTTXN` (`CONVERT-AMOUNT` / `ROUND-HALF-EVEN`). The amount it posts goes into STMT, HISTORY,
++ACCOUNTS, the overdraft check (REJECTS), and from there EODCLOSE's REPORT and STMTPRT's PRINTOUT. So CI checks the
++posted amount itself and everything downstream of it.
++
++## 1. Build from scratch
++
++`rm -rf build && sh jobs/build.sh`. Start from a clean `build/` because `tests/run_cases.sh` only builds when
++`build/VALIDATE` is missing, so a cached `build/` would test old binaries. **Blocks:** any compile error, or any new
++`cobc -Wall` warning compared to `main`.
++
++## 2. The existing suites
++
++| Run | Compares | Blocks the merge if |
++|---|---|---|
++| `sh tests/run_cases.sh` | every case in `tests/cases/` against its `expected/` (rc, STMT, REJECTS, REPORT, accounts) | any case prints `FAIL` (exit 1) |
++| `sh tests/run_java.sh` | the Java reader's contract | exit not 0 |
++| `sh tests/integration.sh` | for each day in `data/inbox`, Java's reading of STMT against EODCLOSE's REPORT | exit not 0 |
++
++The new cases for this change:
++
++- `eur-conversion-half-even`: USD and BRL converted into a EUR account. It covers exact ties that go down to the even
++  cent (136.845 -> 136.84, 170.265 -> 170.26) and up to it (45.615 -> 45.62, 510.795 -> 510.80); amounts above and
++  below half a cent; and near-ties that would break with any intermediate rounding (2.4450054 -> 2.45,
++  0.31499025 -> 0.31). It also has a debit, a EUR transaction that is not converted, and a reversal that takes back
++  exactly the rounded 45.62. Conversions into USD and BRL accounts must still truncate (11.0486 -> 11.04,
++  51.4389 -> 51.43, 58.8494 -> 58.84). Its REPORT is checked too.
++- `eur-rounding-overdraft`: the overdraft check uses the rounded amount. A debit that truncation kept within the limit
++  (9.15) now rounds to 9.16 and is rejected with code 09. A tie that rounds down to the limit is still posted, and so
++  is a truncated conversion into USD at the limit.
++
++The existing `conversion-truncates` case must still pass unchanged. Its EUR line (112.623 -> 112.62) gives the same
++result either way.
++
++To check that the new cases actually test the change, CI also runs them on `main`'s binaries, where they must
++**fail**. If they pass there, they don't test anything, and that blocks the merge.
++
++## 3. Differential run over the real data (acceptance: no other output changes)
++
++Build `main` and the PR into two separate `BANK_BIN` directories. Run `jobs/daily.sh` with each on its own copy of
++`data/`, for every day in `data/inbox`. Keep each day's generation (ACCOUNTS as text via `tests/tools/accounts.py
++to-text`, STMT, HISTORY, REJECTS, REPORT, PRINTOUT, VALIDTXN, CONTROL) and the return codes, then diff them day by
++day. A script sorts every difference into one of these groups:
++
++- **Allowed:** a STMT or HISTORY record whose account is EUR and whose transaction currency is not EUR, where the
++  posted amount changed. Also allowed are the later balances on those same EUR accounts (STMT balance, ACCOUNTS,
++  PRINTOUT), the REPORT totals, and a REJECTS line with code 09 that appears or disappears for a debit on a EUR
++  account.
++- **Anything else blocks the merge.** That includes any change on a BRL or USD account, any change to an unconverted
++  transaction, VALIDTXN, CONTROL, a different return code, or `RECONCILED` going to `N`.
++
++On the current `data/inbox`, every difference is in the allowed group: three EUR accounts (…8879, …19735, …22204) and
++the REPORT totals. Rejects and return codes are the same.
++
++## 4. Independent oracle for the posted amounts
++
++A short Python script reads the final HISTORY, the accounts' currencies and `RATES`. It recomputes every posted
++amount with `decimal`: own currency is unchanged; into EUR is `amount * rate` exact, then `ROUND_HALF_EVEN`; otherwise
++`ROUND_DOWN`; a reversal posts the same amount as its original. It compares the result with the 12-digit posted field
++of each record processed in the run. **Blocks:** any mismatch. On the current data it checks 18 conversions into EUR
++(10 of them exact half-cent ties), 36 truncated conversions and 286 unconverted transactions, with 0 mismatches. On
++`main`'s output it finds 8 mismatches, all of them conversions into EUR. Records from earlier days in `gen/INIT` were
++posted with older rates, so the oracle only checks records with the run's processing dates.
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..9fed11d 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -4,7 +4,8 @@
+       * THE ACCOUNTS. WRITES THE NEW ACCOUNTS FILE, ONE STATEMENT LINE *
+       * PER POSTED TRANSACTION, AND THE HISTORY (PREVIOUS DAYS PLUS    *
+       * TODAY). CONVERTS TO THE ACCOUNT CURRENCY WITH THE RATE TABLE,  *
+-      * TRUNCATING TO 2 DECIMALS.                                      *
++      * TRUNCATING TO 2 DECIMALS, EXCEPT INTO EUR ACCOUNTS: ROUNDED    *
++      * HALF-EVEN TO 2 DECIMALS (BANK-104).                            *
+       * REJECTS, APPENDED TO REJECTS AFTER THOSE OF VALIDATE:          *
+       *   09 DEBIT BEYOND THE OVERDRAFT LIMIT                          *
+       *   08 REVERSAL OF A TRANSACTION THAT WAS NOT POSTED             *
+@@ -107,6 +108,8 @@
+       *    AMOUNTS
+        01  WS-PRODUCT           PIC 9(12)V9(8).
+        01  WS-POSTED            PIC 9(10)V99.
++      *    WHAT TRUNCATION DROPPED FROM WS-PRODUCT (0 TO 0.00999999)
++       01  WS-DROPPED           PIC 9V9(8).
+        01  WS-NEW-BALANCE       PIC S9(11)V99.
+        01  WS-FLOOR             PIC S9(11)V99.
+        01  WS-WORK-HIST.
+@@ -267,7 +270,8 @@
+                    END-IF
+            END-EVALUATE.
+ 
+-      *    AMOUNT IN THE ACCOUNT CURRENCY, TRUNCATED TO 2 DECIMALS.
++      *    AMOUNT IN THE ACCOUNT CURRENCY, TRUNCATED TO 2 DECIMALS;
++      *    INTO A EUR ACCOUNT, ROUNDED HALF-EVEN TO 2 DECIMALS INSTEAD.
+        CONVERT-AMOUNT.
+            IF TXN-CURRENCY = WS-A-CURRENCY (WS-A-IX)
+                MOVE TXN-AMOUNT TO WS-POSTED
+@@ -288,6 +292,20 @@
+                END-IF
+                COMPUTE WS-PRODUCT = TXN-AMOUNT * WS-RATE
+                COMPUTE WS-POSTED = WS-PRODUCT
++               IF WS-A-CURRENCY (WS-A-IX) = 'EUR'
++                   PERFORM ROUND-HALF-EVEN
++               END-IF
++           END-IF.
++
++      *    WS-POSTED HOLDS WS-PRODUCT TRUNCATED. ROUND UP WHEN THE
++      *    DROPPED PART IS MORE THAN HALF A CENT, OR EXACTLY HALF A
++      *    CENT AND THE LAST CENT IS ODD.
++       ROUND-HALF-EVEN.
++           COMPUTE WS-DROPPED = WS-PRODUCT - WS-POSTED
++           IF WS-DROPPED > 0.005
++              OR (WS-DROPPED = 0.005
++                  AND FUNCTION MOD (WS-POSTED * 100, 2) = 1)
++               ADD 0.01 TO WS-POSTED
+            END-IF.
+ 
+       *    THE ORIGINAL MUST HAVE BEEN POSTED EARLIER TODAY.
+diff --git a/tests/cases/eur-conversion-half-even/accounts.txt b/tests/cases/eur-conversion-half-even/accounts.txt
+new file mode 100644
+index 0000000..f4f8c59
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 1000.00 0.00 A
++1000000202 C USD 0.00 0.00 A
++1000000303 C BRL 0.00 0.00 A
+diff --git a/tests/cases/eur-conversion-half-even/control b/tests/cases/eur-conversion-half-even/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/eur-conversion-half-even/expected/20270130/REJECTS b/tests/cases/eur-conversion-half-even/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/eur-conversion-half-even/expected/20270130/REPORT b/tests/cases/eur-conversion-half-even/expected/20270130/REPORT
+new file mode 100644
+index 0000000..d1b4837
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000003+0000000001000.00
++CREDITS             000000012+0000000001018.22
++DEBITS              000000001+0000000000001.71
++REVERSALS           000000001-0000000000045.62
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000003+0000000001970.89
++CLOSING-IN-BRL      000000003+0000000011029.78
++HASH-ACCOUNTS       000000003+0003000000606.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/eur-conversion-half-even/expected/20270130/STMT b/tests/cases/eur-conversion-half-even/expected/20270130/STMT
+new file mode 100644
+index 0000000..ea5ed1c
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/expected/20270130/STMT
+@@ -0,0 +1,14 @@
++1000000101202701300001C000000004562EUR000000010456220270130
++1000000101202701300002C000000013684EUR000000011824620270130
++1000000101202701300003C000000000916EUR000000011916220270130
++1000000101202701300004C000000000913EUR000000012007520270130
++1000000101202701300005C000000051080EUR000000017115520270130
++1000000101202701300006C000000017026EUR000000018818120270130
++1000000101202701300007C000000000245EUR000000018842620270130
++1000000101202701300008C000000000031EUR000000018845720270130
++1000000101202701300009D000000000171EUR000000018828620270130
++1000000101202701300010C000000001234EUR000000018952020270130
++1000000101202701300011R000000004562EUR000000018495820270130
++1000000202202701300012C000000001104USD000000000110420270130
++1000000303202701300013C000000005143BRL000000000514320270130
++1000000303202701300014C000000005884BRL000000001102720270130
+diff --git a/tests/cases/eur-conversion-half-even/expected/20270130/accounts.txt b/tests/cases/eur-conversion-half-even/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..c7c3de8
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 1849.58 0.00 A
++1000000202 C USD 11.04 0.00 A
++1000000303 C BRL 110.27 0.00 A
+diff --git a/tests/cases/eur-conversion-half-even/expected/20270130/rc b/tests/cases/eur-conversion-half-even/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/eur-conversion-half-even/inbox/DAILYTXN.20270130 b/tests/cases/eur-conversion-half-even/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..8f09cb9
+--- /dev/null
++++ b/tests/cases/eur-conversion-half-even/inbox/DAILYTXN.20270130
+@@ -0,0 +1,14 @@
++2027013000011000000101C00000005000USD20270130                                   
++2027013000021000000101C00000015000USD20270130                                   
++2027013000031000000101C00000001004USD20270130                                   
++2027013000041000000101C00000001001USD20270130                                   
++2027013000051000000101C00000300000BRL20270130                                   
++2027013000061000000101C00000100000BRL20270130                                   
++2027013000071000000101C00000001436BRL20270130                                   
++2027013000081000000101C00000000185BRL20270130                                   
++2027013000091000000101D00000001002BRL20270130                                   
++2027013000101000000101C00000001234EUR20270130                                   
++2027013000111000000101R00000005000USD20270130202701300001                       
++2027013000121000000202C00000001008EUR20270130                                   
++2027013000131000000303C00000001004USD20270130                                   
++2027013000141000000303C00000001002EUR20270130                                   
+diff --git a/tests/cases/eur-rounding-overdraft/accounts.txt b/tests/cases/eur-rounding-overdraft/accounts.txt
+new file mode 100644
+index 0000000..744890f
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 0.00 9.15 A
++1000000202 C EUR 0.00 136.84 A
++1000000303 C USD 0.00 11.04 A
+diff --git a/tests/cases/eur-rounding-overdraft/control b/tests/cases/eur-rounding-overdraft/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/eur-rounding-overdraft/expected/20270130/REJECTS b/tests/cases/eur-rounding-overdraft/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e3e3799
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++2027013000011000000101D00000001004USD20270130                                   09
+diff --git a/tests/cases/eur-rounding-overdraft/expected/20270130/STMT b/tests/cases/eur-rounding-overdraft/expected/20270130/STMT
+new file mode 100644
+index 0000000..e3d02b1
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000000202202701300002D000000013684EUR000000001368420270130
++1000000303202701300003D000000001104USD000000000110420270130
+diff --git a/tests/cases/eur-rounding-overdraft/expected/20270130/accounts.txt b/tests/cases/eur-rounding-overdraft/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..e295b92
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 0.00 9.15 A
++1000000202 C EUR -136.84 136.84 A
++1000000303 C USD -11.04 11.04 A
+diff --git a/tests/cases/eur-rounding-overdraft/expected/20270130/rc b/tests/cases/eur-rounding-overdraft/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/eur-rounding-overdraft/inbox/DAILYTXN.20270130 b/tests/cases/eur-rounding-overdraft/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..3f88128
+--- /dev/null
++++ b/tests/cases/eur-rounding-overdraft/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++2027013000011000000101D00000001004USD20270130                                   
++2027013000021000000202D00000015000USD20270130                                   
++2027013000031000000303D00000001008EUR20270130                                   

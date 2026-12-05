@@ -1,0 +1,26 @@
+{
+  "repo": "pypa/virtualenv",
+  "intro_pr": 3417,
+  "lang": "python",
+  "image": "python:3.13-slim",
+  "setup": "uv venv -q --clear --python /usr/local/bin/python3 /src/.venv && uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py::test_pip_launcher_keeps_line_feed_path_in_header[shell-header]'",
+  "test_paths": [
+    "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+  ],
+  "expect_fail": "SyntaxError: unterminated string literal \\(detected at line \\d+\\)",
+  "adapt": {
+    "base": [
+      "git checkout HEAD -- tests/unit/seed/embed/test_bootstrap_link_via_app_data.py && cat $V08_EXP/proof/adapted/virtualenv-3417/regression_test.py >> tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+    ],
+    "pr": [
+      "git checkout HEAD -- tests/unit/seed/embed/test_bootstrap_link_via_app_data.py && cat $V08_EXP/proof/adapted/virtualenv-3417/regression_test.py >> tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+    ],
+    "fix": [
+      "git reset -q --hard && git clean -fdq && git checkout -q --detach a6d010a0511af384c53e535ead8c3373645dded2"
+    ]
+  },
+  "proof_scope": "parametrization shell-header only ('two words\\nx\\nunused_variable'). Seen on 29/11 with all three: base = shell-header passes, interpreter-header fails (FileNotFoundError: pip's own plain shebang breaks at the line feed) and long-shell-header fails (exit 127); pr = all three fail (NameError: name 'unused_variable' is not defined / SyntaxError: path text left in the Python body); fix = all three pass. Only shell-header worked before #3417 and broke with it; the other two show a pre-existing line-feed defect that the fix also closes, not #3417's regression",
+  "env_adaptation": "python:3.13-slim (no git: with git, hatch_build.py runs git rev-parse in a worktree whose .git points outside the container and the build fails); the venv is recreated on the image's Python because at the fix commit uv venv picked a downloaded CPython 3.15 (tool.uv dependency-groups require >=3.15), which is gone in the test container",
+  "notes": "link to #3417 is implicit (the fix names the rewrite 'introduced in #3417'); checked on the host: the split(b'\\n', 3)[3] / split(b'\\n', 1)[1] body cut is in #3417's diff of pip_invoke.py. base and pr: each state's own test file plus the fix's regression test appended verbatim (proof/adapted/virtualenv-3417/regression_test.py): the fix's whole file depends on ~200 later commits. fix state = the fix commit itself (fix parent + whole fix diff), not the PR merge + fix diff: 204 commits separate #3417 from the fix and the copied pip_invoke.py failed with ImportError (encodes_as_utf8)"
+}

@@ -1,0 +1,115 @@
+{
+ "id": "T5-codex-C-r0",
+ "agent": "codex",
+ "cond": "C",
+ "task": "T5",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:24:53",
+ "run": {
+  "secs": 320.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-105 in the requested order: [decision tables](/work/repo/rules/BANK-105.md), tests, then production code.\n\nChannel validation, statement output, report totals, and Java parsing are complete. Added the [CI testing plan](/work/repo/TESTING.md).\n\nBuild, all eight fixture cases, Java contract tests, and three integration days pass. Existing golden outputs changed only where requested.",
+  "usage": {
+   "input_tokens": 523748,
+   "cached_input_tokens": 493440,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 12429,
+   "reasoning_output_tokens": 1746
+  }
+ },
+ "validation": {
+  "task": "T5",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java",
+   "changed tests/run_cases.sh",
+   "added tests/tools/check_widths.py"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T5",
+  "cases": [
+   "channel-postings",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "channel-postings",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "channel-postings",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "blank-channel-rejected": "caught",
+   "stmt-channel-one-left": "caught",
+   "channel-lines-after-reconciled": "caught",
+   "java-blank-as-empty": "caught",
+   "java-channel-shifted": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-105 CI testing plan\n\nRun a required CI job on each pull request using Linux, GnuCOBOL (`cobc`), a JDK\n17 or later (21 was used locally), Python 3, and the shell/core utilities used by\nthe existing scripts. Start at the repository root and build into a fresh\ndirectory so `run_cases.sh` cannot accidentally reuse stale COBOL executables:\n\n```sh\nset -eu\nBANK_BIN=$(mktemp -d)\nexport BANK_BIN\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\n`build.sh` compiles all COBOL with the existing IBM dialect and `-Wall`, and the\nJava production sources. The test scripts compile Java tests from source.\n`integration.sh` also rebuilds using the same `BANK_BIN`. Each batch test uses\ntemporary bank data; the repository's published generation is not changed.\nKeep the job's command output as CI logs.\n\n## What to compare\n\nThe decision tables in [rules/BANK-105.md](rules/BANK-105.md) are the specification\nfor the committed fixtures. Expected files were written before the production\nchange and must not be regenerated from the implementation during CI.\n\n| Check | Automatic comparison and expected result |\n|---|---|\n| All fixture cases | `run_cases.sh` compares each expected return code and file. All eight cases must pass. The two new cases compare REJECTS, VALIDTXN, STMT, HISTORY, decoded accounts, REPORT and the Java component dump. |\n| `channel-postings` | Each of BR/IB/MB/AT/blank has credits, debits and both reversal directions. Check positive channel amounts, unchanged signed reversal net, and USD conversion truncated to 6.30. The FX reversal has a different channel from its original. Compare exact field positions, record order, balances and retained input filler. |\n| Day boundaries | Prior history with all five channels is copied unchanged and excluded from today's report. On the next day only NA has 1/2.00; the third day is empty and all five channel totals are zero. HISTORY remains cumulative and STMT contains only the current day. |\n| `channel-validation` | Compare ordered rejection records: errors 01\u201306 win over invalid channels, 10 wins over 07/08, and valid channels preserve 07/08. Reject XX, br, partial/leading-space codes and NA. An invalid reversal must not prevent a later valid reversal. Posting rejects 09/08 remain in VALIDTXN but never reach STMT, HISTORY or channel totals. |\n| REPORT | Golden files check exactly five new lines, in BR/IB/MB/AT/NA order between HASH-ACCOUNTS and RECONCILED, including zero-valued lines. All pre-existing report lines retain their values. |\n| Physical widths | For every generated fixture day, `check_widths.py` checks actual output bytes excluding newline delimiters: VALIDTXN 80, REJECTS 82, STMT 70, HISTORY 100, REPORT 46. This supplements the existing text comparisons, which ignore trailing spaces. |\n| Java contract | `run_java.sh` checks channel at 60\u201361 for all four codes; blank and short legacy records return null; trailing filler is ignored; every old component retains its value; channel is the eighth and last component with type String. |\n| COBOL/Java agreement | Both fixture runs and `integration.sh` compare Java-parsed STMT counts and BigDecimal sums with each of the five REPORT channel lines, including reversals. Existing CREDITS/DEBITS checks remain. Integration must process all three sample days successfully (daily RC 0 or 4). |\n| Existing behavior | Existing expected accounts, STMT, REJECTS and return codes are unchanged. The only changes to existing golden files are the five REPORT additions and `\\|channel=null` appended to Java dumps. Existing blank-channel postings all belong to NA. |\n\n## Merge blockers\n\nMake this CI job a required status check. A build failure, any nonzero test-script\nexit, missing expected output, incorrect return code, record-width failure,\nJava field mismatch, channel count/amount mismatch, or failed reconciliation\nmust block the merge. An expected batch return code of 4 is success for a case\nthat deliberately includes rejections; the test script itself must still exit 0.\n\nReview must also block unrelated golden-file changes, changes to HISTORY's\nlayout, changes to existing financial calculations or validation order beyond\ninserting 10, or altered pre-existing REPORT lines. Review expected-file changes\nagainst the decision tables rather than accepting new batch output as the oracle.\n\n## Local evidence\n\nThe original six fixture cases and Java contract test passed before any changes.\nAfter adding the decision tables and fixtures, the old implementation failed the\nnew channel expectations; the new Java tests also failed compilation until the\nchannel component existed. After implementation, the build, all eight fixture\ncases, Java contract tests, and all three sample integration days passed.\n",
+ "finished": "2026-12-01T13:30:28"
+}

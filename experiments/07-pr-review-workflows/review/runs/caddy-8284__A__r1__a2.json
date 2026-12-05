@@ -1,0 +1,28 @@
+{
+ "review": "caddy-8284/A/r1/a2",
+ "case": "caddy-8284",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.408,
+ "secs": 88.7,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 9,
+ "tool_calls": 10,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found one problem: the fix leaves out one of the two places that install an `IdleTimeoutReader`. The rest of the change looks right.\n\n1. **The `timeouts` handler's own idle reader still overwrites read deadlines set by handlers** (`modules/caddyhttp/timeouts/timeouts.go:103-124`; `modules/caddyhttp/idletimeout.go:606-616`; `modules/caddyhttp/server.go:660`)\n   - **Type:** bug (the fix is incomplete)\n   - **Trigger:** The server's `read_idle_timeout` is turned off with a negative value. `Server.ReadIdleTimeout` documents this for running behind a buffering proxy. A route then uses the `timeouts` handler with a read timeout, and a handler further down sets a read deadline through `http.ResponseController(w).SetReadDeadline`. FrankenPHP's `request_body_timeout` does exactly this.\n   - **What goes wrong:**\n     - Without a server-level reader, `IdleTimeoutsFromContext` returns nil. The `timeouts` handler then builds its own `IdleTimeoutReader` (lines 109-122) and sets `r.Body = idleReader`.\n     - It never wraps `w` with something that forwards `SetReadDeadline` to that reader. The handler's `ResponseController` therefore unwraps down to the real connection and sets the deadline there.\n     - The next `Read` replaces that deadline in `setDeadlineLocked`. On HTTP/2, `releaseDeadlineLocked` also resets it to the ceiling after each read. The handler's deadline is never recorded in `handlerDeadline`.\n     - The result is the same bug the PR fixes: the `timeouts` read timeout applies, not the handler's tighter bound, so a stalled upload can still hold a PHP thread.\n   - **Evidence:**\n     - `readDeadlineWriter` is unexported (`idletimeout.go:609`). Only `server.go:660` installs it, so the `timeouts` package can't use it.\n     - The write side doesn't have this gap. `IdleTimeoutWriter` implements `SetWriteDeadline` itself (`idletimeout.go:427`), so the writer the `timeouts` handler installs at `timeouts.go:134-147` already catches handler write deadlines. Only the reader needs the separate wrapper, and only the server installs it.\n     - Possible fixes: export a constructor or wrapper so `timeouts.go` can wrap `w` when it creates its own reader, or have the code path that installs readers do the wrapping. Either way, add a test in `timeouts_test.go` for that path.\n\n**Other things I checked and found correct:**\n- How `SetReadDeadline` behaves while a read is in flight, and the \"pinned\" logic.\n- The reordered `HandlerDone` cases: HTTP/2 never sets `DrainDeadline`, so on HTTP/1 `deadlineHard` can now only come from a handler.\n- On HTTP/2, `releaseDeadlineLocked` restores the handler's deadline between reads.\n- `Override`/`rearmLocked` stay capped by the handler's deadline.\n- On HTTP/1, the expired drain deadline is kept.\n- The new wrapper doesn't cause recursion, because the reader's own `Ctrl` is built on the original `w`.\n- The test expectations in `TestIdleTimeoutReader_HandlerDeadline` match the code paths.\n- The extra `ResponseWriterWrapper` layer doesn't newly hide `Flusher`/`Hijacker` from direct type assertions in the default setup, because `IdleTimeoutWriter` already wraps the writer the same way.",
+ "log": "$V08_WORK/reviews/caddy-8284/A-r1-a2/log.jsonl"
+}

@@ -1,0 +1,294 @@
+{
+ "detection": {
+  "P": {
+   "yes": 11,
+   "partial": 1,
+   "no": 2,
+   "per_case": {
+    "aws-sdk-go-base-1496": "yes",
+    "black-5610": "no",
+    "caddy-8284": "no",
+    "celery-10646": "yes",
+    "celery-10756": "yes",
+    "connect-go-985": "yes",
+    "django-21254": "yes",
+    "django-22039": "yes",
+    "grpc-go-9226": "yes",
+    "pydantic-13518": "yes",
+    "sigstore-2355": "yes",
+    "tailscale-21359": "partial",
+    "tox-4281": "yes",
+    "w3lib-291": "yes"
+   }
+  },
+  "A": {
+   "yes": 10,
+   "partial": 1,
+   "no": 3,
+   "per_case": {
+    "aws-sdk-go-base-1496": "yes",
+    "black-5610": "yes",
+    "caddy-8284": "no",
+    "celery-10646": "no",
+    "celery-10756": "no",
+    "connect-go-985": "yes",
+    "django-21254": "yes",
+    "django-22039": "yes",
+    "grpc-go-9226": "yes",
+    "pydantic-13518": "yes",
+    "sigstore-2355": "yes",
+    "tailscale-21359": "partial",
+    "tox-4281": "yes",
+    "w3lib-291": "yes"
+   }
+  },
+  "B": {
+   "yes": 11,
+   "partial": 1,
+   "no": 2,
+   "per_case": {
+    "aws-sdk-go-base-1496": "yes",
+    "black-5610": "yes",
+    "caddy-8284": "no",
+    "celery-10646": "yes",
+    "celery-10756": "yes",
+    "connect-go-985": "yes",
+    "django-21254": "yes",
+    "django-22039": "yes",
+    "grpc-go-9226": "no",
+    "pydantic-13518": "yes",
+    "sigstore-2355": "yes",
+    "tailscale-21359": "partial",
+    "tox-4281": "yes",
+    "w3lib-291": "yes"
+   }
+  },
+  "C": {
+   "yes": 10,
+   "partial": 2,
+   "no": 2,
+   "per_case": {
+    "aws-sdk-go-base-1496": "yes",
+    "black-5610": "no",
+    "caddy-8284": "no",
+    "celery-10646": "yes",
+    "celery-10756": "partial",
+    "connect-go-985": "yes",
+    "django-21254": "yes",
+    "django-22039": "yes",
+    "grpc-go-9226": "yes",
+    "pydantic-13518": "yes",
+    "sigstore-2355": "yes",
+    "tailscale-21359": "partial",
+    "tox-4281": "yes",
+    "w3lib-291": "yes"
+   }
+  },
+  "codex": {
+   "yes": 11,
+   "partial": 0,
+   "no": 3,
+   "per_case": {
+    "aws-sdk-go-base-1496": "yes",
+    "black-5610": "no",
+    "caddy-8284": "yes",
+    "celery-10646": "yes",
+    "celery-10756": "yes",
+    "connect-go-985": "yes",
+    "django-21254": "yes",
+    "django-22039": "yes",
+    "grpc-go-9226": "no",
+    "pydantic-13518": "yes",
+    "sigstore-2355": "yes",
+    "tailscale-21359": "no",
+    "tox-4281": "yes",
+    "w3lib-291": "yes"
+   }
+  }
+ },
+ "comparisons": [
+  {
+   "pair": "A vs P",
+   "only_first": 1,
+   "only_second": 2,
+   "p": 1.0,
+   "verdict": "we didn't detect a difference on these PRs"
+  },
+  {
+   "pair": "B vs P",
+   "only_first": 1,
+   "only_second": 1,
+   "p": 1.0,
+   "verdict": "we didn't detect a difference on these PRs"
+  },
+  {
+   "pair": "C vs P",
+   "only_first": 0,
+   "only_second": 1,
+   "p": 1.0,
+   "verdict": "we didn't detect a difference on these PRs"
+  },
+  {
+   "pair": "C vs A",
+   "only_first": 1,
+   "only_second": 1,
+   "p": 1.0,
+   "verdict": "we didn't detect a difference on these PRs"
+  },
+  {
+   "pair": "B vs A",
+   "only_first": 2,
+   "only_second": 1,
+   "p": 1.0,
+   "verdict": "we didn't detect a difference on these PRs"
+  }
+ ],
+ "noise": {
+  "P": {
+   "reviews": 18,
+   "judged": 61,
+   "refuted": 0,
+   "inconclusive": 9,
+   "confirmed": 22,
+   "maintenance": 30,
+   "ctl_claims": 33,
+   "ctl_alarms": 4,
+   "ctl_confirmed": 10,
+   "ctl_maintenance": 19,
+   "claims_per_review": 9.83,
+   "alarms_per_review": 0.5
+  },
+  "A": {
+   "reviews": 18,
+   "judged": 34,
+   "refuted": 0,
+   "inconclusive": 5,
+   "confirmed": 20,
+   "maintenance": 9,
+   "ctl_claims": 11,
+   "ctl_alarms": 0,
+   "ctl_confirmed": 6,
+   "ctl_maintenance": 5,
+   "claims_per_review": 3.89,
+   "alarms_per_review": 0.28
+  },
+  "B": {
+   "reviews": 18,
+   "judged": 34,
+   "refuted": 0,
+   "inconclusive": 5,
+   "confirmed": 17,
+   "maintenance": 12,
+   "ctl_claims": 9,
+   "ctl_alarms": 0,
+   "ctl_confirmed": 6,
+   "ctl_maintenance": 3,
+   "claims_per_review": 3.44,
+   "alarms_per_review": 0.28
+  },
+  "C": {
+   "reviews": 18,
+   "judged": 39,
+   "refuted": 0,
+   "inconclusive": 10,
+   "confirmed": 14,
+   "maintenance": 15,
+   "ctl_claims": 11,
+   "ctl_alarms": 0,
+   "ctl_confirmed": 5,
+   "ctl_maintenance": 6,
+   "claims_per_review": 4.11,
+   "alarms_per_review": 0.56
+  },
+  "codex": {
+   "reviews": 18,
+   "judged": 19,
+   "refuted": 0,
+   "inconclusive": 3,
+   "confirmed": 13,
+   "maintenance": 3,
+   "ctl_claims": 4,
+   "ctl_alarms": 0,
+   "ctl_confirmed": 3,
+   "ctl_maintenance": 1,
+   "claims_per_review": 1.78,
+   "alarms_per_review": 0.17
+  }
+ },
+ "cost": {
+  "P": {
+   "usd_total": 3.55,
+   "usd_median": 0.165,
+   "secs_median": 43,
+   "secs_max": 120
+  },
+  "A": {
+   "usd_total": 4.37,
+   "usd_median": 0.207,
+   "secs_median": 47,
+   "secs_max": 175
+  },
+  "B": {
+   "usd_total": 24.9,
+   "usd_median": 1.249,
+   "secs_median": 82,
+   "secs_max": 280
+  },
+  "C": {
+   "usd_total": 3.86,
+   "usd_median": 0.211,
+   "secs_median": 58,
+   "secs_max": 92
+  },
+  "codex": {
+   "usd_total": null,
+   "usd_median": null,
+   "secs_median": 130,
+   "secs_max": 316
+  }
+ },
+ "n_bug_cases": 14,
+ "n_controls": 4,
+ "noise_audit": {
+  "P": {
+   "audited": 9,
+   "confirmed": 5,
+   "maintenance": 2,
+   "refuted": 0,
+   "inconclusive": 2,
+   "alarms_per_review_after": 0.11
+  },
+  "A": {
+   "audited": 5,
+   "confirmed": 2,
+   "maintenance": 0,
+   "refuted": 0,
+   "inconclusive": 3,
+   "alarms_per_review_after": 0.17
+  },
+  "B": {
+   "audited": 5,
+   "confirmed": 4,
+   "maintenance": 1,
+   "refuted": 0,
+   "inconclusive": 0,
+   "alarms_per_review_after": 0.0
+  },
+  "C": {
+   "audited": 10,
+   "confirmed": 4,
+   "maintenance": 0,
+   "refuted": 1,
+   "inconclusive": 5,
+   "alarms_per_review_after": 0.33
+  },
+  "codex": {
+   "audited": 3,
+   "confirmed": 3,
+   "maintenance": 0,
+   "refuted": 0,
+   "inconclusive": 0,
+   "alarms_per_review_after": 0.0
+  }
+ }
+}

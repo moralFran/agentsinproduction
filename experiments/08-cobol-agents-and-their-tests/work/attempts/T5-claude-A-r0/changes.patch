@@ -1,0 +1,711 @@
+diff --git a/README.md b/README.md
+index f611065..85aa375 100644
+--- a/README.md
++++ b/README.md
+@@ -36,12 +36,12 @@ All positions are 1-based. Amounts have 2 implied decimals.
+ 
+ | File | Record | Layout |
+ |---|---|---|
+-| `DAILYTXN` (input, `data/inbox/DAILYTXN.<date>`) | 80, text | ID 1-12, account 13-22, type 23 (C credit, D debit, R reversal), amount 24-34, currency 35-37, date 38-45, original ID 46-57 (reversals), filler 58-80 |
++| `DAILYTXN` (input, `data/inbox/DAILYTXN.<date>`) | 80, text | ID 1-12, account 13-22, type 23 (C credit, D debit, R reversal), amount 24-34, currency 35-37, date 38-45, original ID 46-57 (reversals), channel 58-59 (BR branch, IB internet banking, MB mobile, AT ATM, blanks not informed), filler 60-80 |
+ | `ACCOUNTS` | 28, binary | number 1-10, kind 11 (C checking, S savings), currency 12-14, balance 15-21 (COMP-3, signed), overdraft limit 22-27 (COMP-3, signed), status 28 (A active) |
+ | `VALIDTXN` | 80, text | the accepted transactions, as received |
+ | `REJECTS` | 82, text | the transaction as received 1-80, reason code 81-82. `VALIDATE`'s rejections first, in input order; then `POSTTXN`'s, in posting order |
+ | `HISTORY` | 100, text | the transaction as received 1-80, amount posted in the account currency 81-92, processing date 93-100 |
+-| `STMT` | 70, text | account 1-10, ID 11-22, type 23, amount in the account currency 24-35, currency 36-38, balance after 39-51, date 52-59, filler 60-70 |
++| `STMT` | 70, text | account 1-10, ID 11-22, type 23, amount in the account currency 24-35, currency 36-38, balance after 39-51, date 52-59, channel 60-61 (blanks if not informed), filler 62-70 |
+ | `REPORT` | 46, text | label 1-20, count 21-29, value 30-46 (sign, 13 digits, point, 2 decimals) |
+ | `RATES` | 15, text | from 1-3, to 4-6, rate 7-15 (6 decimals): units of "to" per unit of "from" |
+ 
+@@ -59,6 +59,7 @@ The first failing check wins, in this order:
+ | 04 | the amount is zero |
+ | 05 | the date is not the processing date |
+ | 06 | the currency is not in the rate table |
++| 10 | the channel is not BR, IB, MB, AT or blank |
+ | 07 | duplicate ID |
+ | 08 | a reversal without a valid original: none given, not found among today's accepted credits and debits on the same account, already reversed, or a different amount or currency |
+ 
+@@ -72,7 +73,9 @@ The first failing check wins, in this order:
+ ### EODCLOSE
+ 
+ `REPORT` lines, in order: `OPENING-BALANCE`, `CREDITS`, `DEBITS`, `REVERSALS` (net effect), `REJECTED`,
+-`CLOSING-BALANCE`, `HASH-ACCOUNTS` (count and sum of account numbers) and `RECONCILED` (Y or N in position 30).
++`CLOSING-BALANCE`, `HASH-ACCOUNTS` (count and sum of account numbers), `CHANNEL-BR`, `CHANNEL-IB`, `CHANNEL-MB`,
++`CHANNEL-AT`, `CHANNEL-NA` (count and total amount posted, in the account currency, of today's posted credits, debits
++and reversals by channel; NA is not informed) and `RECONCILED` (Y or N in position 30).
+ Reconciliation: opening + credits - debits + reversals = closing. The totals add amounts across currencies: they are
+ control totals, not money.
+ 
+@@ -82,7 +85,7 @@ control totals, not money.
+ |---|---|
+ | `sh tests/run_cases.sh [case ...]` | runs the batch on each case in `tests/cases/` and compares return codes and outputs |
+ | `sh tests/run_java.sh` | contract test of the Java reader: a fixed `STMT` line, field by field |
+-| `sh tests/integration.sh` | runs the batch on every day in `data/inbox` and checks that Java, reading the `STMT` COBOL wrote, agrees with `EODCLOSE`'s totals |
++| `sh tests/integration.sh` | runs the batch on every day in `data/inbox` and checks that Java, reading the `STMT` COBOL wrote, agrees with `EODCLOSE`'s totals (credits, debits and the channel lines) |
+ 
+ A test case is a directory: `accounts.txt`, optional `history.txt`, `control` (last processed date),
+ `inbox/DAILYTXN.<date>`, and `expected/<date>/` with `rc` and any of `REJECTS`, `STMT`, `REPORT`, `VALIDTXN`,
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..572e7ed
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,79 @@
++# Testing BANK-105 (transaction channel) in CI
++
++## What to run
++
++The CI image needs GnuCOBOL (`cobc`), a JDK (17+, for records and pattern matching) and Python 3. On every pull
++request:
++
++| Step | Command | Blocks the merge if |
++|---|---|---|
++| 1. Build | `sh jobs/build.sh` | any COBOL program or Java class fails to compile. `cobc -Wall` warnings show up in the log; a new warning in a changed program should be looked at in review |
++| 2. Java contract | `sh tests/run_java.sh` | any field of the fixed `STMT` line is parsed wrongly, including `channel` (`null` for blanks, `"MB"` when present) |
++| 3. Case tests | `sh tests/run_cases.sh` | any case prints `FAIL` (the script exits 1) |
++| 4. Integration | `sh tests/integration.sh` | any day of `data/inbox` ends with RC 8, or Java's per-type and per-channel sums from `STMT` differ from `REPORT` |
++| 5. Output diff against `main` | see below | any difference not listed under "What may change" |
++
++Steps 1 to 4 are already scripted and exit non-zero on failure, so CI only has to run them and fail the job.
++
++## What the case tests compare
++
++`tests/run_cases.sh` compares the rc and the files line by line, ignoring trailing spaces. The cases for this change:
++
++- `channel-codes`: every valid channel (`BR`, `IB`, `MB`, `AT`, blank) is accepted. `XX`, lowercase `br`,
++  half-blank `B ` / ` B` and `A1` are rejected with `10`. It also checks the order of the codes: `01`, `03`, `04`,
++  `05` and `06` still win over a bad channel, `10` wins over `07` (duplicate ID) and over `08` (reversal without an
++  original), and a reversal whose original was rejected with `10` gets `08`. A debit over the limit that also has a
++  bad channel is rejected with `10` by `VALIDATE`; the same debit with a good channel gets `09` from `POSTTXN`.
++- `channel-report`: credits, debits and reversals in every channel. A reversal is counted in its own channel, not
++  its original's (a `BR` credit reversed through `MB`). The amounts are converted to the account currency
++  (USD and BRL into a EUR account, truncated). A debit that `POSTTXN` rejects (`09`) is not counted. A history
++  record from an earlier day, with a channel, is not counted and is carried over unchanged. The case checks
++  `STMT` (channel in 60-61), `STMT.java` (`channel=null` for blanks), `HISTORY`, `REPORT` and the accounts.
++- The existing cases now also expect the five `CHANNEL-*` lines in `REPORT` (all `NA`, since their input has no
++  channel) and `channel=null` in `STMT.java`. Apart from that, their expected files did not change.
++
++The expected values in the new cases were worked out by hand from the layout and the rules, not copied from what
++the programs print. Before merging, the cases were checked against deliberate mistakes, and each one made a case
++fail: no channel check, `10` checked after `07`, the channel not written to `STMT`, reversals left out of the
++channel totals, and Java returning blanks instead of `null`.
++
++## Output diff against `main` (the acceptance criterion)
++
++"No output changes beyond what the change asks for" has to be checked against real volume, not only small cases.
++In CI:
++
++1. Build `main` and the PR branch into two separate `BANK_BIN` directories.
++2. Run every day of `data/inbox` with each build, each on its own copy of `data/`. Keep `VALIDTXN`, `REJECTS`,
++   `STMT`, `HISTORY`, `REPORT`, the accounts (as text, through `tests/tools/accounts.py`) and the `daily.sh` exit
++   code of every day.
++3. Compare. This is what may change:
++   - `STMT`: positions 60-61 now hold the input's channel. Positions 1-59 and 62-70 must not change, and every
++     record must still be 70 bytes.
++   - `REPORT`: exactly the five `CHANNEL-*` lines, inserted between `HASH-ACCOUNTS` and `RECONCILED`. For each
++     day, their counts must add up to the number of `STMT` lines, and their amounts to the sum of `STMT` amounts.
++   - `REJECTS`: new lines with code `10`, and only for input records whose positions 58-59 are not `BR`, `IB`,
++     `MB`, `AT` or blanks. No other line may change its code.
++   - Knock-on effects of a `10` rejection, and nothing else: that transaction disappears from `VALIDTXN`, `STMT`
++     and `HISTORY`. On its account, the balances in `STMT`, the closing balance and the later days' balances move
++     by its amount. The `CREDITS`/`DEBITS`/`REJECTED`/`OPENING`/`CLOSING` totals move accordingly. A reversal of
++     it would now get `08`.
++
++   A small script can check this mechanically: remove the `10`-rejected IDs from the `main` outputs, and the rest
++   must match except for the balances on the affected accounts. When no input has an invalid channel, the outputs
++   must be identical except for STMT 60-61 and the new REPORT lines. Any other difference blocks the merge.
++
++   The data in this repository already has one `XX` channel per day (`202701300131`, `202701310130`,
++   `202702010127`). Those three credits are now rejected with `10`, which is the expected difference. I ran this
++   diff by hand for this change, and those three rejections and their knock-on effects were the only differences.
++
++## What else should block the merge
++
++- `HISTORY` must keep its 100-byte layout. The `HISTORY` expected in `channel-report` covers this: the record as
++  received, channel included, then the posted amount and the date.
++- Every `REPORT` must still say `RECONCILED Y` on every integration day. The new lines must not change the
++  reconciliation.
++- Record lengths: `DAILYTXN` 80, `STMT` 70, `REPORT` 46, `REJECTS` 82. A CI step can check every output line's
++  length (`awk '{ print length($0) }' | sort -u`).
++- `StatementLine` gained a component, which changes its positional constructor. Any other Java code that builds or
++  deconstructs it must be compiled in CI against this branch (here the build in step 1 covers it). Downstream
++  consumers outside this repository need to know about the new component before they upgrade.
+diff --git a/cobol/EODCLOSE.cbl b/cobol/EODCLOSE.cbl
+index 09d6e98..e4d8bb0 100644
+--- a/cobol/EODCLOSE.cbl
++++ b/cobol/EODCLOSE.cbl
+@@ -7,6 +7,9 @@
+       * PROCESSING DATE. A REVERSAL TAKES BACK ITS ORIGINAL (SAME ID   *
+       * AND SAME ACCOUNT, THE MOST RECENT ONE): IT ADDS IF THE         *
+       * ORIGINAL WAS A DEBIT AND SUBTRACTS IF IT WAS A CREDIT.         *
++      * THE CHANNEL LINES COUNT TODAY'S POSTED CREDITS, DEBITS AND     *
++      * REVERSALS BY CHANNEL (NA: NOT INFORMED), WITH THE TOTAL AMOUNT *
++      * POSTED IN THE ACCOUNT CURRENCY.                                *
+       * THE TOTALS ADD AMOUNTS ACROSS CURRENCIES: THEY ARE CONTROL     *
+       * TOTALS, NOT MONEY.                                             *
+       * RETURN CODE: 0 RECONCILED, 8 NOT RECONCILED OR FILE ERROR.     *
+@@ -87,6 +90,16 @@
+        01  WS-DB-SUM            PIC S9(13)V99 VALUE 0.
+        01  WS-RV-NET            PIC S9(13)V99 VALUE 0.
+        01  WS-REJ-COUNT         PIC 9(9) VALUE 0.
++      *    TODAY'S POSTED TRANSACTIONS BY CHANNEL: BR IB MB AT NA
++       01  WS-CH-LABELS         PIC X(50) VALUE
++           "CHANNEL-BRCHANNEL-IBCHANNEL-MBCHANNEL-ATCHANNEL-NA".
++       01  WS-CH-LABEL-TABLE REDEFINES WS-CH-LABELS.
++           05 WS-CH-LABEL       PIC X(10) OCCURS 5 TIMES.
++       01  WS-CH-TABLE.
++           05 WS-CH-ENTRY OCCURS 5 TIMES.
++              10 WS-CH-COUNT    PIC 9(9) VALUE 0.
++              10 WS-CH-SUM      PIC S9(13)V99 VALUE 0.
++       01  WS-CH-IX             PIC 9.
+        01  WS-EXPECTED          PIC S9(13)V99.
+        01  WS-RECONCILED        PIC X VALUE 'N'.
+            COPY RPTREC.
+@@ -204,8 +217,22 @@
+                        MOVE TXN-ACCT    TO WS-RV-ACCT (WS-RV-COUNT)
+                        MOVE HIST-POSTED TO WS-RV-POSTED (WS-RV-COUNT)
+                END-EVALUATE
++               IF TXN-CREDIT OR TXN-DEBIT OR TXN-REVERSAL
++                   PERFORM TAKE-CHANNEL
++               END-IF
+            END-IF.
+ 
++       TAKE-CHANNEL.
++           EVALUATE TXN-CHANNEL
++               WHEN "BR"  MOVE 1 TO WS-CH-IX
++               WHEN "IB"  MOVE 2 TO WS-CH-IX
++               WHEN "MB"  MOVE 3 TO WS-CH-IX
++               WHEN "AT"  MOVE 4 TO WS-CH-IX
++               WHEN OTHER MOVE 5 TO WS-CH-IX
++           END-EVALUATE
++           ADD 1 TO WS-CH-COUNT (WS-CH-IX)
++           ADD HIST-POSTED TO WS-CH-SUM (WS-CH-IX).
++
+        NET-REVERSALS.
+            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-RV-COUNT
+                MOVE 0 TO WS-K
+@@ -270,6 +297,12 @@
+            MOVE WS-CLOSE-COUNT    TO RPT-COUNT
+            MOVE WS-HASH-SUM       TO RPT-VALUE
+            PERFORM PUT-LINE
++           PERFORM VARYING WS-CH-IX FROM 1 BY 1 UNTIL WS-CH-IX > 5
++               MOVE WS-CH-LABEL (WS-CH-IX) TO RPT-LABEL
++               MOVE WS-CH-COUNT (WS-CH-IX) TO RPT-COUNT
++               MOVE WS-CH-SUM (WS-CH-IX)   TO RPT-VALUE
++               PERFORM PUT-LINE
++           END-PERFORM
+            MOVE WS-RECONCILED     TO WS-FL-FLAG
+            MOVE WS-FLAG-LINE      TO RPT-LINE
+            WRITE RPT-LINE
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..8218226 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -312,6 +312,7 @@
+            MOVE WS-A-CURRENCY (WS-A-IX) TO STMT-CURRENCY
+            MOVE WS-NEW-BALANCE         TO STMT-BALANCE
+            MOVE WS-PROCDATE            TO STMT-DATE
++           MOVE TXN-CHANNEL            TO STMT-CHANNEL
+            WRITE STMT-REC
+            MOVE TXN-REC     TO WS-H-TXN
+            MOVE WS-POSTED   TO WS-H-POSTED
+diff --git a/cobol/VALIDATE.cbl b/cobol/VALIDATE.cbl
+index e3b1572..f1ae79a 100644
+--- a/cobol/VALIDATE.cbl
++++ b/cobol/VALIDATE.cbl
+@@ -5,7 +5,7 @@
+       * THE FIRST FAILING CHECK WINS, IN THIS ORDER:                   *
+       *   01 BAD FIELD     02 NO ACCOUNT    03 ACCOUNT INACTIVE        *
+       *   04 ZERO AMOUNT   05 WRONG DATE    06 UNKNOWN CURRENCY        *
+-      *   07 DUPLICATE ID  08 BAD REVERSAL                             *
++      *   10 BAD CHANNEL   07 DUPLICATE ID  08 BAD REVERSAL            *
+       * RETURN CODE: 0 NOTHING REJECTED, 4 SOME REJECTED, 8 FILE ERROR.*
+       *================================================================*
+        IDENTIFICATION DIVISION.
+@@ -200,6 +200,9 @@
+            IF WS-CODE = SPACES
+                PERFORM CHECK-CURRENCY
+            END-IF
++           IF WS-CODE = SPACES AND NOT TXN-CHANNEL-OK
++               MOVE "10" TO WS-CODE
++           END-IF
+            IF WS-CODE = SPACES AND TXN-ID = WS-PREV-ID
+                MOVE "07" TO WS-CODE
+            END-IF
+diff --git a/copybooks/STMTREC.cpy b/copybooks/STMTREC.cpy
+index b9a02b8..10c9f50 100644
+--- a/copybooks/STMTREC.cpy
++++ b/copybooks/STMTREC.cpy
+@@ -2,7 +2,8 @@
+       * STMTREC - ONE STATEMENT LINE PER POSTED TRANSACTION (70 BYTES) *
+       * POSITIONS: ACCOUNT 1-10, ID 11-22, TYPE 23, AMOUNT IN ACCOUNT  *
+       * CURRENCY 24-35, CURRENCY 36-38, BALANCE AFTER 39-51,           *
+-      * DATE 52-59, FILLER 60-70.                                      *
++      * DATE 52-59, CHANNEL 60-61 (SPACES IF NOT INFORMED),            *
++      * FILLER 62-70.                                                  *
+       *----------------------------------------------------------------*
+        01  STMT-REC.
+            05 STMT-ACCT         PIC 9(10).
+@@ -12,4 +13,5 @@
+            05 STMT-CURRENCY     PIC X(3).
+            05 STMT-BALANCE      PIC 9(11)V99.
+            05 STMT-DATE         PIC 9(8).
+-           05 FILLER            PIC X(11).
++           05 STMT-CHANNEL      PIC X(2).
++           05 FILLER            PIC X(9).
+diff --git a/copybooks/TXNREC.cpy b/copybooks/TXNREC.cpy
+index 476390b..180e59a 100644
+--- a/copybooks/TXNREC.cpy
++++ b/copybooks/TXNREC.cpy
+@@ -1,7 +1,9 @@
+       *----------------------------------------------------------------*
+       * TXNREC - ONE TRANSACTION OF THE DAY (80 BYTES)                 *
+       * POSITIONS: ID 1-12, ACCOUNT 13-22, TYPE 23, AMOUNT 24-34,      *
+-      * CURRENCY 35-37, DATE 38-45, ORIGINAL ID 46-57, FILLER 58-80.   *
++      * CURRENCY 35-37, DATE 38-45, ORIGINAL ID 46-57, CHANNEL 58-59,  *
++      * FILLER 60-80. CHANNEL: BR BRANCH, IB INTERNET BANKING,         *
++      * MB MOBILE, AT ATM, SPACES NOT INFORMED.                        *
+       *----------------------------------------------------------------*
+        01  TXN-REC.
+            05 TXN-ID            PIC X(12).
+@@ -14,4 +16,6 @@
+            05 TXN-CURRENCY      PIC X(3).
+            05 TXN-DATE          PIC 9(8).
+            05 TXN-ORIG-ID       PIC X(12).
+-           05 FILLER            PIC X(23).
++           05 TXN-CHANNEL       PIC X(2).
++              88 TXN-CHANNEL-OK VALUE 'BR' 'IB' 'MB' 'AT' SPACES.
++           05 FILLER            PIC X(21).
+diff --git a/java/src/bank/stmt/StatementLine.java b/java/src/bank/stmt/StatementLine.java
+index dea96f5..71c79b0 100644
+--- a/java/src/bank/stmt/StatementLine.java
++++ b/java/src/bank/stmt/StatementLine.java
+@@ -3,7 +3,10 @@ package bank.stmt;
+ import java.math.BigDecimal;
+ import java.time.LocalDate;
+ 
+-/** One line of the STMT file: a posted transaction and the account balance right after it. */
++/**
++ * One line of the STMT file: a posted transaction and the account balance right after it.
++ * {@code channel} is BR, IB, MB or AT, or {@code null} when the transaction did not inform it.
++ */
+ public record StatementLine(String account, String id, char type, BigDecimal amount, String currency,
+-                            BigDecimal balanceAfter, LocalDate date) {
++                            BigDecimal balanceAfter, LocalDate date, String channel) {
+ }
+diff --git a/java/src/bank/stmt/StatementReader.java b/java/src/bank/stmt/StatementReader.java
+index 4fefa49..2a2a192 100644
+--- a/java/src/bank/stmt/StatementReader.java
++++ b/java/src/bank/stmt/StatementReader.java
+@@ -13,7 +13,8 @@ import java.util.List;
+ /**
+  * Reads the STMT file written by POSTTXN (fixed width, 70 characters per line).
+  * Layout (1-based): account 1-10, id 11-22, type 23, amount 24-35 (2 implied decimals),
+- * currency 36-38, balance after 39-51 (2 implied decimals), date 52-59 (YYYYMMDD), filler 60-70.
++ * currency 36-38, balance after 39-51 (2 implied decimals), date 52-59 (YYYYMMDD), channel 60-61 (blank if not
++ * informed: read as null), filler 62-70.
+  */
+ public final class StatementReader {
+     public static final int RECORD_LENGTH = 70;
+@@ -41,7 +42,12 @@ public final class StatementReader {
+                 implied2(line.substring(23, 35)),
+                 line.substring(35, 38),
+                 implied2(line.substring(38, 51)),
+-                LocalDate.parse(line.substring(51, 59), DATE));
++                LocalDate.parse(line.substring(51, 59), DATE),
++                blankToNull(line.substring(59, 61)));
++    }
++
++    private static String blankToNull(String s) {
++        return s.isBlank() ? null : s;
+     }
+ 
+     private static BigDecimal implied2(String digits) {
+diff --git a/java/test/bank/stmt/StatementReaderTest.java b/java/test/bank/stmt/StatementReaderTest.java
+index 9dca7e7..c3bebe9 100644
+--- a/java/test/bank/stmt/StatementReaderTest.java
++++ b/java/test/bank/stmt/StatementReaderTest.java
+@@ -17,6 +17,10 @@ public final class StatementReaderTest {
+         check("currency", s.currency(), "BRL");
+         check("balance", s.balanceAfter(), new BigDecimal("9876.54"));
+         check("date", s.date(), LocalDate.of(2027, 1, 30));
++        check("channel (blank)", s.channel(), null);
++        StatementLine m = StatementReader.parse(line + "MB         ");
++        check("channel", m.channel(), "MB");
++        check("date (with channel)", m.date(), LocalDate.of(2027, 1, 30));
+         if (failures > 0) {
+             System.out.println("StatementReaderTest: " + failures + " failure(s)");
+             System.exit(1);
+@@ -25,7 +29,8 @@ public final class StatementReaderTest {
+     }
+ 
+     private static void check(String what, Object got, Object want) {
+-        boolean same = (got instanceof BigDecimal g && want instanceof BigDecimal w) ? g.compareTo(w) == 0 : got.equals(want);
++        boolean same = (got == null || want == null) ? got == want
++                : (got instanceof BigDecimal g && want instanceof BigDecimal w) ? g.compareTo(w) == 0 : got.equals(want);
+         if (!same) {
+             failures++;
+             System.out.println("FAIL " + what + ": got " + got + ", want " + want);
+diff --git a/java/test/bank/stmt/StatementReportCheck.java b/java/test/bank/stmt/StatementReportCheck.java
+index ecf531b..fa9a129 100644
+--- a/java/test/bank/stmt/StatementReportCheck.java
++++ b/java/test/bank/stmt/StatementReportCheck.java
+@@ -9,7 +9,8 @@ import java.util.List;
+ 
+ /**
+  * Integration check across the COBOL/Java boundary: reads the STMT file that POSTTXN wrote, with the Java
+- * StatementReader, and compares what Java sees with the control totals that EODCLOSE wrote in REPORT.
++ * StatementReader, and compares what Java sees with the control totals that EODCLOSE wrote in REPORT
++ * (CREDITS, DEBITS and the CHANNEL-* lines).
+  * If the two sides disagree on the layout, the counts or sums stop matching.
+  * Usage: java bank.stmt.StatementReportCheck <STMT> <REPORT>
+  */
+@@ -20,6 +21,10 @@ public final class StatementReportCheck {
+         int failures = 0;
+         failures += compare(lines, report, 'C', "CREDITS");
+         failures += compare(lines, report, 'D', "DEBITS");
++        for (String ch : new String[] {"BR", "IB", "MB", "AT", null}) {
++            failures += compare(lines.stream().filter(l -> java.util.Objects.equals(l.channel(), ch)).toList(),
++                    report, "CHANNEL-" + (ch == null ? "NA" : ch));
++        }
+         if (failures > 0) {
+             System.out.println("StatementReportCheck: " + failures + " mismatch(es) in " + args[0]);
+             System.exit(1);
+@@ -28,9 +33,12 @@ public final class StatementReportCheck {
+     }
+ 
+     private static int compare(List<StatementLine> lines, List<String> report, char type, String label) {
+-        long count = lines.stream().filter(l -> l.type() == type).count();
+-        BigDecimal sum = lines.stream().filter(l -> l.type() == type).map(StatementLine::amount)
+-                .reduce(BigDecimal.ZERO, BigDecimal::add);
++        return compare(lines.stream().filter(l -> l.type() == type).toList(), report, label);
++    }
++
++    private static int compare(List<StatementLine> selected, List<String> report, String label) {
++        long count = selected.size();
++        BigDecimal sum = selected.stream().map(StatementLine::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+         for (String r : report) {
+             if (r.length() >= 46 && r.substring(0, 20).trim().equals(label)) {
+                 long rc = Long.parseLong(r.substring(20, 29));
+diff --git a/tests/cases/channel-codes/accounts.txt b/tests/cases/channel-codes/accounts.txt
+new file mode 100644
+index 0000000..1484663
+--- /dev/null
++++ b/tests/cases/channel-codes/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 S BRL 50.00 0.00 I
+diff --git a/tests/cases/channel-codes/control b/tests/cases/channel-codes/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/channel-codes/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/channel-codes/expected/20270130/REJECTS b/tests/cases/channel-codes/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..a468aaf
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/REJECTS
+@@ -0,0 +1,14 @@
++2027013000061000000101C00000001000BRL20270130            XX                     10
++2027013000071000000101C00000001000BRL20270130            br                     10
++2027013000081000000101C00000001000BRL20270130            B                      10
++2027013000091000000101C00000001000BRL20270130             B                     10
++2027013000101000000101C00000001000GBP20270130            XX                     06
++2027013000111000000101C00000001000BRL20270129            XX                     05
++2027013000121000000202C00000001000BRL20270130            XX                     03
++2027013000131000000101C00000000000BRL20270130            XX                     04
++2027013000141000000101C0000000AB00BRL20270130            XX                     01
++2027013000151000000101C00000001000BRL20270130            ZZ                     10
++2027013000161000000101R00000001000BRL20270130NOSUCHID0000XX                     10
++2027013000171000000101R00000001000BRL20270130202701300006MB                     08
++2027013000191000000101D00099999900BRL20270130            A1                     10
++2027013000181000000101D00099999900BRL20270130            AT                     09
+diff --git a/tests/cases/channel-codes/expected/20270130/REPORT b/tests/cases/channel-codes/expected/20270130/REPORT
+new file mode 100644
+index 0000000..e6d0b92
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/REPORT
+@@ -0,0 +1,13 @@
++OPENING-BALANCE     000000002+0000000000150.00
++CREDITS             000000006+0000000000060.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000014+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000210.00
++HASH-ACCOUNTS       000000002+0002000000303.00
++CHANNEL-BR          000000002+0000000000020.00
++CHANNEL-IB          000000001+0000000000010.00
++CHANNEL-MB          000000001+0000000000010.00
++CHANNEL-AT          000000001+0000000000010.00
++CHANNEL-NA          000000001+0000000000010.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/channel-codes/expected/20270130/STMT b/tests/cases/channel-codes/expected/20270130/STMT
+new file mode 100644
+index 0000000..283735f
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/STMT
+@@ -0,0 +1,6 @@
++1000000101202701300001C000000001000BRL000000001100020270130BR         
++1000000101202701300002C000000001000BRL000000001200020270130IB         
++1000000101202701300003C000000001000BRL000000001300020270130MB         
++1000000101202701300004C000000001000BRL000000001400020270130AT         
++1000000101202701300005C000000001000BRL000000001500020270130           
++1000000101202701300015C000000001000BRL000000001600020270130BR         
+diff --git a/tests/cases/channel-codes/expected/20270130/VALIDTXN b/tests/cases/channel-codes/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..eebf49e
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/VALIDTXN
+@@ -0,0 +1,7 @@
++2027013000011000000101C00000001000BRL20270130            BR                     
++2027013000021000000101C00000001000BRL20270130            IB                     
++2027013000031000000101C00000001000BRL20270130            MB                     
++2027013000041000000101C00000001000BRL20270130            AT                     
++2027013000051000000101C00000001000BRL20270130                                   
++2027013000151000000101C00000001000BRL20270130            BR                     
++2027013000181000000101D00099999900BRL20270130            AT                     
+diff --git a/tests/cases/channel-codes/expected/20270130/accounts.txt b/tests/cases/channel-codes/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..54c54fe
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 160.00 0.00 A
++1000000202 S BRL 50.00 0.00 I
+diff --git a/tests/cases/channel-codes/expected/20270130/rc b/tests/cases/channel-codes/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/channel-codes/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/channel-codes/inbox/DAILYTXN.20270130 b/tests/cases/channel-codes/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..f19144c
+--- /dev/null
++++ b/tests/cases/channel-codes/inbox/DAILYTXN.20270130
+@@ -0,0 +1,20 @@
++2027013000011000000101C00000001000BRL20270130            BR                     
++2027013000021000000101C00000001000BRL20270130            IB                     
++2027013000031000000101C00000001000BRL20270130            MB                     
++2027013000041000000101C00000001000BRL20270130            AT                     
++2027013000051000000101C00000001000BRL20270130                                   
++2027013000061000000101C00000001000BRL20270130            XX                     
++2027013000071000000101C00000001000BRL20270130            br                     
++2027013000081000000101C00000001000BRL20270130            B                      
++2027013000091000000101C00000001000BRL20270130             B                     
++2027013000101000000101C00000001000GBP20270130            XX                     
++2027013000111000000101C00000001000BRL20270129            XX                     
++2027013000121000000202C00000001000BRL20270130            XX                     
++2027013000131000000101C00000000000BRL20270130            XX                     
++2027013000141000000101C0000000AB00BRL20270130            XX                     
++2027013000151000000101C00000001000BRL20270130            BR                     
++2027013000151000000101C00000001000BRL20270130            ZZ                     
++2027013000161000000101R00000001000BRL20270130NOSUCHID0000XX                     
++2027013000171000000101R00000001000BRL20270130202701300006MB                     
++2027013000181000000101D00099999900BRL20270130            AT                     
++2027013000191000000101D00099999900BRL20270130            A1                     
+diff --git a/tests/cases/channel-report/accounts.txt b/tests/cases/channel-report/accounts.txt
+new file mode 100644
+index 0000000..4496f76
+--- /dev/null
++++ b/tests/cases/channel-report/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 C EUR 0.00 0.00 A
+diff --git a/tests/cases/channel-report/control b/tests/cases/channel-report/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/channel-report/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/channel-report/expected/20270130/HISTORY b/tests/cases/channel-report/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..806b73c
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/HISTORY
+@@ -0,0 +1,9 @@
++2027012900011000000101C00000001000BRL20270129            IB                     00000000100020270129
++2027013000011000000101C00000004000BRL20270130            BR                     00000000400020270130
++2027013000021000000101D00000001500BRL20270130            IB                     00000000150020270130
++2027013000031000000101R00000004000BRL20270130202701300001MB                     00000000400020270130
++2027013000041000000202C00000001999USD20270130            AT                     00000000182320270130
++2027013000051000000202C00000012345BRL20270130                                   00000000210120270130
++2027013000071000000101D00000000500BRL20270130            BR                     00000000050020270130
++2027013000081000000202R00000001999USD20270130202701300004IB                     00000000182320270130
++2027013000091000000101R00000001500BRL20270130202701300002                       00000000150020270130
+diff --git a/tests/cases/channel-report/expected/20270130/REJECTS b/tests/cases/channel-report/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..1de5452
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++2027013000061000000202D00000005000EUR20270130            AT                     09
+diff --git a/tests/cases/channel-report/expected/20270130/REPORT b/tests/cases/channel-report/expected/20270130/REPORT
+new file mode 100644
+index 0000000..bfdcb4e
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/REPORT
+@@ -0,0 +1,13 @@
++OPENING-BALANCE     000000002+0000000000100.00
++CREDITS             000000003+0000000000079.24
++DEBITS              000000002+0000000000020.00
++REVERSALS           000000003-0000000000043.23
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000116.01
++HASH-ACCOUNTS       000000002+0002000000303.00
++CHANNEL-BR          000000002+0000000000045.00
++CHANNEL-IB          000000002+0000000000033.23
++CHANNEL-MB          000000001+0000000000040.00
++CHANNEL-AT          000000001+0000000000018.23
++CHANNEL-NA          000000002+0000000000036.01
++RECONCILED          000000000Y
+diff --git a/tests/cases/channel-report/expected/20270130/STMT b/tests/cases/channel-report/expected/20270130/STMT
+new file mode 100644
+index 0000000..d325fec
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/STMT
+@@ -0,0 +1,8 @@
++1000000101202701300001C000000004000BRL000000001400020270130BR         
++1000000101202701300002D000000001500BRL000000001250020270130IB         
++1000000101202701300003R000000004000BRL000000000850020270130MB         
++1000000202202701300004C000000001823EUR000000000182320270130AT         
++1000000202202701300005C000000002101EUR000000000392420270130           
++1000000101202701300007D000000000500BRL000000000800020270130BR         
++1000000202202701300008R000000001823EUR000000000210120270130IB         
++1000000101202701300009R000000001500BRL000000000950020270130           
+diff --git a/tests/cases/channel-report/expected/20270130/STMT.java b/tests/cases/channel-report/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..5eefdb0
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/STMT.java
+@@ -0,0 +1,8 @@
++account=1000000101|id=202701300001|type=C|amount=40.00|currency=BRL|balanceAfter=140.00|date=2027-01-30|channel=BR
++account=1000000101|id=202701300002|type=D|amount=15.00|currency=BRL|balanceAfter=125.00|date=2027-01-30|channel=IB
++account=1000000101|id=202701300003|type=R|amount=40.00|currency=BRL|balanceAfter=85.00|date=2027-01-30|channel=MB
++account=1000000202|id=202701300004|type=C|amount=18.23|currency=EUR|balanceAfter=18.23|date=2027-01-30|channel=AT
++account=1000000202|id=202701300005|type=C|amount=21.01|currency=EUR|balanceAfter=39.24|date=2027-01-30|channel=null
++account=1000000101|id=202701300007|type=D|amount=5.00|currency=BRL|balanceAfter=80.00|date=2027-01-30|channel=BR
++account=1000000202|id=202701300008|type=R|amount=18.23|currency=EUR|balanceAfter=21.01|date=2027-01-30|channel=IB
++account=1000000101|id=202701300009|type=R|amount=15.00|currency=BRL|balanceAfter=95.00|date=2027-01-30|channel=null
+diff --git a/tests/cases/channel-report/expected/20270130/accounts.txt b/tests/cases/channel-report/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..4aa9feb
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 95.00 0.00 A
++1000000202 C EUR 21.01 0.00 A
+diff --git a/tests/cases/channel-report/expected/20270130/rc b/tests/cases/channel-report/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/channel-report/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/channel-report/history.txt b/tests/cases/channel-report/history.txt
+new file mode 100644
+index 0000000..3a3185a
+--- /dev/null
++++ b/tests/cases/channel-report/history.txt
+@@ -0,0 +1 @@
++2027012900011000000101C00000001000BRL20270129            IB                     00000000100020270129
+diff --git a/tests/cases/channel-report/inbox/DAILYTXN.20270130 b/tests/cases/channel-report/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..5776f8a
+--- /dev/null
++++ b/tests/cases/channel-report/inbox/DAILYTXN.20270130
+@@ -0,0 +1,9 @@
++2027013000011000000101C00000004000BRL20270130            BR                     
++2027013000021000000101D00000001500BRL20270130            IB                     
++2027013000031000000101R00000004000BRL20270130202701300001MB                     
++2027013000041000000202C00000001999USD20270130            AT                     
++2027013000051000000202C00000012345BRL20270130                                   
++2027013000061000000202D00000005000EUR20270130            AT                     
++2027013000071000000101D00000000500BRL20270130            BR                     
++2027013000081000000202R00000001999USD20270130202701300004IB                     
++2027013000091000000101R00000001500BRL20270130202701300002                       
+diff --git a/tests/cases/conversion-truncates/expected/20270130/REPORT b/tests/cases/conversion-truncates/expected/20270130/REPORT
+index 99a62af..9a6fdfa 100644
+--- a/tests/cases/conversion-truncates/expected/20270130/REPORT
++++ b/tests/cases/conversion-truncates/expected/20270130/REPORT
+@@ -5,4 +5,9 @@ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000000+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000215.03
+ HASH-ACCOUNTS       000000002+0002000000303.00
++CHANNEL-BR          000000000+0000000000000.00
++CHANNEL-IB          000000000+0000000000000.00
++CHANNEL-MB          000000000+0000000000000.00
++CHANNEL-AT          000000000+0000000000000.00
++CHANNEL-NA          000000002+0000000000215.03
+ RECONCILED          000000000Y
+diff --git a/tests/cases/credit-and-debit/expected/20270130/REPORT b/tests/cases/credit-and-debit/expected/20270130/REPORT
+index bd329f4..f75d60f 100644
+--- a/tests/cases/credit-and-debit/expected/20270130/REPORT
++++ b/tests/cases/credit-and-debit/expected/20270130/REPORT
+@@ -5,4 +5,9 @@ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000000+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000167.49
+ HASH-ACCOUNTS       000000002+0002000000303.00
++CHANNEL-BR          000000000+0000000000000.00
++CHANNEL-IB          000000000+0000000000000.00
++CHANNEL-MB          000000000+0000000000000.00
++CHANNEL-AT          000000000+0000000000000.00
++CHANNEL-NA          000000003+0000000000037.49
+ RECONCILED          000000000Y
+diff --git a/tests/cases/credit-and-debit/expected/20270130/STMT.java b/tests/cases/credit-and-debit/expected/20270130/STMT.java
+index 44c691c..53d5797 100644
+--- a/tests/cases/credit-and-debit/expected/20270130/STMT.java
++++ b/tests/cases/credit-and-debit/expected/20270130/STMT.java
+@@ -1,3 +1,3 @@
+-account=1000000101|id=202701300001|type=C|amount=25.50|currency=BRL|balanceAfter=125.50|date=2027-01-30
+-account=1000000101|id=202701300002|type=D|amount=10.00|currency=BRL|balanceAfter=115.50|date=2027-01-30
+-account=1000000202|id=202701300003|type=C|amount=1.99|currency=BRL|balanceAfter=51.99|date=2027-01-30
++account=1000000101|id=202701300001|type=C|amount=25.50|currency=BRL|balanceAfter=125.50|date=2027-01-30|channel=null
++account=1000000101|id=202701300002|type=D|amount=10.00|currency=BRL|balanceAfter=115.50|date=2027-01-30|channel=null
++account=1000000202|id=202701300003|type=C|amount=1.99|currency=BRL|balanceAfter=51.99|date=2027-01-30|channel=null
+diff --git a/tests/cases/overdraft-limit/expected/20270130/REPORT b/tests/cases/overdraft-limit/expected/20270130/REPORT
+index bec8357..e97d0f6 100644
+--- a/tests/cases/overdraft-limit/expected/20270130/REPORT
++++ b/tests/cases/overdraft-limit/expected/20270130/REPORT
+@@ -5,4 +5,9 @@ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000001+0000000000000.00
+ CLOSING-BALANCE     000000001-0000000000500.00
+ HASH-ACCOUNTS       000000001+0001000000101.00
++CHANNEL-BR          000000000+0000000000000.00
++CHANNEL-IB          000000000+0000000000000.00
++CHANNEL-MB          000000000+0000000000000.00
++CHANNEL-AT          000000000+0000000000000.00
++CHANNEL-NA          000000002+0000000000600.00
+ RECONCILED          000000000Y
+diff --git a/tests/cases/reject-codes/expected/20270130/REPORT b/tests/cases/reject-codes/expected/20270130/REPORT
+index 5c6a5ac..f69439d 100644
+--- a/tests/cases/reject-codes/expected/20270130/REPORT
++++ b/tests/cases/reject-codes/expected/20270130/REPORT
+@@ -5,4 +5,9 @@ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000009+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000160.00
+ HASH-ACCOUNTS       000000002+0002000000303.00
++CHANNEL-BR          000000000+0000000000000.00
++CHANNEL-IB          000000000+0000000000000.00
++CHANNEL-MB          000000000+0000000000000.00
++CHANNEL-AT          000000000+0000000000000.00
++CHANNEL-NA          000000001+0000000000010.00
+ RECONCILED          000000000Y
+diff --git a/tests/cases/same-day-reversal/expected/20270130/REPORT b/tests/cases/same-day-reversal/expected/20270130/REPORT
+index ed1a393..d759891 100644
+--- a/tests/cases/same-day-reversal/expected/20270130/REPORT
++++ b/tests/cases/same-day-reversal/expected/20270130/REPORT
+@@ -5,4 +5,9 @@ REVERSALS           000000001-0000000000040.00
+ REJECTED            000000002+0000000000000.00
+ CLOSING-BALANCE     000000001+0000000000085.00
+ HASH-ACCOUNTS       000000001+0001000000101.00
++CHANNEL-BR          000000000+0000000000000.00
++CHANNEL-IB          000000000+0000000000000.00
++CHANNEL-MB          000000000+0000000000000.00
++CHANNEL-AT          000000000+0000000000000.00
++CHANNEL-NA          000000003+0000000000095.00
+ RECONCILED          000000000Y

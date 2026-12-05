@@ -1,0 +1,28 @@
+{
+ "review": "celery-10756/P/r1/a2",
+ "case": "celery-10756",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1139,
+ "secs": 40.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I think this is close to mergeable. The fix is correct for the cases in #10755, and the tests target the right behaviour. One regression around `map()` should be fixed first, and the integration test isn't needed.\n\n## Correctness\n\nI traced the new `__iter__` against the old `yield from self.__consumed; yield from self.__lookahead_consume()`:\n\n- **Fresh regen:** the first `next()` pulls two items, the same as before, so `test_lookahead_consume` and `__bool__` behave as they did.\n- **Items already concretised:** these are yielded without pulling anything. A look-ahead starts only after the loop has pulled from the underlying iterator itself. That matches the old behaviour, where `yield from self.__consumed` didn't pull, and it keeps #3021 lazy.\n- **Another consumer exhausts the iterator mid-loop** (`len()`, `data`, a negative index, or a nested loop): `__done` becomes True and `index < len(__consumed)`, so the outer loop yields the remaining items without trying to look ahead. This is the actual fix, and it works.\n- **Another consumer gets ahead but doesn't finish:** `index + 1 < len(__consumed)` skips the look-ahead, so nothing is pulled twice.\n- **Deferred exceptions:** `try/except StopIteration/finally: yield` keeps the old behaviour. The current item is yielded and the exception is raised when the loop resumes.\n\n## Regression: `it` is captured once, so `map()` during iteration corrupts `__consumed`\n\n`it = iter(self.__it)` is now bound before any concretised item is yielded, but `self.__consumed` is re-read on every step. `_regen.map()` replaces both:\n\n```python\nself.__consumed = [func(el) for el in self.__consumed]\nself.__it = map(func, self.__it)\n```\n\nIf `map()` runs while a loop is in progress (for example a group's `stamp()`, at canvas.py:1742/2216), the loop then appends unmapped items from the old raw `it` to the new mapped `__consumed` list. That corrupts the regen permanently for every later consumer, not just for this loop.\n\nThe old code avoided this by accident. `yield from self.__consumed` held on to the old list object, and `__lookahead_consume` called `iter(self.__it)` only once that list was exhausted. So it picked up the mapped iterator.\n\nThe fix is simple: drop the cached `it` and call `next(iter(self.__it))` at the two pull sites, or re-fetch `it = iter(self.__it)` immediately before each pull. For generators and other iterators `iter()` returns the same object, so this costs essentially nothing. A unit test would be useful: `g = regen(gen()); it = iter(g); next(it); g.map(f); list(it)`, then assert `list(g)` contains only mapped values.\n\n## Minor points\n\n- **The `pulling` flag** is sticky and only controls whether a look-ahead happens. I'd rename it to something like `looked_ahead`/`lookahead_active`, or reword the comment to say it stays set once we have started pulling.\n- **The integration test** (`test_generator_group_iterated_while_calling_len`) checks purely local `_regen` behaviour. Only the final `apply_async().get()` touches a worker, and that line doesn't exercise the bug. The unit tests already cover this, so I'd drop it, or at least remove `@flaky`, since nothing in the part that tests the bug can be flaky.\n- **One more unit test:** a consumer that gets ahead but doesn't exhaust the iterator, e.g. `[(x, g[x + 3] if x + 3 < 10 else None) for x in g]`. That covers the `index + 1 < len(...)` branch while `__done` is still False. The current tests reach this only indirectly through the nested-loop test.\n- **Not introduced here:** `iter(self.__it)` on a re-iterable that isn't an iterator (`range`, `dict_keys`, \u2026) restarts from the beginning. Callers of `regen()` in practice pass generators, so this is fine, but it's worth remembering if the iterator handling gets touched again.",
+ "log": "$V08_WORK/reviews/celery-10756/P-r1-a2/log.jsonl"
+}

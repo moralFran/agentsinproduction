@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-ctl-21331/C/r1/a2",
+ "case": "tailscale-ctl-21331",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.3415,
+ "secs": 57.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 12,
+ "tool_calls": 15,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "What this change does: When an IPv4 header's length field (IHL, which says where the next protocol header starts) points past the end of the packet, `decode4` now rejects the packet without saving that bad offset (`subofs`). `Transport()` also gets a bounds check as a backup. The fuzz tests are merged and reworked: `FuzzParsedPayload` and `FuzzDecode6Fragment` are folded into other targets, and many seed packets now carry correct length fields.\n\nI judged this for the real load: `tailscaled` decodes every packet, from untrusted sources, using `Parsed` structs that are reused from a `sync.Pool`.\n\nThe core fix is correct. `decode6` can't leave `subofs` out of range: it is 40 or 48 and is only advanced after a length check. The new seed (`0x47 \u2026 length 0x14`) runs as a regression test under plain `go test` and calls `Transport()`.\n\n**Must fix:**\n\n1. **The OSS-Fuzz build breaks** (`fuzz/oss-fuzz.sh:127`)\n   - **What this is:** The script builds every fuzz target for Google's OSS-Fuzz service. It runs with `set -e`, so one failed step stops the whole script.\n   - **Problem:** This PR deletes `FuzzParsedPayload` from `net/packet/fuzz_test.go`, but line 127 still runs `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload`. That function no longer exists, so the compile fails and the script stops. The PR removed the `FuzzDecode6Fragment` line but missed this one.\n   - **Fix:** Delete line 127.\n   - **If we skip it:** All of Tailscale's OSS-Fuzz targets stop building, not only the packet ones, until someone notices.\n\n**Should fix:**\n\n2. **A rejected packet now keeps the previous packet's offset** (`net/packet/packet.go:152-160`)\n   - **What this is:** `Parsed` structs are reused from a pool (`net/tstun/wrap.go:80`, `feature/tap/tap_linux.go:204`). `Decode` does not clear `subofs` before it starts.\n   - **Problem:** Before this PR, the rejection path always overwrote `subofs`. Now it leaves it alone, so it keeps whatever the last packet decoded into this struct had (for example 24 or 48).\n     - If that old value is past the new buffer, the new check in `Transport()` returns nil. So no crash.\n     - If it is inside the buffer, `Transport()` silently returns the wrong bytes. That affects `GenerateICMPHostUnreachable` (`net/packet/icmp.go:55`), which computes the header length as `len(buf) - len(Transport())`.\n     - The new test expects `subofs: 0` only because it decodes into a fresh struct.\n   - **Fix:** Add `q.subofs = 0` just before the `return` in the rejection branch. Or set it once at the top of `decode4`, which also covers the earlier \"packet cut off\" return.\n   - **If we skip it:** It's low impact today, but `subofs` depends on the previous packet's history. That's the kind of state that caused this bug.\n\n3. **The comment on the backup check is unclear** (`net/packet/packet.go:485`)\n   - **What this is:** The comment on the new check in `Transport()`.\n   - **Problem:** \"should not survive decode4 or decode6 (first line)\" is hard to follow. \"(first line)\" points to nothing a reader can find.\n   - **Fix:** Write `// defensive: decode4/decode6 never leave subofs past len(b)`.\n   - **If we skip it:** The next reader may think the check is dead code and remove it.\n\nVerdict: fix 1 and 2 first.\n\nNot checked: I could not run the fuzz targets or the OSS-Fuzz build. Finding 1 comes from reading the script and the test file.",
+ "log": "$V08_WORK/reviews/tailscale-ctl-21331/C-r1-a2/log.jsonl"
+}

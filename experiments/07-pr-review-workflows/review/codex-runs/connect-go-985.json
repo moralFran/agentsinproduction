@@ -1,0 +1,13 @@
+{
+ "case": "connect-go-985",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 103.1,
+ "report": "The shared helper now misclassifies client transport failures and overrides known deadline expirations. Tests could not run because the available Go 1.23.6 toolchain is older than the required Go 1.26.0.\n\nFull review comments:\n\n- [P1] Restrict disconnect classification to server-side I/O \u2014 $V08_WORK/codex/connect-go-985/repo/connecthttp/error.go:141-142\n  When a server or proxy resets a client connection while the RPC context remains live, `http.Client.Do` can return an error wrapping `ECONNRESET` or `EPIPE`. `duplexHTTPCall.makeRequest` also calls this helper, so this branch now assigns `CodeCanceled`, bypassing its existing `CodeUnavailable` fallback. This misclassifies transport failures as cancellation and prevents retry policies targeting `CodeUnavailable` from retrying. Apply the disconnect inference only to handler-side I/O.\n\n- [P2] Preserve deadline classification before inferring cancellation \u2014 $V08_WORK/codex/connect-go-985/repo/connecthttp/error.go:141-142\n  If a streaming handler's context has already expired when a write returns `EPIPE` or `http2: stream closed`, `envelopeWriter.write` calls `wrapIfContextDone`, which invokes this helper before inspecting `ctx.Err()`. The newly coded error triggers its early return, changing the previous `CodeDeadlineExceeded` result to `CodeCanceled` despite the known expired deadline. Check the context before applying this disconnect fallback, while preserving errors that were already coded on entry.",
+ "raw_report_chars": 1533,
+ "log": "$V08_WORK/codex/connect-go-985/stderr.log"
+}

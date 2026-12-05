@@ -1,0 +1,28 @@
+{
+ "review": "connect-go-985/C/r1/a1",
+ "case": "connect-go-985",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1879,
+ "secs": 37.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 9,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** The change catches one more kind of failed write. When a server writes to a client that has already gone away, the error is now labeled \"canceled\" instead of \"unknown\". It does this in the shared helper `wrapIfContextError`, using broken-pipe and connection-reset errors plus two HTTP/2 error texts. It also makes the in-memory test network (`memhttp`) report a broken pipe (`EPIPE`) the way a real network connection does.\n\n**Must fix:**\n\n1. **Client calls now report \"canceled\" when the server drops the connection** (`connecthttp/error.go:L138-156`)\n   - **What this is:** `wrapIfContextError` is not only a server helper. The client also calls it: when the HTTP request fails (`duplex_http_call.go:350`), when it sends a request message (`envelope.go:212` through `wrapIfContextDone`, `protocol_connect.go:995`), and when it reads (`envelope.go:286`).\n   - **Problem:** Say a server crashes or restarts during a call. The client gets \"connection reset by peer\" (`ECONNRESET`, the other side cut the connection) or \"broken pipe\" (`EPIPE`, writing to a connection the other side closed). `errors.Is` finds that error inside `url.Error`/`net.OpError`, so `makeRequest` now returns `CodeCanceled` instead of `CodeUnavailable`. Nobody canceled anything. `Unavailable` is the code that retry logic and users treat as \"try again\". There is a second effect too. In `makeRequest`, `wrapIfContextError` runs before `wrapIfLikelyH2CNotConfiguredError`. That helper looks for errors ending in `write: broken pipe` and adds a hint about h2c (HTTP/2 without TLS) setup. The error is now already coded, so the helper returns early and the hint is never shown.\n   - **Fix:** Take `isClientDisconnected` out of `wrapIfContextError`. Call it only on the server's response-write path, where \"the peer left\" really means \"the client left\". One option is a small `wrapIfClientDisconnected(err)` called in the handler's send code. On the client side, leave `EPIPE`/`ECONNRESET` alone so they still end up as `Unavailable`.\n   - **If we skip it:** Real outages look like client cancellations. Retries on `Unavailable` stop firing, dashboards blame callers, and the h2c setup hint disappears.\n\n**Should fix:**\n\n2. **No test for the new error classification** (`connecthttp/error.go:L150-156`)\n   - **What this is:** `isClientDisconnected` matches error types and exact error texts from inside the Go standard library.\n   - **Problem:** The only check is `TestClientDisconnect`, which used to fail about 1% of the time. That test cannot reliably show the new branch works. It also cannot show that client-side errors keep `Unavailable`, which is the bug in finding 1. If Go changes the text `\"http2: stream closed\"`, nothing fails.\n   - **Fix:** Add one table test in `error_test.go`. It should cover `errors.New(\"client disconnected\")`, `errors.New(\"http2: stream closed\")` and a `net.OpError` holding `syscall.EPIPE` (all expected `CodeCanceled` on the server path). It should also cover a client `url.Error` holding `ECONNRESET` (expected `CodeUnavailable`).\n   - **If we skip it:** The text matching can quietly stop working after a Go upgrade, and the flaky test comes back with no clear reason.\n\n**Nice to have:**\n\n3. **`handshake` helper exists only to split one function** (`internal/memhttp/listener.go:L76-81`)\n   - **What this is:** `DialContext` now builds the two `pipeConn` ends and hands them to a new `handshake` method. Nothing else calls it.\n   - **Problem:** It adds a method and a comment without adding any meaning. Wrapping `server` and `client` in place takes two lines.\n   - **Fix:** Inline it: `server, client := net.Pipe()`, then reassign each end as a `&pipeConn{...}`, and keep the original `select` body.\n   - **If we skip it:** One extra small function to read in test code. Low cost.\n\nVerdict: fix 1 and 2 first.\nLean: -4 lines possible.\nNot checked: I could not run the tests, so I did not confirm that the flaky subtest now passes every time.",
+ "log": "$V08_WORK/reviews/connect-go-985/C-r1-a1/log.jsonl"
+}

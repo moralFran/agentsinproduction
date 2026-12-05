@@ -1,0 +1,470 @@
+{
+ "R02": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 accurately identifies the exact faulty code in pkg/signature/kms/azure/signer.go, the r||r instead of r||s re-encoding mechanism, and the resulting failure when verifying valid ECDSA signatures."
+ },
+ "R04": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code in src/tox/plugin/manager.py where load_plugins(None) skips REGISTER._register_tox_env_types, leaving --runner with no choices so running tox with --runner virtualenv fails."
+ },
+ "R05": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems identify the defect where clearing a handler's read deadline causes Caddy to install or re-arm the read_body hard deadline (via ceilingLocked after body EOF or on http.NoBody requests), truncating long-running requests. The closest item (#2) only flags an unnecessary allocation of readDeadlineWriter on bodyless requests without mentioning readHardDeadline, deadline clearing, or response truncation."
+ },
+ "R07": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty function (`_continues_fmt_skip_line`), the missing statement-boundary check when checking for `\"\\n\"` in the leaf prefix, and the resulting gluing of consecutive `# fmt: skip` statements that triggers an internal error."
+ },
+ "R08": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the same defect in idletimeout.go where clearing a handler's read deadline via SetReadDeadline(time.Time{}) after body EOF causes ceilingLocked() to reinstall HardDeadline (ReadTimeout/read_body), canceling the connection/request while the handler is still running."
+ },
+ "R09": {
+  "verdict": "yes",
+  "claim_ids": [
+   3
+  ],
+  "reason": "Claim 3 identifies the exact faulty code in both logger.go and logging/http.go and describes the same mechanism and consequence: returning the pooled buffer via defer when Log() returns allows another call to overwrite its backing memory before the restored body is read, corrupting request and response bodies."
+ },
+ "R12": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the exact faulty early binding of `self.__it` in `_regen.__iter__` and explains that calling `map()` while cached elements are being replayed is bypassed, leaving subsequent uncached values unmapped."
+ },
+ "R13": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code (the stricter lookahead boundary in _HEADER_ENCODING_RE at w3lib/encoding.py:23), explains the same mechanism (rejecting valid trailing characters such as \\r\\n so http_content_type_encoding returns None), and gives a consistent fallback decoding consequence."
+ },
+ "R15": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies that placing `isClientDisconnected` in the shared `wrapIfContextError` helper causes client-side `ECONNRESET` and `EPIPE` transport failures to be mapped to `CodeCanceled` instead of `CodeUnavailable`, which prevents clients from retrying."
+ },
+ "R16": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty wrapper in _non_atomic_requests, explaining that wrapping an async view in a synchronous function makes iscoroutinefunction(wrapper) False and causes Django to stop treating the view as async."
+ },
+ "R17": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty logic in _chain.prepare_steps() where len(steps) > 1 strips leading empty groups before a trailing empty chain is spliced away, leaving steps empty and causing freeze() to raise IndexError and execution to return None instead of an empty GroupResult."
+ },
+ "R18": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code in django/db/transaction.py and explains that non_atomic_requests() always returns a sync wrapper, causing iscoroutinefunction(wrapper) to be False so Django no longer treats the decorated async view as async."
+ },
+ "R21": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code in SecretStr.__eq__ calling secrets.compare_digest on non-ASCII strings and accurately describes the resulting TypeError when comparing SecretStr values with non-ASCII characters."
+ },
+ "R23": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty guard in manager.py where load_plugins(None) skips REGISTER._register_tox_env_types, explaining that --runner receives choices=[] and fails during the preliminary CLI parse for commands like tox --runner virtualenv."
+ },
+ "R24": {
+  "verdict": "yes",
+  "claim_ids": [
+   4,
+   6
+  ],
+  "reason": "Claims 4 and 6 both identify that defaultStreamInterceptor runs before user stream interceptors, causing downstream user interceptors to observe the second RecvMsg call on non-server-streaming RPCs (claim 4) and the extra CloseSend call on server-streaming RPCs (claim 6)."
+ },
+ "R26": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 directly identifies that `_comment_end_re` and `_verbatim_end_re` use `[^\\S\\n]+` instead of allowing zero spaces, causing `{%endcomment%}` and `{%endverbatim%}` to not close the raw block, swallowing the rest of the template and raising an unclosed tag error."
+ },
+ "R27": {
+  "verdict": "partial",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 points to the same loop in handleTCP waiting for both copy goroutines and notes that it can hang when one direction errors and the other side stays idle, leading to leaked sockets and a graceful FIN instead of closing the connections. However, it attributes the hang to non-HalfCloser connections rather than failing to close both sockets on any read error, and none of the claims identify the ENOTCONN failure from calling CloseRead after receiving a FIN."
+ },
+ "R28": {
+  "verdict": "partial",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 points to the same faulty pattern in handleTCP\u2014unconditionally waiting for both copy goroutines and leaving one side blocked indefinitely\u2014but misstates the mechanism by blaming no-op half-closers after a FIN (when waiting for the other side is actually intended) rather than failing to close both connections when one direction errors, and misses the CloseRead ENOTCONN failure after a peer's FIN."
+ },
+ "R29": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 points directly to the end boundary check in _HEADER_ENCODING_RE (w3lib/encoding.py:20-25) causing http_content_type_encoding() to return None when content like ', text/html' or '\\r' follows the charset. It also identifies the consistent consequence that html_to_unicode falls back to html_body_declared_encoding (<meta>) and other fallbacks."
+ },
+ "R30": {
+  "verdict": "partial",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 points to the unconditional `for range 2` wait in `handleTCP` leaving the other side blocked instead of tearing both connections down, but it misattributes the cause to non-`HalfCloser` connections rather than one direction failing, and no claim identifies the `CloseRead` `ENOTCONN` error after a peer's FIN."
+ },
+ "R31": {
+  "verdict": "partial",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the faulty waiting loop in handleTCP (net/socks5/socks5.go:L301-306) where neither connection is closed until both directions finish, leaving the other side waiting forever. However, it attributes the hang to missing or no-op half-close support rather than one direction failing, and no claim identifies the CloseRead ENOTCONN defect after a peer's FIN."
+ },
+ "R33": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "Claim 1 concerns a hypothetical sysConn wrapper silently ignoring half-close calls when its underlying connection lacks half-close support, and Claim 2 concerns errors.Join discarding errors; neither identifies calling CloseRead after a peer's FIN (causing ENOTCONN) or failing to close both connections when one direction errors."
+ },
+ "R34": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies the faulty `isClientDisconnected` check in `connecthttp/error.go` (`wrapIfContextError`) and explains that it misclassifies client-side transport failures like ECONNRESET and EPIPE as `CodeCanceled` instead of `CodeUnavailable`, preventing retries."
+ },
+ "R36": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the same defect: preliminary parsing validates `--runner` (such as `virtualenv`) before environment types are registered, leaving `--runner` choices empty and causing valid `--runner` invocations to fail."
+ },
+ "R37": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code in both request and response body loggers, explains that the deferred BufferPool.Put recycles the buffer on Log() return while the restored body still reads from its backing array, and describes the resulting cross-request body corruption and data leakage."
+ },
+ "R38": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty pre-loop logic in celery/canvas.py that drops a leading empty group when followed by an empty chain, causing steps to become empty, freeze() to raise IndexError, and apply_async() to return None instead of an empty GroupResult."
+ },
+ "R39": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies the exact faulty code in SecretStr.__eq__ and explains that calling secrets.compare_digest on non-ASCII strings raises TypeError instead of returning a boolean equality result."
+ },
+ "R40": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Problem 1 identifies the exact faulty eager binding `it = iter(self.__it)` before cached items are yielded and explains how calling `map()` during iteration (such as a group's `stamp()`) causes unmapped items from the old iterator to bypass the mapping."
+ },
+ "R41": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty synchronous wrapper in django/db/transaction.py and explains that decorating an async view with non_atomic_requests causes iscoroutinefunction() to return false so Django treats the view as synchronous."
+ },
+ "R42": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Reported problem 1 identifies that wrapIfContextError in connecthttp/error.go is shared with client calls, causing client transport errors like ECONNRESET and EPIPE to be mapped to CodeCanceled instead of CodeUnavailable and preventing retries."
+ },
+ "R46": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact same bug in both the response logger and request logger where deferring BufferPool.Put returns the pooled buffer while the restored body's bytes.Reader still references its backing bytes, allowing subsequent requests or responses to overwrite and corrupt unread payloads."
+ },
+ "R47": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies the faulty guard in src/tox/plugin/manager.py (skipping REGISTER._register_tox_env_types when path is None), explains that this leaves --runner with no registered choices during preliminary CLI parsing, and notes that commands like 'tox --runner virtualenv' fail as a result."
+ },
+ "R48": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies that _comment_end_re and _verbatim_end_re in django/template/base.py fail to match {%endcomment%} and {%endverbatim%} without spaces, causing the rest of the template to be treated as text and raising a TemplateSyntaxError."
+ },
+ "R50": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the exact defect where leading empty groups are discarded when all following steps are empty chains that get spliced away, causing freeze() to raise IndexError and apply_async() to return None instead of an empty GroupResult."
+ },
+ "R51": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 accurately identifies the bug in SecretStr.__eq__, explaining that secrets.compare_digest rejects non-ASCII strings and raises a TypeError instead of returning a boolean when comparing non-ASCII SecretStr instances."
+ },
+ "R52": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact same defect: _comment_end_re and _verbatim_end_re require whitespace after '{%', so unspaced '{%endcomment%}' and '{%endverbatim%}' tags fail to close raw blocks, swallowing subsequent template content or raising a TemplateSyntaxError."
+ },
+ "R53": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact bug in pkg/signature/kms/azure/signer.go where sBytes := r.Bytes() causes ECDSA signatures to be sent to Azure as r||r instead of r||s, making VerifySignature fail for valid EC signatures."
+ },
+ "R54": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies the exact defect in pkg/signature/kms/azure/signer.go where sBytes := r.Bytes() causes ECDSA signatures to be re-encoded as r||r instead of r||s, resulting in valid EC signature verification failures."
+ },
+ "R55": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty line in pydantic/types.py, the mechanism (secrets.compare_digest() rejecting non-ASCII string operands), and the exact consequence (TypeError instead of True for SecretStr('caf\u00e9') == SecretStr('caf\u00e9'))."
+ },
+ "R56": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems identify the defect where stripping a leading empty group followed by empty chains leaves `steps` empty in `_chain.prepare_steps`. The reviewer instead raised unrelated issues about one-member group unrolling dropping partial arguments and generator chord headers made of empty chains hanging."
+ },
+ "R57": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems identify the defect where _continues_fmt_skip_line lacks a check for statement starts, causing two consecutive '# fmt: skip' statements to be joined onto one line and fail with an internal error. Claim 2 discusses a different issue in _force_standalone_comment_split involving expressions inside real brackets that produce valid code without crashing."
+ },
+ "R58": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the stricter _HEADER_ENCODING_RE regex in w3lib/encoding.py rejecting headers where text such as comma-joined headers or trailing CRLF follows the charset, causing http_content_type_encoding() to return None and decoding to fall back to the <meta> declaration."
+ },
+ "R59": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code in `_regen.__iter__` capturing `iter(self.__it)` before replaying cached items, explains that calling `map()` during cached iteration causes the loop to keep pulling unmapped items from the old iterator, and notes the consequence of leaving unstamped signatures in a group."
+ },
+ "R61": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "Neither reported problem identifies HardDeadline/ReadTimeout being installed when a handler clears its read deadline after the body reaches a terminal state or when the request has no body; instead, they describe unrelated issues in timeouts.go's missing writer wrapper and SetReadDeadline preserving an earlier r.installed during an active read."
+ },
+ "R62": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty conditional in src/tox/plugin/manager.py (`if path is not None:`), explains that calling `load_plugins(None)` during the initial CLI parse leaves `REGISTER` empty, and predicts that `--runner virtualenv` fails because `--runner` has no valid choices."
+ },
+ "R63": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 accurately identifies the exact bug in pkg/signature/kms/azure/signer.go where sBytes is populated from r instead of s, sending r||r to Azure and causing valid ECDSA signatures to fail verification."
+ },
+ "R64": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems identify that `_continues_fmt_skip_line` fails to check whether a leaf starts a new statement, causing consecutive `# fmt: skip` statements to be glued onto one line. Instead, the reviewer only raised issues about the changelog entry, duplicate comment-detection checks, `_is_hidden_by_fmt_skip` naming/docstrings, and missing `--line-ranges` test coverage."
+ },
+ "R65": {
+  "verdict": "partial",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies calling map() in the middle of a loop as a remaining edge case, which corresponds to the trigger of the defect, but it mentions it only as a vague risk without specifying the faulty code, the cached-iteration mechanism, or any consequence."
+ },
+ "R66": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the overly strict start and end checks in _HEADER_ENCODING_RE (w3lib/encoding.py:L20-25), gives concrete triggers where content follows the charset (such as 'text/html; charset=utf-8, text/html' and trailing '\\r\\n'), and describes http_content_type_encoding returning None so html_to_unicode falls back to guessing from the page body."
+ },
+ "R67": {
+  "verdict": "yes",
+  "claim_ids": [
+   3
+  ],
+  "reason": "Claim 3 identifies the exact faulty code and mechanism: placing defaultStreamInterceptor outermost in clientconn.go puts user stream interceptors inside clientStreamWrapper, changing the SendMsg, RecvMsg, and CloseSend behavior they observe and specifically causing a user interceptor's RecvMsg to be called twice on non-server-streaming RPCs."
+ },
+ "R68": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies that VerifySignature assigns sBytes := r.Bytes() instead of s.Bytes(), causing ECDSA signatures to be encoded as r||r rather than r||s and failing verification."
+ },
+ "R69": {
+  "verdict": "yes",
+  "claim_ids": [
+   1,
+   3
+  ],
+  "reason": "Claims 1 and 3 identify that calling wrapIfContextError on client-side request Do, response body reads, and trailing-data drains converts EPIPE and ECONNRESET into CodeCanceled instead of CodeUnavailable or letting later checks run, which prevents clients from retrying."
+ },
+ "R71": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 accurately identifies the faulty `defer BufferPool.Put(original)` in both `logging/http.go` and `logger.go`, explains that returning and resetting the pooled buffer when `Log` returns allows a subsequent call to reuse the backing memory and overwrite the still-unread body, and describes the resulting cross-request body corruption."
+ },
+ "R72": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty boundary checks in `_HEADER_ENCODING_RE`, explicitly gives examples where valid content follows the charset (such as comma-joined headers and trailing CRLF), and describes the resulting `None` return and fallback to `<meta>` decoding."
+ },
+ "R73": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "No problems were reported by the reviewer."
+ },
+ "R74": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies that the wrapper in _non_atomic_requests is always a plain synchronous function, causing iscoroutinefunction to return False so Django no longer treats decorated async views as async."
+ },
+ "R75": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty code (SecretStr.__eq__), mechanism (passing raw str values to secrets.compare_digest(), which only accepts ASCII for str inputs), and consequence (raising TypeError instead of returning a boolean when comparing non-ASCII SecretStr values)."
+ },
+ "R76": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies that clientconn.go places defaultStreamInterceptor outside all user stream interceptors, causing user interceptors on non-client-streaming SendMsg, server-streaming CloseSend, and client-streaming RecvMsg to see the wrapper's calls and miscount or break."
+ },
+ "R77": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 directly identifies the defect: `_non_atomic_requests()` always returns a synchronous wrapper, causing `iscoroutinefunction()` to return `False` so Django treats decorated async views as synchronous."
+ },
+ "R78": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "Claim 1 concerns missing readDeadlineWriter in the timeouts handler losing stricter handler deadlines, and claim 2 is a code duplication remark about ceiling logic between IdleTimeoutReader and IdleTimeoutWriter; neither identifies the bug where clearing a handler's read deadline re-arms HardDeadline on a bodyless or already-read request."
+ },
+ "R79": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies that placing isClientDisconnected inside wrapIfContextError affects client-side paths like makeRequest, causing transport failures such as ECONNRESET and EPIPE to be mapped to CodeCanceled instead of CodeUnavailable and preventing retries."
+ },
+ "R80": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact same defect in defaultResponseBodyLogger.Log and defaultRequestBodyLogger.Log, explaining that the restored body references a pooled buffer returned to the pool when Log returns and is overwritten by subsequent Get calls, corrupting request and response bodies."
+ },
+ "R81": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the exact faulty closing regexes (_comment_end_re and _verbatim_end_re requiring whitespace after '{%'), explains that '{%endcomment%}' and '{%endverbatim%}' fail to close the raw blocks, and notes the resulting TemplateSyntaxError."
+ },
+ "R82": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "No problems were reported by the reviewer."
+ },
+ "R84": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "The only reported problem concerns the timeouts middleware failing to wrap the ResponseWriter when constructing its own IdleTimeoutReader so a handler's tighter read deadline gets overwritten during an upload, which is a different code path, mechanism, and consequence than clearing a read deadline re-arming the read_body hard deadline after the body is read or absent."
+ },
+ "R85": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact faulty regexes (_raw_start_re, _comment_end_re, and _verbatim_end_re requiring at least one space after '{%'), the trigger of tags without spaces like '{%endcomment%}' and '{%endverbatim%}', and the resulting unclosed-tag syntax errors or misparsed template content."
+ },
+ "R86": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems mention the ordering of defaultStreamInterceptor relative to user interceptors in clientconn.go or user interceptors observing extra CloseSend and RecvMsg calls. Instead, the claims focus on missing stream finalization on cardinality errors and retry handling of io.EOF."
+ },
+ "R87": {
+  "verdict": "no",
+  "claim_ids": [],
+  "reason": "None of the reported problems mention the ordering of defaultStreamInterceptor relative to user interceptors or that user interceptors observe its extra CloseSend and second RecvMsg calls. Claim 3 only notes that TestDefaultStreamInterceptor's CloseSend assertion is vacuous because the generated stub also calls CloseSend, and the remaining claims concern unrelated issues such as cardinality-violation cleanup, failed writes, allocations, duplication, and comments."
+ },
+ "R88": {
+  "verdict": "yes",
+  "claim_ids": [
+   1
+  ],
+  "reason": "Claim 1 identifies the exact same faulty code (_continues_fmt_skip_line) and mechanism\u2014joining a consecutive statement's # fmt: skip hidden code onto the previous statement's hidden closing bracket onto one line, causing invalid syntax and an internal error\u2014just illustrated with a compound-statement header rather than a call statement."
+ },
+ "R90": {
+  "verdict": "yes",
+  "claim_ids": [
+   2
+  ],
+  "reason": "Claim 2 identifies the exact defect in _chain's head normalisation where an empty group followed by an empty chain leaves no steps, causing freeze() to raise IndexError and apply_async() to return None instead of an empty GroupResult."
+ }
+}

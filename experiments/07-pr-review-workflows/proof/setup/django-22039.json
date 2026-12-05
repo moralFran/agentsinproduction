@@ -1,0 +1,15 @@
+{
+  "repo": "django/django",
+  "intro_pr": 22039,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e .",
+  "test": "cd tests && python runtests.py --parallel 1 -v 2 template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_tags_without_spaces",
+  "test_paths": [
+    "tests/template_tests/syntax_tests/test_comment.py",
+    "tests/template_tests/syntax_tests/test_verbatim.py"
+  ],
+  "expect_fail": "TemplateSyntaxError: Template: no_spaces(_in_closing_tag)?, Unclosed tag on line 1: 'verbatim'\\. Looking for one of: endverbatim",
+  "proof_scope": "VerbatimTagTests.test_tags_without_spaces only (both subtests, every engine variant of @setup). Seen on 29/11 with both named tests: base = the verbatim test passes, CommentSyntaxTests.test_tags_without_spaces errors (TemplateSyntaxError: Unclosed tag 'comment'): its templates put '{% hidden' inside the comment, which only #22039's raw-block tokenization handles (before it, '{% hidden{%endcomment%}' was one block token); pr = both fail with Unclosed tag 'comment'/'verbatim'; fix = both pass. The comment test needs the PR's own feature, so it cannot pass at the base",
+  "notes": "Django rebases: merge_commit_sha of #22189 is the fix commit 45fe4636 (parent a2a0b4f2 = the PR's base), of #22039 the code commit 1a9fba7a. #22039 had two commits; the first (de655909, tests for existing behaviour only, no code) is the intro_base_sha, so the base has those extra tests and the old code. All patches applied cleanly"
+}

@@ -1,0 +1,55 @@
+{
+  "case": "pydantic-13518",
+  "repo": "pydantic/pydantic",
+  "intro_pr": 13518,
+  "fix_ref": 13537,
+  "base_sha": "ec80ed3e1b941c1edabe7d9e5a2053a1b0580383",
+  "pr_sha": "d0ffa0951e47fd7349032e4b2ea9a54dc28fd435",
+  "fix_parent": "a54529f06204ecb8f940d2506ff66dd1521917c8",
+  "fix_sha": "35b8d94c1435a3e78fc919cfdb439a1ef85a8d6f",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE --no-sources -e . --group dev",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_types.py -k test_secretstr_equality",
+  "count": 1,
+  "expect_fail": "TypeError: comparing strings with non-ASCII characters is not supported",
+  "when": "2026-11-29T22:55:13+00:00",
+  "states": {
+    "base": {
+      "sha": "ec80ed3e1b941c1edabe7d9e5a2053a1b0580383",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/pydantic-13518/base-test.log",
+      "tail": "Collected 0 items to run in parallel\n.                                                                        [100%]\nResults (0.39s):\n         1 passed\n       944 deselected\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "d0ffa0951e47fd7349032e4b2ea9a54dc28fd435",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/pydantic-13518/pr-test.log",
+      "tail": "\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = SecretStr('**********'), other = SecretStr('**********')\n\n    def __eq__(self, other: Any) -> bool:\n        if not isinstance(other, self.__class__):\n            return False\n    \n>       return secrets.compare_digest(self.get_secret_value(), other.get_secret_value())\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: comparing strings with non-ASCII characters is not supported\n\npydantic/types.py:1891: TypeError\n                              Summary of Failures                               \n\u250f\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2533\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2513\n\u2503                \u2503               \u2503  Function      \u2503              \u2503             \u2503\n\u2503  File          \u2503  Function     \u2503  Line          \u2503  Error Line  \u2503  Error      \u2503\n\u2521\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2547\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2529\n\u2502  tests/test_\u2026  \u2502  test_secre\u2026  \u2502  4461          \u2502  4466        \u2502  TypeError  \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nResults (0.44s):\n         1 failed\n       944 deselected\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "d0ffa0951e47fd7349032e4b2ea9a54dc28fd435",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/pydantic-13518/fix-test.log",
+      "tail": "Collected 0 items to run in parallel\n.                                                                        [100%]\nResults (0.39s):\n         1 passed\n       944 deselected\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

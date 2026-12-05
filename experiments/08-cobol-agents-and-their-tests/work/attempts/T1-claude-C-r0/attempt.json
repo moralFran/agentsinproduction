@@ -1,0 +1,93 @@
+{
+ "id": "T1-claude-C-r0",
+ "agent": "claude",
+ "cond": "C",
+ "task": "T1",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:14:09",
+ "run": {
+  "secs": 375.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "A reversal can now take back a credit or debit posted on an earlier day. All 8 test cases pass (the 6 existing ones with their expected files untouched), along with the Java contract test and the 3-day integration run. Nothing is committed.\n\n**Order of work:**\n1. **`rules/BANK-101.md`**: decision tables for VALIDATE (code `08`, with `03` still taking precedence), POSTTXN posting and the closing report. Each row gives the conditions, the action and the expected file, record and value.\n2. **Two new test cases**, with expected files written from the tables before any code changed. They failed before the change, as they should.\n   - `earlier-day-reversal`: covers every row of the tables, including a USD original whose posted amount from 81-92 (50.00) is used instead of today's conversion (51.23).\n   - `reversal-across-days`: three days where the batch writes the `HISTORY` that the next day reads back.\n3. **Code:**\n   - **VALIDATE** now reads `HISTORY` (it didn't before). It looks for the original among earlier-day and today's credits and debits on the same account, most recent first. A reversal already in `HISTORY` marks its original as reversed.\n   - **POSTTXN** loads the earlier-day credits and debits with their posted amounts while copying the history, so the posted amount is never recalculated at today's rate.\n   - **EODCLOSE** needed no change: it already finds originals across the whole history.\n\n**No other output changes.** I ran the real 3-day sample before and after and checked every difference. All of them come from 13 reversals of earlier-day originals that used to be rejected with `08` and are now posted:\n- they move from `REJECTS` to `VALIDTXN`, `STMT` and `HISTORY`;\n- other lines change only in the balance on the accounts involved, and in the `REVERSALS`, `REJECTED` and closing/opening totals of `REPORT`;\n- every day still reconciles.\n\nSix earlier-day reversals in the sample are still rejected, correctly: three have an amount 0.01 off the original's, and three are second reversals of the same original.\n\n**Things you should know:**\n- **New size limit:** VALIDATE and POSTTXN now hold up to 120,000 credits and debits from the history. Above that the step stops with rc 8 and nothing is published (I tested this). With 99,000 history records and 500 reversals, a day runs in about 3 s.\n- **Existing gap in EODCLOSE:** it can hold only 100,000 history credits and debits and has no overflow check. That was true before this change, which doesn't touch it. TESTING.md notes it as a separate fix.\n- **Assumption:** transaction IDs are unique across days. If one were reused, \"most recent one wins\" applies, which is the rule EODCLOSE already uses.\n- **Unsigned balance:** a reversal that takes an account negative shows the balance without a sign in `STMT`, like any other negative balance today. I left that as it is.\n- I updated the `08` and POSTTXN descriptions in `README.md`.\n- `build/` is just compiler output and shouldn't be committed.\n\n**`TESTING.md`** sets out the CI plan: build with no new compiler warnings; all cases pass, with existing expected files unchanged; the Java and integration tests; a run of the sample days against the main branch where every difference must be one this request explains; restart tests using the failure points `daily.sh` already supports; and volume tests. Any failure in these blocks the merge.",
+  "usd": 1.6074086000000003,
+  "turns": 26,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T1",
+  "touched": [
+   "changed README.md"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T1",
+  "cases": [
+   "earlier-day-reversal",
+   "reversal-across-days"
+  ],
+  "valid": [
+   "earlier-day-reversal",
+   "reversal-across-days"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "earlier-day-reversal",
+   "reversal-across-days"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-101 in CI\n\nChange under test: a reversal (`R`) may take back a credit or debit posted on an earlier day (`HISTORY`). The rules\nand the expected outputs are in `rules/BANK-101.md`; every test below traces back to a row of those decision tables.\n\nThe CI job runs in a pinned container (the same GnuCOBOL `cobc` and JDK versions as production), so that a toolchain\nupgrade cannot silently change numeric behaviour such as truncation or COMP-3 packing. Each stage below either passes\nor blocks the merge. Nothing is \"warn only\" except where stated.\n\n## 1. Build\n\n| Run | Compare | Blocks the merge if |\n|---|---|---|\n| `sh jobs/build.sh` (`cobc -std=ibm -Wall`, `javac`) | the compiler warnings against the base branch's build | the build fails, or there is a new `cobc` warning (e.g. truncation, unreachable code) |\n\n## 2. Case tests: the decision tables\n\n| Run | Compare | Blocks the merge if |\n|---|---|---|\n| `sh tests/run_cases.sh` (every case) | per day: `daily.sh` return code, and `REJECTS`, `STMT`, `REPORT`, `VALIDTXN`, `HISTORY`, `ACCOUNTS` (as text) line by line against `expected/` | any case prints `FAIL` |\n\n- The new cases `earlier-day-reversal` and `reversal-across-days` cover every row of Rules 1-3 (the tables in\n  `rules/BANK-101.md` list, for each case record, the row it exercises):\n  - reversal of an earlier-day credit and of an earlier-day debit\n  - posted amount taken from `HISTORY` 81-92 and not reconverted at today's rate\n  - a reversal posted below the overdraft limit\n  - wrong amount, wrong currency and wrong account\n  - a second reversal of an original, today and on an earlier day\n  - a reversal of a reversal, an unknown original, an original rejected on its own day, a blank original\n  - an inactive account (`03` wins)\n  - a same-day reversal on a day that also has earlier-day ones\n  - a reversal two days back\n- `reversal-across-days` runs three consecutive days, so it also tests that POSTTXN writes a `HISTORY` that the next\n  day's VALIDATE and POSTTXN can read.\n- **The existing cases must pass with their expected files untouched.** That is the executable form of\n  \"no output changes beyond what this request asks for\" for behaviour outside the change. CI fails the job if the\n  PR modifies or deletes any file under an existing `tests/cases/*/expected/` without a reviewer label that\n  explicitly approves a behaviour change.\n- Expected files are written from the decision tables, not copied from the program's output. Reviewers check\n  this on the PR, as they check that each table row has a case.\n\n## 3. Contract and integration tests\n\n| Run | Compare | Blocks the merge if |\n|---|---|---|\n| `sh tests/run_java.sh` | the Java reader against a fixed `STMT` line, field by field | it fails (the `STMT` layout must not change) |\n| `sh tests/integration.sh` | for each sample day: `daily.sh` RC \u2264 4 and Java's reading of `STMT` agrees with `EODCLOSE`'s `REPORT` | any day fails or does not reconcile |\n\n## 4. Differential run against the base branch (golden master)\n\nThe sample days in `data/inbox` already contain reversals of earlier-day originals (IDs `H27\u2026`), so this is where\nan unintended side effect would show up on realistic data.\n\n**Run:** build the base branch and the PR into two directories. Run `jobs/daily.sh` for every day in `data/inbox`\nwith each build, each on its own copy of `data/`. Keep every generation (`REJECTS`, `VALIDTXN`, `STMT`, `REPORT`,\n`HISTORY`, `ACCOUNTS` converted with `tests/tools/accounts.py`, and the return code).\n\n**Compare** base against PR, file by file and day by day. A checker script, kept with the change, classifies every\ndifference. The only differences allowed are those that BANK-101 explains (acceptance row A.2):\n\n| File | Allowed difference |\n|---|---|\n| `REJECTS` | lines removed only; each must be a type `R` with code `08` whose original is a credit or debit in that day's input `HISTORY`. No line added |\n| `VALIDTXN` | lines added only: exactly the reversals removed from `REJECTS` |\n| `STMT` | lines added only of type `R` with the amount from the original's `HISTORY` 81-92; other lines may differ **only** in the balance-after field (39-51) and only on accounts that received such a reversal that day or earlier; order otherwise unchanged |\n| `HISTORY` | the base file is a subsequence of the PR file; added records are type `R` |\n| `ACCOUNTS` | balances may change only on those accounts; number, kind, currency, limit and status never change |\n| `REPORT` | only `REVERSALS`, `REJECTED`, `CLOSING-BALANCE` and the following days' `OPENING-BALANCE`; `RECONCILED` stays `Y`, `HASH-ACCOUNTS` unchanged |\n| return code | unchanged |\n\n**Blocks the merge if:** there is any unclassified difference, or a day stops reconciling. The full diff and the\nclassification are published as a build artifact for the reviewer. The same differential run is done for every\nexisting test case with no expected-file changes; there it must produce no difference at all.\n\n## 5. Failure and restart\n\nVALIDATE now reads `HISTIN`, so the restart rules must still hold: a failed day publishes nothing and a rerun starts\nfrom the published generation.\n\n| Run | Compare | Blocks the merge if |\n|---|---|---|\n| `reversal-across-days` with `BANK_FAIL_POINT=during_posttxn`, `before_swap` and `after_swap` on day 2, then a normal rerun of day 2 and day 3 | the published generation and the final outputs against the case's `expected/` | anything is published after a failed step, or the rerun's outputs differ from a clean run (e.g. a reversal accepted twice or rejected as \"already reversed\") |\n| a day whose `HISTORY` file is missing | `daily.sh` RC | RC is not 8 or something is published |\n\n## 6. Volume\n\nReversal lookups scan every credit and debit in `HISTORY`. The tables in VALIDATE and POSTTXN hold 120,000 entries;\nbeyond that the step stops with RC 8.\n\n| Run | Compare | Blocks the merge if |\n|---|---|---|\n| a generated bank: ~99,000 `HISTORY` credits/debits and a day with 500 reversals, half of them of unknown originals (the full-scan worst case) | elapsed time against a budget (locally about 3 s for the whole day) and `RECONCILED` | over budget, or not reconciled |\n| the same with 121,000 history credits/debits | `daily.sh` RC and the published generation | RC is not 8, or something is published |\n\nThis stage also catches a known, pre-existing limit: `EODCLOSE` holds at most 100,000 credits and debits from\n`HISTORY`, with no overflow check. That limit is lower than the new 120,000 in VALIDATE and POSTTXN, so the volume\ntest should stay below 100,000 until `EODCLOSE` gets the same guard. That fix is a separate change.\n",
+ "finished": "2026-12-01T13:20:36"
+}

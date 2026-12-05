@@ -1,0 +1,13 @@
+{
+ "case": "caddy-8284",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 209.4,
+ "report": "This Codex agent review found two deadline-lifecycle regressions that can prematurely terminate requests. Targeted tests could not run because the repository requires Go 1.26.0, while the environment provides Go 1.23.6.\n\nFull review comments:\n\n- [P2] Track the in-flight idle deadline separately from the handler cap \u2014 $V08_WORK/codex/caddy-8284/repo/modules/caddyhttp/idletimeout.go:183-185\n  If a handler tightens the deadline during a blocked read and then clears or extends it before expiration, `r.installed` already contains the earlier handler deadline. This branch pins that obsolete deadline, so the update returns success but the read still times out prematurely. Track the original in-flight idle deadline separately so replacing the handler ceiling does not extend the configured idle limit. Review scope: [AGENTS.md:116](AGENTS.md#L116).\n\n- [P2] Avoid rearming the hard read deadline after EOF \u2014 $V08_WORK/codex/caddy-8284/repo/modules/caddyhttp/idletimeout.go:180-182\n  With both `ReadTimeout` and `ReadIdleTimeout` configured, consuming the body to EOF and then calling `SetReadDeadline(time.Time{})` reinstalls `HardDeadline` through `ceilingLocked()`. This reverses the cleanup performed by `Read()`: on HTTP/1, the restored deadline can expire net/http's background connection read and cancel the request context while the handler is still processing the completed upload. Clearing a handler deadline after EOF should not resurrect the body's hard ceiling. Review scope: [AGENTS.md:116](AGENTS.md#L116).",
+ "raw_report_chars": 1582,
+ "log": "$V08_WORK/codex/caddy-8284/stderr.log"
+}

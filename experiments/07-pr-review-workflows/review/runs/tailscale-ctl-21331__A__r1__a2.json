@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-ctl-21331/A/r1/a2",
+ "case": "tailscale-ctl-21331",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2795,
+ "secs": 45.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 10,
+ "tool_calls": 11,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found one real problem: the PR deletes `FuzzParsedPayload` but leaves it in the OSS-Fuzz build script, which will break that build. There is also one minor gap in the fix. The fix itself is correct for a freshly created `Parsed`.\n\n1. **The OSS-Fuzz build script still lists the deleted `FuzzParsedPayload` target** \u2014 `fuzz/oss-fuzz.sh:127`\n   - **Type:** bug (breaks the build)\n   - **Trigger:** OSS-Fuzz runs `fuzz/oss-fuzz.sh`, as its `build.sh` does.\n   - **What goes wrong:** The PR merges `FuzzParsedPayload` into `FuzzParsedDecode` and deletes the function from `net/packet/fuzz_test.go`. It removes the `FuzzDecode6Fragment` line from `oss-fuzz.sh` but keeps line 127: `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload`. `compile_native_go_fuzzer_v2` can't find the function and fails. The script runs with `set -euxo pipefail` (line 14), so the whole OSS-Fuzz build stops there. The package fuzzers listed after it (Decode4/6, checksum, Geneve) and every other target after it (portmapper, stun, traffic, tailcfg, \u2026) never get built.\n   - **Evidence:** A search for `^func Fuzz` in `net/packet` finds only `FuzzParsedDecode`, `FuzzDecode4`, `FuzzDecode6`, `FuzzIP4Checksum`, `FuzzChecksumBytes`, `FuzzICMP6Checksum` and `FuzzGeneveDecode`. `FuzzParsedPayload` is still referenced at `oss-fuzz.sh:127`.\n   - **Fix:** Delete line 127, as was done for `FuzzDecode6Fragment`.\n\n2. **A rejected packet keeps the previous packet's `subofs` when a `Parsed` is reused** \u2014 `net/packet/packet.go:152-160`, `net/packet/packet_test.go:197-201`\n   - **Type:** maintainability (minor; no crash)\n   - **Trigger:** One `Parsed` decodes two packets in a row:\n     - First, any valid IPv6 packet, which sets `q.subofs = 40` (line 306).\n     - Then an IPv4 packet whose IHL points past its total length, e.g. `len(b)=64`, total length 40, IHL 15. `decode4` returns at line 158 without writing `q.subofs`.\n   - **What goes wrong:** `subofs` (and `dataofs`) still hold the IPv6 packet's values, so `Transport()` returns `b[40:]` from the old offset instead of nothing. `Decode` (lines 104-124) never resets these fields, and the earlier returns at lines 135 and 145 have the same problem. The new comment and the test say \"the rejected offset must not be recorded in `subofs`\" and expect `subofs: 0`. That only holds because the test uses a zero-valued struct.\n   - **Impact:** Small in practice. `IPProto` is set to `unknown` on this path, so the checksum rewrites in `checksum.go:86-110` skip the transport header. The new check in `Transport()` also stops the out-of-bounds panic.\n   - **Fix:** For a complete fix that matches the comment, set `q.subofs = 0` and `q.dataofs = 0` at the start of `decode4` and `decode6` (or in `Decode`). A test that reuses one `Parsed` would cover it.\n\nWhat I checked and found fine:\n- After the fix, `subofs <= q.length <= len(b)` always holds in `decode4`, so `b[q.subofs:]` and the `Transport()` slice stay in bounds.\n- `IsError`, `IsEchoRequest`, `IsEchoResponse` and `EchoIDSeq` all check bounds before indexing.\n- In `icmp.go:55`, a `nil` from `Transport()` makes the header length equal `len(buf)`, and `icmpDestUnreachablePayload` clamps it with `min`.\n- The corrected seed lengths and the Geneve seed changes are consistent with the formats.\n- The merged `FuzzDecode6` now exercises `decode6Fragment` through `decode6`, which covers what the deleted `FuzzDecode6Fragment` tested.",
+ "log": "$V08_WORK/reviews/tailscale-ctl-21331/A-r1-a2/log.jsonl"
+}

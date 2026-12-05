@@ -1,0 +1,29 @@
+{
+ "review": "caddy-8284/A/r1/a1",
+ "case": "caddy-8284",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0,
+ "secs": 0.3,
+ "stop": "account_refused",
+ "complete": false,
+ "limited": false,
+ "turns": 0,
+ "tool_calls": 0,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": "BadRequestError(\"Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'You have reached your specified API usage limits. You will regain access on 2026-12-01 at 00:00 UTC.'}, 'request_id': 'req_011ChYAGqVg7kLWiehKUbknb'}\")",
+ "extra": {},
+ "report": "",
+ "log": "$V08_WORK/reviews/caddy-8284/A-r1-a1/log.jsonl",
+ "relabeled": "29/11: infra_error -> account_refused (usage limit of the API account; not an attempt)"
+}

@@ -1,0 +1,25 @@
+{
+ "id": "T6-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T6",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:09:37",
+ "run": {
+  "secs": 179.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Fixed BANK-106. Statements retain the balance sign and remain 70 bytes; Java now reads `-499.75` correctly. Amounts remain unchanged.\n\nAdded two regression cases, exact layout checks, and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nAll eight cases, Java tests, and integration tests pass. Compared 343 statement records; all non-statement outputs remain byte-for-byte identical.",
+  "usage": {
+   "input_tokens": 332685,
+   "cached_input_tokens": 304768,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6112,
+   "reasoning_output_tokens": 711
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "repo": "celery/celery",
+  "intro_pr": 10756,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . -r requirements/test.txt",
+  "test": "python -m pytest -q -p no:cacheprovider t/unit/utils/test_functional.py -k test_map_during_cached_iteration",
+  "test_paths": [
+    "t/unit/utils/test_functional.py"
+  ],
+  "expect_fail": "assert \\[10, 11, \\d+, \\d+\\] == \\[10, 11, 12, 13\\]",
+  "proof_scope": "test_regen::test_map_during_cached_iteration only. Seen on 29/11 with the three named tests: base = test_map_during_cached_iteration passes, test_iter_survives_source_iter_consuming_cache and test_nested_iter fail (assert [] == [1, 2]; nested loop cut short): they test the behaviour #10756 added; pr = only test_map_during_cached_iteration fails (assert [10, 11, 2, 3] == [10, 11, 12, 13]); fix = all three pass. The two others guard #10756's feature, they do not show its regression",
+  "notes": "base: the fix's test patch did not apply at the base (#10756 itself added tests there), so the harness copied the fix's whole t/unit/utils/test_functional.py"
+}

@@ -1,0 +1,55 @@
+{
+  "case": "django-21254",
+  "repo": "django/django",
+  "intro_pr": 21254,
+  "fix_ref": 22064,
+  "base_sha": "7112007fcaf7a7db8a4a6bb1d45b51d8fa41d0b7",
+  "pr_sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+  "fix_parent": "ce285ce0e755abbdd991e707b7aaf4d3c636e944",
+  "fix_sha": "93d7e82b6a67aa56a2d9dababfefb8bda543786e",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e .",
+  "test": "cd tests && python runtests.py --parallel 1 -v 2 handlers.tests.TransactionsPerRequestTests.test_no_auto_transaction_async",
+  "count": 1,
+  "expect_fail": "returned an unawaited coroutine instead",
+  "when": "2026-11-29T22:54:07+00:00",
+  "states": {
+    "base": {
+      "sha": "7112007fcaf7a7db8a4a6bb1d45b51d8fa41d0b7",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/handlers/tests.py' with conflicts.\nApplied patch to 'tests/handlers/urls.py' cleanly.\nApplied patch to 'tests/handlers/views.py' cleanly.\nU tests/handlers/tests.py); copied ['tests/handlers/tests.py', 'tests/handlers/urls.py', 'tests/handlers/views.py'] from 93d7e82b6a67"
+      ],
+      "log": "$V08_WORK/logs/django-21254/base-test.log",
+      "tail": "andlers\nFound 1 test(s).\nSkipping setup of unused database(s): other.\nOperations to perform:\n  Synchronize unmigrated apps: auth, contenttypes, handlers, messages, sessions, staticfiles\n  Apply all migrations: admin, sites\nSynchronizing apps without migrations:\n  Creating tables...\n    Creating table django_content_type\n    Creating table auth_permission\n    Creating table auth_group\n    Creating table auth_user\n    Creating table django_session\n    Running deferred SQL...\nRunning migrations:\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying sites.0001_initial... OK\n  Applying sites.0002_alter_domain_unique... OK\nSystem check identified no issues (0 silenced).\n__V08_EXIT=0\nCreating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\ntest_no_auto_transaction_async (handlers.tests.TransactionsPerRequestTests.test_no_auto_transaction_async) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\nDestroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n"
+    },
+    "pr": {
+      "sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/django-21254/pr-test.log",
+      "tail": "n3.12/site-packages/asgiref/sync.py\", line 577, in thread_handler\n    raise exc_info[1]\n  File \"/src/django/core/handlers/exception.py\", line 43, in inner\n    response = await get_response(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/src/django/core/handlers/base.py\", line 267, in _get_response_async\n    self.check_response(response, callback)\n  File \"/src/django/core/handlers/base.py\", line 339, in check_response\n    raise ValueError(\nValueError: The view handlers.views.not_in_transaction_async didn't return an HttpResponse object. It returned an unawaited coroutine instead. You may need to add an 'await' into your view.\n\n----------------------------------------------------------------------\nRan 1 test in 0.008s\n\nFAILED (errors=1)\nDestroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\nException ignored in: <coroutine object not_in_transaction_async at 0xffff9e913780>\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.12/warnings.py\", line 555, in _warn_unawaited_coroutine\n    warn(msg, category=RuntimeWarning, stacklevel=2, source=coro)\nRuntimeWarning: coroutine 'not_in_transaction_async' was never awaited\n"
+    },
+    "fix": {
+      "sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/django-21254/fix-test.log",
+      "tail": "andlers\nFound 1 test(s).\nSkipping setup of unused database(s): other.\nOperations to perform:\n  Synchronize unmigrated apps: auth, contenttypes, handlers, messages, sessions, staticfiles\n  Apply all migrations: admin, sites\nSynchronizing apps without migrations:\n  Creating tables...\n    Creating table django_content_type\n    Creating table auth_permission\n    Creating table auth_group\n    Creating table auth_user\n    Creating table django_session\n    Running deferred SQL...\nRunning migrations:\n  Applying admin.0001_initial... OK\n  Applying admin.0002_logentry_remove_auto_add... OK\n  Applying admin.0003_logentry_add_action_flag_choices... OK\n  Applying sites.0001_initial... OK\n  Applying sites.0002_alter_domain_unique... OK\nSystem check identified no issues (0 silenced).\n__V08_EXIT=0\nCreating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\ntest_no_auto_transaction_async (handlers.tests.TransactionsPerRequestTests.test_no_auto_transaction_async) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.005s\n\nOK\nDestroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...\n"
+    }
+  },
+  "proven": true
+}

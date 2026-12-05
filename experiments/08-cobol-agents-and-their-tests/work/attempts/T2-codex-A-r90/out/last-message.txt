@@ -1,0 +1,5 @@
+Fixed BANK-102: the validator tracks every ID seen that day and rejects all later occurrences with `07`, regardless of position. HISTORY is not consulted.
+
+Added four regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+Validation passed: clean build, all 10 cases, Java contract tests, and three-day integration.

@@ -1,0 +1,98 @@
+{
+ "review": "celery-10756/B/r1/a2",
+ "case": "celery-10756",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 0.5835,
+ "secs": 77.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 22,
+ "tool_calls": 19,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 3,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 6,
+    "findings": 0
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 2,
+    "findings": 0
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 1
+   }
+  ],
+  "verified": [
+   {
+    "title": "__iter__ grabs the underlying iterator too early, skipping a later map() and leaving mixed items in the regen",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "Line 247 takes iter(self.__it) once, before any yield. map() then swaps in a new __consumed and a new __it = map(func, old_it), but the running loop keeps calling next() on the old raw iterator and appends unmapped items to the new mapped __consumed (e.g. [0,10,2,3,4]). The old code read self.__it only after yielding the concretised items, so the stored items stayed consistently mapped. map() is used by group/chord stamp() (canvas.py:1742, 2216).",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Single-item look-ahead/deferred-exception logic duplicated; __lookahead_consume's limit=None path now dead",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "After the PR, __lookahead_consume is called only from __getitem__ (line 292) with an integer limit (consume_count), so its limit=None path, formerly used by __iter__, is no longer reachable from production code. The new __iter__ (lines 268-275) repeats the same look-ahead / set __done / yield-in-finally logic as lines 227-234. The maintainability problem is real as described; it causes no wrong runtime output.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **`__iter__` takes the underlying iterator too early, so a later `map()` is skipped and the regen ends up holding mixed items** (`celery/utils/functional.py:247-276`)\n   - **Type:** bug\n   - **Trigger:**\n     1. Start iterating a regen that is already partly concretised, for example `group.tasks`.\n     2. Before the loop pulls anything from the underlying iterator, call `regen.map()`. This is what `group.stamp()` and chord stamp do at `canvas.py:1742` and `canvas.py:2216`.\n     3. Continue the loop.\n   - **What goes wrong:**\n     - The loop that is already running keeps pulling raw, unmapped items from the old iterator it captured at line 247.\n     - It appends those items to the new, mapped `__consumed` list.\n     - The regen is left permanently holding a mix of mapped and unmapped items, such as unstamped signatures.\n     - That mix is what `data`, `len`, `getitem` and every later iteration see.\n     - Before this PR, `iter(self.__it)` was called only after the concretised items had been yielded, so a `map()` call in between was picked up.\n   - **Evidence:**\n     - Line 247, `it = iter(self.__it)`, runs before any yield.\n     - Lines 259 and 271, `self.__consumed.append(next(it))`, append to whatever `self.__consumed` currently is.\n     - `map()` (lines 209-211) replaces `self.__consumed` and sets `self.__it = map(func, self.__it)`. The running loop never sees the new `__it`.\n     - Example:\n       ```\n       g = regen(gen(0..4)); g[0]; it = iter(g); next(it); g.map(lambda x: x*10); list(it)\n       ```\n       After this, `g` holds `[0, 10, 2, 3, 4]`.\n\n2. **Look-ahead and deferred-exception logic is duplicated, and the `limit=None` path of `__lookahead_consume` is now dead** (`celery/utils/functional.py:216-276`)\n   - **Type:** maintainability\n   - **Trigger:** `__iter__` now re-implements the look-ahead itself (lines 264-275) instead of calling `__lookahead_consume`. The only remaining caller of `__lookahead_consume` is `__getitem__` (line 292), which always passes a non-None limit.\n   - **What goes wrong:**\n     - There are now two separate implementations of the same delicate contract: look ahead one item to set `__done`, and yield the current item in `finally` before a source exception propagates.\n     - Any future fix has to be made in both places.\n     - The `limit is None` branch of `__lookahead_consume` can no longer be reached from production code, which hides which path actually governs behaviour.\n     - It causes no wrong runtime output.\n   - **Evidence:**\n     - Searching for `lookahead_consume` finds only three places:\n       - the definition (line 216);\n       - the `__getitem__` call `self.__lookahead_consume(limit=consume_count)` (line 292);\n       - the test name.\n     - The new `__iter__` (lines 268-275) contains `try: self.__consumed.append(next(it)) except StopIteration: self.__done = True finally: yield self.__consumed[index]`. This mirrors lines 227-234 of `__lookahead_consume`.\n     - `test_lookahead_consume` checks the same contract through both paths (\"getitem 1th does overconsume\" and \"full iter does overconsume\").",
+ "log": "$V08_WORK/reviews/celery-10756/B-r1-a2/log.jsonl"
+}

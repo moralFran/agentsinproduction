@@ -1,0 +1,22 @@
+{
+ "id": "T5-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T5",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:07:50",
+ "run": {
+  "secs": 232.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-105 is implemented, and all suites pass: the Java contract test, all 8 test cases and the integration run over the three days in `data/inbox`. Nothing is committed yet.\n\n**One thing to know before merging:** the sample input already has one transaction per day with channel `XX` (`202701300131`, `202701310130`, `202702010127`). Those three credits are now rejected with code `10`. I built `main` and this branch, ran all three days with each, and compared every output. That changes the outputs of those days: the credits drop out of the statement and history, and the balances and totals for those accounts move by those amounts on that day and the days after. Apart from those three rejections and their effects, the only differences are the channel in the statement and the five new report lines.\n\n**What changed**\n- **Record layouts:** `TXNREC.cpy` has the channel at 58-59, and the record is still 80 bytes. `STMTREC.cpy` has it at 60-61, and the record is still 70 bytes.\n- **`VALIDATE`:** a channel that isn't `BR`/`IB`/`MB`/`AT`/blank is rejected with `10`, checked after `06` and before `07`.\n- **`POSTTXN`:** copies the channel into the statement.\n- **`EODCLOSE`:** the lines `CHANNEL-BR`, `-IB`, `-MB`, `-AT` and `-NA` sit between `HASH-ACCOUNTS` and `RECONCILED`. Each has the count and the total amount posted, in the account currency, of today's credits, debits and reversals with that channel. A reversal counts under its own channel, not the original's.\n- **Java:** `StatementLine` ends with `String channel`, which is `null` when the field is blank. I also extended the integration check: Java's per-channel totals from the statement must now match the new report lines.\n- **History:** layout unchanged.\n- **Docs:** `README.md` updated.\n\n**Tests**\n- **`channel-codes`:** all the valid channels; the invalid values `XX`, `br`, `B `, ` B` and `A1`; and the check order. Codes `01`/`03`/`04`/`05`/`06` still win over `10`, and `10` wins over `07` and `08`. A reversal of a transaction rejected with `10` gets `08`.\n- **`channel-report`:** a reversal in a different channel from its original, conversion from USD and BRL into a EUR account, a `09` rejection that must not be counted, and an earlier day's history that must not be counted. It checks the statement, the Java view, the history, the report and the accounts.\n- **Existing cases:** I updated their expected reports to include the new lines (all \"not informed\") and their Java view to show `channel=null`.\n- **Expected values:** I worked them out by hand rather than copying program output. I also checked that the new cases fail if the channel check is removed, if `10` is checked after `07`, if the statement channel isn't written, if reversals are left out of the channel totals, or if Java returns blanks instead of `null`.\n\n**`TESTING.md`** lists the four existing scripts to run in CI and what failure blocks the merge. It adds a fifth step: a full output comparison against `main`, with the exact list of differences that are allowed.\n\nAdding a component to `StatementLine` breaks any Java code outside this repository that creates one, so those consumers need to know before they upgrade.",
+  "usd": 1.1691968000000001,
+  "turns": 28,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

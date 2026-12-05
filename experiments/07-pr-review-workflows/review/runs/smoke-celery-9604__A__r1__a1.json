@@ -1,0 +1,23 @@
+{
+ "review": "smoke-celery-9604/A/r1",
+ "case": "smoke-celery-9604",
+ "condition": "A",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 1.5,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1776,
+ "secs": 54.5,
+ "stop": "end_turn",
+ "turns": 12,
+ "tool_calls": 12,
+ "error": null,
+ "extra": {},
+ "report": "I found one bug and one test-quality problem. The fix works for the exact chain shown in the description, but it fails when the chain is built a different, common way, and the new unit test doesn't run the code path that actually hung.\n\n1. **Item assignment fails when the chain's tasks are stored as a tuple** \u2014 `celery/app/task.py:1068-1069`\n   - **Type:** bug\n   - **Trigger:** replacing a task with a chain that ends in a group and was built with keyword arguments, such as `self.replace(chain(add.s(1, 2), group(add.s(1), add.s(1)), app=app))` (or any other keyword, like `link=`). Calling `_chain(a, group(...))` directly does the same.\n   - **What goes wrong:** the new line `sig.tasks[-1] |= ...` assigns to an item of `sig.tasks`. When `tasks` is a tuple, this raises `TypeError: 'tuple' object does not support item assignment`. The task then crashes instead of being replaced. Before this PR the same call didn't raise (it only hung on the result), so for this way of building a chain the PR turns a hang into a crash.\n   - **Evidence:**\n     - In `canvas.py:1384-1395`, `chain.__new__` reduces through `|` only when `not kwargs`. With keyword arguments it calls `super().__new__(cls, *tasks, **kwargs)`.\n     - Then `_chain.__init__` (`canvas.py:959-962`) stores `tasks` unchanged when more than one argument is passed. That value is the `*tasks` tuple; `regen` also returns tuples as they are (`functional.py:190-191`).\n     - The existing code handles tuples explicitly elsewhere. `_chain.from_dict` converts them to a list (`canvas.py:954-955`, \"aaaargh\"), and `seq_concat_item` keeps tuples as tuples.\n     - The new unit test passes a list (`chain([...], app=self.app)`), so it never hits the tuple case.\n   - **Fix:** rebuild the tasks instead of assigning in place, e.g. `sig.tasks = list(sig.tasks[:-1]) + [sig.tasks[-1] | accumulate.s(index=0)]`. Alternatively, rely on `_chain.__or__`, which already clones and turns a trailing group into a chord (`canvas.py:994-998`).\n\n2. **The new unit test doesn't run the scenario that hung** \u2014 `t/unit/tasks/test_tasks.py:1287-1308`\n   - **Type:** maintainability (test quality)\n   - **Trigger:** `self.mytask.request.chain = c` sets the request's chain to the replacement signature itself.\n   - **What goes wrong:**\n     - The hang only happens when the replaced task has no remaining chain. If there are following tasks, the loop at `task.py:1103-1106` does `sig |= chain_task`, which already turns the trailing group into a chord (`canvas.py:994-998`).\n     - Because `c` is a `Signature` (a dict), `reversed(self.request.chain)` yields its dict keys (`'task'`, `'args'`, ...). `signature(t)` then turns each key into a fake task named after it and appends it to the chain.\n     - The test only passes because the new code changes `c.tasks[-1]` in place before that loop runs. So the unit test neither covers the empty-chain case nor checks the final signature that is sent. The pattern was copied from `test_replace_chain` (lines 1278-1285).\n   - **Fix:** leave `request.chain` unset (or set it to `[]`), and check the signature handed to `on_replace`, for example by patching `on_replace`, rather than the mutated input object.",
+ "log": "$V08_WORK/reviews/smoke-celery-9604/A-r1/log.jsonl"
+}

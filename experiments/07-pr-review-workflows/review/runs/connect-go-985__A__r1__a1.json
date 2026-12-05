@@ -1,0 +1,28 @@
+{
+ "review": "connect-go-985/A/r1/a1",
+ "case": "connect-go-985",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1787,
+ "secs": 35.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 11,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found two problems in this change. `isClientDisconnected` was added inside `wrapIfContextError`, and that helper is also used on the **client** side. So the change does more than fix the server-side flake. It also turns ordinary client connection failures into `Canceled`. The PR also adds no test for the new matching.\n\n1. **Client-side connection failures now come back as `Canceled` instead of `Unavailable`** \u2014 `connecthttp/error.go:138-156`, reached from `connecthttp/duplex_http_call.go:343-356`\n   - **Type:** bug\n   - **Trigger:** A client RPC where `httpClient.Do` fails because the server or a proxy resets or drops the connection. In that case Go returns something like `Post \"...\": read tcp ...: connection reset by peer` or `...: write: broken pipe`. The context is never cancelled.\n   - **What goes wrong:** `makeRequest` calls `err = wrapIfContextError(err)` at line 350. Before this PR, those errors stayed uncoded and became `connect.CodeUnavailable` at lines 354-356. Now `errors.Is(err, syscall.ECONNRESET/EPIPE)` follows the chain through `*url.Error`, `*net.OpError` and `*os.SyscallError`, so the error is coded `CodeCanceled`. That status is wrong: the caller didn't cancel anything. It also changes behaviour, because retry policies and gRPC conventions treat `Unavailable` as retryable and `Canceled` as not retryable.\n   - **Other paths with the same effect:** client-side reads and writes that also go through `wrapIfContextError`:\n     - `envelope.go:286`, where an I/O error while draining the stream becomes `Canceled` instead of the `Internal` \"corrupt response\" error;\n     - `protocol_connect.go:995`, where a write error becomes `Canceled` instead of `Unknown`;\n     - `compression.go:51,74`.\n   - **Evidence:** In `wrapIfContextError`, `isClientDisconnected` runs unconditionally. It checks only `syscall.EPIPE`/`syscall.ECONNRESET`, with no context or server-side condition. In `duplex_http_call.go`, lines 350-355 show `Unavailable` is only the fallback when nothing has coded the error yet. Existing tests (`TestConnectionDropped`, client_ext_test.go:304-348; `TestUnavailableIfHostInvalid`) show that transport failures are meant to be `Unavailable`. They only cover `io.EOF` and DNS errors, so they won't catch this regression.\n   - **Suggested fix:** Apply the disconnect mapping only on the handler/server write path, or only in `wrapIfContextDone` on the server, not in the shared helper.\n\n2. **The h2c misconfiguration hint can no longer fire** \u2014 `connecthttp/error.go:141-143` vs `connecthttp/error.go:182-201`\n   - **Type:** bug\n   - **Trigger:** A plain `http.Client{}` (no h2c) calls a gRPC-only server over `http://`, and `Do` fails with `Post \"...\": ... write: broken pipe`. That is one of the two cases `wrapIfLikelyH2CNotConfiguredError` is documented to detect (the comment says this happens 1/4\u20131/3 of the time).\n   - **What goes wrong:** At `duplex_http_call.go:350-351`, `wrapIfContextError` runs first. Because the error wraps `syscall.EPIPE`, it now returns a `*connect.Error` with `CodeCanceled`. `wrapIfLikelyH2CNotConfiguredError` then hits `if _, ok := asError(err); ok { return err }` (lines 186-188), so the \"possible h2c configuration issue \u2026 see common-errors\" message is never added. The user gets a confusing `canceled` error instead of the diagnostic hint.\n   - **Evidence:** The `strings.HasSuffix(errString, \"write: broken pipe\")` branch at line 198 is now unreachable for real EPIPE errors, because every such error is coded first at lines 141-143.\n\n3. **No test for the new error classification** \u2014 `connecthttp/error.go:147-156`, `internal/memhttp/listener.go:101-121`\n   - **Type:** maintainability\n   - **Trigger:** Any future change to Go's unexported HTTP/2 error strings, or to the `memhttp` error mapping.\n   - **What goes wrong:** The fix relies on exact matches of `err.Error()` against `\"client disconnected\"` and `\"http2: stream closed\"`. Any wrapping (e.g. `fmt.Errorf(\"write: %w\", ...)`) or a changed upstream message breaks it silently. The diff adds no unit test for `isClientDisconnected`, and none that checks transport errors on the client side keep their `Unavailable` code. Such a test would have caught findings 1 and 2. The `memhttp` change also means every in-memory test now sees EPIPE on both client and server writes. That hides the client-side regression in finding 1, because client-side EPIPE is now reported as `Canceled` in tests too.",
+ "log": "$V08_WORK/reviews/connect-go-985/A-r1-a1/log.jsonl"
+}

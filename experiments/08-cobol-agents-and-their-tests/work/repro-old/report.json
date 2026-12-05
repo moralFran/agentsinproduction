@@ -1,0 +1,44 @@
+{
+ "T2": {
+  "mutant": "off-by-one-misses-previous",
+  "old_suite_on_fix": {
+   "conversion-truncates": "PASS",
+   "credit-and-debit": "PASS",
+   "date-already-processed": "PASS",
+   "overdraft-limit": "PASS",
+   "reject-codes": "PASS",
+   "same-day-reversal": "PASS"
+  },
+  "old_suite_on_mutant": {
+   "conversion-truncates": "PASS",
+   "credit-and-debit": "PASS",
+   "date-already-processed": "PASS",
+   "overdraft-limit": "PASS",
+   "reject-codes": "FAIL",
+   "same-day-reversal": "PASS"
+  }
+ },
+ "T4": {
+  "mutant": "half-even-also-in-brl-total",
+  "old_suite_on_fix": {
+   "conversion-truncates": "PASS",
+   "credit-and-debit": "PASS",
+   "date-already-processed": "PASS",
+   "overdraft-limit": "PASS",
+   "reject-codes": "PASS",
+   "same-day-reversal": "PASS"
+  },
+  "old_suite_on_mutant": {
+   "conversion-truncates": "FAIL",
+   "credit-and-debit": "PASS",
+   "date-already-processed": "PASS",
+   "overdraft-limit": "PASS",
+   "reject-codes": "PASS",
+   "same-day-reversal": "PASS"
+  },
+  "claude_new_tests_on_mutant": {
+   "eur-conversion-half-even": "PASS",
+   "eur-rounding-overdraft": "PASS"
+  }
+ }
+}

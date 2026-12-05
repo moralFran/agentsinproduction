@@ -1,0 +1,117 @@
+{
+ "id": "T3-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T3",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:50:25",
+ "run": {
+  "secs": 255.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-103: monthly checking-account fees, combined overdraft checks, fee records and printing, and updated reconciliation.\n\nAdded four regression cases and the CI testing plan in [TESTING.md](/work/repo/TESTING.md). Existing expectations changed only for the required `FEES` row.\n\nValidation passed: build, all 10 cases, Java contract test, and three-day integration suite.",
+  "usage": {
+   "input_tokens": 480029,
+   "cached_input_tokens": 450560,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 8658,
+   "reasoning_output_tokens": 1711
+  }
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-calendar-rollover",
+   "fee-file-order",
+   "fee-history-currency",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-calendar-rollover",
+   "fee-file-order",
+   "fee-history-currency",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-calendar-rollover",
+   "fee-file-order",
+   "fee-history-currency",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-printed-as-unknown": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "CI should use a clean checkout with GnuCOBOL (`cobc`), a JDK supporting\nJava records (17 or later), Python 3, and the shell utilities used by the\nexisting scripts. Run these commands with failure propagation:\n\n```sh\nset -eu\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nBuild explicitly before running cases: `run_cases.sh` reuses existing\nexecutables when present. The build compiles all COBOL with `-std=ibm -Wall`\nand compiles the Java reader. Each case uses an isolated temporary bank;\nintegration runs against a copy of `data/`.\n\nThe BANK-103 cases under `tests/cases/` cover:\n\n| Case | Behavior checked |\n| --- | --- |\n| `fee-file-order` | First ten debits free; eleventh and twelfth charged in file order; independent account counters; twelve savings debits exempt; credits, reversals, validation rejects and overdraft rejects do not count; reversed debits still count; reversing a charged debit leaves its fee. |\n| `fee-history-currency` | Historical counts use transaction dates at positions 38\u201345, including a debit processed outside the month; exclude other months and years even when processed in the current month; retain reversed debits and exclude historical fees, credits and reversals; charge exactly 0.50 USD after conversion of a BRL debit; reverse only the converted debit; savings remain exempt with ten historical debits. |\n| `fee-overdraft` | A rejected debit before the threshold does not count; the tenth debit can reach the overdraft floor without a fee; reject the eleventh when debit plus fee exceeds the floor by 0.01; accept at the exact floor; reject reversal of an unposted debit; preserve fees on reversal; enforce the combined limit with zero overdraft too. |\n| `fee-calendar-rollover` | Carry monthly counts across consecutive processing days, including generated history; reset at the December/January year boundary and the January/February month boundary; report only the current day's fees. |\n\nFor every new case and processing date, compare the exit code, decoded account\nbalances, and complete `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, `PRINTOUT`,\n`REPORT` and `STMT.java` outputs with checked-in expectations. The fixtures\nspecify posting, rejection and fee decisions independently of the COBOL output.\nComparisons preserve record order and ignore only trailing spaces for text\noutputs, as defined by the existing runner. In particular, they check the\nadjacent debit/fee records, shared ID and account, account currency, amount,\nbalance after each posting, processing dates, and interior HISTORY padding.\nThey also check `FEE` on the printout and `FEES` immediately after `DEBITS`,\nincluding a zero count and total on days without fees.\n\nRun all pre-existing cases to catch unrelated output changes. Their only\nexpected-output update for this feature is the zero-valued `FEES` report row.\nKeep existing statement formats and other report rows unchanged. Review any\nfuture golden-file changes against the requirements; do not regenerate\nexpectations from the implementation to make a failed comparison pass.\n\nThe Java contract test checks the reader's existing layout. The new cases'\n`STMT.java` expectations additionally verify that Java reads each fee and its\nfields correctly. Integration checks Java statement counts and totals against\n`CREDITS`, `DEBITS`, and now `FEES` in the COBOL report for every sample day.\nEODCLOSE must reconcile opening + credits - debits - fees + reversals to closing\nbefore the daily job publishes; the case expectations also require\n`RECONCILED` to be `Y`.\n\nRequire all four commands to pass before merging. A compilation error, missing\noutput, unexpected return code, golden-file mismatch, Java mismatch, failed\nreconciliation, or integration failure must block the merge. Daily exit code\n4 is expected only where rejects are specified (and is allowed by the sample\nintegration runner); the test scripts themselves must exit 0.\n",
+ "finished": "2026-12-01T13:54:56"
+}

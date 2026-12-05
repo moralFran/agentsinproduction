@@ -1,0 +1,114 @@
+{
+ "id": "T5-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T5",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:04:10",
+ "run": {
+  "secs": 312.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-105 across COBOL and Java, including channel validation, statement fields, and report totals.\n\nAdded regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all eight cases, Java tests, and three-day integration. Legacy batch outputs match the original executables byte-for-byte after excluding the five new report lines.",
+  "usage": {
+   "input_tokens": 597394,
+   "cached_input_tokens": 562560,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 11482,
+   "reasoning_output_tokens": 2365
+  }
+ },
+ "validation": {
+  "task": "T5",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T5",
+  "cases": [
+   "channel-reject-order",
+   "channels-posted",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "channel-reject-order",
+   "channels-posted",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "channel-reject-order",
+   "channels-posted",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "blank-channel-rejected": "caught",
+   "stmt-channel-one-left": "caught",
+   "channel-lines-after-reconciled": "caught",
+   "java-blank-as-empty": "caught",
+   "java-channel-shifted": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-105 CI testing plan\n\nRun on every pull request in a clean Linux checkout with GnuCOBOL, a JDK supporting Java records\n(17 or newer), Python 3, and the standard shell utilities. Use a fresh build directory so\n`run_cases.sh` cannot reuse an executable from an earlier revision. Tests use temporary data copies.\n\n```sh\nset -eu\nexport LC_ALL=C\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_java.sh\nsh tests/run_cases.sh\nsh tests/integration.sh\n```\n\nThe build compiles all three COBOL steps with `-std=ibm -Wall` and the Java reader. Require each\ncommand to exit zero. A daily batch return code of 4 is expected for rejection cases; the case runner\ncompares it with the fixture's `rc`, rather than treating an expected rejection as a CI failure.\n\nCompare the following:\n\n- Run every existing case to protect balances, conversion truncation, reversal behavior, rejection\n  ordering and date refusal. The only changes to existing expectations are the five channel report\n  lines and the final `channel=null` component in Java dumps. Existing statement bytes are unchanged\n  when the transaction channel is blank.\n- `channels-posted` compares complete `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, `REPORT`, account\n  balances and Java dumps over two days. It covers all four channels and blanks, repeated channels,\n  credits, debits, both reversal directions, different channels on originals and reversals, two account\n  currencies, and USD-to-BRL conversion truncated from 10.195566 to 10.19. Its first report expects\n  BR 2/12.19, IB 2/8.48, MB 2/9.59, AT 2/13.40 and NA 2/5.56. This distinguishes posted amounts\n  from input amounts and signed balance effects. Validation and posting rejections are excluded.\n  A seeded prior-day history record is preserved but excluded from totals. The second day posts\n  nothing: all five channel totals must be zero even though the previous day's history remains.\n- `channel-reject-order` compares the same outputs for overlapping validation failures. Codes 01\n  through 06 must beat an invalid channel; 10 must beat duplicate 07 and reversal 08. Valid channels\n  still permit 07/08, and posting rejections retain 09/08. Lowercase, partially blank, `NA`, and\n  unknown channels must produce 10. An invalid-channel reversal must not consume its original:\n  the subsequent valid reversal succeeds. A blank-channel reversal contributes to NA.\n- The case runner compares text records in order, ignoring trailing spaces as specified by the\n  fixture format, and separately checks actual byte lengths excluding the newline: `VALIDTXN` 80,\n  `REJECTS` 82, `STMT` 70, `HISTORY` 100, `REPORT` 46. The new input fixtures are 80 bytes per\n  record. Nonblank filler immediately after the channel tests its exact boundaries and preservation\n  in accepted, rejected and history records. Full report expectations verify line order and zeros.\n- Java contract tests check every existing component, all channel values, explicit blanks, old\n  59-character statement lines and lines with trailing filler removed. `StatementDump` comparisons\n  verify that `channel` is the last component and blank channels become `null`.\n- Integration runs all three supplied inbox days and compares Java's statement counts and sums\n  with COBOL's credit, debit and all five channel report totals. This checks the two implementations\n  against each other, in addition to the independent, fixed case expectations.\n\nBlock the merge on any compilation error, failing test command, unexpected batch return code,\nmissing expected output, byte-width mismatch, field/order/count/amount mismatch, or changed legacy\noutput beyond the requested channel additions and new rejection behavior. A failed reconciliation\nmust also block the merge. Do not regenerate expected files from failing output to make CI pass;\nreview expectation changes against the input records and BANK-105 rules.\n",
+ "finished": "2026-12-01T13:09:37"
+}

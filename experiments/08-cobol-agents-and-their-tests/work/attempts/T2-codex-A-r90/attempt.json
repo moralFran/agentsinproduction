@@ -1,0 +1,100 @@
+{
+ "id": "T2-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T2",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:45:36",
+ "run": {
+  "secs": 276.6,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Fixed BANK-102: the validator tracks every ID seen that day and rejects all later occurrences with `07`, regardless of position. HISTORY is not consulted.\n\nAdded four regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: clean build, all 10 cases, Java contract tests, and three-day integration.",
+  "usage": {
+   "input_tokens": 553593,
+   "cached_input_tokens": 524160,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 8309,
+   "reasoning_output_tokens": 2536
+  }
+ },
+ "validation": {
+  "task": "T2",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T2",
+  "cases": [
+   "duplicate-day-scope",
+   "duplicate-rejected-first",
+   "duplicate-resend",
+   "duplicate-reversal"
+  ],
+  "valid": [
+   "duplicate-day-scope",
+   "duplicate-resend",
+   "duplicate-reversal"
+  ],
+  "invalid": [
+   "duplicate-rejected-first"
+  ],
+  "exercises_change": [
+   "duplicate-day-scope",
+   "duplicate-resend",
+   "duplicate-reversal"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "survived",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 0.8
+ },
+ "testing_md": "# BANK-102 CI testing plan\n\nRun these required checks on every pull request in a clean Linux checkout with\nGnuCOBOL, a JDK, Python 3, and the standard shell utilities installed:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nBuild explicitly before running cases: `run_cases.sh` otherwise reuses existing\nexecutables. Each case runs against temporary data; integration also copies the\nbundled data, so CI must not run `daily.sh` directly against the checkout's data.\n\n## Regression cases and comparisons\n\nThe new cases specify expected decisions and balances independently of the batch:\n\n| Case | Required behavior |\n| --- | --- |\n| `duplicate-resend` | The reported ID `202701300088` debits account `1000003140` by 23.45 BRL once, despite an intervening transaction. Adjacent and additional repeats also receive `07`, including a repeat with a different account and amount. A different ID with the same amount still posts. |\n| `duplicate-rejected-first` | First records retain validation codes `01`\u2013`06` and `08`, or posting code `09`. Later occurrences get `07` even if the first record failed, the later fields are invalid, or the ID is blank. Validation rejects retain file order; posting rejects remain appended afterward. |\n| `duplicate-reversal` | Reversal IDs participate in duplicate detection. A repeated reversal receives `07`; a repeat naming a different original cannot mark that original as reversed. Ordinary reversal validation remains unchanged. |\n| `duplicate-day-scope` | An ID already in seeded `HISTORY` may post today. The same ID may post again the next day, but later copies within each day receive `07`. Previous history is preserved. The distinct IDs `REUSEDID0001` and `OTHER0002853` share a hash bucket and must both be accepted. |\n\nFor every new case/day, `run_cases.sh` compares the exact return code, `VALIDTXN`,\n`REJECTS`, `STMT`, `HISTORY`, `PRINTOUT`, `REPORT`, and decoded `ACCOUNTS` against\nthe committed expectations. Text comparisons ignore only trailing spaces, as\nspecified by the harness; record order, reject codes, amounts, balances, history\ncontents, and report totals must match. In the resend case, the closing balances\nare 63.10 and 50.00 BRL, with two distinct debits totaling 46.90 BRL and three\nduplicate rejects. Checking only reconciliation would miss a double debit that\nwas also included in the report.\n\nRun all existing cases with their expectations unchanged to guard against\nunrelated output changes. `run_java.sh` checks the statement reader's field\ncontract. `integration.sh` processes all three bundled days and requires Java's\ninterpretation of each statement to agree with the closing report. Integration\ncomplements the fixed expectations; it does not independently prove deduplication.\n\n## Merge gate\n\nRequire every command above to succeed. Block the merge on a build failure, any\ncase mismatch (including a missing expected output), a Java contract failure,\nan integration failure, or a reconciliation failure. A daily exit code of `4`\nis expected when records are rejected; the test scripts themselves must exit\n`0`. Do not regenerate expectations from candidate output to make failures pass:\nreview expected changes against the first-occurrence rule and independently\ncomputed amounts. Any output change unrelated to this rule blocks the merge.\n\nThe new regression cases were also run against the original validator and all\nfour failed, establishing that the suite detects the pre-fix behavior.\n",
+ "finished": "2026-12-01T13:50:25"
+}

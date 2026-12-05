@@ -1,0 +1,5 @@
+Implemented half-even rounding for foreign-currency transactions into EUR accounts, preserving the exact product until final rounding. Other conversions still truncate.
+
+Added three regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+Validation passed: all nine cases, Java tests, and three-day integration. Full outputs for seven unaffected scenarios match the original program byte-for-byte.

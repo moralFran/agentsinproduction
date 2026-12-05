@@ -1,0 +1,5 @@
+Fixed BANK-106. Statements retain the balance sign and remain 70 bytes; Java now reads `-499.75` correctly. Amounts remain unchanged.
+
+Added two regression cases, exact layout checks, and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+All eight cases, Java tests, and integration tests pass. Compared 343 statement records; all non-statement outputs remain byte-for-byte identical.

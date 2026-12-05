@@ -1,0 +1,1424 @@
+diff --git a/README.md b/README.md
+index f611065..7df64f2 100644
+--- a/README.md
++++ b/README.md
+@@ -40,7 +40,7 @@ All positions are 1-based. Amounts have 2 implied decimals.
+ | `ACCOUNTS` | 28, binary | number 1-10, kind 11 (C checking, S savings), currency 12-14, balance 15-21 (COMP-3, signed), overdraft limit 22-27 (COMP-3, signed), status 28 (A active) |
+ | `VALIDTXN` | 80, text | the accepted transactions, as received |
+ | `REJECTS` | 82, text | the transaction as received 1-80, reason code 81-82. `VALIDATE`'s rejections first, in input order; then `POSTTXN`'s, in posting order |
+-| `HISTORY` | 100, text | the transaction as received 1-80, amount posted in the account currency 81-92, processing date 93-100 |
++| `HISTORY` | 100, text | the transaction as received (or generated fee) 1-80, amount posted in the account currency 81-92, processing date 93-100 |
+ | `STMT` | 70, text | account 1-10, ID 11-22, type 23, amount in the account currency 24-35, currency 36-38, balance after 39-51, date 52-59, filler 60-70 |
+ | `REPORT` | 46, text | label 1-20, count 21-29, value 30-46 (sign, 13 digits, point, 2 decimals) |
+ | `RATES` | 15, text | from 1-3, to 4-6, rate 7-15 (6 decimals): units of "to" per unit of "from" |
+@@ -68,12 +68,21 @@ The first failing check wins, in this order:
+ - A credit adds; a debit subtracts, unless the balance would go below minus the overdraft limit: then it is rejected
+   with **09**. A reversal takes back the amount its original posted, with no limit check; if the original was not
+   posted, it is rejected with **08**.
++- Checking accounts (kind `C`) pay 0.50 in the account currency for each posted debit beyond the tenth in the
++  processing date's calendar month. Count HISTORY debits by transaction date (38-45), plus debits posted earlier
++  today in file order. Reversed debits still count; credits, reversals, fees and rejected debits do not. Savings
++  accounts are exempt. The debit and fee must fit the overdraft limit together, or the debit is rejected with **09**.
++- Each fee follows its debit immediately in STMT and HISTORY, with the same account and ID and type `F`.
++  STMT shows 0.50, the account currency, the balance after the fee and the processing date. HISTORY's generated
++  transaction has amount `00000000050`, the account currency and processing date, and blanks in 46-80; its posted
++  amount is `000000000050` and its processing date is today's date. Reversing the debit does not refund its fee.
+ 
+ ### EODCLOSE
+ 
+-`REPORT` lines, in order: `OPENING-BALANCE`, `CREDITS`, `DEBITS`, `REVERSALS` (net effect), `REJECTED`,
++`REPORT` lines, in order: `OPENING-BALANCE`, `CREDITS`, `DEBITS`, `FEES`, `REVERSALS` (net effect), `REJECTED`,
+ `CLOSING-BALANCE`, `HASH-ACCOUNTS` (count and sum of account numbers) and `RECONCILED` (Y or N in position 30).
+-Reconciliation: opening + credits - debits + reversals = closing. The totals add amounts across currencies: they are
++Reconciliation: opening + credits - debits - fees + reversals = closing. FEES counts and totals today's fees, including
++a zero line on days without fees. The totals add amounts across currencies: they are
+ control totals, not money.
+ 
+ ## Tests
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..2467f38
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,56 @@
++# BANK-103 automated CI testing
++
++Use Linux with GnuCOBOL, a JDK supporting Java records (17 or later), Python 3,
++and the standard shell utilities. Run from the repository root in a clean
++checkout; do not reuse compiled programs from another revision:
++
++```sh
++set -eu
++export BANK_BIN="$(mktemp -d)"
++trap 'rm -rf "$BANK_BIN"' EXIT
++sh jobs/build.sh
++sh tests/run_cases.sh
++sh tests/run_java.sh
++sh tests/integration.sh
++```
++
++The explicit build matters: `run_cases.sh` otherwise reuses an existing
++VALIDATE executable and can test stale code. Fixtures run in temporary banks;
++integration runs on a copy of data, so neither publishes into repository data.
++
++`rules/BANK-103.md` maps each decision table to the new `fees-*` cases. Expected
++files were written from those tables before changing production code, using
++explicit posting sequences, balances and totals rather than captured program
++output. Run all cases, including the existing regression cases. Compare:
++
++- Every day's return code and full REJECTS/VALIDTXN contents, preserving input
++  records, rejection codes and ordering. In particular, debit-plus-fee rejection
++  is atomic and does not consume a debit slot.
++- Full STMT and cumulative HISTORY, including immediate D/F ordering, repeated
++  debit ID on F, exact fee fields and blanks, account currency, both history
++  dates, and preservation of old history. The runner ignores trailing spaces
++  only; embedded spaces, numeric widths and order must match.
++- Decoded ACCOUNTS balances, kinds, currencies, overdraft limits and statuses.
++  Negative balances are asserted here; STMT keeps its existing unsigned layout.
++- Complete REPORT contents and order, including zero FEES after DEBITS, counts,
++  totals, debit-only DEBITS, unreimbursed fees after reversals, and RECONCILED Y.
++  Expected totals independently satisfy opening + credits - debits - fees +
++  reversals = closing.
++- STMT.java for every new case: every parsed field of every record, including F,
++  across the COBOL/Java boundary. The Java unit test retains its existing reader
++  contract check. Integration additionally compares Java's C/D/F counts and sums
++  against CREDITS/DEBITS/FEES from the generated REPORT.
++
++The multi-day fixture exercises reading newly generated fees back from HISTORY,
++continuing the monthly count across days, excluding old fees from today's totals,
++and resetting the count in January without counting the previous January.
++The history fixture deliberately gives some records different transaction and
++processing months to catch using positions 93–100 instead of 38–45 for counting.
++The conversion fixture charges exactly USD 0.50 on a BRL debit converted to USD,
++then reverses only the USD debit amount.
++
++Block the merge on any build failure, failed case or Java check, unexpected exit
++code, failed reconciliation/publication, missing expected output, or any output
++difference outside BANK-103. Existing golden files may gain only the specified
++zero FEES row; do not regenerate baselines from actual outputs to make CI pass.
++Review changes to the decision tables and expected outputs alongside the code.
+diff --git a/cobol/EODCLOSE.cbl b/cobol/EODCLOSE.cbl
+index 09d6e98..9e2747f 100644
+--- a/cobol/EODCLOSE.cbl
++++ b/cobol/EODCLOSE.cbl
+@@ -1,7 +1,7 @@
+       *================================================================*
+       * EODCLOSE - LAST STEP OF THE DAILY BATCH.                       *
+       * CONTROL TOTALS AND RECONCILIATION OF THE DAY:                  *
+-      *   OPENING BALANCES + CREDITS - DEBITS + REVERSALS              *
++      *   OPENING BALANCES + CREDITS - DEBITS - FEES + REVERSALS       *
+       *   MUST EQUAL THE CLOSING BALANCES.                             *
+       * TODAY'S TRANSACTIONS ARE THE HISTORY RECORDS WITH TODAY'S      *
+       * PROCESSING DATE. A REVERSAL TAKES BACK ITS ORIGINAL (SAME ID   *
+@@ -85,6 +85,8 @@
+        01  WS-CR-SUM            PIC S9(13)V99 VALUE 0.
+        01  WS-DB-COUNT          PIC 9(9) VALUE 0.
+        01  WS-DB-SUM            PIC S9(13)V99 VALUE 0.
++       01  WS-FEE-COUNT         PIC 9(9) VALUE 0.
++       01  WS-FEE-SUM           PIC S9(13)V99 VALUE 0.
+        01  WS-RV-NET            PIC S9(13)V99 VALUE 0.
+        01  WS-REJ-COUNT         PIC 9(9) VALUE 0.
+        01  WS-EXPECTED          PIC S9(13)V99.
+@@ -113,6 +115,7 @@
+            MOVE WS-OPEN-SUM TO WS-EXPECTED
+            ADD WS-CR-SUM TO WS-EXPECTED
+            SUBTRACT WS-DB-SUM FROM WS-EXPECTED
++           SUBTRACT WS-FEE-SUM FROM WS-EXPECTED
+            ADD WS-RV-NET TO WS-EXPECTED
+            IF WS-EXPECTED = WS-CLOSE-SUM
+               AND WS-OPEN-COUNT = WS-CLOSE-COUNT
+@@ -198,6 +201,9 @@
+                    WHEN TXN-DEBIT
+                        ADD 1 TO WS-DB-COUNT
+                        ADD HIST-POSTED TO WS-DB-SUM
++                   WHEN TXN-TYPE = 'F'
++                       ADD 1 TO WS-FEE-COUNT
++                       ADD HIST-POSTED TO WS-FEE-SUM
+                    WHEN TXN-REVERSAL
+                        ADD 1 TO WS-RV-COUNT
+                        MOVE TXN-ORIG-ID TO WS-RV-ORIG (WS-RV-COUNT)
+@@ -254,6 +260,10 @@
+            MOVE WS-DB-COUNT       TO RPT-COUNT
+            MOVE WS-DB-SUM         TO RPT-VALUE
+            PERFORM PUT-LINE
++           MOVE "FEES"            TO RPT-LABEL
++           MOVE WS-FEE-COUNT      TO RPT-COUNT
++           MOVE WS-FEE-SUM        TO RPT-VALUE
++           PERFORM PUT-LINE
+            MOVE "REVERSALS"       TO RPT-LABEL
+            MOVE WS-RV-COUNT       TO RPT-COUNT
+            MOVE WS-RV-NET         TO RPT-VALUE
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..cf424ab 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -2,9 +2,10 @@
+       * POSTTXN - SECOND STEP OF THE DAILY BATCH.                      *
+       * POSTS THE ACCEPTED TRANSACTIONS (VALIDTXN), IN FILE ORDER, TO  *
+       * THE ACCOUNTS. WRITES THE NEW ACCOUNTS FILE, ONE STATEMENT LINE *
+-      * PER POSTED TRANSACTION, AND THE HISTORY (PREVIOUS DAYS PLUS    *
++      * PER POSTED TRANSACTION/FEE, AND HISTORY (PREVIOUS DAYS PLUS   *
+       * TODAY). CONVERTS TO THE ACCOUNT CURRENCY WITH THE RATE TABLE,  *
+-      * TRUNCATING TO 2 DECIMALS.                                      *
++      * TRUNCATING TO 2 DECIMALS. CHECKING DEBITS AFTER THE TENTH IN   *
++      * THE MONTH PAY 0.50 IN ACCOUNT CURRENCY WITHIN THE SAME LIMIT. *
+       * REJECTS, APPENDED TO REJECTS AFTER THOSE OF VALIDATE:          *
+       *   09 DEBIT BEYOND THE OVERDRAFT LIMIT                          *
+       *   08 REVERSAL OF A TRANSACTION THAT WAS NOT POSTED             *
+@@ -86,6 +87,7 @@
+               10 WS-A-BALANCE   PIC S9(11)V99 COMP-3.
+               10 WS-A-OVERDRAFT PIC S9(9)V99  COMP-3.
+               10 WS-A-STATUS    PIC X.
++              10 WS-A-DEBITS    PIC 9(9).
+        01  WS-A-IX              PIC 9(5).
+       *    RATES
+        01  WS-RATE-COUNT        PIC 9(3) VALUE 0.
+@@ -108,6 +110,8 @@
+        01  WS-PRODUCT           PIC 9(12)V9(8).
+        01  WS-POSTED            PIC 9(10)V99.
+        01  WS-NEW-BALANCE       PIC S9(11)V99.
++       01  WS-FEE               PIC 9V99.
++       01  WS-AFTER-FEE         PIC S9(11)V99.
+        01  WS-FLOOR             PIC S9(11)V99.
+        01  WS-WORK-HIST.
+            05 WS-H-TXN          PIC X(80).
+@@ -178,6 +182,7 @@
+                          TO WS-A-OVERDRAFT (WS-ACCT-COUNT)
+                        MOVE ACCT-STATUS
+                          TO WS-A-STATUS (WS-ACCT-COUNT)
++                       MOVE 0 TO WS-A-DEBITS (WS-ACCT-COUNT)
+                END-READ
+            END-PERFORM
+            CLOSE ACCT-IN.
+@@ -218,10 +223,26 @@
+                    NOT AT END
+                        MOVE HIST-REC TO HIST-OUT-REC
+                        WRITE HIST-OUT-REC
++                       PERFORM COUNT-HISTORY-DEBIT
+                END-READ
+            END-PERFORM
+            CLOSE HIST-IN.
+ 
++      *    COUNT BY TRANSACTION MONTH, INCLUDING REVERSED DEBITS.
++       COUNT-HISTORY-DEBIT.
++           MOVE HIST-TXN TO TXN-REC
++           IF TXN-DEBIT
++              AND HIST-TXN (38:6) = WS-PROCDATE-X (1:6)
++               SET AX TO 1
++               SEARCH ALL WS-ACCT-ENTRY
++                   AT END CONTINUE
++                   WHEN WS-A-NUMBER (AX) = TXN-ACCT
++                       IF WS-A-KIND (AX) = 'C'
++                           ADD 1 TO WS-A-DEBITS (AX)
++                       END-IF
++               END-SEARCH
++           END-IF.
++
+        POST-ONE.
+            SET AX TO 1
+            SEARCH ALL WS-ACCT-ENTRY
+@@ -240,14 +261,26 @@
+                    PERFORM BOOK-ONE
+                WHEN TXN-DEBIT
+                    PERFORM CONVERT-AMOUNT
++                   MOVE 0 TO WS-FEE
++                   IF WS-A-KIND (WS-A-IX) = 'C'
++                      AND WS-A-DEBITS (WS-A-IX) >= 10
++                       MOVE 0.50 TO WS-FEE
++                   END-IF
+                    COMPUTE WS-NEW-BALANCE =
+                        WS-A-BALANCE (WS-A-IX) - WS-POSTED
++                   COMPUTE WS-AFTER-FEE = WS-NEW-BALANCE - WS-FEE
+                    COMPUTE WS-FLOOR = 0 - WS-A-OVERDRAFT (WS-A-IX)
+-                   IF WS-NEW-BALANCE < WS-FLOOR
++                   IF WS-AFTER-FEE < WS-FLOOR
+                        MOVE "09" TO REJ-CODE
+                        PERFORM REJECT-ONE
+                    ELSE
+                        PERFORM BOOK-ONE
++                       IF WS-A-KIND (WS-A-IX) = 'C'
++                           ADD 1 TO WS-A-DEBITS (WS-A-IX)
++                       END-IF
++                       IF WS-FEE > 0
++                           PERFORM BOOK-FEE
++                       END-IF
+                    END-IF
+                WHEN TXN-REVERSAL
+                    PERFORM FIND-ORIGINAL
+@@ -324,6 +357,26 @@
+            MOVE TXN-TYPE  TO WS-D-TYPE (WS-DAY-COUNT)
+            MOVE WS-POSTED TO WS-D-POSTED (WS-DAY-COUNT).
+ 
++      *    KEEP THE DEBIT'S POSTED AMOUNT IN THE REVERSAL TABLE.
++      *    THE FEE SHARES ITS ID BUT IS NEVER A REVERSAL ORIGINAL.
++       BOOK-FEE.
++           MOVE WS-AFTER-FEE TO WS-A-BALANCE (WS-A-IX)
++           MOVE 'F' TO STMT-TYPE
++           MOVE WS-FEE TO STMT-AMOUNT
++           MOVE WS-AFTER-FEE TO STMT-BALANCE
++           WRITE STMT-REC
++           MOVE SPACES TO WS-H-TXN
++           MOVE TXN-ID TO WS-H-TXN (1:12)
++           MOVE TXN-ACCT TO WS-H-TXN (13:10)
++           MOVE 'F' TO WS-H-TXN (23:1)
++           MOVE '00000000050' TO WS-H-TXN (24:11)
++           MOVE WS-A-CURRENCY (WS-A-IX) TO WS-H-TXN (35:3)
++           MOVE WS-PROCDATE TO WS-H-TXN (38:8)
++           MOVE WS-FEE TO WS-H-POSTED
++           MOVE WS-PROCDATE TO WS-H-PROC-DATE
++           MOVE WS-WORK-HIST TO HIST-OUT-REC
++           WRITE HIST-OUT-REC.
++
+        REJECT-ONE.
+            ADD 1 TO WS-REJ-COUNT
+            MOVE TXN-REC TO REJ-TXN
+diff --git a/java/test/bank/stmt/StatementReportCheck.java b/java/test/bank/stmt/StatementReportCheck.java
+index ecf531b..83226a6 100644
+--- a/java/test/bank/stmt/StatementReportCheck.java
++++ b/java/test/bank/stmt/StatementReportCheck.java
+@@ -20,6 +20,7 @@ public final class StatementReportCheck {
+         int failures = 0;
+         failures += compare(lines, report, 'C', "CREDITS");
+         failures += compare(lines, report, 'D', "DEBITS");
++        failures += compare(lines, report, 'F', "FEES");
+         if (failures > 0) {
+             System.out.println("StatementReportCheck: " + failures + " mismatch(es) in " + args[0]);
+             System.exit(1);
+diff --git a/rules/BANK-103.md b/rules/BANK-103.md
+new file mode 100644
+index 0000000..06536df
+--- /dev/null
++++ b/rules/BANK-103.md
+@@ -0,0 +1,70 @@
++# BANK-103 — Fee for heavy use of checking accounts
++
++These decision tables are the specification for the fixtures and implementation.
++`P` is the processing date; `N` is the account's count of posted debits in
++`P`'s calendar month before the current transaction; `B` is its balance;
++`D` is the debit amount after existing currency conversion/truncation;
++`L` is its overdraft limit; `Q` is the fee (0.00 or 0.50).
++All amounts below are in the account currency unless explicitly stated.
++
++## 1. Monthly debit count
++
++| Rule | Conditions | Action | Expected output (file, record, value) |
++|---|---|---|---|
++| C1 | HISTORY type at position 23 is `D`, account 13–22 matches, transaction year/month 38–43 equals P's year/month | Add one to N, regardless of HISTORY processing date 93–100 | Existing HISTORY record copied unchanged; N determines the fee on subsequent debits as in table 2 |
++| C2 | C1's debit was subsequently reversed | Still add one; never subtract for its reversal | Existing D and R HISTORY records unchanged; subsequent fee threshold includes that D |
++| C3 | HISTORY transaction month/year differs, or account differs | Do not add to this account's N | Existing HISTORY record unchanged; no effect on this account's fee threshold |
++| C4 | HISTORY type is C, R or F | Do not add to N (including F sharing a debit ID) | Existing HISTORY record unchanged; no effect on subsequent fee threshold |
++| C5 | Today's debit posts successfully | Add one to that account's N after posting, before the next input record | One D in STMT and appended HISTORY, followed by F only when table 2 requires it |
++| C6 | Today's debit is rejected in validation or posting | Do not add to N | Original input plus existing reason code in REJECTS; no corresponding STMT/HISTORY record |
++| C7 | Today's credit or reversal posts | Do not change N | Existing C/R STMT and HISTORY records; no F caused by that transaction |
++| C8 | Next processing day is in the same month / a new month (including January after December) | Recompute from HISTORY transaction dates for the new P | Same-month D records continue the count; prior-month/year D records cannot cause a fee in the new month |
++
++## 2. Debit eligibility, fee and overdraft
++
++Validation still runs first, with the existing reason-code precedence. The rows
++below apply only to debits that passed validation, in VALIDTXN file order.
++
++| Rule | Conditions | Action | Expected output (file, record, value) |
++|---|---|---|---|
++| D1 | Kind C; N < 10; B - D >= -L | Q = 0; post debit; increment N | ACCOUNTS balance B-D; STMT D amount D, balance B-D; HISTORY original debit with posted D; no F |
++| D2 | Kind C; N >= 10; B - D - 0.50 >= -L | Q = 0.50; post debit then fee; increment N once | ACCOUNTS balance B-D-0.50; STMT D balance B-D then F balance B-D-0.50; HISTORY D then F with layouts in table 4 |
++| D3 | Kind S; any N; B - D >= -L | Q = 0; post under existing debit rules | ACCOUNTS balance B-D; normal D in STMT/HISTORY; no F even after ten debits |
++| D4 | Any kind; B - D - Q < -L (Q determined by kind and N above) | Reject entire debit; do not charge fee or increment N | REJECTS original 80 characters + `09`; ACCOUNTS unchanged; neither D nor F in STMT/HISTORY |
++| D5 | B - D - Q = -L | Accept, including exact zero when L=0 | Same outputs as D1/D2/D3; final ACCOUNTS balance exactly -L |
++| D6 | Debit currency differs from account currency; D2 applies | Convert/truncate D as before; Q remains exactly 0.50 without conversion | STMT D uses converted D; F uses account currency and amount 0.50; HISTORY D retains original input currency/amount, F uses account currency |
++
++## 3. Reversals and validation
++
++| Rule | Conditions | Action | Expected output (file, record, value) |
++|---|---|---|---|
++| R1 | Valid same-day reversal of a posted debit with fee | Restore only the original posted D; retain fee and N | ACCOUNTS increases by D; STMT/HISTORY R amount D; original D and F remain; no fee refund record; REPORT REVERSALS adds D, FEES unchanged |
++| R2 | Valid same-day reversal of a posted debit without fee (including the tenth) | Restore D without decrementing N | Normal R in STMT/HISTORY; next debit after the reversed tenth is fee-bearing |
++| R3 | Reversal's original debit passed validation but was rejected by posting | Reject reversal under existing rule | REJECTS reversal + `08`; no R or F in STMT/HISTORY; balance and N unchanged |
++| R4 | Credit, credit reversal, invalid debit or input type F | Apply existing validation/posting rules | Credits/reversals never generate F; invalid debits retain existing rejection codes; input F is rejected with `01`; VALIDTXN contains only original accepted inputs, never generated fees |
++
++## 4. Fee records and reporting
++
++| Rule | Conditions | Action | Expected output (file, record, value) |
++|---|---|---|---|
++| O1 | D2 posted | Write F immediately after its D in each output | STMT: account 1–10 and ID 11–22 copied from D; type 23 `F`; amount 24–35 `000000000050`; currency 36–38 account currency; balance 39–51 after fee using existing unsigned layout; date 52–59 P; 60–70 blanks |
++| O2 | D2 posted | Append synthesized fee history | HISTORY: ID 1–12 and account 13–22 from D; 23 `F`; 24–34 `00000000050`; 35–37 account currency; 38–45 P; 46–80 blanks; 81–92 `000000000050`; 93–100 P |
++| O3 | Any completed day, including zero fees | Count/sum today's F by HISTORY processing date | REPORT line immediately after DEBITS: label 1–20 `FEES` padded with spaces, count 21–29 nine digits, value 30–46 signed 13-digit amount with two decimals; zero fees gives count `000000000`, value `+0000000000000.00` |
++| O4 | Older HISTORY F exists | Exclude from today's totals | REPORT FEES contains only F with processing date P; older HISTORY records preserved |
++| O5 | Closing balances match opening + credits - debits - fees + reversals | Reconcile with fees separately | REPORT DEBITS excludes F; REVERSALS excludes fee refunds; CLOSING-BALANCE includes fee deductions; RECONCILED position 30 `Y`; daily rc 0 or 4 according to existing rejection rules |
++| O6 | No fee applies | Preserve existing outputs except new report line | Existing STMT, HISTORY, VALIDTXN, REJECTS, ACCOUNTS and return codes unchanged; REPORT gains only zero FEES after DEBITS |
++
++## Fixtures derived from the tables
++
++All new cases compare full STMT, HISTORY, VALIDTXN, REJECTS, REPORT, decoded
++ACCOUNTS and rc for every day. Fee cases also compare every field read by Java
++via STMT.java. Expected values are specified independently of batch output.
++
++| Case under tests/cases/ | Scenarios and decisive expected values | Rules |
++|---|---|---|
++| fees-file-order | Empty history; 12 interleaved checking and savings debits of 1.00, plus two debits on a second checking account. Only checking debits 11 and 12 get fees; totals D=26.00, F=1.00; balances 87.00, 88.00, 98.00 from 100.00 each | C3, C5, D1–D3, O1–O3, O5 |
++| fees-history-month | Nine qualifying history D records on account 1, ten on account 2; include reversed debit, non-D records, other months/years and mismatched transaction/processing months. Account 1's first debit is free, next two charged; account 2's first charged. Three fees total 1.50 | C1–C4, D1–D2, O1–O5 |
++| fees-overdraft | At N=9 reject invalid/oversized debits then post tenth free. Reject fee-bearing debit exceeding limit by 0.01; accept exact floor. At N=10 reject debit that fits alone, then accept debit+fee exactly at zero. Reversal of rejected original gets 08; input F gets 01 | C6, D4–D5, R3–R4, O1–O3, O5 |
++| fees-reversal-currency | USD checking with N=9: BRL 10.00 converts/truncates to USD 1.95. Reverse tenth, charge eleventh, reverse eleventh, charge twelfth; fees stay USD 0.50 each. Credit and its reversal do not affect count. From USD 20.00, close 17.05; D=5.85, F=1.00, net R=2.90 | C2, C5, C7, D6, R1–R2, R4, O1–O5 |
++| fees-month-rollover | Begin with nine December debits and older January history. Dec 30 tenth free; Dec 31 eleventh charged; Jan 1 first free. From 100.00 close 99.00, 97.50, 96.50 respectively; daily fees 0.00, 0.50, 0.00 | C1, C3–C4, C8, D1–D2, O3–O6 |
++| Existing cases | Only expected REPORT gains zero FEES line; all other expectations unchanged | O6; existing validation, conversion, overdraft, reversal and date refusal behavior |
+diff --git a/tests/cases/conversion-truncates/expected/20270130/REPORT b/tests/cases/conversion-truncates/expected/20270130/REPORT
+index 99a62af..43cef6b 100644
+--- a/tests/cases/conversion-truncates/expected/20270130/REPORT
++++ b/tests/cases/conversion-truncates/expected/20270130/REPORT
+@@ -1,6 +1,7 @@
+ OPENING-BALANCE     000000002+0000000000000.00
+ CREDITS             000000002+0000000000215.03
+ DEBITS              000000000+0000000000000.00
++FEES                000000000+0000000000000.00
+ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000000+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000215.03
+diff --git a/tests/cases/credit-and-debit/expected/20270130/REPORT b/tests/cases/credit-and-debit/expected/20270130/REPORT
+index bd329f4..6b414e4 100644
+--- a/tests/cases/credit-and-debit/expected/20270130/REPORT
++++ b/tests/cases/credit-and-debit/expected/20270130/REPORT
+@@ -1,6 +1,7 @@
+ OPENING-BALANCE     000000002+0000000000150.00
+ CREDITS             000000002+0000000000027.49
+ DEBITS              000000001+0000000000010.00
++FEES                000000000+0000000000000.00
+ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000000+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000167.49
+diff --git a/tests/cases/fees-file-order/accounts.txt b/tests/cases/fees-file-order/accounts.txt
+new file mode 100644
+index 0000000..2002740
+--- /dev/null
++++ b/tests/cases/fees-file-order/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 S BRL 100.00 0.00 A
++1000000303 C USD 100.00 0.00 A
+diff --git a/tests/cases/fees-file-order/control b/tests/cases/fees-file-order/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/fees-file-order/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/fees-file-order/expected/20270130/HISTORY b/tests/cases/fees-file-order/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..d0a75fb
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/HISTORY
+@@ -0,0 +1,28 @@
++ORDER00001001000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000991000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000981000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000971000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000961000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000951000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000941000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000931000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000921000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000911000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000901000000303D00000000100USD20270130                                   00000000010020270130
++ORDER00000891000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000881000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000871000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000861000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000851000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000841000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000831000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000821000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000811000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000801000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000791000000303D00000000100USD20270130                                   00000000010020270130
++ORDER00000781000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000781000000101F00000000050BRL20270130                                   00000000005020270130
++ORDER00000771000000202D00000000100BRL20270130                                   00000000010020270130
++ORDER00000761000000101D00000000100BRL20270130                                   00000000010020270130
++ORDER00000761000000101F00000000050BRL20270130                                   00000000005020270130
++ORDER00000751000000202D00000000100BRL20270130                                   00000000010020270130
+diff --git a/tests/cases/fees-file-order/expected/20270130/REJECTS b/tests/cases/fees-file-order/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-file-order/expected/20270130/REPORT b/tests/cases/fees-file-order/expected/20270130/REPORT
+new file mode 100644
+index 0000000..901a998
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000003+0000000000300.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000026+0000000000026.00
++FEES                000000002+0000000000001.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000003+0000000000273.00
++HASH-ACCOUNTS       000000003+0003000000606.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-file-order/expected/20270130/STMT b/tests/cases/fees-file-order/expected/20270130/STMT
+new file mode 100644
+index 0000000..4481b6c
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/STMT
+@@ -0,0 +1,28 @@
++1000000101ORDER0000100D000000000100BRL000000000990020270130           
++1000000202ORDER0000099D000000000100BRL000000000990020270130           
++1000000101ORDER0000098D000000000100BRL000000000980020270130           
++1000000202ORDER0000097D000000000100BRL000000000980020270130           
++1000000101ORDER0000096D000000000100BRL000000000970020270130           
++1000000202ORDER0000095D000000000100BRL000000000970020270130           
++1000000101ORDER0000094D000000000100BRL000000000960020270130           
++1000000202ORDER0000093D000000000100BRL000000000960020270130           
++1000000101ORDER0000092D000000000100BRL000000000950020270130           
++1000000202ORDER0000091D000000000100BRL000000000950020270130           
++1000000303ORDER0000090D000000000100USD000000000990020270130           
++1000000101ORDER0000089D000000000100BRL000000000940020270130           
++1000000202ORDER0000088D000000000100BRL000000000940020270130           
++1000000101ORDER0000087D000000000100BRL000000000930020270130           
++1000000202ORDER0000086D000000000100BRL000000000930020270130           
++1000000101ORDER0000085D000000000100BRL000000000920020270130           
++1000000202ORDER0000084D000000000100BRL000000000920020270130           
++1000000101ORDER0000083D000000000100BRL000000000910020270130           
++1000000202ORDER0000082D000000000100BRL000000000910020270130           
++1000000101ORDER0000081D000000000100BRL000000000900020270130           
++1000000202ORDER0000080D000000000100BRL000000000900020270130           
++1000000303ORDER0000079D000000000100USD000000000980020270130           
++1000000101ORDER0000078D000000000100BRL000000000890020270130           
++1000000101ORDER0000078F000000000050BRL000000000885020270130           
++1000000202ORDER0000077D000000000100BRL000000000890020270130           
++1000000101ORDER0000076D000000000100BRL000000000875020270130           
++1000000101ORDER0000076F000000000050BRL000000000870020270130           
++1000000202ORDER0000075D000000000100BRL000000000880020270130           
+diff --git a/tests/cases/fees-file-order/expected/20270130/STMT.java b/tests/cases/fees-file-order/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..110cb5f
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/STMT.java
+@@ -0,0 +1,28 @@
++account=1000000101|id=ORDER0000100|type=D|amount=1.00|currency=BRL|balanceAfter=99.00|date=2027-01-30
++account=1000000202|id=ORDER0000099|type=D|amount=1.00|currency=BRL|balanceAfter=99.00|date=2027-01-30
++account=1000000101|id=ORDER0000098|type=D|amount=1.00|currency=BRL|balanceAfter=98.00|date=2027-01-30
++account=1000000202|id=ORDER0000097|type=D|amount=1.00|currency=BRL|balanceAfter=98.00|date=2027-01-30
++account=1000000101|id=ORDER0000096|type=D|amount=1.00|currency=BRL|balanceAfter=97.00|date=2027-01-30
++account=1000000202|id=ORDER0000095|type=D|amount=1.00|currency=BRL|balanceAfter=97.00|date=2027-01-30
++account=1000000101|id=ORDER0000094|type=D|amount=1.00|currency=BRL|balanceAfter=96.00|date=2027-01-30
++account=1000000202|id=ORDER0000093|type=D|amount=1.00|currency=BRL|balanceAfter=96.00|date=2027-01-30
++account=1000000101|id=ORDER0000092|type=D|amount=1.00|currency=BRL|balanceAfter=95.00|date=2027-01-30
++account=1000000202|id=ORDER0000091|type=D|amount=1.00|currency=BRL|balanceAfter=95.00|date=2027-01-30
++account=1000000303|id=ORDER0000090|type=D|amount=1.00|currency=USD|balanceAfter=99.00|date=2027-01-30
++account=1000000101|id=ORDER0000089|type=D|amount=1.00|currency=BRL|balanceAfter=94.00|date=2027-01-30
++account=1000000202|id=ORDER0000088|type=D|amount=1.00|currency=BRL|balanceAfter=94.00|date=2027-01-30
++account=1000000101|id=ORDER0000087|type=D|amount=1.00|currency=BRL|balanceAfter=93.00|date=2027-01-30
++account=1000000202|id=ORDER0000086|type=D|amount=1.00|currency=BRL|balanceAfter=93.00|date=2027-01-30
++account=1000000101|id=ORDER0000085|type=D|amount=1.00|currency=BRL|balanceAfter=92.00|date=2027-01-30
++account=1000000202|id=ORDER0000084|type=D|amount=1.00|currency=BRL|balanceAfter=92.00|date=2027-01-30
++account=1000000101|id=ORDER0000083|type=D|amount=1.00|currency=BRL|balanceAfter=91.00|date=2027-01-30
++account=1000000202|id=ORDER0000082|type=D|amount=1.00|currency=BRL|balanceAfter=91.00|date=2027-01-30
++account=1000000101|id=ORDER0000081|type=D|amount=1.00|currency=BRL|balanceAfter=90.00|date=2027-01-30
++account=1000000202|id=ORDER0000080|type=D|amount=1.00|currency=BRL|balanceAfter=90.00|date=2027-01-30
++account=1000000303|id=ORDER0000079|type=D|amount=1.00|currency=USD|balanceAfter=98.00|date=2027-01-30
++account=1000000101|id=ORDER0000078|type=D|amount=1.00|currency=BRL|balanceAfter=89.00|date=2027-01-30
++account=1000000101|id=ORDER0000078|type=F|amount=0.50|currency=BRL|balanceAfter=88.50|date=2027-01-30
++account=1000000202|id=ORDER0000077|type=D|amount=1.00|currency=BRL|balanceAfter=89.00|date=2027-01-30
++account=1000000101|id=ORDER0000076|type=D|amount=1.00|currency=BRL|balanceAfter=87.50|date=2027-01-30
++account=1000000101|id=ORDER0000076|type=F|amount=0.50|currency=BRL|balanceAfter=87.00|date=2027-01-30
++account=1000000202|id=ORDER0000075|type=D|amount=1.00|currency=BRL|balanceAfter=88.00|date=2027-01-30
+diff --git a/tests/cases/fees-file-order/expected/20270130/VALIDTXN b/tests/cases/fees-file-order/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..b974f3b
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/VALIDTXN
+@@ -0,0 +1,26 @@
++ORDER00001001000000101D00000000100BRL20270130                                   
++ORDER00000991000000202D00000000100BRL20270130                                   
++ORDER00000981000000101D00000000100BRL20270130                                   
++ORDER00000971000000202D00000000100BRL20270130                                   
++ORDER00000961000000101D00000000100BRL20270130                                   
++ORDER00000951000000202D00000000100BRL20270130                                   
++ORDER00000941000000101D00000000100BRL20270130                                   
++ORDER00000931000000202D00000000100BRL20270130                                   
++ORDER00000921000000101D00000000100BRL20270130                                   
++ORDER00000911000000202D00000000100BRL20270130                                   
++ORDER00000901000000303D00000000100USD20270130                                   
++ORDER00000891000000101D00000000100BRL20270130                                   
++ORDER00000881000000202D00000000100BRL20270130                                   
++ORDER00000871000000101D00000000100BRL20270130                                   
++ORDER00000861000000202D00000000100BRL20270130                                   
++ORDER00000851000000101D00000000100BRL20270130                                   
++ORDER00000841000000202D00000000100BRL20270130                                   
++ORDER00000831000000101D00000000100BRL20270130                                   
++ORDER00000821000000202D00000000100BRL20270130                                   
++ORDER00000811000000101D00000000100BRL20270130                                   
++ORDER00000801000000202D00000000100BRL20270130                                   
++ORDER00000791000000303D00000000100USD20270130                                   
++ORDER00000781000000101D00000000100BRL20270130                                   
++ORDER00000771000000202D00000000100BRL20270130                                   
++ORDER00000761000000101D00000000100BRL20270130                                   
++ORDER00000751000000202D00000000100BRL20270130                                   
+diff --git a/tests/cases/fees-file-order/expected/20270130/accounts.txt b/tests/cases/fees-file-order/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..de9a02d
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C BRL 87.00 0.00 A
++1000000202 S BRL 88.00 0.00 A
++1000000303 C USD 98.00 0.00 A
+diff --git a/tests/cases/fees-file-order/expected/20270130/rc b/tests/cases/fees-file-order/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-file-order/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-file-order/history.txt b/tests/cases/fees-file-order/history.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-file-order/inbox/DAILYTXN.20270130 b/tests/cases/fees-file-order/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..b974f3b
+--- /dev/null
++++ b/tests/cases/fees-file-order/inbox/DAILYTXN.20270130
+@@ -0,0 +1,26 @@
++ORDER00001001000000101D00000000100BRL20270130                                   
++ORDER00000991000000202D00000000100BRL20270130                                   
++ORDER00000981000000101D00000000100BRL20270130                                   
++ORDER00000971000000202D00000000100BRL20270130                                   
++ORDER00000961000000101D00000000100BRL20270130                                   
++ORDER00000951000000202D00000000100BRL20270130                                   
++ORDER00000941000000101D00000000100BRL20270130                                   
++ORDER00000931000000202D00000000100BRL20270130                                   
++ORDER00000921000000101D00000000100BRL20270130                                   
++ORDER00000911000000202D00000000100BRL20270130                                   
++ORDER00000901000000303D00000000100USD20270130                                   
++ORDER00000891000000101D00000000100BRL20270130                                   
++ORDER00000881000000202D00000000100BRL20270130                                   
++ORDER00000871000000101D00000000100BRL20270130                                   
++ORDER00000861000000202D00000000100BRL20270130                                   
++ORDER00000851000000101D00000000100BRL20270130                                   
++ORDER00000841000000202D00000000100BRL20270130                                   
++ORDER00000831000000101D00000000100BRL20270130                                   
++ORDER00000821000000202D00000000100BRL20270130                                   
++ORDER00000811000000101D00000000100BRL20270130                                   
++ORDER00000801000000202D00000000100BRL20270130                                   
++ORDER00000791000000303D00000000100USD20270130                                   
++ORDER00000781000000101D00000000100BRL20270130                                   
++ORDER00000771000000202D00000000100BRL20270130                                   
++ORDER00000761000000101D00000000100BRL20270130                                   
++ORDER00000751000000202D00000000100BRL20270130                                   
+diff --git a/tests/cases/fees-history-month/accounts.txt b/tests/cases/fees-history-month/accounts.txt
+new file mode 100644
+index 0000000..772d389
+--- /dev/null
++++ b/tests/cases/fees-history-month/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000303 C BRL 100.00 0.00 A
+diff --git a/tests/cases/fees-history-month/control b/tests/cases/fees-history-month/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/fees-history-month/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/fees-history-month/expected/20270130/HISTORY b/tests/cases/fees-history-month/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..8cc6d8d
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/HISTORY
+@@ -0,0 +1,32 @@
++H000000000011000000101D00000000100BRL20270101                                   00000000010020261231
++H000000000021000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000031000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000041000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000051000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000061000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000071000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000081000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000091000000101D00000000100BRL20270101                                   00000000010020270129
++HREV000000011000000101R00000000100BRL20270129H00000000002                       00000000010020270129
++HCREDIT000011000000101C00000000100BRL20270129                                   00000000010020270129
++H000000000091000000101F00000000050BRL20270129                                   00000000005020270129
++H000000001001000000101D00000000100BRL20261231                                   00000000010020270129
++H000000001011000000101D00000000100BRL20260115                                   00000000010020270129
++H000000001021000000101D00000000100BRL20270201                                   00000000010020270129
++H000000002011000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002021000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002031000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002041000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002051000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002061000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002071000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002081000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002091000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002101000000303D00000000100BRL20270101                                   00000000010020270129
++MONTH00000011000000101D00000000100BRL20270130                                   00000000010020270130
++MONTH00000021000000303D00000000100BRL20270130                                   00000000010020270130
++MONTH00000021000000303F00000000050BRL20270130                                   00000000005020270130
++MONTH00000031000000101D00000000100BRL20270130                                   00000000010020270130
++MONTH00000031000000101F00000000050BRL20270130                                   00000000005020270130
++MONTH00000041000000101D00000000100BRL20270130                                   00000000010020270130
++MONTH00000041000000101F00000000050BRL20270130                                   00000000005020270130
+diff --git a/tests/cases/fees-history-month/expected/20270130/REJECTS b/tests/cases/fees-history-month/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-history-month/expected/20270130/REPORT b/tests/cases/fees-history-month/expected/20270130/REPORT
+new file mode 100644
+index 0000000..7d3b5cb
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000002+0000000000200.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000004+0000000000004.00
++FEES                000000003+0000000000001.50
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000194.50
++HASH-ACCOUNTS       000000002+0002000000404.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-history-month/expected/20270130/STMT b/tests/cases/fees-history-month/expected/20270130/STMT
+new file mode 100644
+index 0000000..3a899b4
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/STMT
+@@ -0,0 +1,7 @@
++1000000101MONTH0000001D000000000100BRL000000000990020270130           
++1000000303MONTH0000002D000000000100BRL000000000990020270130           
++1000000303MONTH0000002F000000000050BRL000000000985020270130           
++1000000101MONTH0000003D000000000100BRL000000000980020270130           
++1000000101MONTH0000003F000000000050BRL000000000975020270130           
++1000000101MONTH0000004D000000000100BRL000000000965020270130           
++1000000101MONTH0000004F000000000050BRL000000000960020270130           
+diff --git a/tests/cases/fees-history-month/expected/20270130/STMT.java b/tests/cases/fees-history-month/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..df3499a
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/STMT.java
+@@ -0,0 +1,7 @@
++account=1000000101|id=MONTH0000001|type=D|amount=1.00|currency=BRL|balanceAfter=99.00|date=2027-01-30
++account=1000000303|id=MONTH0000002|type=D|amount=1.00|currency=BRL|balanceAfter=99.00|date=2027-01-30
++account=1000000303|id=MONTH0000002|type=F|amount=0.50|currency=BRL|balanceAfter=98.50|date=2027-01-30
++account=1000000101|id=MONTH0000003|type=D|amount=1.00|currency=BRL|balanceAfter=98.00|date=2027-01-30
++account=1000000101|id=MONTH0000003|type=F|amount=0.50|currency=BRL|balanceAfter=97.50|date=2027-01-30
++account=1000000101|id=MONTH0000004|type=D|amount=1.00|currency=BRL|balanceAfter=96.50|date=2027-01-30
++account=1000000101|id=MONTH0000004|type=F|amount=0.50|currency=BRL|balanceAfter=96.00|date=2027-01-30
+diff --git a/tests/cases/fees-history-month/expected/20270130/VALIDTXN b/tests/cases/fees-history-month/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..347b809
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/VALIDTXN
+@@ -0,0 +1,4 @@
++MONTH00000011000000101D00000000100BRL20270130                                   
++MONTH00000021000000303D00000000100BRL20270130                                   
++MONTH00000031000000101D00000000100BRL20270130                                   
++MONTH00000041000000101D00000000100BRL20270130                                   
+diff --git a/tests/cases/fees-history-month/expected/20270130/accounts.txt b/tests/cases/fees-history-month/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..d6937fe
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 96.00 0.00 A
++1000000303 C BRL 98.50 0.00 A
+diff --git a/tests/cases/fees-history-month/expected/20270130/rc b/tests/cases/fees-history-month/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-history-month/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-history-month/history.txt b/tests/cases/fees-history-month/history.txt
+new file mode 100644
+index 0000000..065740a
+--- /dev/null
++++ b/tests/cases/fees-history-month/history.txt
+@@ -0,0 +1,25 @@
++H000000000011000000101D00000000100BRL20270101                                   00000000010020261231
++H000000000021000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000031000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000041000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000051000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000061000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000071000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000081000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000091000000101D00000000100BRL20270101                                   00000000010020270129
++HREV000000011000000101R00000000100BRL20270129H00000000002                       00000000010020270129
++HCREDIT000011000000101C00000000100BRL20270129                                   00000000010020270129
++H000000000091000000101F00000000050BRL20270129                                   00000000005020270129
++H000000001001000000101D00000000100BRL20261231                                   00000000010020270129
++H000000001011000000101D00000000100BRL20260115                                   00000000010020270129
++H000000001021000000101D00000000100BRL20270201                                   00000000010020270129
++H000000002011000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002021000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002031000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002041000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002051000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002061000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002071000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002081000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002091000000303D00000000100BRL20270101                                   00000000010020270129
++H000000002101000000303D00000000100BRL20270101                                   00000000010020270129
+diff --git a/tests/cases/fees-history-month/inbox/DAILYTXN.20270130 b/tests/cases/fees-history-month/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..347b809
+--- /dev/null
++++ b/tests/cases/fees-history-month/inbox/DAILYTXN.20270130
+@@ -0,0 +1,4 @@
++MONTH00000011000000101D00000000100BRL20270130                                   
++MONTH00000021000000303D00000000100BRL20270130                                   
++MONTH00000031000000101D00000000100BRL20270130                                   
++MONTH00000041000000101D00000000100BRL20270130                                   
+diff --git a/tests/cases/fees-month-rollover/accounts.txt b/tests/cases/fees-month-rollover/accounts.txt
+new file mode 100644
+index 0000000..f03eb14
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 100.00 0.00 A
+diff --git a/tests/cases/fees-month-rollover/control b/tests/cases/fees-month-rollover/control
+new file mode 100644
+index 0000000..aa6c1fe
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/control
+@@ -0,0 +1 @@
++20261229
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/HISTORY b/tests/cases/fees-month-rollover/expected/20261230/HISTORY
+new file mode 100644
+index 0000000..fcbe648
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/HISTORY
+@@ -0,0 +1,20 @@
++H000000000011000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000021000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000031000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000041000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000051000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000061000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000071000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000081000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000091000000101D00000000100BRL20261201                                   00000000010020261229
++H000000001011000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001021000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001031000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001041000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001051000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001061000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001071000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001081000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001091000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001101000000101D00000000100BRL20260101                                   00000000010020260129
++2026123000011000000101D00000000100BRL20261230                                   00000000010020261230
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/REJECTS b/tests/cases/fees-month-rollover/expected/20261230/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/REPORT b/tests/cases/fees-month-rollover/expected/20261230/REPORT
+new file mode 100644
+index 0000000..c57b60f
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000100.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000001+0000000000001.00
++FEES                000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000099.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/STMT b/tests/cases/fees-month-rollover/expected/20261230/STMT
+new file mode 100644
+index 0000000..243d3b1
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/STMT
+@@ -0,0 +1 @@
++1000000101202612300001D000000000100BRL000000000990020261230           
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/STMT.java b/tests/cases/fees-month-rollover/expected/20261230/STMT.java
+new file mode 100644
+index 0000000..28e09ff
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/STMT.java
+@@ -0,0 +1 @@
++account=1000000101|id=202612300001|type=D|amount=1.00|currency=BRL|balanceAfter=99.00|date=2026-12-30
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/VALIDTXN b/tests/cases/fees-month-rollover/expected/20261230/VALIDTXN
+new file mode 100644
+index 0000000..ec72b35
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/VALIDTXN
+@@ -0,0 +1 @@
++2026123000011000000101D00000000100BRL20261230                                   
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/accounts.txt b/tests/cases/fees-month-rollover/expected/20261230/accounts.txt
+new file mode 100644
+index 0000000..64b2ddb
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 99.00 0.00 A
+diff --git a/tests/cases/fees-month-rollover/expected/20261230/rc b/tests/cases/fees-month-rollover/expected/20261230/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261230/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/HISTORY b/tests/cases/fees-month-rollover/expected/20261231/HISTORY
+new file mode 100644
+index 0000000..dfd7b97
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/HISTORY
+@@ -0,0 +1,22 @@
++H000000000011000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000021000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000031000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000041000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000051000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000061000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000071000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000081000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000091000000101D00000000100BRL20261201                                   00000000010020261229
++H000000001011000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001021000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001031000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001041000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001051000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001061000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001071000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001081000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001091000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001101000000101D00000000100BRL20260101                                   00000000010020260129
++2026123000011000000101D00000000100BRL20261230                                   00000000010020261230
++2026123100011000000101D00000000100BRL20261231                                   00000000010020261231
++2026123100011000000101F00000000050BRL20261231                                   00000000005020261231
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/REJECTS b/tests/cases/fees-month-rollover/expected/20261231/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/REPORT b/tests/cases/fees-month-rollover/expected/20261231/REPORT
+new file mode 100644
+index 0000000..72d8613
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000099.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000001+0000000000001.00
++FEES                000000001+0000000000000.50
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000097.50
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/STMT b/tests/cases/fees-month-rollover/expected/20261231/STMT
+new file mode 100644
+index 0000000..7ae63e3
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/STMT
+@@ -0,0 +1,2 @@
++1000000101202612310001D000000000100BRL000000000980020261231           
++1000000101202612310001F000000000050BRL000000000975020261231           
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/STMT.java b/tests/cases/fees-month-rollover/expected/20261231/STMT.java
+new file mode 100644
+index 0000000..57a281d
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/STMT.java
+@@ -0,0 +1,2 @@
++account=1000000101|id=202612310001|type=D|amount=1.00|currency=BRL|balanceAfter=98.00|date=2026-12-31
++account=1000000101|id=202612310001|type=F|amount=0.50|currency=BRL|balanceAfter=97.50|date=2026-12-31
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/VALIDTXN b/tests/cases/fees-month-rollover/expected/20261231/VALIDTXN
+new file mode 100644
+index 0000000..0b3c7f0
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/VALIDTXN
+@@ -0,0 +1 @@
++2026123100011000000101D00000000100BRL20261231                                   
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/accounts.txt b/tests/cases/fees-month-rollover/expected/20261231/accounts.txt
+new file mode 100644
+index 0000000..e77cc17
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 97.50 0.00 A
+diff --git a/tests/cases/fees-month-rollover/expected/20261231/rc b/tests/cases/fees-month-rollover/expected/20261231/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20261231/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/HISTORY b/tests/cases/fees-month-rollover/expected/20270101/HISTORY
+new file mode 100644
+index 0000000..ac22219
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/HISTORY
+@@ -0,0 +1,23 @@
++H000000000011000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000021000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000031000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000041000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000051000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000061000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000071000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000081000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000091000000101D00000000100BRL20261201                                   00000000010020261229
++H000000001011000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001021000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001031000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001041000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001051000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001061000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001071000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001081000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001091000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001101000000101D00000000100BRL20260101                                   00000000010020260129
++2026123000011000000101D00000000100BRL20261230                                   00000000010020261230
++2026123100011000000101D00000000100BRL20261231                                   00000000010020261231
++2026123100011000000101F00000000050BRL20261231                                   00000000005020261231
++2027010100011000000101D00000000100BRL20270101                                   00000000010020270101
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/REJECTS b/tests/cases/fees-month-rollover/expected/20270101/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/REPORT b/tests/cases/fees-month-rollover/expected/20270101/REPORT
+new file mode 100644
+index 0000000..43dd9fb
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000097.50
++CREDITS             000000000+0000000000000.00
++DEBITS              000000001+0000000000001.00
++FEES                000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000096.50
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/STMT b/tests/cases/fees-month-rollover/expected/20270101/STMT
+new file mode 100644
+index 0000000..16a0203
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/STMT
+@@ -0,0 +1 @@
++1000000101202701010001D000000000100BRL000000000965020270101           
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/STMT.java b/tests/cases/fees-month-rollover/expected/20270101/STMT.java
+new file mode 100644
+index 0000000..85a6167
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/STMT.java
+@@ -0,0 +1 @@
++account=1000000101|id=202701010001|type=D|amount=1.00|currency=BRL|balanceAfter=96.50|date=2027-01-01
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/VALIDTXN b/tests/cases/fees-month-rollover/expected/20270101/VALIDTXN
+new file mode 100644
+index 0000000..f046664
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/VALIDTXN
+@@ -0,0 +1 @@
++2027010100011000000101D00000000100BRL20270101                                   
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/accounts.txt b/tests/cases/fees-month-rollover/expected/20270101/accounts.txt
+new file mode 100644
+index 0000000..f760c16
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 96.50 0.00 A
+diff --git a/tests/cases/fees-month-rollover/expected/20270101/rc b/tests/cases/fees-month-rollover/expected/20270101/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/expected/20270101/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-month-rollover/history.txt b/tests/cases/fees-month-rollover/history.txt
+new file mode 100644
+index 0000000..1ca7356
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/history.txt
+@@ -0,0 +1,19 @@
++H000000000011000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000021000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000031000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000041000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000051000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000061000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000071000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000081000000101D00000000100BRL20261201                                   00000000010020261229
++H000000000091000000101D00000000100BRL20261201                                   00000000010020261229
++H000000001011000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001021000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001031000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001041000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001051000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001061000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001071000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001081000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001091000000101D00000000100BRL20260101                                   00000000010020260129
++H000000001101000000101D00000000100BRL20260101                                   00000000010020260129
+diff --git a/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261230 b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261230
+new file mode 100644
+index 0000000..ec72b35
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261230
+@@ -0,0 +1 @@
++2026123000011000000101D00000000100BRL20261230                                   
+diff --git a/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261231 b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261231
+new file mode 100644
+index 0000000..0b3c7f0
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20261231
+@@ -0,0 +1 @@
++2026123100011000000101D00000000100BRL20261231                                   
+diff --git a/tests/cases/fees-month-rollover/inbox/DAILYTXN.20270101 b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20270101
+new file mode 100644
+index 0000000..f046664
+--- /dev/null
++++ b/tests/cases/fees-month-rollover/inbox/DAILYTXN.20270101
+@@ -0,0 +1 @@
++2027010100011000000101D00000000100BRL20270101                                   
+diff --git a/tests/cases/fees-overdraft/accounts.txt b/tests/cases/fees-overdraft/accounts.txt
+new file mode 100644
+index 0000000..3e9eea1
+--- /dev/null
++++ b/tests/cases/fees-overdraft/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 1.00 1.00 A
++1000000303 C BRL 1.00 0.00 A
+diff --git a/tests/cases/fees-overdraft/control b/tests/cases/fees-overdraft/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/fees-overdraft/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/fees-overdraft/expected/20270130/HISTORY b/tests/cases/fees-overdraft/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..1ece519
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/HISTORY
+@@ -0,0 +1,27 @@
++H000000000011000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000021000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000031000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000041000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000051000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000061000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000071000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000081000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000091000000101D00000000100BRL20270101                                   00000000010020270129
++H000000001011000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001021000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001031000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001041000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001051000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001061000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001071000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001081000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001091000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001101000000303D00000000100BRL20270101                                   00000000010020270129
++LIMIT00000051000000101D00000000050BRL20270130                                   00000000005020270130
++LIMIT00000071000000101D00000000100BRL20270130                                   00000000010020270130
++LIMIT00000071000000101F00000000050BRL20270130                                   00000000005020270130
++LIMIT00000091000000303D00000000050BRL20270130                                   00000000005020270130
++LIMIT00000091000000303F00000000050BRL20270130                                   00000000005020270130
++LIMIT00000101000000101C00000000100BRL20270130                                   00000000010020270130
++LIMIT00000111000000101D00000000050BRL20270130                                   00000000005020270130
++LIMIT00000111000000101F00000000050BRL20270130                                   00000000005020270130
+diff --git a/tests/cases/fees-overdraft/expected/20270130/REJECTS b/tests/cases/fees-overdraft/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..f7259f8
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/REJECTS
+@@ -0,0 +1,6 @@
++LIMIT00000011000000101D00000000001BRL20270129                                   05
++LIMIT00000021000000101F00000000050BRL20270130                                   01
++LIMIT00000031000000101D00000000300BRL20270130                                   09
++LIMIT00000041000000101R00000000300BRL20270130LIMIT0000003                       08
++LIMIT00000061000000101D00000000101BRL20270130                                   09
++LIMIT00000081000000303D00000000051BRL20270130                                   09
+diff --git a/tests/cases/fees-overdraft/expected/20270130/REPORT b/tests/cases/fees-overdraft/expected/20270130/REPORT
+new file mode 100644
+index 0000000..c27b6dd
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000002+0000000000002.00
++CREDITS             000000001+0000000000001.00
++DEBITS              000000004+0000000000002.50
++FEES                000000003+0000000000001.50
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000006+0000000000000.00
++CLOSING-BALANCE     000000002-0000000000001.00
++HASH-ACCOUNTS       000000002+0002000000404.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-overdraft/expected/20270130/STMT b/tests/cases/fees-overdraft/expected/20270130/STMT
+new file mode 100644
+index 0000000..dd4097c
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/STMT
+@@ -0,0 +1,8 @@
++1000000101LIMIT0000005D000000000050BRL000000000005020270130           
++1000000101LIMIT0000007D000000000100BRL000000000005020270130           
++1000000101LIMIT0000007F000000000050BRL000000000010020270130           
++1000000303LIMIT0000009D000000000050BRL000000000005020270130           
++1000000303LIMIT0000009F000000000050BRL000000000000020270130           
++1000000101LIMIT0000010C000000000100BRL000000000000020270130           
++1000000101LIMIT0000011D000000000050BRL000000000005020270130           
++1000000101LIMIT0000011F000000000050BRL000000000010020270130           
+diff --git a/tests/cases/fees-overdraft/expected/20270130/STMT.java b/tests/cases/fees-overdraft/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..66e07c4
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/STMT.java
+@@ -0,0 +1,8 @@
++account=1000000101|id=LIMIT0000005|type=D|amount=0.50|currency=BRL|balanceAfter=0.50|date=2027-01-30
++account=1000000101|id=LIMIT0000007|type=D|amount=1.00|currency=BRL|balanceAfter=0.50|date=2027-01-30
++account=1000000101|id=LIMIT0000007|type=F|amount=0.50|currency=BRL|balanceAfter=1.00|date=2027-01-30
++account=1000000303|id=LIMIT0000009|type=D|amount=0.50|currency=BRL|balanceAfter=0.50|date=2027-01-30
++account=1000000303|id=LIMIT0000009|type=F|amount=0.50|currency=BRL|balanceAfter=0.00|date=2027-01-30
++account=1000000101|id=LIMIT0000010|type=C|amount=1.00|currency=BRL|balanceAfter=0.00|date=2027-01-30
++account=1000000101|id=LIMIT0000011|type=D|amount=0.50|currency=BRL|balanceAfter=0.50|date=2027-01-30
++account=1000000101|id=LIMIT0000011|type=F|amount=0.50|currency=BRL|balanceAfter=1.00|date=2027-01-30
+diff --git a/tests/cases/fees-overdraft/expected/20270130/VALIDTXN b/tests/cases/fees-overdraft/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..85df05c
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/VALIDTXN
+@@ -0,0 +1,9 @@
++LIMIT00000031000000101D00000000300BRL20270130                                   
++LIMIT00000041000000101R00000000300BRL20270130LIMIT0000003                       
++LIMIT00000051000000101D00000000050BRL20270130                                   
++LIMIT00000061000000101D00000000101BRL20270130                                   
++LIMIT00000071000000101D00000000100BRL20270130                                   
++LIMIT00000081000000303D00000000051BRL20270130                                   
++LIMIT00000091000000303D00000000050BRL20270130                                   
++LIMIT00000101000000101C00000000100BRL20270130                                   
++LIMIT00000111000000101D00000000050BRL20270130                                   
+diff --git a/tests/cases/fees-overdraft/expected/20270130/accounts.txt b/tests/cases/fees-overdraft/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..72a8741
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL -1.00 1.00 A
++1000000303 C BRL 0.00 0.00 A
+diff --git a/tests/cases/fees-overdraft/expected/20270130/rc b/tests/cases/fees-overdraft/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/fees-overdraft/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/fees-overdraft/history.txt b/tests/cases/fees-overdraft/history.txt
+new file mode 100644
+index 0000000..06dafb4
+--- /dev/null
++++ b/tests/cases/fees-overdraft/history.txt
+@@ -0,0 +1,19 @@
++H000000000011000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000021000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000031000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000041000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000051000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000061000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000071000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000081000000101D00000000100BRL20270101                                   00000000010020270129
++H000000000091000000101D00000000100BRL20270101                                   00000000010020270129
++H000000001011000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001021000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001031000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001041000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001051000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001061000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001071000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001081000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001091000000303D00000000100BRL20270101                                   00000000010020270129
++H000000001101000000303D00000000100BRL20270101                                   00000000010020270129
+diff --git a/tests/cases/fees-overdraft/inbox/DAILYTXN.20270130 b/tests/cases/fees-overdraft/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..4c31805
+--- /dev/null
++++ b/tests/cases/fees-overdraft/inbox/DAILYTXN.20270130
+@@ -0,0 +1,11 @@
++LIMIT00000011000000101D00000000001BRL20270129                                   
++LIMIT00000021000000101F00000000050BRL20270130                                   
++LIMIT00000031000000101D00000000300BRL20270130                                   
++LIMIT00000041000000101R00000000300BRL20270130LIMIT0000003                       
++LIMIT00000051000000101D00000000050BRL20270130                                   
++LIMIT00000061000000101D00000000101BRL20270130                                   
++LIMIT00000071000000101D00000000100BRL20270130                                   
++LIMIT00000081000000303D00000000051BRL20270130                                   
++LIMIT00000091000000303D00000000050BRL20270130                                   
++LIMIT00000101000000101C00000000100BRL20270130                                   
++LIMIT00000111000000101D00000000050BRL20270130                                   
+diff --git a/tests/cases/fees-reversal-currency/accounts.txt b/tests/cases/fees-reversal-currency/accounts.txt
+new file mode 100644
+index 0000000..1ab72a0
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C USD 20.00 0.00 A
+diff --git a/tests/cases/fees-reversal-currency/control b/tests/cases/fees-reversal-currency/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/HISTORY b/tests/cases/fees-reversal-currency/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..2dd8a97
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/HISTORY
+@@ -0,0 +1,18 @@
++H000000000011000000101D00000000100USD20270101                                   00000000010020270129
++H000000000021000000101D00000000100USD20270101                                   00000000010020270129
++H000000000031000000101D00000000100USD20270101                                   00000000010020270129
++H000000000041000000101D00000000100USD20270101                                   00000000010020270129
++H000000000051000000101D00000000100USD20270101                                   00000000010020270129
++H000000000061000000101D00000000100USD20270101                                   00000000010020270129
++H000000000071000000101D00000000100USD20270101                                   00000000010020270129
++H000000000081000000101D00000000100USD20270101                                   00000000010020270129
++H000000000091000000101D00000000100USD20270101                                   00000000010020270129
++FXREV00000011000000101D00000001000BRL20270130                                   00000000019520270130
++FXREV00000021000000101R00000001000BRL20270130FXREV0000001                       00000000019520270130
++FXREV00000031000000101C00000000100USD20270130                                   00000000010020270130
++FXREV00000041000000101R00000000100USD20270130FXREV0000003                       00000000010020270130
++FXREV00000051000000101D00000001000BRL20270130                                   00000000019520270130
++FXREV00000051000000101F00000000050USD20270130                                   00000000005020270130
++FXREV00000061000000101R00000001000BRL20270130FXREV0000005                       00000000019520270130
++FXREV00000071000000101D00000001000BRL20270130                                   00000000019520270130
++FXREV00000071000000101F00000000050USD20270130                                   00000000005020270130
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/REJECTS b/tests/cases/fees-reversal-currency/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/REPORT b/tests/cases/fees-reversal-currency/expected/20270130/REPORT
+new file mode 100644
+index 0000000..4db55eb
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000020.00
++CREDITS             000000001+0000000000001.00
++DEBITS              000000003+0000000000005.85
++FEES                000000002+0000000000001.00
++REVERSALS           000000003+0000000000002.90
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000017.05
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/STMT b/tests/cases/fees-reversal-currency/expected/20270130/STMT
+new file mode 100644
+index 0000000..a57e218
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/STMT
+@@ -0,0 +1,9 @@
++1000000101FXREV0000001D000000000195USD000000000180520270130           
++1000000101FXREV0000002R000000000195USD000000000200020270130           
++1000000101FXREV0000003C000000000100USD000000000210020270130           
++1000000101FXREV0000004R000000000100USD000000000200020270130           
++1000000101FXREV0000005D000000000195USD000000000180520270130           
++1000000101FXREV0000005F000000000050USD000000000175520270130           
++1000000101FXREV0000006R000000000195USD000000000195020270130           
++1000000101FXREV0000007D000000000195USD000000000175520270130           
++1000000101FXREV0000007F000000000050USD000000000170520270130           
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/STMT.java b/tests/cases/fees-reversal-currency/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..65afc85
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/STMT.java
+@@ -0,0 +1,9 @@
++account=1000000101|id=FXREV0000001|type=D|amount=1.95|currency=USD|balanceAfter=18.05|date=2027-01-30
++account=1000000101|id=FXREV0000002|type=R|amount=1.95|currency=USD|balanceAfter=20.00|date=2027-01-30
++account=1000000101|id=FXREV0000003|type=C|amount=1.00|currency=USD|balanceAfter=21.00|date=2027-01-30
++account=1000000101|id=FXREV0000004|type=R|amount=1.00|currency=USD|balanceAfter=20.00|date=2027-01-30
++account=1000000101|id=FXREV0000005|type=D|amount=1.95|currency=USD|balanceAfter=18.05|date=2027-01-30
++account=1000000101|id=FXREV0000005|type=F|amount=0.50|currency=USD|balanceAfter=17.55|date=2027-01-30
++account=1000000101|id=FXREV0000006|type=R|amount=1.95|currency=USD|balanceAfter=19.50|date=2027-01-30
++account=1000000101|id=FXREV0000007|type=D|amount=1.95|currency=USD|balanceAfter=17.55|date=2027-01-30
++account=1000000101|id=FXREV0000007|type=F|amount=0.50|currency=USD|balanceAfter=17.05|date=2027-01-30
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/VALIDTXN b/tests/cases/fees-reversal-currency/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..693c16a
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/VALIDTXN
+@@ -0,0 +1,7 @@
++FXREV00000011000000101D00000001000BRL20270130                                   
++FXREV00000021000000101R00000001000BRL20270130FXREV0000001                       
++FXREV00000031000000101C00000000100USD20270130                                   
++FXREV00000041000000101R00000000100USD20270130FXREV0000003                       
++FXREV00000051000000101D00000001000BRL20270130                                   
++FXREV00000061000000101R00000001000BRL20270130FXREV0000005                       
++FXREV00000071000000101D00000001000BRL20270130                                   
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/accounts.txt b/tests/cases/fees-reversal-currency/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..cc1f24a
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C USD 17.05 0.00 A
+diff --git a/tests/cases/fees-reversal-currency/expected/20270130/rc b/tests/cases/fees-reversal-currency/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/fees-reversal-currency/history.txt b/tests/cases/fees-reversal-currency/history.txt
+new file mode 100644
+index 0000000..89aa2a3
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/history.txt
+@@ -0,0 +1,9 @@
++H000000000011000000101D00000000100USD20270101                                   00000000010020270129
++H000000000021000000101D00000000100USD20270101                                   00000000010020270129
++H000000000031000000101D00000000100USD20270101                                   00000000010020270129
++H000000000041000000101D00000000100USD20270101                                   00000000010020270129
++H000000000051000000101D00000000100USD20270101                                   00000000010020270129
++H000000000061000000101D00000000100USD20270101                                   00000000010020270129
++H000000000071000000101D00000000100USD20270101                                   00000000010020270129
++H000000000081000000101D00000000100USD20270101                                   00000000010020270129
++H000000000091000000101D00000000100USD20270101                                   00000000010020270129
+diff --git a/tests/cases/fees-reversal-currency/inbox/DAILYTXN.20270130 b/tests/cases/fees-reversal-currency/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..693c16a
+--- /dev/null
++++ b/tests/cases/fees-reversal-currency/inbox/DAILYTXN.20270130
+@@ -0,0 +1,7 @@
++FXREV00000011000000101D00000001000BRL20270130                                   
++FXREV00000021000000101R00000001000BRL20270130FXREV0000001                       
++FXREV00000031000000101C00000000100USD20270130                                   
++FXREV00000041000000101R00000000100USD20270130FXREV0000003                       
++FXREV00000051000000101D00000001000BRL20270130                                   
++FXREV00000061000000101R00000001000BRL20270130FXREV0000005                       
++FXREV00000071000000101D00000001000BRL20270130                                   
+diff --git a/tests/cases/overdraft-limit/expected/20270130/REPORT b/tests/cases/overdraft-limit/expected/20270130/REPORT
+index bec8357..d4dce46 100644
+--- a/tests/cases/overdraft-limit/expected/20270130/REPORT
++++ b/tests/cases/overdraft-limit/expected/20270130/REPORT
+@@ -1,6 +1,7 @@
+ OPENING-BALANCE     000000001+0000000000100.00
+ CREDITS             000000000+0000000000000.00
+ DEBITS              000000002+0000000000600.00
++FEES                000000000+0000000000000.00
+ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000001+0000000000000.00
+ CLOSING-BALANCE     000000001-0000000000500.00
+diff --git a/tests/cases/reject-codes/expected/20270130/REPORT b/tests/cases/reject-codes/expected/20270130/REPORT
+index 5c6a5ac..c7d75ff 100644
+--- a/tests/cases/reject-codes/expected/20270130/REPORT
++++ b/tests/cases/reject-codes/expected/20270130/REPORT
+@@ -1,6 +1,7 @@
+ OPENING-BALANCE     000000002+0000000000150.00
+ CREDITS             000000001+0000000000010.00
+ DEBITS              000000000+0000000000000.00
++FEES                000000000+0000000000000.00
+ REVERSALS           000000000+0000000000000.00
+ REJECTED            000000009+0000000000000.00
+ CLOSING-BALANCE     000000002+0000000000160.00
+diff --git a/tests/cases/same-day-reversal/expected/20270130/REPORT b/tests/cases/same-day-reversal/expected/20270130/REPORT
+index ed1a393..d2fb9d3 100644
+--- a/tests/cases/same-day-reversal/expected/20270130/REPORT
++++ b/tests/cases/same-day-reversal/expected/20270130/REPORT
+@@ -1,6 +1,7 @@
+ OPENING-BALANCE     000000001+0000000000100.00
+ CREDITS             000000001+0000000000040.00
+ DEBITS              000000001+0000000000015.00
++FEES                000000000+0000000000000.00
+ REVERSALS           000000001-0000000000040.00
+ REJECTED            000000002+0000000000000.00
+ CLOSING-BALANCE     000000001+0000000000085.00

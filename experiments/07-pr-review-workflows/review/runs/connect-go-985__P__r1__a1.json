@@ -1,0 +1,28 @@
+{
+ "review": "connect-go-985/P/r1/a1",
+ "case": "connect-go-985",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1965,
+ "secs": 43.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 11,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'd request changes. The fix works for the server, but `wrapIfContextError` is also used on the client side, so EPIPE and ECONNRESET now become `Canceled` for clients too. That code should mean the caller gave up, not that the network failed.\n\n### Blocking: the new check also changes client-side error codes\n`wrapIfContextError` isn't only used for handler writes. It's also used by:\n- the client's failed `Do` in `makeRequest` (`duplex_http_call.go:350`)\n- the client's response reads, through `wrapIfContextDone` (`duplex_http_call.go:244`, `:257`)\n- the trailing-data drain in `envelope.go:286`\n- `wrapIfUncoded`, `compression.go`, and `protocol_connect.go:995`\n\nOn the client, EPIPE or ECONNRESET means the **server** dropped the connection, so `Canceled` is the wrong code. Three things break:\n\n1. **`makeRequest`**: these errors used to fall through to `connect.CodeUnavailable` (lines 354\u2013356), which is the code that tells callers a retry is safe. They now come back as `CodeCanceled`, so retry logic that skips `Canceled` stops retrying when a server resets or restarts.\n2. **The h2c hint is lost.** `wrapIfLikelyH2CNotConfiguredError` looks for errors ending in `write: broken pipe`. EPIPE produces exactly that message. Since the error is now a `*connect.Error` first, that function returns early (`asError` check at line 186), and the \"possible h2c configuration issue\" message no longer appears.\n3. **Response body reads**: `wrapIfRSTError` and other later checks are skipped for errors that are now already coded.\n\nTwo ways to fix it:\n- Do the check only where the handler writes. In practice that's `envelopeWriter.write` when the writer belongs to a handler (it would need to know which side it's on), plus the handler's unary and error-write paths.\n- Or require both conditions: the error is a disconnect **and** we're on the handler side. Something like a `wrapIfClientDisconnected(err)` that only handler code calls, kept out of `wrapIfContextError`.\n\nThe tests running on memhttp probably won't catch this, because the client paths rarely see EPIPE there. Adding a test that hits the client side would help.\n\n### `memhttp.pipeConn` reports local close as EPIPE\n`net.Pipe` returns `io.ErrClosedPipe` both when the peer closed and when *this* end was already closed. A real TCP connection returns EPIPE or ECONNRESET in the first case. In the second it returns `net.ErrClosed` (\"use of closed network connection\"). Mapping both to EPIPE makes memhttp less like a real network for writes after our own `Close`. That also makes those writes look like client disconnects under the new check. A small fix is to track local `Close` in `pipeConn` (an `atomic.Bool`) and return `net.ErrClosed` in that case.\n\n### Smaller points\n- **Exact string match**: `msg == \"client disconnected\"` / `\"http2: stream closed\"` only works if the error arrives unwrapped. That's true of `http2errClientDisconnected` and `http2errStreamClosed` from `ResponseWriter.Write` today, but please add a comment naming the source (`net/http/h2_bundle.go`). It's also worth checking whether anything between `ResponseWriter.Write` and this check wraps the error with `fmt.Errorf(\"...: %w\")`. If something does, matching on the last part of the message would hold up better.\n- **No tests in the PR**: there's no unit test for `isClientDisconnected` (EPIPE, ECONNRESET inside a `*net.OpError`, the two h2 strings, and a negative case). Nothing shows the 1% flake is gone either. A table test would be cheap and would also guard against the client-side regression above.\n- **`handshake` refactor**: pulling it out of `DialContext` adds nothing right now, since it has only one caller. Inlining it again would keep the diff smaller, unless a follow-up PR needs it.\n- **Comment wording**: \"The request context is cancelled from a different goroutine\u2026\" is accurate for HTTP/2. For HTTP/1, the EPIPE/ECONNRESET case is really \"the peer is gone\", which is exactly why this shouldn't be applied on the client.",
+ "log": "$V08_WORK/reviews/connect-go-985/P-r1-a1/log.jsonl"
+}

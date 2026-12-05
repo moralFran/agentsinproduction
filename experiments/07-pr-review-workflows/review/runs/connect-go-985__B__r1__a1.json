@@ -1,0 +1,148 @@
+{
+ "review": "connect-go-985/B/r1/a1",
+ "case": "connect-go-985",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.1442,
+ "secs": 76.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 47,
+ "tool_calls": 52,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 8,
+    "tool_calls": 9,
+    "findings": 2
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 6,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 8,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 7,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "Disconnect mapping in shared wrapIfContextError turns client-side transport failures (EPIPE/ECONNRESET) into CodeCanceled instead of Unavailable",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "wrapIfContextError is shared with client paths (makeRequest line 350, Read via wrapIfContextDone line 244). The new isClientDisconnected check matches ECONNRESET/EPIPE through the url.Error/net.OpError/os.SyscallError wrappers and returns CodeCanceled, so makeRequest skips its CodeUnavailable fallback at lines 354-356. Client transport resets are now reported as canceled even when the client's context is still live.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "h2c misconfiguration hint never fires because broken-pipe errors are coded as Canceled first",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "makeRequest calls wrapIfContextError before wrapIfLikelyH2CNotConfiguredError. A `Post \"http://...\": write: broken pipe` error wraps syscall.EPIPE (url.Error -> net.OpError -> os.SyscallError -> EPIPE), so the new isClientDisconnected check codes it as CodeCanceled. wrapIfLikelyH2CNotConfiguredError then returns early for already-coded errors, so the h2c hint never fires and the client gets a misleading Canceled instead of Unavailable with the guidance.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Client-side connection reset / broken pipe errors now reported as CodeCanceled instead of CodeUnavailable",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "wrapIfContextError is shared by client paths. In makeRequest (duplex_http_call.go:350) it runs before the h2c, WithGRPC and RST helpers and before the CodeUnavailable fallback, and all of those return early for an existing *connect.Error. A client-side ECONNRESET or EPIPE from httpClient.Do or a body read now matches isClientDisconnected via errors.Is and becomes CodeCanceled instead of CodeUnavailable, which also stops the 'write: broken pipe' h2c hint from firing.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "ECONNRESET/EPIPE mapped to CodeCanceled in shared wrapIfContextError, misclassifying client-side transport failures (was Unavailable) and disabling the h2c hint",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "wrapIfContextError is used on the client path (duplex_http_call.go:350 after httpClient.Do, and via wrapIfContextDone for body reads). url.Error/net.OpError/SyscallError unwrap down to EPIPE/ECONNRESET, so the new isClientDisconnected check codes these transport failures as CodeCanceled instead of letting them fall through to CodeUnavailable. Because the error then already has a code, wrapIfLikelyH2CNotConfiguredError (which targets the 'write: broken pipe' case) and wrapIfRSTError return early and the h2c hint is lost.",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "Client-disconnect heuristic placed in shared wrapIfContextError turns client-side EPIPE/ECONNRESET into Canceled",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "isClientDisconnected was added to the shared wrapIfContextError, which the client calls on httpClient.Do errors (duplex_http_call.go:350) before the CodeUnavailable fallback, and on body Read/Close through wrapIfContextDone. A client-side ECONNRESET or EPIPE (wrapped in url.Error/net.OpError, which errors.Is unwraps) is now coded Canceled without the context ever being cancelled, so the Unavailable fallback is skipped.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "h2c misconfiguration hint for 'write: broken pipe' becomes dead code",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "duplex_http_call.go calls wrapIfContextError before wrapIfLikelyH2CNotConfiguredError. The new isClientDisconnected matches errors.Is(err, syscall.EPIPE), which holds for the client's 'Post ...: write: broken pipe' url.Error/OpError chain, so the error becomes a Canceled *connect.Error. The h2c helper then returns early on asError, so its 'write: broken pipe' hint branch can no longer run, and the error is also coded Canceled instead of Unavailable.",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "Single-use handshake helper in memhttp adds needless indirection",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "handshake has exactly one caller (DialContext, line 77) and only contains the select that was previously inline. It brings no reuse or testability benefit, so the finding's description of needless indirection is accurate, though the impact is minor style only.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Client-side ECONNRESET/EPIPE now reported as CodeCanceled instead of CodeUnavailable** (connecthttp/error.go:138-156; call sites connecthttp/duplex_http_call.go:244, 257, 350-356)\n   - **Type:** bug\n   - **Trigger:** The client's context is still live, and one of these fails because the server reset or closed the connection:\n     - `httpClient.Do` in `makeRequest`\n     - response body `Read`/`Close` via `wrapIfContextDone`\n\n     Typical errors are `Post \"...\": read tcp ...: connection reset by peer` or `write: broken pipe`. Causes include a server crash, a proxy reset, or a gRPC-only server reached without h2c.\n   - **What goes wrong:**\n     - The new `isClientDisconnected` check was added to the shared `wrapIfContextError`, which also runs on client paths.\n     - Transport failures the caller never cancelled are now coded `Canceled`.\n     - The `CodeUnavailable` fallback in `makeRequest` is skipped.\n     - The WithGRPC and RST helpers (`wrapIfRSTError`) are also skipped, because each returns early when the error is already a `*connect.Error`.\n     - Retry, failover and load-balancing logic that keys on `Unavailable` stops working, and users see \"canceled\" for RPCs they did not cancel.\n   - **Evidence:**\n     - error.go:141 returns `connect.NewError(connect.CodeCanceled, ...)` when `isClientDisconnected(err)` matches. That check uses `errors.Is(err, syscall.EPIPE)` / `errors.Is(err, syscall.ECONNRESET)`, which unwrap through `url.Error` \u2192 `net.OpError` \u2192 `os.SyscallError`.\n     - duplex_http_call.go:350 calls `err = wrapIfContextError(err)` before the fallback at 354-356: `if _, ok := asError(err); !ok { err = connect.Errorf(connect.CodeUnavailable, ...) }`.\n     - `wrapIfContextDone`, used for client `Read` (line 244) and `CloseRead` (line 257), also calls `wrapIfContextError`.\n     - error.go:244-246 (`wrapIfRSTError`) skips errors that already have a code.\n\n2. **h2c misconfiguration hint for \"write: broken pipe\" can no longer fire** (connecthttp/duplex_http_call.go:350-351; connecthttp/error.go:182-201)\n   - **Type:** bug\n   - **Trigger:** A plain HTTP/1 client (no h2c) calls a gRPC-only server, and `Do` fails with `Post \"http://...\": write: broken pipe`.\n   - **What goes wrong:**\n     - `wrapIfContextError` runs first and codes the EPIPE error as `Canceled`.\n     - `wrapIfLikelyH2CNotConfiguredError` then returns early for the already-coded error.\n     - Its `strings.HasSuffix(errString, \"write: broken pipe\")` branch is now dead code.\n     - Users get a misleading \"canceled\" error instead of the \"possible h2c configuration issue\" guidance with the common-errors URL.\n   - **Evidence:**\n     - In `makeRequest`, `wrapIfContextError` (line 350) is called before `wrapIfLikelyH2CNotConfiguredError` (line 351).\n     - error.go:186-188 starts with `if _, ok := asError(err); ok { return err }`.\n     - The broken-pipe error chain unwraps to `syscall.EPIPE`, which `isClientDisconnected` matches.\n\n3. **Single-use `handshake` helper in memhttp adds needless indirection** (internal/memhttp/listener.go:75-90)\n   - **Type:** maintainability\n   - **Trigger:** Reading or maintaining `DialContext`.\n   - **What goes wrong:** The `select` logic that used to be inline was moved into a separate method with exactly one caller. This adds indirection without any reuse or testability benefit. The impact is minor and stylistic only.\n   - **Evidence:** `handshake` is only called from `DialContext` at line 77, and a search finds no other callers. It contains only the previously inline `select`.",
+ "log": "$V08_WORK/reviews/connect-go-985/B-r1-a1/log.jsonl"
+}

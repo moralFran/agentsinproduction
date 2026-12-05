@@ -1,0 +1,13 @@
+{
+  "repo": "celery/celery",
+  "intro_pr": 10646,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . -r requirements/test.txt",
+  "test": "python -m pytest -q -p no:cacheprovider t/unit/tasks/test_canvas.py -k 'test_chain_empty_group_followed_by_empty_chain or test_freeze_empty_group_followed_by_empty_chain or test_apply_async_empty_group_followed_by_empty_chain'",
+  "test_paths": [
+    "t/unit/tasks/test_canvas.py"
+  ],
+  "expect_fail": "IndexError",
+  "notes": "the three tests named by the fix, all parametrizations (6 runs): all pass at the base and at the fix, all fail at the PR (4 x IndexError: list index out of range in canvas.py, plus the prepare_steps and apply_async asserts). base: the fix's test patch did not apply at the base (8 later commits touched test_canvas.py), so the harness copied the fix's whole t/unit/tasks/test_canvas.py; pr and fix: patches applied"
+}

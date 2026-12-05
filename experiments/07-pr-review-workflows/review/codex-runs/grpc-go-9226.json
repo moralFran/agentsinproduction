@@ -1,0 +1,13 @@
+{
+ "case": "grpc-go-9226",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 234.8,
+ "report": "The refactor bypasses stream cleanup on cardinality violations and mishandles failed writes in retry bookkeeping. Tests could not run because the available Go version is 1.23.6 while the repository requires 1.25.0.\n\nFull review comments:\n\n- [P2] Finalize the underlying stream on cardinality errors \u2014 $V08_WORK/codex/grpc-go-9226/repo/stream.go:207-208\n  When a non-server-streaming RPC receives two valid response messages, both underlying `RecvMsg` calls succeed, so this branch returns `Internal` without invoking stream finalization. This leaves `OnFinish`, balancer `Done`, and `stats.End` callbacks uncalled and can retain stream resources after the API returns. The equivalent branch in `invoke` has the same problem. Ensure cardinality violations finalize the underlying stream, as the previous implementation did.\n\n- [P2] Preserve transport errors through the retry layer \u2014 $V08_WORK/codex/grpc-go-9226/repo/stream.go:1229-1230\n  If a unary or server-streaming write loses a race with a trailers-only rejection, this now feeds `io.EOF` into `withRetry` instead of deferring status resolution to `RecvMsg`. `retryLocked` consequently reports the failed attempt as successful through `attempt.finish(io.EOF)`. If retries are exhausted on that write, `shouldRetry` wraps EOF, which bypasses the outer EOF checks and exposes `codes.Unknown` instead of the server's status. Resolve the transport status for retry bookkeeping before passing EOF to the outer wrapper.",
+ "raw_report_chars": 1530,
+ "log": "$V08_WORK/codex/grpc-go-9226/stderr.log"
+}

@@ -1,0 +1,13 @@
+{
+ "case": "django-ctl-21754",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 147.2,
+ "report": "The choice-field change introduces false-negative searches for previously searchable values, confirmed by exercising the form methods in isolation. Full tests could not run because the available Python 3.9 interpreter is below the required version.\n\nReview comment:\n\n- [P2] Coerce choice values without running form validation \u2014 $V08_WORK/codex/django-ctl-21754/repo/django/contrib/admin/options.py:1384-1384\n  For an integer field with choices containing `1`, searches for `01` or `+1` previously matched rows storing `1`. Calling `clean()` now validates the raw string against the choices before coercion, rejects these valid integers, and silently skips the lookup. Existing values removed from the current choices also become unsearchable. Perform type coercion without enforcing form choice membership, and add regression coverage for these cases.",
+ "raw_report_chars": 883,
+ "log": "$V08_WORK/codex/django-ctl-21754/stderr.log"
+}

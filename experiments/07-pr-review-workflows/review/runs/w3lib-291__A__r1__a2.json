@@ -1,0 +1,28 @@
+{
+ "review": "w3lib-291/A/r1/a2",
+ "case": "w3lib-291",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.152,
+ "secs": 36.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 6,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found one problem: the PR makes the function stricter, so some headers it used to handle now return `None`. Adding support for quoted values works.\n\n1. **Stricter header regex rejects unquoted charsets it used to accept, despite the \"Compatibility\" claim (w3lib/encoding.py:20-25, tests/test_encoding.py:80, 98, 100)**\n   - **Type:** bug (backwards-compatibility regression)\n   - **Trigger:** Content-Type values that the old pattern `charset=([\\w-]+)` handled but that are not strict RFC 7231 syntax. These are common in real crawled responses. Using the new pattern `(?:^|;[ \\t]*)charset=(?:\"([\\w-]+)\"|([\\w-]+))(?=[ \\t]*(?:;|$))`:\n     - `text/html, charset=UTF-8` or `text/html,charset=utf-8`: a comma instead of `;` is a frequent server misconfiguration, and browsers (Fetch \"extract a MIME type\") still use the charset. The old code returned `utf-8`; the new code returns `None`, because the start boundary requires `^` or `;`.\n     - `text/html charset=utf-8` (the `;` is missing): old code returned `utf-8`, new code returns `None`.\n     - `text/html; charset=utf-8, text/html`: this is how a repeated header looks after the values are joined with commas. Old code returned `utf-8`, new code returns `None`, because the end lookahead allows only `;` or end-of-string after the value.\n     - `text/html; charset=utf-8\\r` (a trailing CR left on a raw header line): `[ \\t]*` does not match `\\r`, so the result is `None`.\n     - `text/html; charset=utf-8\"`: old code returned `utf-8`. The new test at line 80 (and line 100 for `utf-8x\"`) now says it must be `None`.\n   - **What goes wrong:** `html_to_unicode` (w3lib/encoding.py:297-301) decides from this result whether to trust the HTTP header. When the function now returns `None`, it falls back to `html_body_declared_encoding`, then `auto_detect_fun`, and finally `default_encoding=\"utf8\"`. For a page served as `text/html,charset=windows-1251` with no `<meta>` charset, the body was decoded as cp1251 before this change. Now it is decoded as UTF-8, so the text comes out garbled (replacement characters) where it used to decode correctly. The PR description says \"Existing unquoted values continue to work. The change only adds the equivalent quoted representation\", but the start and end boundary checks remove behaviour, and the new tests (lines 80, 98, 100) lock that removal in.\n   - **Evidence:** The old regex in the diff is `re.compile(r\"charset=([\\w-]+)\", re.IGNORECASE)`, which finds a charset anywhere and ignores what follows. The new regex is at w3lib/encoding.py:20-25. The caller is at w3lib/encoding.py:297-307. The existing tests only cover the well-formed `\"Content-Type: text/html; charset=\" + charset` (tests/test_encoding.py:59, 166-167), so nothing in the suite catches this.\n   - **Suggested fix:** Add quoted-value support without the strict boundaries, for example `charset=(?:\"([\\w-]+)\"|([\\w-]+))`, keeping the old lenient matching. If stricter parsing is really wanted, make it a deliberate, documented behaviour change rather than a side effect of this PR.\n\nOther areas: I found no security, performance or concurrency problems. The regex has no nested quantifiers, so it can't backtrack badly, and the function has no shared state. The `match.group(1) or match.group(2)` change is correct because only one of the two alternatives can match.",
+ "log": "$V08_WORK/reviews/w3lib-291/A-r1-a2/log.jsonl"
+}

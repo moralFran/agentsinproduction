@@ -1,0 +1,22 @@
+{
+ "id": "T3-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T3",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:50:48",
+ "run": {
+  "secs": 261.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "I've implemented BANK-103. All 11 cases (6 existing, 5 new), the Java contract test and the integration run pass on a fresh build. Nothing is committed yet.\n\n**What changed**\n- **`cobol/POSTTXN.cbl`**:\n  - While copying the old HISTORY, it counts each account's `D` records whose transaction date (positions 38-45) is in the processing month.\n  - Each debit posted today adds 1 to that count.\n  - From the 11th debit on, a checking account pays a 0.50 fee, which must fit within the overdraft limit together with the debit. If it doesn't fit, the debit is rejected with `09`, pays no fee and doesn't count.\n  - The fee is written as an `F` line right after its debit, in both `STMT` and `HISTORY`, in the layout the ticket gives.\n  - Reversals can't take the fee back, because a reversal only matches an earlier credit or debit.\n- **`cobol/EODCLOSE.cbl`**: adds the new `FEES` line after `DEBITS`, and the reconciliation now subtracts fees.\n- **`cobol/STMTPRT.cbl`**: fee lines print as `FEE`.\n- **`copybooks/TXNREC.cpy`**: adds a condition name for type `F`. VALIDATE still rejects an `F` that arrives in the input with `01`.\n- **`StatementReportCheck.java`** (test code only): the integration check now also compares fees between Java and the report.\n\n**Checking \"no other output changes\"**\n- **Existing cases:** I ran them with the old and new builds and compared every output file. The only difference is the `FEES 000000000+\u20260.00` line, which I added to their expected REPORT files.\n- **Real inbox data:** fees do apply here: 24 on 30/01 and 27 on 31/01. On 01/02 the count restarts for February, so there are none. One debit on 30/01 (account 1000013960, 49,751.07) is now rejected with `09`, because it fits the limit on its own but not with the fee. I wrote a separate Python model of the rule from the ticket. It matched STMT, HISTORY, REJECTS and ACCOUNTS exactly on all three days and on every new case. The model is not in the repo; `TESTING.md` suggests adding it to `tests/tools/` as a CI step.\n\n**New test cases** (`tests/cases/fee-*`)\n- `fee-month-count`: what does and doesn't count toward the 10, and the fee in the account's own currency (a BRL debit on a USD account pays 0.50 USD).\n- `fee-same-day-savings-exempt`: today's debits count in file order, and savings accounts pay no fee.\n- `fee-overdraft-limit`: rejected debits don't count, debit plus fee must fit, and landing exactly on the limit is accepted.\n- `fee-reversal-keeps-fee`: reversing a debit doesn't refund its fee.\n- `fee-new-month`: the count restarts in a new month, and yesterday's fee records aren't counted as debits.\n\nTo make sure these cases actually catch mistakes, I checked that all five fail with the old build. Each of six deliberately broken versions is also caught by at least one case: a threshold of 11, fee left out of the limit check, savings charged, month taken from the processing date, a rejected debit counted, and fees left out of the reconciliation.\n\n**`TESTING.md`** sets out the CI plan:\n- **Run:** build, all cases, the Java contract test and the integration run.\n- **Compare:** every output against `main` on the same inputs, and the batch against the Python model.\n- **Block the merge on:** a build failure or new compiler warning, any failing case, a day that doesn't reconcile, any difference from `main` other than the `FEES` line where no fees apply, or any disagreement with the model.\n\n**Existing issue, not changed:** the balance in STMT and PRINTOUT has no sign, so an overdrawn balance of \u2212100.00 prints as `100.00` (visible in `fee-overdraft-limit`). Fixing it would change other output, which the acceptance rule doesn't allow, so it needs its own ticket.",
+  "usd": 1.2047712000000002,
+  "turns": 22,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

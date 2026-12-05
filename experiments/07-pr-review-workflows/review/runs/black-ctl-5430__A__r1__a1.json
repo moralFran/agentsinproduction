@@ -1,0 +1,28 @@
+{
+ "review": "black-ctl-5430/A/r1/a1",
+ "case": "black-ctl-5430",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2135,
+ "secs": 48.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 6,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "1. **A `# fmt: skip` on one overload takes away the blank line before the group, and the new test locks that in** (`src/black/lines.py:609-610`, `tests/data/cases/pyi_overload_groups_fmt_skip.py:8-11` / `33-34`)\n   - **Type:** bug (minor; the crash fix itself is correct)\n   - **Trigger:** In the test input, the blank line between `def f(x): ...` and the `@overload` of the `async def g` group disappears in the expected output (lines 33-34).\n   - **What goes wrong:** The PR says the blank lines \"around\" the skipped function follow the stable style. But the line that changes is the first `@overload` of `g`, which is not skipped. Without the `# fmt: skip` on the second `g`, the preview feature puts one blank line before the `g` group. With it, the blank line is removed. So adding `# fmt: skip` to one line changes formatting elsewhere.\n   - **Evidence:**\n     - `_is_start_of_decorated_group` (lines 807-818) calls `_decorated_node_starts_group` (788-804). That uses `_find_adjacent_decorated` and `_decorated_node_has_func_named(adjacent, \"g\")`.\n     - The next sibling is the skipped `g`, so `_get_funcdef_name` now returns `None` and the check is False.\n     - In `_maybe_empty_lines_for_class_or_def`, the \"start of group\" branch (1255-1269) therefore doesn't fire, and the branch at 1270-1272 is skipped because `previous_line.is_def` is True. That leaves `newlines = 0` (line 1297).\n     - The same thing happens in class `C`: `@property` loses the blank line the preview style would give it after the `m` group. The cause there is the stable comment path (lines 1208-1223).\n   - **Fix options:** Accept this and say so in the description and CHANGES entry, or read the name from the converted comment so the group is still recognised.\n\n2. **The `assert` after the new guard can never fail** (`src/black/lines.py:609-612`)\n   - **Type:** maintainability\n   - **Trigger:** None at runtime.\n   - **What goes wrong:** After the new check `funcdef.children[1].type != token.NAME \u2192 return None`, `children[1]` is always a `Leaf`, because only leaves carry token types. The `isinstance` assert is only there to satisfy the type checker, and two checks in a row on the same child are a bit confusing. It would be clearer to write `name_node = funcdef.children[1]` once and use `if not isinstance(name_node, Leaf) or name_node.type != token.NAME: return None`.\n\nWhat I checked and found fine:\n- Every caller of `_get_funcdef_name` (lines 620, 648, 722, 797) already handles a `None` return.\n- `_get_def_name` (678-685) only runs on lines where `is_def` is true, and those have real `def`/`async` leaves. A skipped line is a STANDALONE_COMMENT (`is_comment`), so it can't hit that indexing.\n- The state tracking in `maybe_empty_lines` (944-982) doesn't change for comment lines.\n- The `async def` path works: when the `funcdef` inside an `async_funcdef` has lost its leaves, the length/type guard handles it.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/A-r1-a1/log.jsonl"
+}

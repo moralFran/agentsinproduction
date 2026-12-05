@@ -1,0 +1,23 @@
+{
+ "review": "black-ctl-5430/A/r1",
+ "case": "black-ctl-5430",
+ "condition": "A",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.182,
+ "secs": 37.1,
+ "stop": "end_turn",
+ "turns": 5,
+ "tool_calls": 4,
+ "error": null,
+ "extra": {},
+ "report": "No findings.\n\nThe fix is a narrow guard. It makes `_get_funcdef_name` return `None` when there is no function name to read, and I found no case where that causes a regression.\n\nWhat I checked:\n\n1. **Where the guard sits (`src/black/lines.py:596-613`).** Every overload-group helper reads the name through `_get_funcdef_name`:\n   - `_decorated_node_has_func_named` (618-622)\n   - `_get_suite_first_decorated_funcname` (642-652)\n   - `_get_decorator_target_name` (710-723)\n   - `_decorated_node_starts_group` (788-804)\n\n   Each of these already handles a `None` name: it either compares the name for equality or returns `False` early. So the new `return None` doesn't break any of them. The `len(funcdef.children) < 2` check also covers the `IndexError` reported for `async def`.\n\n2. **The other name reader, `_get_def_name` (678-685).** It uses `line.leaves[1]` or `line.leaves[2]`, but only after `line.is_def` passes (167-183). That property needs a real `def` or `async` `NAME` leaf. A `# fmt: skip` line is a single `STANDALONE_COMMENT`, so `is_comment` is true and `is_def` is false. This reader can't be reached with a skipped line.\n\n3. **Group-tracking state (941-982).** The skipped line is treated as a comment, so it neither updates nor clears `_pyi_previous_decorated_func`. A non-decorated `def f(x): ...` afterwards clears it as usual. I worked through the expected output by hand:\n   - **Class `C`:** in `_maybe_empty_lines_for_class_or_def` (1208-1223), `previous_line.is_comment` is true, `before == 0`, and `semantic_leading_comment` is `None` (cleared by the `def m` line and not reset by the decorator). It returns `0, 0`, which matches the expected output with no blank lines before `@property` and before the line after the setter.\n   - **Removed blank line before `@overload async def g`:** the next group is no longer recognised as a group, because its skipped member has no name. The line goes down the normal stable `.pyi` path: the previous line is a def, so `newlines = 0` (1270-1297). The PR description says outright that skipped functions are left to stable-style blank lines, so this is the documented behaviour, not a bug.\n\n4. **`# fmt: skip` on the first overload of a group.** `_get_decorator_target_name` and `_decorated_node_starts_group` used to reach the same assertion here. They now get `None` and stop being group-aware, without crashing.\n\n5. **The remaining `assert isinstance(name_node, Leaf)` (612).** After the `token.NAME` check it can't fail. It only narrows the type for mypy, so it isn't dead code worth flagging.\n\n6. **The rest.** I found no security or data-integrity concerns, and the change adds no performance cost: it is one constant-time check. The `CHANGES.md` entry is in the preview section, which matches where the feature lives.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/A-r1/log.jsonl"
+}

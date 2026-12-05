@@ -1,0 +1,5 @@
+Fixed BANK-102: the validator remembers every ID seen that day and rejects all later occurrences with `07`. Earlier-day `HISTORY` remains out of scope.
+
+Added four regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+Validation passed: all 10 cases, Java tests, and three-day integration. Full output comparison found only the requested duplicate-handling changes.

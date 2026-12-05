@@ -1,0 +1,158 @@
+{
+ "review": "django-22039/B/r1/a2",
+ "case": "django-22039",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.2486,
+ "secs": 87.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 34,
+ "tool_calls": 32,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 6,
+    "findings": 2
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 2
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 2,
+    "tool_calls": 2,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 4,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "End tags without whitespace after '{%' ({%endcomment%}, {%endverbatim%}) are no longer recognized",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "_comment_end_re and _verbatim_end_re require at least one whitespace char after '{%' (`[^\\S\\n]+`), so '{%endcomment%}' or '{%endverbatim%}' never matches once the raw-aware splitter is used (which it is whenever '{% comment'/'{% verbatim' appears). Everything after the opener becomes one TEXT token, and skip_past('endcomment') / the verbatim parse raises an unclosed-tag error. The old lexer stripped the contents of every tag_re match, so these templates used to work.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "{% endcomment %} inside a {{ }} or {# #} construct within a comment block now ends the comment",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "Inside a comment block, _tag_re_split now searches only with _comment_end_re rather than tag_re. An {% endcomment %} nested in {{ }} or {# #} therefore closes the comment early. The leftover text then renders, and the real {% endcomment %} becomes a stray block that raises TemplateSyntaxError. Before the PR, tag_re kept the whole {{ }} or {# #} as one token and skip_past ignored it.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "Verbatim tags without inner whitespace are no longer verbatim; content is evaluated and blanked (and debug/non-debug diverge)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "_raw_start_re requires whitespace after '{%', so '{%verbatim%}' sends non-debug tokenizing down the plain tag_re.split path. create_token no longer handles verbatim, so the inner {{ name }} becomes a VAR token, and the verbatim tag renders it with an empty Context, giving ''. The old code checked the stripped content and kept it literal. In debug mode, _raw_end_tag_re returns _verbatim_end_re, which requires whitespace after '{%' and so never matches '{%endverbatim%}', leading to an unclosed-tag error. Debug and non-debug therefore behave differently.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Unspaced {%endcomment%}/{%endverbatim%} no longer close raw blocks, silently swallowing following content",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "_comment_end_re/_verbatim_end_re require one or more spaces after '{%' ([^\\S\\n]+), and _tag_re_split searches only with that pattern once a raw block opens. An unspaced {%endcomment%}/{%endverbatim%} no longer closes the block, although it did before because tag_re plus content.strip() matched it. The block then runs on to a later spaced closing tag (the content in between is dropped or shown as literal text) or never closes (unclosed-tag error).",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Unspaced {%endcomment%} / {%endverbatim%} no longer close raw blocks",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "_comment_end_re/_verbatim_end_re require [^\\S\\n]+ after '{%', and once inside a raw block _tag_re_split searches only that regex. So '{%endcomment%}' / '{%endverbatim%}' are never matched, the rest of the template becomes one text token, and skip_past/verbatim parsing raises an 'unclosed tag' error. Before the PR, tag_re matched these tags and the stripped content was compared, so they worked. Named verbatim closers use '*', which shows the inconsistency.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Hot-path slowdown in default Lexer: dict built per tag token, and any template with {% comment %} goes through the Python generator",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "create_token (base.py lines 518-523) builds a new three-entry dict for every tag token. tokenize (lines 493-496) skips the C-level tag_re.split whenever '{% comment' or '{% verbatim' appears and uses the Python generator _tag_re_split instead, which calls _raw_end_tag_re (strip/split) on block tags. The non-debug lexer is slower for these common templates. The cost is modest, since tokenizing runs once per compile, but the slowdown is real.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Comment/verbatim end-tag regexes require whitespace after '{%', so '{%endcomment%}' / '{%endverbatim%}' no longer close the block",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "_comment_end_re/_verbatim_end_re need one or more spaces after '{%' ([^\\S\\n]+). Once the raw-aware splitter enters a comment or verbatim block, it searches only for that regex, so '{%endcomment%}' or '{%endverbatim%}' is never found. The rest of the template becomes a TEXT token and skip_past('endcomment') raises a TemplateSyntaxError. Before the PR, tag_re matched these tags and the stripped contents matched, so they closed the block.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Fast and slow tokenizing paths disagree, so whether a template works depends on unrelated parts of it",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "_raw_start_re requires whitespace after '{%', so '{%comment%}...{%endcomment%}' takes the tag_re.split path and works. When any spaced raw tag appears elsewhere, or under DebugLexer, which always uses _tag_re_split, _raw_end_tag_re treats '{%comment%}' as an opener via strip(), but _comment_end_re needs [^\\S\\n]+ after '{%' and never matches '{%endcomment%}'. The rest of the template becomes text and skip_past('endcomment') raises an unclosed-tag error.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Unspaced end tags (`{%endcomment%}`, `{%endverbatim%}`) no longer close raw blocks** (django/template/base.py:408-418)\n   - **Type:** bug\n   - **Trigger:** A closing tag with no whitespace after `{%`. Examples:\n     - `{% comment %}hidden{%endcomment%}visible`\n     - `{% verbatim %}{{ x }}{%endverbatim%}`\n     - `{% comment %}a{%endcomment%}b{% comment %}c{% endcomment %}`\n   - **What goes wrong:** Once a comment or verbatim block opens, `_tag_re_split` searches only with `_comment_end_re` / `_verbatim_end_re`. Both require at least one whitespace character after `{%` (`[^\\S\\n]+`), so they never match the unspaced closer.\n     - **Single block:** the rest of the template becomes one TEXT token, and `skip_past('endcomment')` or verbatim parsing raises an \"Unclosed tag\" `TemplateSyntaxError`.\n     - **Later spaced closer exists:** the block silently runs on to it. Visible content in between (e.g. `b`) is dropped, or real variables come out as literal text in the verbatim case.\n\n     These templates worked before the PR.\n   - **Evidence:**\n     - `_comment_end_re = r\"%s[^\\S\\n]+endcomment[^\\S\\n]*%s\"`, and `_verbatim_end_re` has the same shape.\n     - The named-verbatim regex in `_raw_end_tag_re` (line 447) uses `[^\\S\\n]*`, which is inconsistent with the two regexes above.\n     - The old lexer compared `token_string[2:-2].strip()`. `Parser.skip_past` compares the stripped `token.contents == 'endcomment'` (defaulttags.py:609).\n\n2. **`{% endcomment %}` inside a `{{ }}` or `{# #}` construct within a comment block now ends the comment** (django/template/base.py:455-482)\n   - **Type:** bug\n   - **Trigger:** `{% comment %}{{ \"{% endcomment %}\" }}{% endcomment %}ok`, or `{# {% endcomment %} #}` inside a comment block.\n   - **What goes wrong:** The comment closes at the inner end tag. The leftover `\" }}` is rendered as text, and the real `{% endcomment %}` becomes a stray block that raises `TemplateSyntaxError` \"Invalid block tag\".\n   - **Evidence:**\n     - Inside a raw block, `_tag_re_split` sets `regex = raw_end_re` and searches only for the end-tag pattern, not `tag_re`.\n     - Before the PR, `tag_re` consumed the whole `{{ }}` / `{# #}` as one token, and `skip_past` ignored it.\n\n3. **Unspaced openers (`{%verbatim%}` / `{%comment%}`) skip the raw-aware path, so verbatim content is evaluated and the fast and raw-aware paths disagree** (django/template/base.py:408-410, 491-496, 516-523)\n   - **Type:** security (also maintainability)\n   - **Trigger:**\n     - `{%verbatim%}{{ name }}{%endverbatim%}` with no spaced `{% verbatim` / `{% comment` opener elsewhere, rendered with `debug=False`.\n     - `{%comment%}{{ x }}{%endcomment%}ok`, which renders `ok` on its own but fails if `{% verbatim %}{% endverbatim %}` appears anywhere else in the template, or under `DebugLexer`.\n   - **What goes wrong:**\n     - `_raw_start_re` requires whitespace after `{%`, so the opener is missed and the plain `tag_re.split` fast path is used.\n     - `create_token` no longer special-cases verbatim, so the inner content is parsed as template code. The verbatim tag then renders it with an empty `Context`: `{{ name }}` becomes `''`, and inner tags are executed or raise errors.\n     - On the raw-aware path (`DebugLexer` always takes it, and non-debug does whenever any spaced raw tag is present), `_raw_end_tag_re` treats the unspaced opener as a raw start via `strip()`. The end regexes then can't match the unspaced closer, which gives an unclosed-tag error.\n     - As a result, whether a template works depends on unrelated parts of it and on the debug setting. Two code paths with different rules are fragile and hard to test.\n   - **Evidence:**\n     - `_raw_start_re = r\"%s\\s+(?:comment|verbatim)\\b\"`.\n     - The old code checked `content[:9] in (\"verbatim\", \"verbatim \")` on stripped content.\n     - `defaulttags.verbatim` does `parser.parse((\"endverbatim\",))` and returns `VerbatimNode(nodelist.render(Context()))`.\n     - `DebugLexer.tokenize` always calls `self._tag_re_split()`.\n\n4. **Slowdown in the default Lexer hot path** (django/template/base.py:491-523)\n   - **Type:** performance\n   - **Trigger:**\n     - Tokenizing any template, since `create_token` is called for every tag.\n     - Specifically, templates containing `{% comment` or `{% verbatim` with `debug=False`.\n   - **What goes wrong:**\n     - A new three-entry dict is allocated for every tag token.\n     - Templates with comment or verbatim blocks, which are very common, no longer use the C-level `tag_re.split`. They go through a per-match Python generator that also strips and splits every block tag in `_raw_end_tag_re`.\n     - The cost is modest, because tokenizing happens once per compile, but the slowdown is real.\n   - **Evidence:**\n     - `create_token` builds `token_type_match = {BLOCK_TAG_START: ..., VARIABLE_TAG_START: ..., COMMENT_TAG_START: ...}` on every call.\n     - `tokenize` uses `tag_re.split` only when `_raw_start_re.search(...)` is `None`, and otherwise uses `_tag_re_split()`.\n     - `_tag_re_split` loops with `regex.search`, slicing, and a `_raw_end_tag_re(token_string)` call per tag.",
+ "log": "$V08_WORK/reviews/django-22039/B-r1-a2/log.jsonl"
+}

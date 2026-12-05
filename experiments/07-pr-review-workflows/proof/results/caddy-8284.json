@@ -1,0 +1,55 @@
+{
+  "case": "caddy-8284",
+  "repo": "caddyserver/caddy",
+  "intro_pr": 8284,
+  "fix_ref": 8400,
+  "base_sha": "857d5731f381bf9e4fbae06377503fce1bf25058",
+  "pr_sha": "a28f061462ae394b2b488af2692c76f7fe7e9159",
+  "fix_parent": "16618f454ca6f78f37dfd85a90573d8ffd43c1c8",
+  "fix_sha": "edcdfa0ed88f7dcc1c53720d25218fde9d63eb1e",
+  "image": "golang:1",
+  "setup": null,
+  "test": "go test -count=1 -v -run '^TestServer_ServeHTTP_NoBodyClearsReadDeadline$' ./modules/caddyhttp/",
+  "count": 20,
+  "expect_fail": "Received unexpected error:\\s+context canceled[\\s\\S]*?the bodyless request context should survive its cleared deadline",
+  "when": "2026-11-29T22:36:36+00:00",
+  "states": {
+    "base": {
+      "sha": "857d5731f381bf9e4fbae06377503fce1bf25058",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'modules/caddyhttp/server_test.go' with conflicts.\nU modules/caddyhttp/server_test.go); copied ['modules/caddyhttp/server_test.go'] from edcdfa0ed88f"
+      ],
+      "log": "$V08_WORK/logs/caddy-8284/base-test.log",
+      "tail": "=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.312s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.311s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.310s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.31s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.317s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.31s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.316s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.313s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "a28f061462ae394b2b488af2692c76f7fe7e9159",
+      "verdict": "fail-expected",
+      "runs": 20,
+      "failures": 20,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/caddy-8284/pr-test.log",
+      "tail": "654\n        \tError:      \tReceived unexpected error:\n        \t            \tcontext canceled\n        \tTest:       \tTestServer_ServeHTTP_NoBodyClearsReadDeadline\n        \tMessages:   \tthe bodyless request context should survive its cleared deadline\n--- FAIL: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.10s)\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.113s\nFAIL\n__V08_EXIT=1\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n    server_test.go:1653: \n        \tError Trace:\t/src/modules/caddyhttp/server_test.go:1653\n        \tError:      \tNot equal: \n        \t            \texpected: 204\n        \t            \tactual  : 200\n        \tTest:       \tTestServer_ServeHTTP_NoBodyClearsReadDeadline\n    server_test.go:1654: \n        \tError Trace:\t/src/modules/caddyhttp/server_test.go:1654\n        \tError:      \tReceived unexpected error:\n        \t            \tcontext canceled\n        \tTest:       \tTestServer_ServeHTTP_NoBodyClearsReadDeadline\n        \tMessages:   \tthe bodyless request context should survive its cleared deadline\n--- FAIL: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.10s)\nFAIL\nFAIL\tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.115s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "a28f061462ae394b2b488af2692c76f7fe7e9159",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/caddy-8284/fix-test.log",
+      "tail": "=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.312s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.311s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.311s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.311s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.311s\n__V08_EXIT=0\n=== RUN   TestServer_ServeHTTP_NoBodyClearsReadDeadline\n--- PASS: TestServer_ServeHTTP_NoBodyClearsReadDeadline (0.30s)\nPASS\nok  \tgithub.com/caddyserver/caddy/v2/modules/caddyhttp\t0.312s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

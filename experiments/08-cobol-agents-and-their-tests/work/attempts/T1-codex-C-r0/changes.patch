@@ -1,0 +1,867 @@
+diff --git a/README.md b/README.md
+index f611065..b35b590 100644
+--- a/README.md
++++ b/README.md
+@@ -60,13 +60,14 @@ The first failing check wins, in this order:
+ | 05 | the date is not the processing date |
+ | 06 | the currency is not in the rate table |
+ | 07 | duplicate ID |
+-| 08 | a reversal without a valid original: none given, not found among today's accepted credits and debits on the same account, already reversed, or a different amount or currency |
++| 08 | a reversal without a valid original: none given, not found among today's accepted credits and debits or earlier postings in HISTORY on the same account, already reversed today or in HISTORY, or a different received amount or currency; reversing a reversal is also invalid |
+ 
+ ### POSTTXN
+ 
+ - Amounts in another currency are converted with `RATES` and **truncated** to 2 decimals.
+ - A credit adds; a debit subtracts, unless the balance would go below minus the overdraft limit: then it is rejected
+-  with **09**. A reversal takes back the amount its original posted, with no limit check; if the original was not
++  with **09**. A reversal takes back the amount its original posted, with no limit check; for an earlier day's
++  original it uses the posted amount in `HISTORY` without converting at today's rate. If the original was not
+   posted, it is rejected with **08**.
+ 
+ ### EODCLOSE
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..e92c917
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,59 @@
++# BANK-101 CI testing
++
++Run on a Linux worker with GnuCOBOL (`cobc`), a JDK supporting Java records
++(17 or later), Python 3, and the standard shell/coreutils tools. From the repository
++root, build into a fresh directory so `run_cases.sh` cannot reuse stale binaries:
++
++```sh
++set -eu
++export BANK_BIN="$(mktemp -d)"
++trap 'rm -rf "$BANK_BIN"' EXIT
++sh jobs/build.sh
++sh tests/run_cases.sh
++sh tests/run_java.sh
++sh tests/integration.sh
++```
++
++`run_cases.sh` runs every fixture, including the three cases derived from
++[the decision tables](rules/BANK-101.md). For a focused development run use
++`sh tests/run_cases.sh tests/cases/bank101-*` after rebuilding.
++
++For every new fixture day, compare the batch exit code, the complete ordered
++VALIDTXN, REJECTS, STMT, HISTORY and REPORT records, and all decoded ACCOUNTS
++fields against the checked-in expectations. The runner ignores trailing spaces
++on text records, preserving its existing comparison contract. Empty expected
++files assert that no records were emitted. Expected amounts and balances come
++from the decision tables; do not regenerate expectations from actual batch output.
++
++- `bank101-history-posting` checks historical credits and debits using stored
++  converted amounts, while an ordinary credit uses today's different rate. It
++  checks a reversal crossing the overdraft floor and a nonzero signed net
++  REVERSALS total. It preserves the existing unsigned STMT balance representation;
++  the decoded account and signed report totals verify the actual balances.
++- `bank101-history-rejections` checks account/received amount/received currency
++  mismatches, missing and blank originals, prior and same-day duplicate reversals,
++  reversals of reversals, and inactive-account precedence. A valid reversal after
++  failed attempts proves that failures do not consume the original.
++- `bank101-lifecycle` runs three successive published generations. It posts both
++  original types, reverses them the next day, and rejects repeats on a third day.
++  It also covers both same-day reversal types, their duplicates, an original that
++  appears later in input, and an original rejected at posting. This verifies that
++  HISTORY written by the batch can be consumed by later batches, including the
++  order of validation and posting rejections.
++
++Every expected REPORT checks the full record set, including REVERSALS count and
++net value, REJECTED count, opening/closing balances, account hash and RECONCILED Y.
++Complete HISTORY comparisons verify that old rows remain unchanged, new reversal
++rows preserve the received transaction and stored posted amount, and rejected
++transactions never enter history. Existing fixtures must remain unchanged and
++pass to protect unrelated behavior. `run_java.sh` checks the statement layout
++contract; `integration.sh` runs the sample multi-day batch on a temporary data
++copy and compares Java's statement totals with COBOL's closing report.
++
++Block merging on any build failure, test-script failure, unexpected batch return
++code, output difference, or reconciliation failure. Expected daily return code 4
++is a successful rejection scenario, not a failed CI job; the case runner checks
++it explicitly. Require review of decision-table/fixture changes, and reject
++unexplained changes to existing expectations or output formats. The three new
++cases were run before implementation and failed on the missing historical
++reversal behavior; all must pass with the change.
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..1b34fbe 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -104,6 +104,9 @@
+               10 WS-D-TYPE      PIC X.
+               10 WS-D-POSTED    PIC 9(10)V99.
+        01  WS-ORIG-IX           PIC 9(5).
++       01  WS-ORIG-FOUND        PIC X.
++       01  WS-ORIG-TYPE         PIC X.
++       01  WS-HIST-EOF          PIC X.
+       *    AMOUNTS
+        01  WS-PRODUCT           PIC 9(12)V9(8).
+        01  WS-POSTED            PIC 9(10)V99.
+@@ -251,12 +254,11 @@
+                    END-IF
+                WHEN TXN-REVERSAL
+                    PERFORM FIND-ORIGINAL
+-                   IF WS-ORIG-IX = 0
++                   IF WS-ORIG-FOUND = 'N'
+                        MOVE "08" TO REJ-CODE
+                        PERFORM REJECT-ONE
+                    ELSE
+-                       MOVE WS-D-POSTED (WS-ORIG-IX) TO WS-POSTED
+-                       IF WS-D-TYPE (WS-ORIG-IX) = 'C'
++                       IF WS-ORIG-TYPE = 'C'
+                            COMPUTE WS-NEW-BALANCE =
+                                WS-A-BALANCE (WS-A-IX) - WS-POSTED
+                        ELSE
+@@ -290,16 +292,47 @@
+                COMPUTE WS-POSTED = WS-PRODUCT
+            END-IF.
+ 
+-      *    THE ORIGINAL MUST HAVE BEEN POSTED EARLIER TODAY.
++      *    USE THE AMOUNT ACTUALLY POSTED, NEVER TODAY'S CONVERSION.
+        FIND-ORIGINAL.
+            MOVE 0 TO WS-ORIG-IX
++           MOVE 'N' TO WS-ORIG-FOUND
+            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-DAY-COUNT
+                IF WS-D-ID (WS-I) = TXN-ORIG-ID
+                   AND WS-D-ACCT (WS-I) = TXN-ACCT
+                   AND (WS-D-TYPE (WS-I) = 'C' OR WS-D-TYPE (WS-I) = 'D')
+                    MOVE WS-I TO WS-ORIG-IX
+                END-IF
+-           END-PERFORM.
++           END-PERFORM
++           IF WS-ORIG-IX > 0
++               MOVE 'Y' TO WS-ORIG-FOUND
++               MOVE WS-D-TYPE (WS-ORIG-IX) TO WS-ORIG-TYPE
++               MOVE WS-D-POSTED (WS-ORIG-IX) TO WS-POSTED
++           ELSE
++               PERFORM FIND-HISTORY-ORIGINAL
++           END-IF.
++
++       FIND-HISTORY-ORIGINAL.
++           OPEN INPUT HIST-IN
++           IF WS-FS-HIN NOT = "00"
++               DISPLAY "POSTTXN: CANNOT OPEN HISTORY " WS-FS-HIN
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           MOVE 'N' TO WS-HIST-EOF
++           PERFORM UNTIL WS-HIST-EOF = 'Y'
++               READ HIST-IN
++                   AT END MOVE 'Y' TO WS-HIST-EOF
++                   NOT AT END
++                       IF HIST-TXN (1:12) = TXN-ORIG-ID
++                          AND HIST-TXN (13:10) = TXN-REC (13:10)
++                          AND (HIST-TXN (23:1) = 'C' OR 'D')
++                           MOVE 'Y' TO WS-ORIG-FOUND
++                           MOVE HIST-TXN (23:1) TO WS-ORIG-TYPE
++                           MOVE HIST-POSTED TO WS-POSTED
++                       END-IF
++               END-READ
++           END-PERFORM
++           CLOSE HIST-IN.
+ 
+        BOOK-ONE.
+            MOVE WS-NEW-BALANCE TO WS-A-BALANCE (WS-A-IX)
+diff --git a/cobol/VALIDATE.cbl b/cobol/VALIDATE.cbl
+index e3b1572..dae2575 100644
+--- a/cobol/VALIDATE.cbl
++++ b/cobol/VALIDATE.cbl
+@@ -22,6 +22,9 @@
+            SELECT TXN-FILE ASSIGN TO "DAILYTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-TXN.
++           SELECT HIST-FILE ASSIGN TO "HISTIN"
++               ORGANIZATION IS LINE SEQUENTIAL
++               FILE STATUS IS WS-FS-HIST.
+            SELECT VALID-FILE ASSIGN TO "VALIDTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-VALID.
+@@ -36,6 +39,8 @@
+            COPY RATEREC.
+        FD  TXN-FILE.
+            COPY TXNREC.
++       FD  HIST-FILE.
++           COPY HISTREC.
+        FD  VALID-FILE.
+        01  VALID-REC            PIC X(80).
+        FD  REJ-FILE.
+@@ -44,6 +49,7 @@
+        01  WS-FS-ACCT           PIC XX.
+        01  WS-FS-RATE           PIC XX.
+        01  WS-FS-TXN            PIC XX.
++       01  WS-FS-HIST           PIC XX.
+        01  WS-FS-VALID          PIC XX.
+        01  WS-FS-REJ            PIC XX.
+        01  WS-PROCDATE-X        PIC X(8).
+@@ -69,7 +75,7 @@
+        01  WS-CUR-COUNT         PIC 9(3) VALUE 0.
+        01  WS-CUR-TABLE.
+            05 WS-CUR            PIC X(3) OCCURS 50 TIMES.
+-      *    CREDITS AND DEBITS ACCEPTED TODAY, FOR SAME-DAY REVERSALS
++      *    ORIGINALS ACCEPTED TODAY OR REVERSED FROM HISTORY TODAY.
+        01  WS-DAY-COUNT         PIC 9(5) VALUE 0.
+        01  WS-DAY-TABLE.
+            05 WS-DAY-ENTRY OCCURS 20000 TIMES.
+@@ -79,6 +85,10 @@
+               10 WS-D-CURRENCY  PIC X(3).
+               10 WS-D-REVERSED  PIC X.
+        01  WS-ORIG-IX           PIC 9(5).
++       01  WS-HIST-EOF          PIC X.
++       01  WS-HIST-FOUND        PIC X.
++       01  WS-HIST-REVERSED     PIC X.
++       01  WS-HIST-ORIGINAL     PIC X(80).
+ 
+        PROCEDURE DIVISION.
+        MAIN-PARA.
+@@ -243,9 +253,7 @@
+                MOVE "06" TO WS-CODE
+            END-IF.
+ 
+-      *    A REVERSAL MUST NAME A CREDIT OR DEBIT ACCEPTED EARLIER
+-      *    TODAY ON THE SAME ACCOUNT, WITH THE SAME AMOUNT AND
+-      *    CURRENCY, THAT HAS NOT BEEN REVERSED YET.
++      *    MATCH THE ORIGINAL AS RECEIVED, TODAY OR IN HISTORY.
+        CHECK-REVERSAL.
+            MOVE 0 TO WS-ORIG-IX
+            IF TXN-ORIG-ID = SPACES
+@@ -259,7 +267,7 @@
+                    END-IF
+                END-PERFORM
+                IF WS-ORIG-IX = 0
+-                   MOVE "08" TO WS-CODE
++                   PERFORM CHECK-HISTORY-REVERSAL
+                ELSE
+                    IF WS-D-REVERSED (WS-ORIG-IX) = 'Y'
+                       OR WS-D-AMOUNT (WS-ORIG-IX) NOT = TXN-AMOUNT
+@@ -271,6 +279,45 @@
+                END-IF
+            END-IF.
+ 
++      *    SCAN THE WHOLE HISTORY: AN EARLIER REVERSAL MAY FOLLOW
++      *    THE ORIGINAL. USE A SEPARATE EOF FROM THE DAILY INPUT.
++       CHECK-HISTORY-REVERSAL.
++           MOVE 'N' TO WS-HIST-EOF WS-HIST-FOUND WS-HIST-REVERSED
++           MOVE SPACES TO WS-HIST-ORIGINAL
++           OPEN INPUT HIST-FILE
++           IF WS-FS-HIST NOT = "00"
++               DISPLAY "VALIDATE: CANNOT OPEN HISTORY " WS-FS-HIST
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           PERFORM UNTIL WS-HIST-EOF = 'Y'
++               READ HIST-FILE
++                   AT END MOVE 'Y' TO WS-HIST-EOF
++                   NOT AT END
++                       IF HIST-TXN (13:10) = TXN-REC (13:10)
++                           EVALUATE HIST-TXN (23:1)
++                               WHEN 'C'
++                               WHEN 'D'
++                                   IF HIST-TXN (1:12) = TXN-ORIG-ID
++                                       MOVE 'Y' TO WS-HIST-FOUND
++                                       MOVE HIST-TXN
++                                         TO WS-HIST-ORIGINAL
++                                   END-IF
++                               WHEN 'R'
++                                   IF HIST-TXN (46:12) = TXN-ORIG-ID
++                                       MOVE 'Y' TO WS-HIST-REVERSED
++                                   END-IF
++                           END-EVALUATE
++                       END-IF
++               END-READ
++           END-PERFORM
++           CLOSE HIST-FILE
++           IF WS-HIST-FOUND = 'N' OR WS-HIST-REVERSED = 'Y'
++              OR WS-HIST-ORIGINAL (24:11) NOT = TXN-REC (24:11)
++              OR WS-HIST-ORIGINAL (35:3) NOT = TXN-CURRENCY
++               MOVE "08" TO WS-CODE
++           END-IF.
++
+        ACCEPT-ONE.
+            MOVE TXN-REC TO VALID-REC
+            WRITE VALID-REC
+@@ -281,6 +328,16 @@
+                MOVE TXN-AMOUNT   TO WS-D-AMOUNT (WS-DAY-COUNT)
+                MOVE TXN-CURRENCY TO WS-D-CURRENCY (WS-DAY-COUNT)
+                MOVE 'N'          TO WS-D-REVERSED (WS-DAY-COUNT)
++           ELSE
++      *        REMEMBER A HISTORICAL ORIGINAL REVERSED TODAY, TOO.
++               IF TXN-REVERSAL AND WS-ORIG-IX = 0
++                   ADD 1 TO WS-DAY-COUNT
++                   MOVE TXN-ORIG-ID TO WS-D-ID (WS-DAY-COUNT)
++                   MOVE TXN-ACCT TO WS-D-ACCT (WS-DAY-COUNT)
++                   MOVE TXN-AMOUNT TO WS-D-AMOUNT (WS-DAY-COUNT)
++                   MOVE TXN-CURRENCY TO WS-D-CURRENCY (WS-DAY-COUNT)
++                   MOVE 'Y' TO WS-D-REVERSED (WS-DAY-COUNT)
++               END-IF
+            END-IF.
+ 
+        REJECT-ONE.
+diff --git a/rules/BANK-101.md b/rules/BANK-101.md
+new file mode 100644
+index 0000000..69af0ab
+--- /dev/null
++++ b/rules/BANK-101.md
+@@ -0,0 +1,101 @@
++# BANK-101: reversals of earlier postings
++
++These decision tables precede the test fixtures and implementation. Amounts below
++are decimal money; fixed-width files encode cents in the positions documented in
++README.md. A is account 1000000101, B is 1000000102, and I is inactive account
++1000000103. Transaction IDs below are padded to 12 characters in the fixtures.
++
++## Validation and posting decisions
++
++Earlier validation checks (01 through 07, in their existing order) still take
++precedence. Each rejection leaves balances and HISTORY unchanged and writes no
++STMT record. VALIDATE rejections do not enter VALIDTXN; posting rejections remain
++in VALIDTXN. REJECTS contains the received 80-byte record followed by its code.
++
++| Rule | Conditions | Action | Expected output: file, record, value |
++|---|---|---|---|
++| V1 | Active account; original is a C or D accepted earlier today; received account, amount and currency match; not reversed | Accept validation; post only if original posted | VALIDTXN contains received R; successful posting produces outputs P1/P2 |
++| V2 | Active account; original is a C or D in prior HISTORY; received account (13–22), amount (24–34), currency (35–37) match; not reversed | Accept and reverse historical posting | VALIDTXN contains received R; outputs P1/P2 use original HISTORY 81–92 |
++| V3 | Original ID blank or absent from both eligible sources (including an original later in today's input) | Reject 08 | REJECTS R record, positions 81–82 = 08 |
++| V4 | Named original is R, today or in HISTORY | Reject 08 | REJECTS R record, positions 81–82 = 08 |
++| V5 | Original exists but received account differs | Reject 08 | REJECTS R record, positions 81–82 = 08; neither account changes |
++| V6 | Original exists but received amount differs, including using its converted posted amount | Reject 08 | REJECTS R record, positions 81–82 = 08 |
++| V7 | Original exists but received currency differs, including using account currency | Reject 08 | REJECTS R record, positions 81–82 = 08 |
++| V8 | Original already reversed by an accepted R today, whether original is today or historical | Reject 08 | REJECTS second R, positions 81–82 = 08; only first R posts |
++| V9 | HISTORY contains an earlier R naming this original on this account | Reject 08 | REJECTS new R, positions 81–82 = 08; no new HISTORY/STMT record |
++| V10 | Reversal account inactive, whether original valid or missing | Reject 03 before reversal checks | REJECTS R record, positions 81–82 = 03 |
++| V11 | Original accepted today but rejected at posting for insufficient funds | Reject original 09, reversal 08 at posting | VALIDTXN contains both; REJECTS appends original/09 then R/08 after validation rejections; neither appears in HISTORY/STMT |
++| V12 | A malformed reversal fails V5/V6/V7, then a matching reversal arrives | Failed attempt does not mark original reversed | First R in REJECTS/08; matching R in VALIDTXN, HISTORY, STMT |
++| P1 | Valid R of posted credit; posted amount P | Subtract P, even below negative overdraft limit | ACCOUNTS original account balance = previous balance − P; STMT R amount = P, currency = account currency, balance = resulting balance in existing unsigned layout; HISTORY appends received R + P + processing date |
++| P2 | Valid R of posted debit; posted amount P | Add P | ACCOUNTS original account balance = previous balance + P; STMT/HISTORY as P1 |
++| P3 | Historical posted amount differs from conversion at today's rate | Use stored P without conversion | STMT R 24–35 and HISTORY R 81–92 = original HISTORY 81–92; original HISTORY records preserved exactly |
++| P4 | Ordinary C/D occurs with historical reversals | Preserve ordinary conversion and limits | C/D uses today's rate, existing truncation and 09 behavior; unchanged record layouts and ordering |
++| E1 | One or more reversals posted today | Sum signed effects, count posted reversals only | REPORT REVERSALS count = number posted, value = debit reversals minus credit reversals; OPENING + CREDITS − DEBITS + REVERSALS = CLOSING; RECONCILED position 30 = Y |
++| E2 | All inputs accepted / some rejected | Publish reconciled day | daily.sh rc = 0 / 4 respectively; later fixture days consume the published ACCOUNTS/HISTORY |
++
++## Concrete fixture decisions
++
++Every new case compares rc, complete VALIDTXN, REJECTS, STMT, HISTORY, REPORT and
++all account fields for each day. HISTORY expectations retain all prior records
++in order and append only posted transactions. These expected files are authored
++from these tables, not captured from the implementation.
++
++### bank101-history-posting (V2, P1–P4, E1–E2)
++
++Seed A: BRL balance 20.00, overdraft 5.00. HISTORY has HC (credit 10.00 USD,
++posted 51.23 on 20270128) and HD (debit 5.00 EUR, posted 29.36 on 20270129).
++Today's rates are USD→BRL 7.000000 and EUR→BRL 9.000000.
++
++| Day / input ID | Conditions | Action | Exact output |
++|---|---|---|---|
++| 20270130 / NEWC | C 1.00 USD on A | Post at today's rate | VALIDTXN NEWC; STMT/HISTORY NEWC amount 7.00; A balance 27.00 |
++| 20270130 / RHC | R HC, 10.00 USD on A | Subtract stored 51.23 despite floor −5.00 | VALIDTXN RHC; STMT/HISTORY RHC amount 51.23 (not 70.00); A balance −24.23; existing unsigned STMT balance digits encode 24.23 |
++| 20270130 / RHD | R HD, 5.00 EUR on A | Add stored 29.36 | VALIDTXN RHD; STMT/HISTORY RHD amount 29.36 (not 45.00); A balance 5.13 |
++| Closing | All three post | Reconcile | REJECTS empty; rc 0; REPORT opening 20.00, credits count 1/value 7.00, debits 0/0.00, reversals 2/−21.87, rejected 0, closing 5.13, hash 1/1000000101.00, reconciled Y |
++
++### bank101-history-rejections (V2–V10, V12, E1–E2)
++
++Seed A and B: BRL 100.00, overdraft 0.00, active; I: BRL 100.00,
++overdraft 0.00, inactive. HISTORY: HC credit A 10.00 USD posted 51.23;
++OLD credit A 20.00 BRL posted 20.00; OLDR reversal of OLD posted 20.00;
++IC credit I 10.00 BRL posted 10.00. All precede processing day 20270130.
++
++| Input ID (in order) | Conditions | Action | Exact output |
++|---|---|---|---|
++| BADACCT | R HC on B, 10.00 USD | V5 | REJECTS BADACCT/08 |
++| BADAMT | R HC on A, 51.23 USD | V6 | REJECTS BADAMT/08 |
++| BADCUR | R HC on A, 10.00 BRL | V7 | REJECTS BADCUR/08 |
++| MISSING | R ABSENT on A, 10.00 USD | V3 | REJECTS MISSING/08 |
++| BLANK | R with blank original, A 10.00 USD | V3 | REJECTS BLANK/08 |
++| OLDAGAIN | R OLD on A, 20.00 BRL | V9 | REJECTS OLDAGAIN/08 |
++| REVOFREV | R OLDR on A, 20.00 BRL | V4 | REJECTS REVOFREV/08 |
++| INACTIVE | R IC on I, 10.00 BRL | V10 | REJECTS INACTIVE/03 |
++| INACTMISS | R ABSENT on I, 10.00 BRL | V10 | REJECTS INACTMISS/03 |
++| GOOD | R HC on A, 10.00 USD | V2/V12 | VALIDTXN/STMT/HISTORY GOOD, posted 51.23, balance 48.77 |
++| AGAIN | R HC on A, 10.00 USD | V8 (historical original) | REJECTS AGAIN/08 |
++| TODAYREV | R GOOD on A, 10.00 USD | V4 (today's reversal) | REJECTS TODAYREV/08 |
++| Closing | One posted, eleven rejected | Reconcile | rc 4; A 48.77, B/I 100.00; REPORT opening 300.00, credits/debits 0/0.00, reversals 1/−51.23, rejected 11, closing 248.77, hash 3/3000000306.00, reconciled Y |
++
++### bank101-lifecycle (V1–V4, V8–V9, V11, P1–P2, E1–E2)
++
++Seed A: BRL 100.00, overdraft 0.00; empty HISTORY. All inputs use A and BRL.
++
++| Day / input ID (in order) | Conditions | Action | Exact output |
++|---|---|---|---|
++| 20270130 / C1, D1 | C 40.00, D 15.00 | Post originals | VALIDTXN/STMT/HISTORY C1 then D1, balances 140.00 then 125.00 |
++| 20270130 closing | Two posted | Reconcile | rc 0; opening 100.00, credits 1/40.00, debits 1/15.00, reversals 0/0.00, rejected 0, closing 125.00 |
++| 20270131 / RC1, RD1 | R C1 40.00, R D1 15.00 | Reverse yesterday's actual output | VALIDTXN/STMT/HISTORY RC1 then RD1, balances 85.00 then 100.00 |
++| 20270131 / C2, D2, RC2, RD2 | C 10.00, D 5.00, R C2 10.00, R D2 5.00 | Preserve same-day C/D reversals | VALIDTXN/STMT/HISTORY all four, balances 110.00, 105.00, 95.00, 100.00 |
++| 20270131 / DUPC2, DUPD2 | R C2 10.00, R D2 5.00 | V8 | REJECTS DUPC2/08 then DUPD2/08 |
++| 20270131 / RR2 | R RD2 5.00 | V4 | REJECTS RR2/08 |
++| 20270131 / EARLY | R LATE 1.00 before LATE appears | V3 | REJECTS EARLY/08 |
++| 20270131 / FAILD, RFAILD | D 200.00, R FAILD 200.00 | V11 | Both in VALIDTXN; REJECTS FAILD/09 then RFAILD/08 after validation rejects; neither posted |
++| 20270131 / LATE | C 1.00 | Post | VALIDTXN/STMT/HISTORY LATE, balance 101.00 |
++| 20270131 closing | Seven posted, six rejected | Reconcile | rc 4; opening 125.00, credits 2/11.00, debits 1/5.00, reversals 4/−30.00, rejected 6, closing 101.00 |
++| 20270201 / OLDC, OLDD | R C1 40.00, R D1 15.00 | V9 after actual prior publication | REJECTS OLDC/08 then OLDD/08 |
++| 20270201 / OLDR | R RD1 15.00 | V4 (historical reversal) | REJECTS OLDR/08 |
++| 20270201 closing | All rejected | Preserve balances/history, reconcile | rc 4; VALIDTXN/STMT empty; HISTORY unchanged; opening/closing 101.00, credits/debits/reversals 0/0.00, rejected 3 |
++
++Every lifecycle REPORT also has hash count 1/value 1000000101.00 and reconciled Y.
++All REPORT balances have account count 1 (3 for history-rejections). Existing
++fixtures remain unchanged, protecting unrelated outputs and rejection precedence.
+diff --git a/tests/cases/bank101-history-posting/RATES b/tests/cases/bank101-history-posting/RATES
+new file mode 100644
+index 0000000..ea2bbb6
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/RATES
+@@ -0,0 +1,2 @@
++USDBRL007000000
++EURBRL009000000
+diff --git a/tests/cases/bank101-history-posting/accounts.txt b/tests/cases/bank101-history-posting/accounts.txt
+new file mode 100644
+index 0000000..77132e3
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 20.00 5.00 A
+diff --git a/tests/cases/bank101-history-posting/control b/tests/cases/bank101-history-posting/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/HISTORY b/tests/cases/bank101-history-posting/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..1b58ed8
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/HISTORY
+@@ -0,0 +1,5 @@
++HC          1000000101C00000001000USD20270128                                   00000000512320270128
++HD          1000000101D00000000500EUR20270129                                   00000000293620270129
++NEWC        1000000101C00000000100USD20270130                                   00000000070020270130
++RHC         1000000101R00000001000USD20270130HC                                 00000000512320270130
++RHD         1000000101R00000000500EUR20270130HD                                 00000000293620270130
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/REJECTS b/tests/cases/bank101-history-posting/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/REPORT b/tests/cases/bank101-history-posting/expected/20270130/REPORT
+new file mode 100644
+index 0000000..72b8008
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000000020.00
++CREDITS             000000001+0000000000007.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000002-0000000000021.87
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000005.13
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/STMT b/tests/cases/bank101-history-posting/expected/20270130/STMT
+new file mode 100644
+index 0000000..f750671
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/STMT
+@@ -0,0 +1,3 @@
++1000000101NEWC        C000000000700BRL000000000270020270130           
++1000000101RHC         R000000005123BRL000000000242320270130           
++1000000101RHD         R000000002936BRL000000000051320270130           
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/VALIDTXN b/tests/cases/bank101-history-posting/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..f70c853
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/VALIDTXN
+@@ -0,0 +1,3 @@
++NEWC        1000000101C00000000100USD20270130                                   
++RHC         1000000101R00000001000USD20270130HC                                 
++RHD         1000000101R00000000500EUR20270130HD                                 
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/accounts.txt b/tests/cases/bank101-history-posting/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..050f5c0
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 5.13 5.00 A
+diff --git a/tests/cases/bank101-history-posting/expected/20270130/rc b/tests/cases/bank101-history-posting/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/bank101-history-posting/history.txt b/tests/cases/bank101-history-posting/history.txt
+new file mode 100644
+index 0000000..806d7c7
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/history.txt
+@@ -0,0 +1,2 @@
++HC          1000000101C00000001000USD20270128                                   00000000512320270128
++HD          1000000101D00000000500EUR20270129                                   00000000293620270129
+diff --git a/tests/cases/bank101-history-posting/inbox/DAILYTXN.20270130 b/tests/cases/bank101-history-posting/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..f70c853
+--- /dev/null
++++ b/tests/cases/bank101-history-posting/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++NEWC        1000000101C00000000100USD20270130                                   
++RHC         1000000101R00000001000USD20270130HC                                 
++RHD         1000000101R00000000500EUR20270130HD                                 
+diff --git a/tests/cases/bank101-history-rejections/accounts.txt b/tests/cases/bank101-history-rejections/accounts.txt
+new file mode 100644
+index 0000000..523c5bb
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C BRL 100.00 0.00 A
++1000000102 C BRL 100.00 0.00 A
++1000000103 C BRL 100.00 0.00 I
+diff --git a/tests/cases/bank101-history-rejections/control b/tests/cases/bank101-history-rejections/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/HISTORY b/tests/cases/bank101-history-rejections/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..62cdc0e
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/HISTORY
+@@ -0,0 +1,5 @@
++HC          1000000101C00000001000USD20270128                                   00000000512320270128
++OLD         1000000101C00000002000BRL20270128                                   00000000200020270128
++OLDR        1000000101R00000002000BRL20270129OLD                                00000000200020270129
++IC          1000000103C00000001000BRL20270129                                   00000000100020270129
++GOOD        1000000101R00000001000USD20270130HC                                 00000000512320270130
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/REJECTS b/tests/cases/bank101-history-rejections/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..92aad67
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/REJECTS
+@@ -0,0 +1,11 @@
++BADACCT     1000000102R00000001000USD20270130HC                                 08
++BADAMT      1000000101R00000005123USD20270130HC                                 08
++BADCUR      1000000101R00000001000BRL20270130HC                                 08
++MISSING     1000000101R00000001000USD20270130ABSENT                             08
++BLANK       1000000101R00000001000USD20270130                                   08
++OLDAGAIN    1000000101R00000002000BRL20270130OLD                                08
++REVOFREV    1000000101R00000002000BRL20270130OLDR                               08
++INACTIVE    1000000103R00000001000BRL20270130IC                                 03
++INACTMISS   1000000103R00000001000BRL20270130ABSENT                             03
++AGAIN       1000000101R00000001000USD20270130HC                                 08
++TODAYREV    1000000101R00000001000USD20270130GOOD                               08
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/REPORT b/tests/cases/bank101-history-rejections/expected/20270130/REPORT
+new file mode 100644
+index 0000000..76bf181
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000003+0000000000300.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000001-0000000000051.23
++REJECTED            000000011+0000000000000.00
++CLOSING-BALANCE     000000003+0000000000248.77
++HASH-ACCOUNTS       000000003+0003000000306.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/STMT b/tests/cases/bank101-history-rejections/expected/20270130/STMT
+new file mode 100644
+index 0000000..e1ea97b
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/STMT
+@@ -0,0 +1 @@
++1000000101GOOD        R000000005123BRL000000000487720270130           
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/VALIDTXN b/tests/cases/bank101-history-rejections/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..c2f0117
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/VALIDTXN
+@@ -0,0 +1 @@
++GOOD        1000000101R00000001000USD20270130HC                                 
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/accounts.txt b/tests/cases/bank101-history-rejections/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..8234cc9
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C BRL 48.77 0.00 A
++1000000102 C BRL 100.00 0.00 A
++1000000103 C BRL 100.00 0.00 I
+diff --git a/tests/cases/bank101-history-rejections/expected/20270130/rc b/tests/cases/bank101-history-rejections/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/bank101-history-rejections/history.txt b/tests/cases/bank101-history-rejections/history.txt
+new file mode 100644
+index 0000000..777dc3f
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/history.txt
+@@ -0,0 +1,4 @@
++HC          1000000101C00000001000USD20270128                                   00000000512320270128
++OLD         1000000101C00000002000BRL20270128                                   00000000200020270128
++OLDR        1000000101R00000002000BRL20270129OLD                                00000000200020270129
++IC          1000000103C00000001000BRL20270129                                   00000000100020270129
+diff --git a/tests/cases/bank101-history-rejections/inbox/DAILYTXN.20270130 b/tests/cases/bank101-history-rejections/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..5732163
+--- /dev/null
++++ b/tests/cases/bank101-history-rejections/inbox/DAILYTXN.20270130
+@@ -0,0 +1,12 @@
++BADACCT     1000000102R00000001000USD20270130HC                                 
++BADAMT      1000000101R00000005123USD20270130HC                                 
++BADCUR      1000000101R00000001000BRL20270130HC                                 
++MISSING     1000000101R00000001000USD20270130ABSENT                             
++BLANK       1000000101R00000001000USD20270130                                   
++OLDAGAIN    1000000101R00000002000BRL20270130OLD                                
++REVOFREV    1000000101R00000002000BRL20270130OLDR                               
++INACTIVE    1000000103R00000001000BRL20270130IC                                 
++INACTMISS   1000000103R00000001000BRL20270130ABSENT                             
++GOOD        1000000101R00000001000USD20270130HC                                 
++AGAIN       1000000101R00000001000USD20270130HC                                 
++TODAYREV    1000000101R00000001000USD20270130GOOD                               
+diff --git a/tests/cases/bank101-lifecycle/accounts.txt b/tests/cases/bank101-lifecycle/accounts.txt
+new file mode 100644
+index 0000000..f03eb14
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 100.00 0.00 A
+diff --git a/tests/cases/bank101-lifecycle/control b/tests/cases/bank101-lifecycle/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/HISTORY b/tests/cases/bank101-lifecycle/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..0de135e
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/HISTORY
+@@ -0,0 +1,2 @@
++C1          1000000101C00000004000BRL20270130                                   00000000400020270130
++D1          1000000101D00000001500BRL20270130                                   00000000150020270130
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/REJECTS b/tests/cases/bank101-lifecycle/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/REPORT b/tests/cases/bank101-lifecycle/expected/20270130/REPORT
+new file mode 100644
+index 0000000..48fa9c4
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000000100.00
++CREDITS             000000001+0000000000040.00
++DEBITS              000000001+0000000000015.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000125.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/STMT b/tests/cases/bank101-lifecycle/expected/20270130/STMT
+new file mode 100644
+index 0000000..cdb6434
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000000101C1          C000000004000BRL000000001400020270130           
++1000000101D1          D000000001500BRL000000001250020270130           
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/VALIDTXN b/tests/cases/bank101-lifecycle/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..453f54f
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/VALIDTXN
+@@ -0,0 +1,2 @@
++C1          1000000101C00000004000BRL20270130                                   
++D1          1000000101D00000001500BRL20270130                                   
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/accounts.txt b/tests/cases/bank101-lifecycle/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..1f96b80
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 125.00 0.00 A
+diff --git a/tests/cases/bank101-lifecycle/expected/20270130/rc b/tests/cases/bank101-lifecycle/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/HISTORY b/tests/cases/bank101-lifecycle/expected/20270131/HISTORY
+new file mode 100644
+index 0000000..a9011ee
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/HISTORY
+@@ -0,0 +1,9 @@
++C1          1000000101C00000004000BRL20270130                                   00000000400020270130
++D1          1000000101D00000001500BRL20270130                                   00000000150020270130
++RC1         1000000101R00000004000BRL20270131C1                                 00000000400020270131
++RD1         1000000101R00000001500BRL20270131D1                                 00000000150020270131
++C2          1000000101C00000001000BRL20270131                                   00000000100020270131
++D2          1000000101D00000000500BRL20270131                                   00000000050020270131
++RC2         1000000101R00000001000BRL20270131C2                                 00000000100020270131
++RD2         1000000101R00000000500BRL20270131D2                                 00000000050020270131
++LATE        1000000101C00000000100BRL20270131                                   00000000010020270131
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/REJECTS b/tests/cases/bank101-lifecycle/expected/20270131/REJECTS
+new file mode 100644
+index 0000000..7de43e4
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/REJECTS
+@@ -0,0 +1,6 @@
++DUPC2       1000000101R00000001000BRL20270131C2                                 08
++DUPD2       1000000101R00000000500BRL20270131D2                                 08
++RR2         1000000101R00000000500BRL20270131RD2                                08
++EARLY       1000000101R00000000100BRL20270131LATE                               08
++FAILD       1000000101D00000020000BRL20270131                                   09
++RFAILD      1000000101R00000020000BRL20270131FAILD                              08
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/REPORT b/tests/cases/bank101-lifecycle/expected/20270131/REPORT
+new file mode 100644
+index 0000000..6ed7808
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000000125.00
++CREDITS             000000002+0000000000011.00
++DEBITS              000000001+0000000000005.00
++REVERSALS           000000004-0000000000030.00
++REJECTED            000000006+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000101.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/STMT b/tests/cases/bank101-lifecycle/expected/20270131/STMT
+new file mode 100644
+index 0000000..db79137
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/STMT
+@@ -0,0 +1,7 @@
++1000000101RC1         R000000004000BRL000000000850020270131           
++1000000101RD1         R000000001500BRL000000001000020270131           
++1000000101C2          C000000001000BRL000000001100020270131           
++1000000101D2          D000000000500BRL000000001050020270131           
++1000000101RC2         R000000001000BRL000000000950020270131           
++1000000101RD2         R000000000500BRL000000001000020270131           
++1000000101LATE        C000000000100BRL000000001010020270131           
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/VALIDTXN b/tests/cases/bank101-lifecycle/expected/20270131/VALIDTXN
+new file mode 100644
+index 0000000..7ae0308
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/VALIDTXN
+@@ -0,0 +1,9 @@
++RC1         1000000101R00000004000BRL20270131C1                                 
++RD1         1000000101R00000001500BRL20270131D1                                 
++C2          1000000101C00000001000BRL20270131                                   
++D2          1000000101D00000000500BRL20270131                                   
++RC2         1000000101R00000001000BRL20270131C2                                 
++RD2         1000000101R00000000500BRL20270131D2                                 
++FAILD       1000000101D00000020000BRL20270131                                   
++RFAILD      1000000101R00000020000BRL20270131FAILD                              
++LATE        1000000101C00000000100BRL20270131                                   
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/accounts.txt b/tests/cases/bank101-lifecycle/expected/20270131/accounts.txt
+new file mode 100644
+index 0000000..25965e9
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 101.00 0.00 A
+diff --git a/tests/cases/bank101-lifecycle/expected/20270131/rc b/tests/cases/bank101-lifecycle/expected/20270131/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270131/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/HISTORY b/tests/cases/bank101-lifecycle/expected/20270201/HISTORY
+new file mode 100644
+index 0000000..a9011ee
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270201/HISTORY
+@@ -0,0 +1,9 @@
++C1          1000000101C00000004000BRL20270130                                   00000000400020270130
++D1          1000000101D00000001500BRL20270130                                   00000000150020270130
++RC1         1000000101R00000004000BRL20270131C1                                 00000000400020270131
++RD1         1000000101R00000001500BRL20270131D1                                 00000000150020270131
++C2          1000000101C00000001000BRL20270131                                   00000000100020270131
++D2          1000000101D00000000500BRL20270131                                   00000000050020270131
++RC2         1000000101R00000001000BRL20270131C2                                 00000000100020270131
++RD2         1000000101R00000000500BRL20270131D2                                 00000000050020270131
++LATE        1000000101C00000000100BRL20270131                                   00000000010020270131
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/REJECTS b/tests/cases/bank101-lifecycle/expected/20270201/REJECTS
+new file mode 100644
+index 0000000..fe33821
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270201/REJECTS
+@@ -0,0 +1,3 @@
++OLDC        1000000101R00000004000BRL20270201C1                                 08
++OLDD        1000000101R00000001500BRL20270201D1                                 08
++OLDR        1000000101R00000001500BRL20270201RD1                                08
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/REPORT b/tests/cases/bank101-lifecycle/expected/20270201/REPORT
+new file mode 100644
+index 0000000..b067552
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270201/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000000101.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000003+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000101.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y                
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/STMT b/tests/cases/bank101-lifecycle/expected/20270201/STMT
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/VALIDTXN b/tests/cases/bank101-lifecycle/expected/20270201/VALIDTXN
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/accounts.txt b/tests/cases/bank101-lifecycle/expected/20270201/accounts.txt
+new file mode 100644
+index 0000000..25965e9
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270201/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 101.00 0.00 A
+diff --git a/tests/cases/bank101-lifecycle/expected/20270201/rc b/tests/cases/bank101-lifecycle/expected/20270201/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/expected/20270201/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270130 b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..453f54f
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270130
+@@ -0,0 +1,2 @@
++C1          1000000101C00000004000BRL20270130                                   
++D1          1000000101D00000001500BRL20270130                                   
+diff --git a/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270131 b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270131
+new file mode 100644
+index 0000000..8e9a9e5
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270131
+@@ -0,0 +1,13 @@
++RC1         1000000101R00000004000BRL20270131C1                                 
++RD1         1000000101R00000001500BRL20270131D1                                 
++C2          1000000101C00000001000BRL20270131                                   
++D2          1000000101D00000000500BRL20270131                                   
++RC2         1000000101R00000001000BRL20270131C2                                 
++RD2         1000000101R00000000500BRL20270131D2                                 
++DUPC2       1000000101R00000001000BRL20270131C2                                 
++DUPD2       1000000101R00000000500BRL20270131D2                                 
++RR2         1000000101R00000000500BRL20270131RD2                                
++EARLY       1000000101R00000000100BRL20270131LATE                               
++FAILD       1000000101D00000020000BRL20270131                                   
++RFAILD      1000000101R00000020000BRL20270131FAILD                              
++LATE        1000000101C00000000100BRL20270131                                   
+diff --git a/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270201 b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270201
+new file mode 100644
+index 0000000..bd871c3
+--- /dev/null
++++ b/tests/cases/bank101-lifecycle/inbox/DAILYTXN.20270201
+@@ -0,0 +1,3 @@
++OLDC        1000000101R00000004000BRL20270201C1                                 
++OLDD        1000000101R00000001500BRL20270201D1                                 
++OLDR        1000000101R00000001500BRL20270201RD1                                

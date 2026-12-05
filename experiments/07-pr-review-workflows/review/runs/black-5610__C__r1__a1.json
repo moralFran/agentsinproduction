@@ -1,0 +1,28 @@
+{
+ "review": "black-5610/C/r1/a1",
+ "case": "black-5610",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2519,
+ "secs": 70.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 8,
+ "tool_calls": 10,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** Black crashed, or silently changed what the code means, when one statement had two `# fmt: skip` comments on opening brackets and the second bracket opened on the same line where the first one closed. Black hides each skipped part as a \"standalone comment\", meaning a leaf that always gets its own line. The fix adds `_continues_fmt_skip_line`, which keeps the second hidden part on the same line as the first, in both the line builder and the last-resort splitter. It also teaches `visit_test` to notice an `if`/`else` keyword that is itself hidden.\n\nI read the touched functions, `Line.append`, `visit_default` and the code in `comments.py` that creates the hidden leaves. I assumed the normal load for a formatter: one process formatting files one at a time. That means no concurrency or scale concerns.\n\n**Should fix:**\n\n1. **The changelog entry describes a different bug** (`CHANGES.md:L45-46`)\n   - **What this is:** The PR adds its number to the existing entry \"Fix crash when a compound statement header with `# fmt: skip` contains a bracket that has its own `# fmt: skip`\u2026\".\n   - **Problem:** This PR fixes plain statements like `x = a if (  # fmt: skip \u2026 ) else (  # fmt: skip \u2026)`, `return \u2026` and `w = (\u2026) + (\u2026)`. None of these are compound statement headers. Someone who hit this crash, or the silent `+(b)` change in meaning, won't find it in the changelog.\n   - **Fix:** Add its own entry under \"Stable style\", e.g. \"Fix crash, or changed meaning, when two `# fmt: skip` comments on opening brackets are in the same statement, such as `x = a if (  # fmt: skip` \u2026 `) else (  # fmt: skip` \u2026 `)` (#5610)\". Remove `#5610` from the old entry.\n   - **If we skip it:** The release notes hide a fix for a bug that changed what code does, the most serious kind of formatter bug.\n\n**Nice to have:**\n\n2. **Same \"ends in code\" check written twice** (`src/black/linegen.py:L1965` and `L1981`)\n   - **What this is:** `_is_fmt_pass_converted_ending_in_code` and the new `_continues_fmt_skip_line` both decide whether hidden code ends in code with `\"#\" not in value.rpartition(\"\\n\")[2]`.\n   - **Problem:** It's the same rule in two places, with its known limit (a `#` inside a string counts as a comment) explained in only one docstring. If someone tightens one copy, the other one keeps the old behavior.\n   - **Fix:** Add a one-line helper, `_ends_in_code(leaf)`, that returns this check, and call it from both places.\n   - **If we skip it:** Small risk that the two checks drift apart later.\n\n3. **Docstring and name of `_is_hidden_by_fmt_skip` disagree** (`src/black/linegen.py:L1987-1994`)\n   - **What this is:** The function name says \"fmt: skip\", but its docstring says \"`# fmt: skip` or `# fmt: off`\", and it does accept `# fmt: off` blocks.\n   - **Problem:** The PR description says `# fmt: off` blocks are excluded. In fact only the `leaf.value.startswith(\"#\")` test in `_continues_fmt_skip_line` excludes them, and only for the second leaf. A reader of the helper can't tell where that exclusion happens.\n   - **Fix:** Add one line to the `_continues_fmt_skip_line` docstring saying that `not leaf.value.startswith(\"#\")` is what rules out `# fmt: off` blocks. Or rename the helper to `_is_hidden_by_fmt_pass`.\n   - **If we skip it:** The next person to change this code may drop that check without knowing what it protects.\n\nVerdict: fix 1 first, then ship.\n\nLean: -1 line possible.\n\nNot checked: I couldn't run the tests. I also didn't confirm what happens with `--line-ranges` (the option to format only some lines) when only part of such a statement is selected. That case is now excluded on purpose, but no test covers it.",
+ "log": "$V08_WORK/reviews/black-5610/C-r1-a1/log.jsonl"
+}

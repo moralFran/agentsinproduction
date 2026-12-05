@@ -1,0 +1,28 @@
+{
+ "review": "tox-4281/A/r1/a2",
+ "case": "tox-4281",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.307,
+ "secs": 71.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 8,
+ "tool_calls": 10,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found four problems. The first one breaks `--runner` for every user. The second lets the new ordering check be bypassed. The other two are a misleading error message and extra plugin work at startup.\n\n1. **`--runner` stops working in a normal tox process** \u2014 `src/tox/plugin/manager.py:134-135`, `src/tox/config/cli/parse.py:80-84, 110-112`\n   - **Type:** bug (regression).\n   - **Trigger:** any command that passes `--runner`, in a fresh process. For example: `tox --runner virtualenv run -e py`.\n   - **What goes wrong:**\n     - `load_plugins` now registers environment types only when `path is not None`. The new first pass calls `preliminary.load_plugins(None)` and then `preliminary.tox_add_option(pre_parser)`.\n     - In a fresh process the global `REGISTER` is still empty at that point. So `src/tox/session/state.py:49-55` builds `--runner` with `default=\"\"` and `choices=[]`.\n     - argparse rejects `virtualenv` and raises `SystemExit`. The handler at lines 110-112 then calls `MANAGER.load_plugins(None)`, which again skips registration.\n     - In `_get_all`, `--runner` is rebuilt with empty choices. The command fails with `invalid choice: 'virtualenv' (choose from )`.\n     - The other early-return paths (lines 88-96 and 116-121, used during shell completion and for the \"unknown option before selector\" case) also call `load_plugins(None)`. They leave `REGISTER` empty too, so `--runner` completion offers nothing and the default runner is `\"\"`.\n   - **Why the tests miss it:** `REGISTER` is a module-level global (`register.py:88`). Earlier in-process test runs leave it filled, so the test suite won't show this failure.\n   - **Evidence:** `register.py:24-25`, which is the only place `tox_register_tox_env` is called, and `state.py:53-54`.\n\n2. **The \"selector after inline option\" check misses abbreviated and attached spellings** \u2014 `src/tox/config/cli/parse.py:116-119`\n   - **Type:** bug (the documented safeguard is incomplete).\n   - **Trigger:** `tox --inline-option --con /other/tox.toml list`, `tox --inline-option --ro /other list`, or `tox --inline-option -c/other/tox.toml list`.\n   - **What goes wrong:**\n     - The check only matches the exact strings `-c`, `--conf`, `--root` and the `=` forms.\n     - `ToxParser` does not set `allow_abbrev=False`; a search shows only `pip/req/args.py:35` does. So argparse accepts `--con` and `--ro` as `--conf` and `--root`. It also accepts the attached form `-c<path>`.\n     - In each of these cases the pre-parser still selects `/other` and imports its `toxfile.py`. The PR promises that tox rejects this ordering \"before importing the plugin\"; these spellings get around that.\n   - **Evidence:** the `any(...)` condition at lines 116-119 against argparse's default prefix matching. The existing test `conf-attached` in `test_argcomplete.py` shows attached `-c` is a supported form.\n\n3. **The \"rejected\" ordering does not actually say it was rejected** \u2014 `src/tox/config/cli/parse.py:116-121`\n   - **Type:** bug (misleading error).\n   - **Trigger:** `tox --inline-option -c=. list`, where the inline option is defined in the project's own `toxfile.py`.\n   - **What goes wrong:**\n     - No error is raised here. tox quietly switches to an empty `tox.ini` source in the current directory (`_empty_source(None)`) and carries on.\n     - The run later fails in `provision.py:107-112` with `unrecognized arguments: --inline-option` and the hint \"use -- to separate them from tox ones\".\n     - That hint is wrong for this case. The changelog and docs tell users to put `-c`/`--root` first, but the command never tells them that.\n   - **Test coverage:** `test_inline_rejects_unselected_plugin` only checks `assert_failed()`. It does not check the message.\n\n4. **Plugin discovery and option registration now run twice at every startup** \u2014 `src/tox/config/cli/parse.py:80-84`\n   - **Type:** maintainability / performance (minor).\n   - **Trigger:** every tox run.\n   - **What goes wrong:**\n     - Each startup creates a second `Plugin()`, scans setuptools entry points again (`manager.py:97`), and calls every installed plugin's `tox_add_option` twice.\n     - Plugins whose `tox_add_option` has side effects or reads global state run that code twice. The second plugin manager is also only half set up, because it never registers environment types.\n     - The PR mentions the double registration but doesn't guard against it.\n   - **Suggested fix:** reuse `MANAGER`, and register environment types in the first pass as well. That also fixes finding 1.",
+ "log": "$V08_WORK/reviews/tox-4281/A-r1-a2/log.jsonl"
+}

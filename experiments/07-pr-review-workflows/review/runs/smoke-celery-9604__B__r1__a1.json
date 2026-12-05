@@ -1,0 +1,86 @@
+{
+ "review": "smoke-celery-9604/B/r1",
+ "case": "smoke-celery-9604",
+ "condition": "B",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 5.5,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.0736,
+ "secs": 89.8,
+ "stop": "end_turn",
+ "turns": 1,
+ "tool_calls": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 10,
+    "findings": 1
+   },
+   {
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 11,
+    "findings": 1
+   },
+   {
+    "stop": "end_turn",
+    "turns": 14,
+    "tool_calls": 15,
+    "findings": 1
+   },
+   {
+    "stop": "end_turn",
+    "turns": 7,
+    "tool_calls": 7,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "replace() raises TypeError when the replacing chain stores its tasks as a tuple",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "With kwargs (e.g. app=) and varargs, chain.__new__ skips the reduce and _chain.__init__ stores the tasks tuple as-is (regen returns tuples unchanged). The new `sig.tasks[-1] |= ...` then tries item assignment on that tuple and raises TypeError. The unit test only covers the list form."
+   },
+   {
+    "title": "replace() crashes with TypeError when the chain's tasks are a tuple (e.g. `task | group(...)`)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "Signature.__or__ with a multi-member group returns _chain(self, other, app=...), and _chain.__init__ keeps the positional args as a tuple in kwargs['tasks']. The new line `sig.tasks[-1] |= ...` in Task.replace then does item assignment on that tuple and raises TypeError for `self.replace(add.s(1,2) | group(add.s(1), add.s(1)))`. Nothing earlier in replace() converts the tuple to a list, and the PR's tests only build chains whose tasks are lists, so they miss this."
+   },
+   {
+    "title": "replace() raises TypeError for chains whose tasks are a tuple (e.g. built with `task | group`)",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "`task | group` builds `_chain(self, other)`, which stores a tuple in `kwargs['tasks']` (canvas.py:788, 959-962). `sig.tasks` returns that tuple, so the new `sig.tasks[-1] |= ...` in replace() tries to assign into a tuple and raises TypeError. Plain chain(...) gives a list through reduce/seq_concat_item, so the PR's tests don't hit this."
+   },
+   {
+    "title": "In-place item assignment on chain.tasks raises TypeError when tasks is a tuple",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "chain(a, group(...), app=app) or _chain(a, g) skips the | rebuild in chain.__new__, and _chain.__init__ stores the positional tasks as a tuple in kwargs['tasks']. The new line `sig.tasks[-1] |= ...` in Task.replace then assigns into that tuple and raises TypeError. Nothing in replace() converts it to a list first, unlike _chain.__or__, which clones into a list before assigning."
+   },
+   {
+    "title": "Duplicates part of _chain.__or__ logic and misses chains whose last item is a chord with a group body",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "chain(chord, group) is built by folding with |, and _chain.__or__ (canvas.py:983-986) merges the group into the chord's body, so sig.tasks[-1] is a chord. The new check at task.py:1068 doesn't fire, no accumulate is added, and freeze gives the replaced task's id to the group in the body, so the result hangs as in the original bug. The check also hand-copies logic _chain.__or__ already has (the group branch just above uses `sig |= accumulate`), changes the caller's chain in place, and the unit test checks that in-place change rather than behaviour."
+   }
+  ]
+ },
+ "report": "1. **replace() raises TypeError when the replacing chain stores its tasks as a tuple** (celery/app/task.py:1068-1069)\n   - **Type:** bug\n   - **Trigger:** A chain ending in a group whose tasks are stored as a tuple. This happens in three ways:\n     - Inside a bound task, `self.replace(add.s(1, 2) | group(add.s(1), add.s(1)))`, which is the most common way to write the scenario this PR is meant to fix.\n     - `self.replace(chain(add.s(1, 2), group(...), app=self.app))`, or any `chain(...)` given varargs plus a kwarg.\n     - A `_chain(a, group(...))` built directly.\n   - **What goes wrong:** The new line `sig.tasks[-1] |= self.app.tasks['celery.accumulate'].s(index=0)` assigns into a tuple. It raises `TypeError: 'tuple' object does not support item assignment`. The replacing task fails instead of being replaced, and its callbacks and the rest of the original chain never run. Before this change, no exception was raised.\n   - **Evidence:**\n     - `Signature.__or__` (canvas.py:784-788) returns `_chain(self, other, app=self.app)` for task|group.\n     - `_chain.__init__` (canvas.py:959-962) keeps the positional `*tasks` tuple as `kwargs['tasks']`. `regen` returns tuples unchanged (functional.py:190-191).\n     - `chain.__new__` (canvas.py:1386-1395) only folds the tasks into a list with `|` when no kwargs are passed.\n     - `chain.tasks` is `getitem_property('kwargs.tasks')` (canvas.py:948), and `__ior__` just returns `__or__` (canvas.py:794-798), so Python then calls `__setitem__` on the tuple.\n     - Other code already guards against this: `_chain.from_dict` (canvas.py:954-955) converts tuples to lists, and `_chain.__or__` clones into a list before assigning (canvas.py:996, 1040).\n     - The PR's unit test only builds `chain([...])` / `chain(x, group)` without kwargs, which produces a list, so it doesn't cover this case.\n\n2. **Duplicated `_chain.__or__` logic misses chains whose last item is a chord with a group body** (celery/app/task.py:1068-1069)\n   - **Type:** maintainability\n   - **Trigger:** `self.replace(chain(some_chord, group(...)))`. While the chain is built, `_chain.__or__` folds the group into the chord's body (canvas.py:983-986), so `sig.tasks[-1]` is a chord, not a group.\n   - **What goes wrong:**\n     - The `isinstance(sig.tasks[-1], group)` check doesn't fire, so no accumulate step is added. Freezing then gives the replaced task's id to the group inside the chord body, and the result hangs just as in the original bug.\n     - The new code hand-copies canvas rules that `_chain.__or__` already implements, so the two can drift apart.\n     - It changes the caller's chain in place.\n   - **Evidence:**\n     - `_chain.__or__` (canvas.py:994-1011) already handles a chain ending in a group piped into a task (it becomes a chord), merging with a preceding chord, and extending the body of a trailing chord.\n     - The group branch just above (task.py:1065-1067) uses `sig |= accumulate`, which the chain case could also use.\n     - The unit test asserts `isinstance(c.tasks[-1], chord)` on the caller's own object, which checks the in-place change rather than the behaviour.",
+ "log": "$V08_WORK/reviews/smoke-celery-9604/B-r1/log.jsonl"
+}

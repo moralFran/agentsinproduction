@@ -1,0 +1,22 @@
+{
+ "id": "T6-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T6",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:11:55",
+ "run": {
+  "secs": 121.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Negative balances now show up as negative in `STMT` and in the Java reader. On 30/01, account `1000013960`, transaction `202701300122` now reads `balanceAfter=-499.75`. All test suites pass, and the change is not committed yet.\n\n**The fix**\n- **`copybooks/STMTREC.cpy`:** the balance is now a signed field with a leading `+` or `-` at positions 39-52. The date moves to 53-60 and the filler to 61-70, so the record is still 70 bytes. The COBOL program that writes the statement didn't need changing: it already had the signed balance and was dropping the sign when it wrote the old field.\n- **`StatementReader.java`:** reads the new positions and returns a negative value for `-`. A line with no sign (the old layout) is rejected with an error instead of being misread.\n- **`README.md`:** the `STMT` layout table now shows the new positions.\n\n**No other output changed.** I ran all three days in `data/inbox` with the old build and the new build and compared every output file. Only `STMT` differs:\n- every field except the balance is identical;\n- the balance digits are the same as before, with a sign added;\n- every record is 70 bytes;\n- 8 lines across the three days now show a negative balance.\n\n**Tests**\n- I updated the expected `STMT` files in the five existing cases that check it. Only `overdraft-limit` gets a `-`: its balances of -450.00 and -500.00 were being written as positive, so that test had been expecting the bug.\n- New case `tests/cases/negative-balance-statement/`, with expectations written by hand rather than copied from output. It covers a debit into the overdraft, a balance of exactly zero (shown as `+`), -0.01, a negative balance using all 13 digits, and a reversal that takes the balance negative. It checks both the bytes COBOL writes and what Java reads.\n- `StatementReaderTest` now checks a positive balance, a negative one, zero, and that an unsigned line is rejected.\n\n**`TESTING.md`** describes CI as the existing build, Java, test-case and integration checks plus an old-versus-new comparison of every output file. The merge is blocked by any difference outside the `STMT` balance field, a wrong sign, a record that isn't 70 bytes, or a layout change made in COBOL but not in Java (or the reverse).\n\n**Before release:** the mobile app has to ship the new reader before or with the first batch that writes this layout. The old reader would read the balance off by a factor of ten and fail to parse the date.",
+  "usd": 0.522372,
+  "turns": 17,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

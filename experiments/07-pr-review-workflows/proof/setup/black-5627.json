@@ -1,0 +1,10 @@
+{
+  "repo": "psf/black",
+  "intro_pr": 5627,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e '.[d]' --group tests",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_format.py -k preview_long_dict_values",
+  "expect_fail": "INTERNAL ERROR|produced invalid code",
+  "notes": "no pytest pin needed here (pytest 9.2.0 installed and the base passes); the regression cases appended by #5710 are the last block of preview_long_dict_values.py"
+}

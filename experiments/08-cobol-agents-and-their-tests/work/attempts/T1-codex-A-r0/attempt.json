@@ -1,0 +1,175 @@
+{
+ "id": "T1-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T1",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T12:48:34",
+ "run": {
+  "secs": 220.6,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-101: historical reversals use the original posted amount, enforce matching fields and duplicate checks, and preserve reconciliation.\n\nAdded three regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all nine cases, Java contract tests, and integration tests. Existing expectations remain unchanged.",
+  "usage": {
+   "input_tokens": 364653,
+   "cached_input_tokens": 335104,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 8006,
+   "reasoning_output_tokens": 1416
+  }
+ },
+ "validation": {
+  "task": "T1",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T1",
+  "cases": [
+   "credit-and-debit",
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "valid": [
+   "credit-and-debit",
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# CI testing for BANK-101\n\nUse a clean checkout with GnuCOBOL (`cobc`), a JDK (`javac` and `java`),\nPython 3, and the shell utilities used by the batch scripts. Run from the\nrepository root, stopping on the first failed command:\n\n```sh\nset -eu\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nBuild explicitly before running cases: the case runner otherwise reuses existing\nbinaries. The build compiles COBOL with `-std=ibm -Wall` and compiles the Java\nstatement reader. The case runner creates an isolated bank for each case and runs\nits inbox dates in order, preserving published history between days.\n\n## Comparisons\n\nKeep all existing case expectations unchanged. They protect unrelated posting,\nconversion, rejection precedence, same-day reversals, and date-control behavior.\nThe three BANK-101 cases provide explicit expected results for every day:\n\n| Case | Coverage |\n|---|---|\n| `historical-reversal-posting` | Earlier-day credit and debit; received foreign amounts differ from posted amounts; today's rates differ; exact posted cents are undone; credit reversal crosses the overdraft limit; subsequent same-day transactions still run. |\n| `historical-reversal-rejections` | Account, received amount and currency mismatches; missing and blank original IDs; reversal of a reversal; an original reversed in historical records; a second reversal today; inactive accounts retain `03`; rejected attempts do not consume the original. |\n| `reversal-across-days` | Three successive published days: original postings, reversals, then duplicate attempts; reversal of today's reversal; debit rejected at posting and unsuccessful reversal attempts; history persists across runs. |\n\nFor each new case, compare `daily.sh`'s exit code, `VALIDTXN`, `REJECTS`,\n`STMT`, `HISTORY`, `REPORT`, and decoded `ACCOUNTS` with the checked-in expected\nfiles. File comparisons ignore trailing spaces only, as specified by the existing\nrunner. Check exact record order, rejection codes, original received fields,\nposted amounts, historical prefixes, and final balances. Expected values are\ncalculated independently, not copied from the implementation's output.\n\n`REPORT` must show the signed net reversal effect and `RECONCILED = Y`:\nopening + credits - debits + reversals = closing. For example, the historical\nposting case reverses a 40.03 credit, a 16.64 debit, and today's 2.00 credit:\n`REVERSALS = -25.39`, and `10.00 + 2.00 - 25.39 = -13.39`. The existing\nstatement balance field is unsigned; decoded accounts and the report verify the\nnegative balance without changing the statement format.\n\nThe Java contract test checks statement field parsing. The integration test runs\nthe sample inbox in an isolated copy of `data/` and compares Java's statement\ntotals with the COBOL closing report after each published day.\n\n## Merge gate\n\nRequire all four commands to succeed. Block the merge on a build failure, any\ncase mismatch (including an unexpected exit code), a Java contract failure, or\nan integration/reconciliation failure. The daily batch can legitimately return\n4 for expected rejections, but every test command above must return 0. Treat\nunexpected changes to existing golden files as regressions requiring review;\ndo not regenerate expectations merely to make CI pass.\n",
+ "finished": "2026-12-01T12:52:25",
+ "validation_v1": {
+  "task": "T1",
+  "touched": [
+   "changed README.md"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "out": "CONTRACT_OK\nStatementReportCheck: ok (389 statement lines)\nINTEG_RC=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation_v1": {
+  "task": "T1",
+  "cases": [
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "valid": [
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "historical-reversal-posting",
+   "historical-reversal-rejections",
+   "reversal-across-days"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "revalidated": "01/12: validator with integration on every day and Java-view case expectations"
+}

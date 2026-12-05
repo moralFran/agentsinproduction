@@ -1,0 +1,55 @@
+{
+  "case": "connect-go-1053",
+  "repo": "connectrpc/connect-go",
+  "intro_pr": 1053,
+  "fix_ref": 1067,
+  "base_sha": "c0dff8a1b39a7003797a8b63443eb99d73f5505b",
+  "pr_sha": "2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a",
+  "fix_parent": "297fdd604405a9aead42f549d65dd5296e6c69d3",
+  "fix_sha": "bdcd0d5fd2bee8031def985ef4a78dc2bf545e4e",
+  "image": "golang:1",
+  "setup": null,
+  "test": "go test -count=1 -v -run '^TestClientDisconnectBeforeCancel$' ./connecthttp/",
+  "count": 20,
+  "expect_fail": "--- FAIL: TestClientDisconnectBeforeCancel/[\\s\\S]*?assert\\.Equal\\s+got:\\s*(?!canceled)\\w+\\s+want:\\s*canceled",
+  "when": "2026-11-29T22:38:38+00:00",
+  "states": {
+    "base": {
+      "sha": "c0dff8a1b39a7003797a8b63443eb99d73f5505b",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-1053/base-test.log",
+      "tail": "ientDisconnectBeforeCancel/application/grpc (0.00s)\nPASS\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.002s\n__V08_EXIT=0\n=== RUN   TestClientDisconnectBeforeCancel\n=== PAUSE TestClientDisconnectBeforeCancel\n=== CONT  TestClientDisconnectBeforeCancel\n=== RUN   TestClientDisconnectBeforeCancel/application/connect+proto\n=== PAUSE TestClientDisconnectBeforeCancel/application/connect+proto\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/connect+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/grpc\n--- PASS: TestClientDisconnectBeforeCancel (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/connect+proto (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/grpc-web+proto (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/grpc (0.00s)\nPASS\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.003s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a",
+      "verdict": "fail-expected",
+      "runs": 20,
+      "failures": 20,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-1053/pr-test.log",
+      "tail": "ncel/application/connect+proto\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/connect+proto\n    connect_ext_test.go:3755: \n        assertion:\tassert.Equal\n        got:\tinternal\n        want:\tcanceled\n        \n=== CONT  TestClientDisconnectBeforeCancel/application/grpc-web+proto\n    connect_ext_test.go:3755: \n        assertion:\tassert.Equal\n        got:\tinternal\n        want:\tcanceled\n        \n=== CONT  TestClientDisconnectBeforeCancel/application/grpc\n    connect_ext_test.go:3755: \n        assertion:\tassert.Equal\n        got:\tinternal\n        want:\tcanceled\n        \n--- FAIL: TestClientDisconnectBeforeCancel (0.00s)\n    --- FAIL: TestClientDisconnectBeforeCancel/application/connect+proto (0.00s)\n    --- FAIL: TestClientDisconnectBeforeCancel/application/grpc-web+proto (0.00s)\n    --- FAIL: TestClientDisconnectBeforeCancel/application/grpc (0.00s)\nFAIL\nFAIL\tconnectrpc.com/connect/v2/connecthttp\t0.003s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-1053/fix-test.log",
+      "tail": "ientDisconnectBeforeCancel/application/grpc (0.00s)\nPASS\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.003s\n__V08_EXIT=0\n=== RUN   TestClientDisconnectBeforeCancel\n=== PAUSE TestClientDisconnectBeforeCancel\n=== CONT  TestClientDisconnectBeforeCancel\n=== RUN   TestClientDisconnectBeforeCancel/application/connect+proto\n=== PAUSE TestClientDisconnectBeforeCancel/application/connect+proto\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc\n=== RUN   TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== PAUSE TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/connect+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/grpc-web+proto\n=== CONT  TestClientDisconnectBeforeCancel/application/grpc\n--- PASS: TestClientDisconnectBeforeCancel (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/grpc-web+proto (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/connect+proto (0.00s)\n    --- PASS: TestClientDisconnectBeforeCancel/application/grpc (0.00s)\nPASS\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.003s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

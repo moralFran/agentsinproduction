@@ -1,0 +1,25 @@
+{
+ "id": "T1-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T1",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:41:06",
+ "run": {
+  "secs": 257.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-101: historical reversals use the original posted amount, enforce matching fields, and reject repeated reversals while preserving overdraft behavior.\n\nAdded two regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all eight cases, Java tests, and integration tests. Both new cases fail against the original implementation.",
+  "usage": {
+   "input_tokens": 460141,
+   "cached_input_tokens": 428928,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 9406,
+   "reasoning_output_tokens": 2002
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+  "repo": "tox-dev/tox",
+  "intro_pr": 4281,
+  "lang": "python",
+  "image": "python:3.13-slim",
+  "setup": "uv venv -q --clear --python /usr/local/bin/python3 /src/.venv && uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider tests/plugin/test_plugin.py -k 'test_builtin_runner_cli_choice or test_external_runner_cli_choice'",
+  "test_paths": [
+    "tests/plugin/test_plugin.py"
+  ],
+  "expect_fail": "argument --runner: invalid choice",
+  "env_adaptation": "the venv is recreated on the image's Python 3.13: tox's tool.uv dependency-groups require >=3.15, which makes uv venv download a CPython 3.15 that is gone in the test container (seen in virtualenv-3417)",
+  "notes": "weaker PR->fix link (the reporter of #4365 named #4281; the fix PR does not); the fix's code change is the exact reverse of #4281's line in src/tox/plugin/manager.py ('if path is not None:' before REGISTER._register_tox_env_types), checked on the host; both patches applied cleanly"
+}

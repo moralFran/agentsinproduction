@@ -1,0 +1,13 @@
+{
+ "case": "celery-10756",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 134.5,
+ "report": "The intended iteration fixes pass isolated checks, but eager source-iterator creation introduces reproducible cached-replay and mapping regressions. Full pytest validation was unavailable because pytest is not installed.\n\nReview comment:\n\n- [P2] Defer source iterator creation until uncached data is needed \u2014 $V08_WORK/codex/celery-10756/repo/celery/utils/functional.py:247-247\n  Creating the source iterator before checking the cache makes fully cached replay depend on the original iterable still being usable. For example, after `r = regen(stream); list(r); stream.close()` with an `io.StringIO`, `list(r)` now raises `ValueError` instead of returning the cached lines; the base implementation succeeds. This early binding also bypasses a `map()` applied while cached elements are being replayed, leaving subsequent uncached values unmapped. Initialize the source iterator only when uncached elements are actually needed.",
+ "raw_report_chars": 955,
+ "log": "$V08_WORK/codex/celery-10756/stderr.log"
+}

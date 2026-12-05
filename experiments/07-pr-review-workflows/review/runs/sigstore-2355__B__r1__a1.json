@@ -1,0 +1,188 @@
+{
+ "review": "sigstore-2355/B/r1/a1",
+ "case": "sigstore-2355",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.1425,
+ "secs": 70.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 42,
+ "tool_calls": 36,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 3
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 2,
+    "tool_calls": 2,
+    "findings": 2
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 2,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 7,
+    "findings": 4
+   }
+  ],
+  "verified": [
+   {
+    "title": "VerifySignature builds r||r instead of r||s for ECDSA signatures",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "signer.go:184-185 sets `sBytes := r.Bytes()`, so the EC path of VerifySignature sends r||r to a.client.verify (Azure Key Vault ES* verify) in place of r||s. This applies to every EC key and makes verification of valid ECDSA signatures fail. The code worked before this PR.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "RSA algorithms advertised in SupportedAlgorithms but CreateKey always creates an EC key",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "CreateKey discards its algorithm argument and createKey hardcodes Kty: KeyTypeEC. This PR adds RS256/RS384/RS512 to SupportedAlgorithms(), so CreateKey(ctx, \"RS256\") silently creates an EC key with no error.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Exported constants AlgorithmES256/384/512 removed (breaking API change)",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The diff deletes the exported constants AlgorithmES256/ES384/ES512 from the public package pkg/signature/kms/azure. Nothing in this repo uses them, so the repo still builds, but outside code that refers to azure.AlgorithmES256 etc. will no longer compile. That is a breaking API change the PR does not mention, and the RSA fix does not need it.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "ECDSA verification builds r||r instead of r||s, rejecting all valid EC signatures",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "signer.go line 185 reads `sBytes := r.Bytes()`, so the signature sent to Azure Verify is r||r instead of r||s. Every EC (ES256/384/512) verification through VerifySignature therefore fails with 'failed vault verification'. Before the PR the code used s.Bytes(), so this is a regression.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Exported AlgorithmES256/384/512 constants removed (breaking public API)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The diff removes the exported constants AlgorithmES256/ES384/ES512 from package github.com/sigstore/sigstore/pkg/signature/kms/azure, which is published as its own Go module (it has its own go.mod). Downstream code that references them will no longer compile, and the release note doesn't mention the removal. Nothing in the repo uses them any more, so only external users break.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "EC signature verification rebuilds r||r instead of r||s (sBytes taken from r)",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "signer.go:185 sets sBytes := r.Bytes(), so for every EC key (the path where signatureRequiresECWrapping is true) the signature sent to Azure Verify is r followed by r instead of r followed by s. Azure rejects it, so verifying valid EC signatures (including the default ES256) always fails. This is a regression from the old code, which appended s. It is a correctness bug, not a performance issue.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Public constants AlgorithmES256/384/512 removed from a public library package",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "The diff deletes the exported constants AlgorithmES256/ES384/ES512 from pkg/signature/kms/azure, which is a separately published Go module (its own go.mod), and keeps no aliases. External code using azure.AlgorithmES256 etc. would fail to compile after upgrading, and the PR gives no compatibility note. The 'performance' area label is wrong, but the API break is real.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "VerifySignature uses r.Bytes() for s, breaking all EC signature verification",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "signer.go line 185 sets sBytes := r.Bytes(), so the signature sent to Azure Verify for every EC key (ES256/384/512) is r||r instead of r||s. Valid ECDSA signatures will fail verification, which breaks code that worked before this PR (it appended s.Bytes()).",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "No unit tests for the new EC/RSA branches in SignMessage/VerifySignature; the fake client's Sign/Verify are empty stubs",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The fake client's Sign and Verify (client_test.go:63-69) return empty responses, and no unit test calls SignMessage or VerifySignature. Only integration tests do, and those are behind the `integration` build tag and need a real Azure vault. So neither the new RSA pass-through branch nor the EC conversion branch has unit tests. The r/s typo is real: `sBytes := r.Bytes()` in VerifySignature makes the signature r||r, so every EC verification fails, and a normal test run doesn't catch it. The finding is slightly broad in saying no test calls these methods, but its main point holds.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "SupportedAlgorithms advertises RS256/384/512 but CreateKey ignores the algorithm and always creates EC keys",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The PR adds RS256/384/512 to SupportedAlgorithms(), but SignerVerifier.CreateKey(ctx, _ string) discards the algorithm, and createKey always asks Azure for Kty KeyTypeEC. Calling CreateKey with \"RS256\" therefore silently creates an EC key, so the advertised algorithms don't match what key creation does. This only affects key creation, not signing or verifying with existing RSA keys.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Exported AlgorithmES256/384/512 constants removed without deprecation",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The diff removes the exported constants AlgorithmES256/384/512 from pkg/signature/kms/azure, which is a separately published Go module (has its own go.mod). The repo no longer references them, but outside code that does will fail to compile after upgrading. The removal is not needed for the RSA fix and no deprecated aliases are kept.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **ECDSA verification sends r||r instead of r||s to Azure** (pkg/signature/kms/azure/signer.go:184-190)\n   - Type: bug\n   - Trigger: Calling `VerifySignature` with any valid DER/ASN.1 ECDSA signature for an EC Azure key (ES256/ES384/ES512). EC is the default key type that `createKey` produces.\n   - What goes wrong: The raw signature passed to Azure Key Vault Verify is r followed by r. Azure rejects it, and `VerifySignature` returns \"failed vault verification\" for every valid EC signature. EC verification worked before this PR, so this is a regression in the default path.\n   - Evidence: The code reads `rBytes := r.Bytes()` and then `sBytes := r.Bytes()`, and `sigBytes` is built by appending `rBytes` and then `sBytes`. The result is passed to `a.client.verify` (client.go:326-347) as `VerifyParameters.Signature`. The old code appended `r.Bytes()` and then `s.Bytes()`.\n\n2. **SupportedAlgorithms lists RS256/384/512, but CreateKey always creates an EC key** (pkg/signature/kms/azure/signer.go:40-47, 202-204; pkg/signature/kms/azure/client.go:248-264)\n   - Type: bug\n   - Trigger: A caller picks RS256/RS384/RS512 from `SupportedAlgorithms()` and calls `CreateKey(ctx, \"RS256\")`.\n   - What goes wrong: The algorithm argument is ignored. An EC (P-256) key is created silently, with no error and no RSA key, so the advertised algorithms don't match what key creation does. Signing and verifying with existing RSA keys are not affected.\n   - Evidence: The signature is `func (a *SignerVerifier) CreateKey(ctx context.Context, _ string)`, which discards the algorithm. `client.createKey` hardcodes `Kty: to.Ptr(azkeys.KeyTypeEC)`. This PR adds the RS* values to `azureSupportedAlgorithms`.\n\n3. **Exported constants AlgorithmES256/384/512 removed (breaking public API)** (pkg/signature/kms/azure/signer.go:37-47)\n   - Type: maintainability\n   - Trigger: Outside code that refers to `azure.AlgorithmES256`, `azure.AlgorithmES384` or `azure.AlgorithmES512` upgrades to this version.\n   - What goes wrong: That code no longer compiles. The PR is presented as a bug fix, mentions no compatibility change and keeps no deprecated aliases. The RSA fix does not need this removal.\n   - Evidence: The diff deletes the exported `const ( AlgorithmES256 = \"ES256\" ... )` block, which was marked `//nolint:revive`, and replaces its uses with `string(azkeys.SignatureAlgorithmES256)` and so on. `pkg/signature/kms/azure` is published as its own Go module with its own go.mod, so external users break even though nothing in this repo uses the constants.\n\n4. **No unit tests for the new EC/RSA branches in SignMessage/VerifySignature; the fake client's Sign/Verify are empty stubs** (pkg/signature/kms/azure/client_test.go:63-69)\n   - Type: maintainability\n   - Trigger: Changing the signature conversion logic, as this PR does.\n   - What goes wrong: Regressions like the r/s typo in finding 1 go unnoticed. Neither the RSA pass-through branch nor the EC DER-to-r||s conversion branch has unit tests.\n   - Evidence: `testKVClient.Sign` and `testKVClient.Verify` just `return result, nil` with empty responses. `SignMessage` and `VerifySignature` are exercised only by integration tests, which sit behind the `integration` build tag and need a real Azure vault.",
+ "log": "$V08_WORK/reviews/sigstore-2355/B-r1-a1/log.jsonl"
+}

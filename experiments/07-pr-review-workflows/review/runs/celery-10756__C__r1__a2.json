@@ -1,0 +1,28 @@
+{
+ "review": "celery-10756/C/r1/a2",
+ "case": "celery-10756",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.181,
+ "secs": 55.3,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 8,
+ "tool_calls": 7,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** `regen` wraps a generator so it can be read more than once. It saves each item as it is produced. Before this change, a loop over a `regen` could stop early if other code read the rest of the generator during the loop. That other code could be `len()`, a negative index like `g[-1]`, or a second loop inside the first. The new `__iter__` keeps its own position in the saved items, so it no longer depends on that shared state. It still reads one item ahead, still delays errors from the generator until the current item is returned, and still does not pull new items while it is replaying saved ones.\n\nI traced the new loop through every existing `regen` test, including the look-ahead, error, bool, `__done` timing and xfail (\"expected to fail\") tests. They behave the same as before. The new tests fail on the old code and pass on the new code. Two edge cases are still possible: calling `map()` in the middle of a loop, and passing a non-generator iterable such as a set or deque into a nested loop. The old code already had both problems, so they are not new.\n\n**Nice to have:**\n\n1. **The integration test checks pure Python logic** (`t/integration/test_canvas.py:L1353-1364`)\n   - **What this is:** A new test that needs a real broker and worker (the services Celery uses to send and run tasks). It loops over `group(...).tasks` while calling `len()` on it.\n   - **Problem:** The bug is entirely inside `regen`, and the new unit tests in `t/unit/utils/test_functional.py` already cover it. The `apply_async().get()` part runs a generator group, which other integration tests already do. So this test only adds a slow, `@flaky` job to the suite.\n   - **Fix:** Delete it. If you want a check at the group level, move the `seen = [...]` lines into `t/unit/tasks/test_canvas.py`. They need no worker.\n   - **If we skip it:** The integration suite gets a little slower and has one more test that can randomly fail. Nothing breaks.\n\nVerdict: Ship.\nLean: -13 lines possible.\nNot checked: I could not run the tests. The behaviour above comes from reading the code by hand.",
+ "log": "$V08_WORK/reviews/celery-10756/C-r1-a2/log.jsonl"
+}

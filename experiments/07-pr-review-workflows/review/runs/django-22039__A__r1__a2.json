@@ -1,0 +1,28 @@
+{
+ "review": "django-22039/A/r1/a2",
+ "case": "django-22039",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1706,
+ "secs": 42.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 5,
+ "tool_calls": 6,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found three problems with how the lexer recognises the start and end of `comment` and `verbatim` blocks, plus one minor performance point. In each problem case, templates that render today will either render differently or fail to parse.\n\n1. **`{%endverbatim%}` / `{%endcomment%}` without spaces is no longer recognised as a closing tag** (`django/template/base.py:411-418`)\n   - **Type:** bug (regression)\n   - **Trigger:** a closing tag with no space after `{%`, such as `{% verbatim %}{{ x }}{%endverbatim%}` or `{% comment %}foo{%endcomment%}`.\n   - **What goes wrong:** both `_comment_end_re` and `_verbatim_end_re` require one or more spaces after `{%` (`%s[^\\S\\n]+endcomment\u2026`). `_tag_re_split` then searches only with that regex, finds nothing, and treats the rest of the template as one text chunk. The parser then raises a TemplateSyntaxError saying the `verbatim`/`comment` tag was never closed.\n   - **Why it worked before:** the old lexer compared the stripped content (`content != self.verbatim`), and `comment` uses `parser.skip_past(\"endcomment\")` (`defaulttags.py:609`), which also works on stripped content. So the space was never required.\n   - **Inconsistency:** named verbatim closers use `[^\\S\\n]*` (zero or more spaces, line 447), so `{%endverbatim a%}` still works while `{%endverbatim%}` does not.\n   - **Tests:** none cover the no-space form.\n\n2. **`{%verbatim%}` without spaces stops being verbatim** (`django/template/base.py:408-410, 493-494, 517-523`)\n   - **Type:** bug (regression)\n   - **Trigger:** a template using `{%verbatim%}{{ x }}{%endverbatim%}` and containing no `{% comment`/`{% verbatim` with a space.\n   - **What goes wrong:** `_raw_start_re` requires `\\s+` after `{%`, so `tokenize()` takes the fast `tag_re.split` path. The verbatim handling that used to live in `create_token` has been removed, so `{{ x }}` becomes a VAR token.\n   - **Result:** `verbatim()` (`defaulttags.py:1611-1613`) renders its node list with an empty `Context()`, so the output is `\"\"` instead of the literal `{{ x }}`. Before, this produced `{{ x }}`.\n   - **Path-dependent behaviour:** if the same template also contains `{% comment %}` anywhere, it takes `_tag_re_split` instead. `_raw_end_tag_re` uses `strip().split()` there, so `{%verbatim%}` is treated as raw. Whether the block is verbatim therefore depends on unrelated content elsewhere in the template.\n\n3. **A `{% endcomment %}` inside a tag now closes the comment early** (`django/template/base.py:441-442, 466-480`)\n   - **Type:** bug (behaviour change)\n   - **Trigger:** `{% comment %}{{ \"{% endcomment %}\" }}{% endcomment %}`, or `{% comment %}{# {% endcomment %} #}{% endcomment %}`.\n   - **Before:** `tag_re` read `{{ \"{% endcomment %}\" }}` as one VAR token. `skip_past` skipped it and the real `{% endcomment %}` closed the block, so the template rendered `\"\"`.\n   - **Now:** `_comment_end_re` matches the inner text, so ` }}` (or ` #}`) is output as text. The real `{% endcomment %}` is then left over and raises \"Invalid block tag 'endcomment'\".\n   - **Assessment:** this may be intended for verbatim (ticket #23424). For `comment` it changes behaviour beyond the ticket and has no test or release note.\n\n4. **A dict is rebuilt on every tag token** (`django/template/base.py:518-522`)\n   - **Type:** performance (minor) / maintainability\n   - **Trigger:** every tag token passed to `create_token`.\n   - **What goes wrong:** `token_type_match` is built on each call, in the lexer's hot path, which previously only had cheap `if` checks. It should be a module- or class-level constant.",
+ "log": "$V08_WORK/reviews/django-22039/A-r1-a2/log.jsonl"
+}

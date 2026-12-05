@@ -1,0 +1,319 @@
+{
+ "R02#4": {
+  "original": "inconclusive",
+  "verdict": "maintenance",
+  "reason": "In pkg/signature/kms/azure/client_test.go:63-69, testKVClient.Sign and testKVClient.Verify are indeed empty stubs returning `result, nil`, and the comment is a test-coverage suggestion pointing out missing unit tests for SignMessage and VerifySignature rather than a claim that the code itself behaves wrongly.",
+  "context": "cited",
+  "files": [
+   "pkg/signature/kms/azure/client_test.go"
+  ]
+ },
+ "R03#3": {
+  "original": "inconclusive",
+  "verdict": "maintenance",
+  "reason": "The report notes a test-coverage gap rather than a runtime bug: `tests/data/cases/pyi_overload_groups_fmt_skip.py` only puts `# fmt: skip` on the second function of each group, whereas `_decorated_node_starts_group` in `src/black/lines.py` already handles `name is None` by returning `False`.",
+  "context": "changed",
+  "files": [
+   "CHANGES.md",
+   "src/black/lines.py",
+   "tests/data/cases/pyi_overload_groups_fmt_skip.py"
+  ]
+ },
+ "R05#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `modules/caddyhttp/server.go` (lines 644-660), `readDeadlineWriter` is allocated inside `if s.ReadIdleTimeout > 0 && r.Body != nil`, which is true even for bodyless `net/http` server requests (such as `GET` requests) where `r.Body` is `http.NoBody`. Because `ReadIdleTimeout` defaults to 1 minute, every such request incurs the `readDeadlineWriter` (and `IdleTimeoutReader`) allocation.",
+  "context": "changed",
+  "files": [
+   "modules/caddyhttp/idletimeout.go",
+   "modules/caddyhttp/idletimeout_test.go",
+   "modules/caddyhttp/server.go",
+   "modules/caddyhttp/server_test.go"
+  ]
+ },
+ "R07#2": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "While the compound statement headers in `tests/data/cases/fmtskip_header_bracket_5402.py` (which is not modified in the diff) are preceded by blank lines or non-hidden statements, the code shown omits `LineGenerator`'s `NEWLINE`/statement-flushing logic and `normalize_fmt_off`. Without those, it is not possible to determine whether `self.current_line` in `visit_STANDALONE_COMMENT` still holds a previous statement's hidden leaf or whether a following compound header begins with a `STANDALONE_COMMENT` that could trigger `_continues_fmt_skip_line`.",
+  "context": "cited",
+  "files": [
+   "tests/data/cases/fmtskip_header_bracket_5402.py"
+  ]
+ },
+ "R15#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In connecthttp/duplex_http_call.go:350-351, wrapIfContextError runs before wrapIfLikelyH2CNotConfiguredError. Because the added isClientDisconnected check in connecthttp/error.go:150-156 matches errors.Is(err, syscall.EPIPE), a Post \"...\": write: broken pipe error from httpClient.Do is wrapped as a *connect.Error with connect.CodeCanceled, causing wrapIfLikelyH2CNotConfiguredError (connecthttp/error.go:186-188) to return early via asError(err) before reaching its write: broken pipe hint.",
+  "context": "cited",
+  "files": [
+   "connecthttp/duplex_http_call.go",
+   "connecthttp/error.go"
+  ]
+ },
+ "R24#9": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "In stream.go (newClientStream, lines 357-374) and clientconn.go (line 558), rpcConfig.Interceptor indeed runs below defaultStreamInterceptor/clientStreamWrapper and invoke, so it sees the changed clientStream.SendMsg and RecvMsg behavior. However, the xDS HTTP filter implementations are not included in the diff or shown code, so it is not possible to determine whether any existing filter depends on the old behavior.",
+  "context": "changed",
+  "files": [
+   "call.go",
+   "clientconn.go",
+   "stream.go",
+   "stream_test.go"
+  ]
+ },
+ "R33#1": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In net/tsdial/tsdial.go, sysConn unconditionally implements nettype.HalfCloser and its CloseRead/CloseWrite methods silently return nil when the underlying c.Conn does not implement HalfCloser. In net/socks5/socks5.go:247-306, handleTCP checks srv.(nettype.HalfCloser) without a full-close fallback and blocks in the `for range 2` loop waiting for both copy goroutines before defer srv.Close() can run, so if the underlying connection ignores half-closes the second io.Copy can hang indefinitely.",
+  "context": "cited",
+  "files": [
+   "net/socks5/socks5.go"
+  ]
+ },
+ "R38#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `group._freeze_group_tasks` (celery/canvas.py:L1918-1929), when `self.tasks` is a `_regen`, `_freeze_tasks` filters out empty chains for `results`, while `self.tasks` is set to `regen(tasks2)` from `_unroll_tasks`, which retains the empty chains. Consequently, in `_chord.run` (L2328), `if header.tasks:` evaluates to true even though `results` and `_prepared` produce zero tasks, causing `apply_chord` and `header.apply_async` to run with no tasks instead of executing `else: body.delay([])`.",
+  "context": "cited",
+  "files": [
+   "celery/canvas.py"
+  ]
+ },
+ "R39#2": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "While `pydantic/types.py` shows `SecretStr.__eq__` calling `secrets.compare_digest(self.get_secret_value(), other.get_secret_value())` and the diff contains no test changes, no existing test files are shown to verify whether the current test suite covers non-ASCII `SecretStr` equality.",
+  "context": "changed",
+  "files": [
+   "pydantic/types.py"
+  ]
+ },
+ "R40#6": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In celery/utils/functional.py, regen() only returns list and tuple directly (lines 190-192), so re-iterables like range or dict_keys are wrapped in _regen, where __init__ stores self.__it without calling iter() (line 202) and both __lookahead_consume (line 218) and __iter__ (line 247) call iter(self.__it), restarting iteration from the beginning on each call.",
+  "context": "changed",
+  "files": [
+   "celery/utils/functional.py",
+   "t/integration/test_canvas.py",
+   "t/unit/utils/test_functional.py"
+  ]
+ },
+ "R42#2": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "In connecthttp/error.go, wrapIfContextError (lines 141-143) codes syscall.EPIPE errors via isClientDisconnected (line 151), which would cause wrapIfLikelyH2CNotConfiguredError (lines 186-188) to return early before checking for the 'write: broken pipe' suffix (lines 196-198). However, makeRequest is not included in the diff or the provided code, so it is not possible to verify whether wrapIfContextError actually runs before wrapIfLikelyH2CNotConfiguredError there.",
+  "context": "cited",
+  "files": [
+   "connecthttp/error.go"
+  ]
+ },
+ "R45#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In net/packet/packet.go, Decode (lines 104-124) resets q.CaptureMeta for reused Parsed values but never resets q.subofs or q.dataofs, and decode4 returns early without clearing them at lines 133-137, 142-146, and 155-159. As a result, a stale subofs from a prior packet persists on rejected packets, relying on the new p.subofs > len(p.b) check in Transport (lines 483-489) to avoid panicking and returning p.b[p.subofs:] if the stale offset happens to be in bounds.",
+  "context": "changed",
+  "files": [
+   "fuzz/oss-fuzz.sh",
+   "net/packet/fuzz_test.go",
+   "net/packet/packet.go",
+   "net/packet/packet_test.go"
+  ]
+ },
+ "R45#3": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In net/packet/packet_test.go, TestDecode allocates a fresh `var got Parsed` for every case (so `invalid4RequestDecode` sees `subofs: 0` only by zero-initialization, while `decode4` never clears `q.subofs` on early return) and no test reuses a `Parsed` across packets; similarly, `FuzzParsedPayload`, `FuzzDecode4`, and `FuzzDecode6` in net/packet/fuzz_test.go all start with a fresh `var q Parsed`.",
+  "context": "changed",
+  "files": [
+   "fuzz/oss-fuzz.sh",
+   "net/packet/fuzz_test.go",
+   "net/packet/packet.go",
+   "net/packet/packet_test.go"
+  ]
+ },
+ "R45#5": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "At icmp.go:55, a nil return from invoking.Transport() would indeed set ipHeaderLen to len(buf) and cause icmpDestUnreachablePayload to copy len(buf) bytes without crashing, and the PR description does not mention this. However, Transport() in net/packet/packet.go:484-487 only returns nil when p.subofs > len(p.b), and because Decode, decode6, and callers of GenerateICMPHostUnreachable are not shown, there is not enough code to determine whether that state can reach icmp.go:55.",
+  "context": "cited",
+  "files": [
+   "net/packet/icmp.go"
+  ]
+ },
+ "R47#2": {
+  "original": "inconclusive",
+  "verdict": "refuted",
+  "reason": "Both `preliminary.load_plugins(None)` (`src/tox/config/cli/parse.py:L80-84`) and `MANAGER.load_plugins(None)` (`src/tox/config/cli/parse.py:L110-112`) call `Plugin.load_plugins(None)` (`src/tox/plugin/manager.py:L134-135`) and configure `ToxParser.core()` identically to `_get_parser()` (`src/tox/config/cli/parse.py:L165-172`). Reverting the `if path is not None:` guard in `src/tox/plugin/manager.py` would apply to `preliminary.load_plugins(None)` as well so `pre_parser` would not hit the `SystemExit` branch, and with the guard intact `_get_all` receives no extra env types or options that would let the full parse succeed.",
+  "context": "cited",
+  "files": [
+   "src/tox/config/cli/parse.py"
+  ]
+ },
+ "R47#8": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "The diff updates docs/man/tox.1.rst (lines 89 and 95) to add 'specify before inline plugin options', while add_core_arguments in src/tox/config/cli/parser.py (lines 549 and 567) was not modified and still uses the old help strings. Because ToxParser.core() registers options via add_core_arguments, tox --help does not show the new rule and the man page is out of sync with the parser (though tools/generate_manpage.py itself is not shown in the provided code).",
+  "context": "cited",
+  "files": [
+   "src/tox/config/cli/parser.py"
+  ]
+ },
+ "R50#1": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `_freeze_group_tasks`, when `self.tasks` is a `_regen` generator, `_freeze_tasks` only filters empty `_chain` objects out of `results` while `self.tasks = regen(tasks2)` retains the unfiltered `tasks2` from `_unroll_tasks`. Consequently, in `_chord.run`, `if header.tasks:` evaluates truthy and skips `body.delay([])`, while `header.apply_async()` calls `_prepared()` which drops the empty chains and publishes no tasks.",
+  "context": "cited",
+  "files": [
+   "celery/canvas.py"
+  ]
+ },
+ "R56#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `group._freeze_group_tasks` (`celery/canvas.py:1925-1929`), the `_regen` branch only filters empty chains in `_freeze_tasks` for `results` while setting `self.tasks = regen(tasks2)` from the unfiltered `_unroll_tasks` generator. Consequently, in `_chord.run` (`celery/canvas.py:2328-2342`), `if header.tasks:` remains true, skipping the `body.delay([])` fallback and calling `header.apply_async()`, where `group._prepared` (`celery/canvas.py:1806-1810`) drops all empty chains so `_apply_tasks` publishes no header tasks to trigger the chord body.",
+  "context": "cited",
+  "files": [
+   "celery/canvas.py"
+  ]
+ },
+ "R57#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "When inside brackets (`any_open_brackets` is True), `visit_STANDALONE_COMMENT` leaves `continues_fmt_skip_line` as `False` and calls `visit_default`, which clears `leaf.prefix = \"\"` at line 176 of `src/black/linegen.py`. Consequently, when the fallback `_force_standalone_comment_split` calls `_continues_fmt_skip_line`, `\"\\n\" not in leaf.prefix` always evaluates to `True`, causing adjacent hidden parts that were on separate lines in the source to be joined onto one line.",
+  "context": "changed",
+  "files": [
+   "CHANGES.md",
+   "src/black/linegen.py",
+   "tests/data/cases/fmtskip_opening_bracket_twice.py"
+  ]
+ },
+ "R65#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In celery/utils/functional.py, regen() only bypasses _regen for list and tuple, so a set or deque is stored directly in self.__it in _regen.__init__ without calling iter(it). When _regen.__iter__ executes it = iter(self.__it) in a nested loop, the inner loop gets a fresh iterator from the start of the set or deque and re-appends already-consumed items to self.__consumed once index >= len(self.__consumed) while self.__done is still False.",
+  "context": "changed",
+  "files": [
+   "celery/utils/functional.py",
+   "t/integration/test_canvas.py",
+   "t/unit/utils/test_functional.py"
+  ]
+ },
+ "R66#3": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "The claim refers to \"messy real-world headers listed in finding 1\" and \"this regression\", but finding 1 is not included in the provided context, so it is not possible to verify from tests/test_encoding.py:L73-100 which headers are meant or whether they are untested or broken.",
+  "context": "cited",
+  "files": [
+   "tests/test_encoding.py"
+  ]
+ },
+ "R68#2": {
+  "original": "inconclusive",
+  "verdict": "maintenance",
+  "reason": "The comment is a test-coverage suggestion asking for unit tests and a mocked round-trip test for `pkg/signature/kms/azure/signer.go` rather than a claim that the implementation itself behaves wrongly, even though `VerifySignature` at lines 184-185 does contain the referenced ECDSA bug (`sBytes := r.Bytes()`). Requesting additional tests is a code quality and maintenance improvement rather than a behavioral defect claim.",
+  "context": "cited",
+  "files": [
+   "pkg/signature/kms/azure/signer.go"
+  ]
+ },
+ "R74#2": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "While `tests/handlers/tests.py:147-156` shows `test_non_atomic_requests_does_not_mutate_original` only checks `_non_atomic_requests` on a sync `my_view` without making a handler request, `tests/handlers/views.py` (cited in the evidence), other test files, and the handler code behind 'Finding 1' are not shown, so it is not possible to verify that no existing test covers an async view with `non_atomic_requests` or that an async bug passes undetected.",
+  "context": "cited",
+  "files": [
+   "tests/handlers/tests.py"
+  ]
+ },
+ "R75#2": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "The diff only modifies `pydantic/types.py` and does not include test changes, while the provided excerpt of `tests/test_types.py` stops at line 2936 (inside `test_strict_bool`) before any `SecretStr` or `SecretBytes` tests appear despite their import on lines 95-97. Without seeing the rest of `tests/test_types.py`, it is not possible to verify what tests already exist for equality, hashing, different types, or non-ASCII values.",
+  "context": "cited",
+  "files": [
+   "tests/test_types.py"
+  ]
+ },
+ "R76#3": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In stream_test.go, TestUnaryClient_ServerStreamingMismatch only covers server-returned errors and oversized messages, and TestDefaultStreamInterceptor only counts RecvMsg and CloseSend on the happy path, leaving cardinality violations (codes.Internal) and stream finalization untested. Consequently, the diff's removal of !ServerStreams checks in clientStream.RecvMsg and addrConnStream.RecvMsg in stream.go causes invoke in call.go and clientStreamWrapper.RecvMsg to return codes.Internal without calling finish when a second message arrives.",
+  "context": "cited",
+  "files": [
+   "stream_test.go"
+  ]
+ },
+ "R79#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In connecthttp/duplex_http_call.go:350-351, wrapIfContextError(err) runs before wrapIfLikelyH2CNotConfiguredError(d.request, err). Because the PR added isClientDisconnected(err) to wrapIfContextError (connecthttp/error.go:141-143, 150-156), any error wrapping syscall.EPIPE (such as a real write: broken pipe from http.Client.Do) is wrapped in a *connect.Error with CodeCanceled, causing wrapIfLikelyH2CNotConfiguredError to return early at lines 186-188 before reaching the write: broken pipe check at line 198.",
+  "context": "cited",
+  "files": [
+   "connecthttp/error.go",
+   "connecthttp/duplex_http_call.go"
+  ]
+ },
+ "R79#3": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "While the diff shows no added tests, exact string comparisons in `connecthttp/error.go:154-155`, and `pipeConn` wrapping both `server` and `client` connections to return `syscall.EPIPE` in `internal/memhttp/listener.go:75-77,110-121`, the shown code does not include any callers of `wrapIfContextError`, client-side `CodeUnavailable` handling, or existing test files. Without those callers and tests, there is not enough code shown to verify whether client-side transport errors are expected to preserve `Unavailable` or whether a client-side regression is hidden.",
+  "context": "cited",
+  "files": [
+   "connecthttp/error.go",
+   "internal/memhttp/listener.go"
+  ]
+ },
+ "R85#4": {
+  "original": "inconclusive",
+  "verdict": "inconclusive",
+  "reason": "While `Lexer._raw_end_tag_re` and `Lexer._tag_re_split` in `django/template/base.py` do cause `{% comment %}` block content to be emitted as a single `TokenType.TEXT` token with raw delimiters intact, `templatize` and the i18n translation code are not included in the diff or shown code, so it is not possible to determine whether translator comments in `.po` files are affected.",
+  "context": "changed",
+  "files": [
+   "django/template/base.py",
+   "tests/template_tests/syntax_tests/test_comment.py",
+   "tests/template_tests/syntax_tests/test_verbatim.py",
+   "tests/template_tests/test_parser.py",
+   "tests/template_tests/test_partials.py"
+  ]
+ },
+ "R86#3": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "Removing the `!cs.desc.ClientStreams` early `nil` return in `csAttempt.sendMsg` (`stream.go:1229-1231`) causes `cs.SendMsg` to feed `io.EOF` into `cs.withRetry`, where a non-OK trailers-only status triggers `cs.retryLocked(a, io.EOF)`. `retryLocked` then passes `io.EOF` to `attempt.finish` (which converts `io.EOF` to `nil` at `stream.go:1307-1310`), and when `shouldRetry` exhausts retries at `stream.go:842-844` it wraps `io.EOF` with `fmt.Errorf`, bypassing the `err == io.EOF` checks in `clientStreamWrapper.SendMsg` (`stream.go:170`) and `invoke` (`call.go:75`) and surfacing a `codes.Unknown` error instead of the server status.",
+  "context": "cited",
+  "files": [
+   "stream.go"
+  ]
+ },
+ "R87#2": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In stream.go:1229-1231, csAttempt.sendMsg now returns io.EOF instead of nil on Write errors for non-client-streaming RPCs. When the stream status is non-OK, withRetry (lines 940-945) skips onSuccess and calls retryLocked(a, io.EOF), which calls attempt.finish(toRPCErr(io.EOF)) (line 875) and marks the attempt finished with nil error (lines 1306-1309), reporting success to pickResult.Done, statsHandler, and tracing while preventing the later cs.finish(statusErr) in RecvMsg (line 1124) from updating the attempt and skipping the ClientMessage binlog (line 1088).",
+  "context": "cited",
+  "files": [
+   "stream.go"
+  ]
+ },
+ "R90#1": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `group._freeze_group_tasks`, the `isinstance(self.tasks, _regen)` branch filters empty chains only out of `results` in `_freeze_tasks`, while `self.tasks = regen(tasks2)` (via `_unroll_tasks`) retains the empty chains\u2014unlike the non-`_regen` `_freeze_unroll` branch. Consequently, `if header.tasks:` in `_chord.run` evaluates to true and skips the `body.delay([])` fallback, while `group._prepared` drops every empty chain so `_apply_tasks` publishes no tasks and never calls `set_chord_size`.",
+  "context": "cited",
+  "files": [
+   "celery/canvas.py"
+  ]
+ },
+ "R90#4": {
+  "original": "inconclusive",
+  "verdict": "confirmed",
+  "reason": "In `prepare_steps`, when `head` is a single-element `group` wrapping a `_chain`, `maybe_unroll_group(head)` unrolls `steps[0]` to that `_chain` and the normalization loop immediately hits `break` without splicing it. The main reverse loop then pops that `_chain` with `is_first_task=True`, attaches `args` to the `_chain` itself (lines 1249-1255), and immediately discards it upon `steps_extend(task.tasks); continue` (lines 1257-1260), losing the partial args.",
+  "context": "changed",
+  "files": [
+   "celery/canvas.py",
+   "t/integration/test_canvas.py",
+   "t/unit/tasks/test_canvas.py"
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "case": "smoke-celery-9604",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 236.4,
+ "report": "The conversion breaks tuple-backed chains, bypasses existing group normalization, and drops group execution options. Isolated checks confirmed these regressions; the full test suite could not run because kombu is unavailable.\n\nFull review comments:\n\n- [P1] Handle tuple-backed chains before replacing their final task \u2014 $V08_WORK/codex/smoke-celery-9604/repo/celery/app/task.py:1069-1069\n  Chains constructed as `a.s() | group(b.s(), c.s())` or `chain(a.s(), group(...), app=app)` store their tasks in a tuple. This augmented assignment therefore raises `TypeError: 'tuple' object does not support item assignment`, preventing the replacement from executing. Normalize the task sequence to a mutable list or rebuild the chain before replacing its final element; the added list-based test misses these supported construction forms.\n\n- [P2] Preserve normalization of empty and singleton groups \u2014 $V08_WORK/codex/smoke-celery-9604/repo/celery/app/task.py:1068-1069\n  For asynchronous replacements, `_chain.prepare_steps()` normally skips empty groups and unwraps singleton groups. Converting them to chords first bypasses that behavior: `chain(a.s(), group([]))` now returns `[]` instead of `a`'s result, while a list-built chain ending in a singleton group returns a list instead of a scalar. These replacements also newly fail on backends without chord support. Apply the existing group normalization before adding the accumulator.\n\n- [P2] Retain the terminal group's execution options \u2014 $V08_WORK/codex/smoke-celery-9604/repo/celery/app/task.py:1069-1069\n  When the terminal group has options such as `.set(queue='special', countdown=30)`, this conversion silently discards them: `group.__or__()` constructs a chord whose `_maybe_group()` retains only the child signatures, not the group's options. Previously those options were merged into the child publications by `group._freeze_gid()`. The replacement tasks can consequently reach the wrong queue or execute without their requested delay. Preserve the group's execution options on the new header.",
+ "raw_report_chars": 2141,
+ "log": "$V08_WORK/codex/smoke-celery-9604/stderr.log"
+}

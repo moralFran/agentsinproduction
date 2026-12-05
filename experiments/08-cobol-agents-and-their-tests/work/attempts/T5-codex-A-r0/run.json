@@ -1,0 +1,25 @@
+{
+ "id": "T5-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T5",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:04:10",
+ "run": {
+  "secs": 312.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-105 across COBOL and Java, including channel validation, statement fields, and report totals.\n\nAdded regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all eight cases, Java tests, and three-day integration. Legacy batch outputs match the original executables byte-for-byte after excluding the five new report lines.",
+  "usage": {
+   "input_tokens": 597394,
+   "cached_input_tokens": 562560,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 11482,
+   "reasoning_output_tokens": 2365
+  }
+ }
+}

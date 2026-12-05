@@ -1,0 +1,118 @@
+{
+ "review": "black-5610/B/r1/a1",
+ "case": "black-5610",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.9027,
+ "secs": 280.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 62,
+ "tool_calls": 64,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 23,
+    "tool_calls": 24,
+    "findings": 2
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 9,
+    "tool_calls": 10,
+    "findings": 0
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 2,
+    "tool_calls": 1,
+    "findings": 0
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 9,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "Hidden compound-statement header is joined onto the previous statement's fmt:skip code, producing invalid code",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "With no blank line between the statements, the hidden `if (  # fmt: skip ... )` STANDALONE_COMMENT gets the `if` leaf's empty prefix. visit_simple_stmt only flushes the line before visiting, and visit_stmt only flushes on a keyword NAME child, which is now hidden. So current_line still holds the previous statement's hidden code when visit_STANDALONE_COMMENT runs. _continues_fmt_skip_line then returns True (both leaves are hidden fmt-skip code, the first ends in `)`, and the prefix has no newline), so self.line() is skipped and the forced split is suppressed too. The header is joined onto the previous statement as `)if (  # fmt: skip ... ):`, which is invalid code. Before the PR, the unconditional self.line() kept them on separate lines.",
+    "stop": "end_turn",
+    "turns": 13,
+    "tool_calls": 15,
+    "limited": false
+   },
+   {
+    "title": "Changelog entry for this fix attached to an unrelated item",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The diff only appends `#5610` to the existing CHANGES.md entry about a compound statement header with `# fmt: skip` containing a bracket with its own `# fmt: skip`. The PR mainly fixes two `# fmt: skip` brackets in one ordinary statement (assignments, `return`, binary operators, which used to produce non-equivalent code), and the tests show this. No entry describes that fix, so the changelog is misleading. The effect is limited to documentation.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "\"Hidden code ends in code\" check duplicated in the new _continues_fmt_skip_line",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "Two helpers contain the same check for whether hidden code ends in a comment: _is_fmt_pass_converted_ending_in_code at line 1965 and _continues_fmt_skip_line at line 1980. Both are called in the same condition of _force_standalone_comment_split. The older helper's docstring names a known weakness in this check (a '#' inside a string counts as a comment), so it is a likely thing to change, and changing only one copy would make the two paths disagree. Low severity: nothing is wrong today because the copies are identical.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "_is_hidden_by_fmt_skip also matches `# fmt: off` blocks; their exclusion depends on undocumented `#` checks",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "In comments.py, `# fmt: off` blocks get a non-None fmt_pass_converted_first_leaf (line 616) and no line_ranges_selected, so `_is_hidden_by_fmt_skip` matches them despite its name. Only `not leaf.value.startswith(\"#\")` keeps them out of `_continues_fmt_skip_line`, which works because their text always starts with `# fmt: off` (line 578), and that is not documented. No bug today, but the name and the actual checks don't match and the guard is fragile, as the finding says. One detail is off: the last-line `#` test does not exclude `# fmt: off` blocks, because `# fmt: on` is not part of their text.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Hidden compound-statement header is joined onto the previous statement's fmt:skip code, producing invalid code (src/black/linegen.py:495-498, 1968-1984)**\n   - **Type:** bug\n   - **Trigger:** A statement whose fmt:skip-hidden code ends in code is immediately followed by a compound-statement header that has its own fmt:skip bracket, with no blank line between them. Example:\n     ```\n     x = (  # fmt: skip\n     a\n     )\n     if (  # fmt: skip\n     b\n     ):\n     ```\n     The same happens with `while`, `for` and `with`.\n   - **What goes wrong:** Both standalone comments are placed on one line as `)if (  # fmt: skip ... ):`. That is a syntax error, so Black fails with \"INTERNAL ERROR: Black produced invalid code\". This input formatted correctly before the PR.\n   - **Evidence:**\n     - The second STANDALONE_COMMENT takes its prefix from the `if` leaf (comments.py:487). After a NEWLINE token that prefix is `''`, so `\"\\n\" not in leaf.prefix` holds.\n     - `visit_simple_stmt` only flushes the line before visiting its children.\n     - `visit_stmt` (linegen.py:260-262) only calls `self.line()` when it sees a keyword NAME child, and that child is now hidden inside the STANDALONE_COMMENT.\n     - As a result, `current_line` still holds the previous statement's hidden code. `_continues_fmt_skip_line` returns True because both leaves are hidden fmt-skip code, the first ends in `)`, and the prefix has no newline.\n     - `self.line()` is therefore skipped, and the forced split is suppressed as well. Before the PR, the unconditional `self.line()` kept the two statements on separate lines.\n     - The tests only cover cases separated by blank lines (fmtskip_opening_bracket_twice.py:31, fmtskip_header_bracket_5402.py).\n\n2. **Changelog entry for this fix is attached to an unrelated item (CHANGES.md:45-46)**\n   - **Type:** maintainability\n   - **Trigger:** Reading the changelog for this release.\n   - **What goes wrong:** The main fix is not described anywhere. That fix is for two `# fmt: skip` brackets in one ordinary statement (assignments, `return`, binary operators), which previously crashed or produced non-equivalent code. Instead, #5610 is listed under the entry about a compound statement header containing a bracket, which is misleading. The impact is limited to documentation.\n   - **Evidence:** The diff only appends `, #5610` to the existing entry \"Fix crash when a compound statement header with `# fmt: skip` contains a bracket that has its own `# fmt: skip` on the opening line\".\n\n3. **\"Hidden code ends in code\" check is duplicated in the new `_continues_fmt_skip_line` (src/black/linegen.py:1956-1984)**\n   - **Type:** maintainability\n   - **Trigger:** Changing the check for whether code hidden by fmt: skip/off ends in a comment. A likely example is fixing the weakness noted in the older helper's docstring, where a `#` inside a string counts as a comment.\n   - **What goes wrong:** The same check lives in two helpers that are used in the same condition of `_force_standalone_comment_split`. If only one copy is changed, the two paths will decide differently about the same hidden code. Nothing is wrong today because the copies are identical.\n   - **Evidence:**\n     - `_is_fmt_pass_converted_ending_in_code` has `return \"#\" not in line.leaves[0].value.rpartition(\"\\n\")[2]` (line 1965).\n     - `_continues_fmt_skip_line` has `and \"#\" not in last.value.rpartition(\"\\n\")[2]` (line 1980).\n     - Both are called at lines 1939-1943.\n\n4. **`_is_hidden_by_fmt_skip` also matches `# fmt: off` blocks, and their exclusion relies on an undocumented `#` check (src/black/linegen.py:1968-1994)**\n   - **Type:** maintainability\n   - **Trigger:** A reader or a later change that trusts the names, the docstring and the PR description, which all suggest `_is_hidden_by_fmt_skip` / `_continues_fmt_skip_line` only match fmt: skip code.\n   - **What goes wrong:** The helper's name does not match what it checks. `# fmt: off` blocks are kept out of `_continues_fmt_skip_line` only by `not leaf.value.startswith(\"#\")` (line 1982). That works because their text always starts with `# fmt: off` (comments.py:578), but this is not documented. Removing that guard would quietly let fmt: off blocks be joined onto the previous line. The last-line `#` test does not provide this exclusion, because `# fmt: on` is not part of their text.\n   - **Evidence:**\n     - The body of `_is_hidden_by_fmt_skip` only checks `fmt_pass_converted_first_leaf is not None and line_ranges_selected is None`, and its docstring says \"hidden by `# fmt: skip` or `# fmt: off`\".\n     - `# fmt: off` blocks get a non-None `fmt_pass_converted_first_leaf` (comments.py:616) and no `line_ranges_selected`, so they satisfy that check.\n     - The docstring of `_continues_fmt_skip_line` says \"code hidden by `# fmt: skip`\".",
+ "log": "$V08_WORK/reviews/black-5610/B-r1-a1/log.jsonl"
+}

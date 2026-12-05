@@ -1,0 +1,23 @@
+{
+ "review": "black-ctl-5430/P/r1",
+ "case": "black-ctl-5430",
+ "condition": "P",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1958,
+ "secs": 51.5,
+ "stop": "end_turn",
+ "turns": 5,
+ "tool_calls": 5,
+ "error": null,
+ "extra": {},
+ "report": "**Verdict: approve.** The fix is correct and minimal, and the tests show the crash is gone. Most of what follows is about test coverage, plus one behaviour worth documenting.\n\n## What the change does\n\n`_get_funcdef_name()` (`src/black/lines.py:596`) now returns `None` when `funcdef.children[1]` is missing or isn't a `NAME`. All five callers already handle a `None` result:\n- `_decorated_node_has_func_named`: `None == name` is just `False`.\n- `_get_suite_first_decorated_funcname`\n- `_get_decorator_target_name`\n- `_decorated_node_starts_group`\n- `_block_is_part_of_overload_group` (via `_get_block_first_decorated_funcname`)\n\nSo returning `None` can't cause a new crash further along.\n\nThe guard is also safe for the `async def` case. If `# fmt: skip` swallowed the whole `funcdef`, the earlier `funcdef.type != syms.funcdef` check returns `None`. If a `funcdef` with fewer than 2 children is left behind, the new `len(...) < 2` check returns `None`. Either way it is handled, whatever shape caused the `IndexError`.\n\nThe skipped line becomes a single `STANDALONE_COMMENT` leaf, so `Line.is_comment` is true and `is_def` is false. That means the other name helper, `_get_def_name`, never sees it and needs no change. It also means that, as far as the group-tracking state is concerned, the skipped line looks like an ordinary comment: it doesn't reset `_pyi_previous_decorated_func`.\n\n## A side effect worth stating\n\nBecause the skipped function isn't recognised as part of a group, `# fmt: skip` on a *later* overload changes the blank lines *before* the group. Your test shows this: the input has a blank line between `def f(x): ...` and `@overload async def g`, and the output drops it. Without the skip, preview mode would see `g` as a group and keep one blank line there.\n\nThis matches the stable style, as the PR says, and is far better than crashing. Still, a reader might not expect a `# fmt: skip` on one line to change formatting a few lines above it. I'd suggest either:\n- a sentence in the CHANGES entry or a code comment saying this is intended, or\n- a follow-up to recover the name, e.g. by reading the `NAME` after `def` from the comment's text. I agree that's out of scope here.\n\n## Suggested extra tests\n\n1. **Skip on the middle of three overloads.** For example `f(int)`, then `f(str)  # fmt: skip`, then `f(bytes)`, followed by an unrelated def. Reading the code, the third overload is still matched to the first through `_is_in_current_group`, and the group ends up with `is_multi=True`. So the group should stay together and get a blank line after it. A test would lock in that behaviour, which is the most likely real-world case.\n2. **Skip on the decorator line itself** (`@overload  # fmt: skip`), and a `# fmt: off`/`# fmt: on` region inside a group. You say the fuzzer covered these, but a small regression case in the test file is cheap.\n3. **`async def` inside a class**, so the method path is exercised together with the `async_funcdef` unwrapping.\n\n## Nits\n\n- After the new check, `assert isinstance(name_node, Leaf)` is only there for the type checker. You could fold both into one `isinstance(name_node, Leaf) and name_node.type == token.NAME` check, though it works fine as it is.\n- The comment says \"one-line definition\". `# fmt: skip` on the last line of a multi-line `def` (if Black converts the whole statement) would take the same path, so \"skipped definition\" would be more accurate.\n- The CHANGES entry is fine.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/P-r1/log.jsonl"
+}

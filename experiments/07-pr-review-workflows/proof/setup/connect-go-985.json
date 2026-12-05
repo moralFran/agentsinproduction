@@ -1,0 +1,14 @@
+{
+  "repo": "connectrpc/connect-go",
+  "intro_pr": 985,
+  "lang": "go",
+  "image": "golang:1",
+  "test": "go test -count=1 -run '^TestConnectionReset$/.*/.*/(close|do|read)$' ./connecthttp/",
+  "test_paths": [
+    "connecthttp/client_ext_test.go"
+  ],
+  "expect_fail": "CodeUnavailable|unavailable|canceled",
+  "count": 3,
+  "notes": "proof test chosen by the external review of 29/11: TestConnectionReset (client side), not TestWriteSenderClientDisconnected",
+  "proof_scope": "subtests close, do and read only: the drain subtests fail at base and with the fix too (a different defect, not #985's), seen with -v on 29/11"
+}

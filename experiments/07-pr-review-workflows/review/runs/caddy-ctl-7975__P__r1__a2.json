@@ -1,0 +1,28 @@
+{
+ "review": "caddy-ctl-7975/P/r1/a2",
+ "case": "caddy-ctl-7975",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1063,
+ "secs": 23.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 6,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I recommend merging this, possibly after moving the test into the existing table. The fix is correct and low-risk. The other points below are minor.\n\n## The fix is correct\n\n`ParseUint(before, 10, 16)` and `ParseUint(after, 10, 16)` cap both `start` and `end` at 65535. That means `end - start` could never be more than 65535, so the old `(end - start) > maxPortSpan` check (`maxPortSpan = 65535`) could never fail. It was dead code. The new `(end-start)+1 > maxPortSpan` uses the same inclusive counting as `PortRangeSize()` (`(EndPort - StartPort) + 1`), so the check now agrees with how ranges are used later.\n\nThere's no overflow concern: `end >= start` is checked just before this, and the values are `uint64`.\n\n## What actually changes\n\nSince both ends are capped at 65535, the only input the new check rejects is `0-65535`. It would be worth saying this in the PR description, so nobody reads the change as tightening a commonly used limit. It is still a small behaviour change. A config that used `:0-65535` used to parse and then try to bind 65,536 listeners; now it fails at parse time with `port range exceeds 65535 ports`. That seems like the right outcome, since nobody can reasonably rely on that config working. A one-line changelog/release note could still help.\n\n## Test\n- The new test is fine and checks both edges of the boundary (`0-65535` is rejected, `1-65535` is accepted). Checking the error message substring also confirms the rejection comes from the span check and not some other error.\n- I'd rather not add a separate file (`listeners_port_span_test.go`) for this. `listeners_test.go` already has a table-driven `TestParseNetworkAddress` with nearby cases like `localhost:2-1` and `localhost:1-999999999999`. Adding two entries there (`:0-65535` with `expectErr: true`, and `:1-65535` with the expected `NetworkAddress{StartPort: 1, EndPort: 65535}`) would keep all the parsing cases together. It would also check the parsed result of the accepted range, not just that it returned no error.\n- Minor: `\"tcp/:1-65535\"` only parses here and never binds, so the test stays fast and has no side effects.\n\n## Nits\n- In the error path, `maxPortSpan` now reads naturally as \"max number of ports in a range\", which matches the message. Nothing to change.\n- Formatting: `(end-start)+1` is what gofmt produces, fine.",
+ "log": "$V08_WORK/reviews/caddy-ctl-7975/P-r1-a2/log.jsonl"
+}

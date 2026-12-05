@@ -1,0 +1,28 @@
+{
+ "review": "django-ctl-21754/P/r1/a2",
+ "case": "django-ctl-21754",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1763,
+ "secs": 48.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 5,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'd ask for changes before merging. The crash fix mostly works, but the PR description doesn't match the code, the patch adds new search behaviour in a patch-release fix, and it creates a new public-looking module.\n\n## Description vs. diff\n\nThe description says two things the diff doesn't do:\n\n1. **\"`ChangeList.get_queryset()` converts remaining value errors \u2026 into `IncorrectLookupParameters`\"**: there's no change to `django/contrib/admin/views/main.py`. `get_search_results()` is still called outside the `try/except` (main.py ~L510), so any `ValueError` that slips past the validation still causes a 500. Either add that safety net or remove the claim from the description.\n2. **\"string values that a form field returns unconverted are checked against the model field's `to_python()`\"**: the code doesn't do this. It calls `formfield.clean(bit)` for `TypedChoiceField`/`TypedMultipleChoiceField`.\n\nThe authors should go back over the AI-generated text and make the description and commit message match what the code does.\n\n## Choice fields: `clean()` vs. `to_python()`\n\n`TypedChoiceField.clean()` checks that the term is one of the field's choices, not just that it has the right type. Compared with the approach in the description (`validate_field.to_python(bit)`), this has side effects:\n- **Stale choices:** rows whose stored value is no longer in `choices` (for example, after a choice was removed) can't be found by an exact search any more.\n- **Inconsistent parsing:** choice validation compares strings. So `\"1.\"` or `\"01\"` is rejected for an `IntegerField` with choices, but accepted for a plain `IntegerField` (`int_field=\"3.\"` matches in `test_exact_lookup_validates_each_field_independently`).\n- **Blank and required handling** comes along too, which isn't needed here.\n\n`validate_field.to_python(bit)` fixes the crash on `\"john\"` (`int(\"john\")` raises `ValidationError`) without these differences. I'd use that.\n\nTwo smaller points on this branch:\n- **`TypedMultipleChoiceField` is dead code.** `formfield()` on a model field never returns one by default. If a custom one were returned, `clean(\"x\")` raises \"Enter a list of values\", so the lookup is always skipped. Drop it, or explain why it's there.\n- **`# Workaround for issue #34156.`** doesn't say what the problem is, and I can't find that reference anywhere in the repo. Please describe the actual problem: `TypedChoiceField.to_python()` returns the raw string without coercing it.\n\n## New feature in a bugfix release\n- **`\"None\"` is now a search keyword.** With `StrictNullBooleanField`, searching `none` on a nullable `BooleanField` with `__exact` turns into an `isnull` match. With `search_fields = [\"name\", \"flag__exact\"]`, searching \"none\" now also returns every row where `flag` is NULL. That's new behaviour, not a regression fix. It should go to the ticket for discussion, and it isn't mentioned in the release note.\n- **`TRUE`/`FALSE` matching.** The previous `BooleanField.to_python` already treated `\"false\"`/`\"0\"` case-insensitively, so lowercasing just keeps that. That part is fine.\n\n## Design and code\n- **New module.** `django/contrib/admin/formfields.py` looks like a public API (no underscore, no docs), and it's being added in a 6.1.x patch release. A small private helper in `options.py` would be enough, e.g. a function that maps `bit.lower()` to `True`/`False`, and `None` only if that's agreed, and raises `ValidationError` otherwise.\n- **Confusing names and duplication.** `StrictBooleanField` subclasses `NullBooleanField`, and the two classes repeat the lowercasing logic.\n- **Inconsistent call style.** The `NullBooleanField` branch reassigns `formfield`, while the `BooleanField` branch builds the field inline.\n- **Stale comment.** The comment change from \"values invalid for their field\" to \"invalid types\" is less accurate now that choice validation happens in the same block.\n\n## Tests\n- **Outdated docstring.** `test_exact_boolean_lookup_is_case_insensitive` still says lookups \"use formfield().to_python() for lenient parsing\". That no longer describes the code.\n- **Unrelated model change.** Adding `plays_weddings` to `Quartet`, a multi-table-inheritance child of `Group`, works, but a dedicated field on `MixedFieldsModel` (already described as \"Model with multiple field types for testing search validation\") would be cleaner and keep the existing models unchanged.\n- **Missing test cases.** There's nothing for a choice field searched with a value outside `choices`, or with `\"1.\"`, to pin down the intended behaviour above. There's also no test for a `BooleanField` with `choices`.\n- **Thin nullable test.** `test_exact_lookup_for_null_boolean_field` only creates a `None` row. Adding a `False` row would also show that `\"arbitrary\"` doesn't match it.\n\n## Release note\nIf the `\"None\"` keyword is kept, the release note needs to mention it. Otherwise the wording is fine.",
+ "log": "$V08_WORK/reviews/django-ctl-21754/P-r1-a2/log.jsonl"
+}

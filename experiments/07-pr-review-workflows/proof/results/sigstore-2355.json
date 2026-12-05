@@ -1,0 +1,58 @@
+{
+  "case": "sigstore-2355",
+  "repo": "sigstore/sigstore",
+  "intro_pr": 2355,
+  "fix_ref": 2410,
+  "base_sha": "b34fd136256f7275252c9b26fd2d59790a358284",
+  "pr_sha": "ee9fe03b11a63574abdfbee85dd776ad28106e69",
+  "fix_parent": "ba4de687397b7b93bc5d061bdc861eba03ccc1bc",
+  "fix_sha": "5b3d7394abc3e663928559fc68c72984461180c8",
+  "image": "golang:1",
+  "setup": "cd pkg/signature/kms/azure && go mod download && go list -test -deps . > /dev/null",
+  "test": "cd pkg/signature/kms/azure && go test -count=1 -v -run '^TestV08VerifySignatureRoundTripFullWidth$' .",
+  "count": 5,
+  "expect_fail": "VerifySignature failed on a valid signature with distinct full-width r and s: failed vault verification \\(raw signature sent to Key Vault: full length true, second half equal to the first, r\\|\\|r: true\\)",
+  "when": "2026-11-29T22:42:52+00:00",
+  "states": {
+    "base": {
+      "sha": "b34fd136256f7275252c9b26fd2d59790a358284",
+      "verdict": "pass",
+      "runs": 5,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied",
+        "custom: cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+      ],
+      "log": "$V08_WORK/logs/sigstore-2355/base-test.log",
+      "tail": "tore/sigstore/pkg/signature/kms/azure\t0.027s\n__V08_EXIT=0\n=== RUN   TestV08VerifySignatureRoundTripFullWidth\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-256\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-384\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-521\n--- PASS: TestV08VerifySignatureRoundTripFullWidth (0.03s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-256 (0.00s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-384 (0.01s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-521 (0.02s)\nPASS\nok  \tgithub.com/sigstore/sigstore/pkg/signature/kms/azure\t0.031s\n__V08_EXIT=0\n=== RUN   TestV08VerifySignatureRoundTripFullWidth\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-256\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-384\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-521\n--- PASS: TestV08VerifySignatureRoundTripFullWidth (0.03s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-256 (0.00s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-384 (0.01s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-521 (0.02s)\nPASS\nok  \tgithub.com/sigstore/sigstore/pkg/signature/kms/azure\t0.029s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "ee9fe03b11a63574abdfbee85dd776ad28106e69",
+      "verdict": "fail-expected",
+      "runs": 5,
+      "failures": 5,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied",
+        "custom: cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+      ],
+      "log": "$V08_WORK/logs/sigstore-2355/pr-test.log",
+      "tail": "th/P-256\n    v08_fullwidth_roundtrip_test.go:141: VerifySignature failed on a valid signature with distinct full-width r and s: failed vault verification (raw signature sent to Key Vault: full length true, second half equal to the first, r||r: true)\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-384\n    v08_fullwidth_roundtrip_test.go:141: VerifySignature failed on a valid signature with distinct full-width r and s: failed vault verification (raw signature sent to Key Vault: full length true, second half equal to the first, r||r: true)\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-521\n    v08_fullwidth_roundtrip_test.go:141: VerifySignature failed on a valid signature with distinct full-width r and s: failed vault verification (raw signature sent to Key Vault: full length true, second half equal to the first, r||r: true)\n--- FAIL: TestV08VerifySignatureRoundTripFullWidth (0.01s)\n    --- FAIL: TestV08VerifySignatureRoundTripFullWidth/P-256 (0.00s)\n    --- FAIL: TestV08VerifySignatureRoundTripFullWidth/P-384 (0.00s)\n    --- FAIL: TestV08VerifySignatureRoundTripFullWidth/P-521 (0.01s)\nFAIL\nFAIL\tgithub.com/sigstore/sigstore/pkg/signature/kms/azure\t0.012s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "ee9fe03b11a63574abdfbee85dd776ad28106e69",
+      "verdict": "pass",
+      "runs": 5,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied",
+        "custom: cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+      ],
+      "log": "$V08_WORK/logs/sigstore-2355/fix-test.log",
+      "tail": "tore/sigstore/pkg/signature/kms/azure\t0.029s\n__V08_EXIT=0\n=== RUN   TestV08VerifySignatureRoundTripFullWidth\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-256\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-384\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-521\n--- PASS: TestV08VerifySignatureRoundTripFullWidth (0.03s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-256 (0.00s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-384 (0.01s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-521 (0.03s)\nPASS\nok  \tgithub.com/sigstore/sigstore/pkg/signature/kms/azure\t0.036s\n__V08_EXIT=0\n=== RUN   TestV08VerifySignatureRoundTripFullWidth\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-256\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-384\n=== RUN   TestV08VerifySignatureRoundTripFullWidth/P-521\n--- PASS: TestV08VerifySignatureRoundTripFullWidth (0.03s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-256 (0.00s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-384 (0.01s)\n    --- PASS: TestV08VerifySignatureRoundTripFullWidth/P-521 (0.03s)\nPASS\nok  \tgithub.com/sigstore/sigstore/pkg/signature/kms/azure\t0.037s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

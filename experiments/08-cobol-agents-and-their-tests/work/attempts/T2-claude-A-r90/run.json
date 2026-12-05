@@ -1,0 +1,22 @@
+{
+ "id": "T2-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T2",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:47:16",
+ "run": {
+  "secs": 199.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Both copies of a transaction were being posted because `VALIDATE` only compared each record's ID with the record directly before it. With another transaction between the two copies, the second one got through. It now remembers every ID read that day, so any later record with the same ID is rejected with `07`. All 8 test cases pass (6 existing, 2 new), and `run_java.sh` and `integration.sh` passed before the change. Nothing is committed.\n\n**The fix** (`cobol/VALIDATE.cbl`)\n- The single \"previous ID\" check is replaced by a list of IDs already read that day, checked in a new paragraph, `CHECK-SEEN-ID`.\n- An ID counts from its first record in the file, even if that record was rejected for another reason. The old code also worked this way.\n- **Capacity:** the list holds up to 20,000 IDs a day. One more makes `VALIDATE` stop with RC 8 (nothing is published) rather than let duplicates through unchecked. At the limit, `VALIDATE` takes about 8 seconds. Real days have about 135 records.\n\n**Effect on the real inbox:** I ran all three days with the old and new code and compared every output file. Only one record per day changes, plus the balances that follow from it:\n\n| Day | Record | Account |\n|---|---|---|\n| 30/01 | `202701300088` (the reported debit of 23.45 BRL) | `1000003140` |\n| 31/01 | `202701310088` | `1000003140` |\n| 01/02 | `202702010088` | `1000011918` |\n\nEach one moves from accepted to rejected with `07`. The ticket only names 30/01, but the other two are the same kind of non-adjacent duplicate, so they fall under its rule. Account `1000011918` was double-debited on 01/02 as well.\n\n**Decision for you:** when a later copy also fails an earlier check (for example a wrong date), it keeps that code (`05`) instead of `07`. That follows the program's existing \"first failing check wins\" order and keeps those rejection codes as they were. The ticket's wording (\"rejected with `07`\") could be read the other way; if `07` should always win, it's a small reorder, and the test case pinning the current choice would need updating.\n\n**Tests** (`tests/cases/`), checked by hand and both failing on the old code:\n- **`duplicate-id-not-adjacent`:** the ticket's case, plus a copy under another account and a third copy at the end of the file. The customer is debited once.\n- **`duplicate-id-rules`:** a first copy that was rejected still counts; an earlier check wins over `07`; and a resent reversal gets `07`, not `08`.\n\n**`TESTING.md`** describes five CI stages:\n1. Build with no new warnings.\n2. Run the three existing test scripts.\n3. Confirm the new cases fail on the base branch.\n4. Run the real inbox with the old and new code and compare. The only allowed differences are worked out from the input (the duplicate records and their effect on balances), and anything else blocks the merge.\n5. Check the 20,000-ID limit.",
+  "usd": 0.7649254,
+  "turns": 21,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

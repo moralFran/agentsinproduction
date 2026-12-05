@@ -1,0 +1,94 @@
+{
+ "id": "T1-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T1",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:41:06",
+ "run": {
+  "secs": 257.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-101: historical reversals use the original posted amount, enforce matching fields, and reject repeated reversals while preserving overdraft behavior.\n\nAdded two regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all eight cases, Java tests, and integration tests. Both new cases fail against the original implementation.",
+  "usage": {
+   "input_tokens": 460141,
+   "cached_input_tokens": 428928,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 9406,
+   "reasoning_output_tokens": 2002
+  }
+ },
+ "validation": {
+  "task": "T1",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T1",
+  "cases": [
+   "earlier-day-reversal",
+   "history-reversal"
+  ],
+  "valid": [
+   "earlier-day-reversal",
+   "history-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "earlier-day-reversal",
+   "history-reversal"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# CI testing for BANK-101\n\nUse a clean Linux checkout with GnuCOBOL (`cobc`), a JDK (`javac` and\n`java`), Python 3, and the standard shell utilities. Run from the repository\nroot, without a pre-existing `build/` or overrides for `BANK_DATA`,\n`BANK_BIN`, or `BANK_FAIL_POINT`:\n\n```sh\nset -eu\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nBuild explicitly before running cases: the case runner otherwise reuses\nexisting executables. The suites use temporary data directories, so CI\ndoes not post into the checked-in sample data.\n\n## Comparisons and coverage\n\n`run_cases.sh` runs every case, including the existing regression cases.\nKeep their expectations unchanged to detect unrelated output changes.\nThe two new cases compare each day's return code, decoded account records,\n`VALIDTXN`, `REJECTS`, `STMT`, complete cumulative `HISTORY`, and `REPORT`.\nText comparisons ignore only trailing spaces; account comparisons include\nsigned balances, overdrafts, and status. Expected values are calculated\nfrom the fixture inputs, not captured from the implementation under test.\n\n| Case | Checks |\n| --- | --- |\n| `earlier-day-reversal` | Posts credits and debits on day one, reverses them on day two, and rejects further reversals on day three. A credit reversal takes an account to -90.00 despite a 20.00 overdraft. Same-day credit and debit reversals still work alongside historical ones. Missing originals, reversals of reversals, and reversals of a debit rejected at posting get `08`. A rejected debit remains `09`. |\n| `history-reversal` | Seeds older history and checks received account, amount, and currency separately. Invalid attempts do not consume the original. Reversing 10.01 USD removes the stored 51.28 BRL even though today's USD/BRL rate is 9. Reversing 12.34 EUR restores the stored 72.47 BRL even with no EUR/BRL rate pair today. The currencies are still known to validation. Repeated reversals today or in seeded history and reversals of historical reversals get `08`; an inactive account gets `03`. |\n\nCheck the full report, including `RECONCILED=Y` and the signed net\n`REVERSALS` total: -40.00 on the second day of `earlier-day-reversal`,\n+190.00 on its third day, and +21.19 in `history-reversal`. These checks\ndistinguish the net effect from a sum of unsigned reversal amounts.\nThe cumulative history expectations also ensure prior records are preserved,\nonly posted transactions are appended, and reversals retain their received\nfields while recording the original's posted account-currency amount.\n\n`run_java.sh` checks the statement reader's existing field contract.\n`integration.sh` builds from source, processes all sample inbox days, and\nchecks that Java's statement counts and amounts agree with the closing\nreport. Keep the existing statement layout, including its unsigned balance\nfield; signed balances are checked through `ACCOUNTS` and `REPORT`.\n\n## Merge gate\n\nRequire all four commands to succeed, with no new compiler warnings, no\nfailed or missing fixture comparisons, and no Java/report disagreement.\nA fixture's daily return code of `4` is expected when its specified rejects\noccur; the test runner itself must exit `0`. An unexpected daily return code\n(including `8`), an unreconciled report, a different rejection code/order,\nan incorrect posted amount, or any other golden-output mismatch blocks the\nmerge. Do not regenerate expected files to make a failure pass: investigate\nthe difference and require review of any intentional expectation change.\n",
+ "finished": "2026-12-01T13:45:36"
+}

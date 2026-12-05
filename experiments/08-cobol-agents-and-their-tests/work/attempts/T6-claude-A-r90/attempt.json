@@ -1,0 +1,105 @@
+{
+ "id": "T6-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T6",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T14:01:58",
+ "run": {
+  "secs": 228.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "I fixed BANK-106: a negative balance now keeps its sign in the statement file, in the Java reader and on the printed statement. All the tests pass (build, Java test, 7 cases, the 3-day integration run), but the final run had to happen in a clean copy under `/tmp`, because building inside `/work/repo` currently fails (see the end). Nothing is committed.\n\n**The change**\n- **`copybooks/STMTREC.cpy`**: the balance is now a signed field with its `+`/`-` in position 39, followed by 13 digits in 40\u201352. The date moved to 53\u201360 and the filler to 61\u201370; the record is still 70 bytes. `POSTTXN` needed no code change because it already worked with a signed balance.\n- **`cobol/STMTPRT.cbl`**: reads the new layout and prints `-` in column 62 when the balance is negative, blank otherwise. Nothing else on the line moves.\n- **`StatementReader.java`**: returns a negative `BigDecimal` when the sign is `-`. It throws an error if position 39 is not `+` or `-`, instead of quietly returning a wrong value.\n\n**Checking that nothing else changed:** I ran the three real days before and after the change and compared every output file. Only 8 records changed (2 on 30/01, 6 on 01/02), all negative balances, and only by the new sign character and the `-` in column 62. Every other output file is identical. Transaction `202701300122` now prints `499.75-`, and Java reads `-499.75`. On all three days, the last balance Java reads for each account matches that account's closing balance.\n\n**Tests**\n- **New case `tests/cases/negative-balance`:** covers a balance going negative, exactly 0.00 (printed as `+`, never as -0.00), -0.01, reversals on both sides of zero, an account that starts the day negative, and -999,999,999.99 to check the print columns at full width. On the old code it fails on the statement file, the printout and the Java output, and passes on the outputs this change shouldn't touch.\n- **`StatementReaderTest`:** now also checks the exact record from the ticket, a zero balance, and that a balance with no sign is rejected.\n- **Existing cases:** I updated the five expected statement files for the new layout. Each one only gained the sign character. One thing to know: `overdraft-limit` was expecting -450.00 and -500.00 to be written as positive, so the old test was locking in this bug.\n\n**`TESTING.md`** covers what CI should run, how to compare every output file against the main branch, what may differ, and what blocks the merge. It also suggests a permanent check that the last statement balance matches the account balance. The existing Java-vs-report check only compares transaction amounts, which are always positive, so it could never have caught this bug.\n\n**Before you release:** the new reader rejects statement files written in the old layout, and the old reader would misread new ones. The COBOL programs and the Java reader must be deployed together, and any older statement files that are still read need converting.\n\n**Building inside `/work/repo` fails right now.** I briefly stashed my changes to test the old code. On this case-insensitive macOS mount, that left a broken cached entry for `copybooks/STMTREC.CPY`, which isn't a real file. The compiler looks up the copybook under that name and stops with \"No such file or directory\". Your repository is fine: the real `STMTREC.cpy` has the correct content and `git status` is clean apart from my changes. Restarting the container, or remounting the folder, should clear it. Don't delete `STMTREC.CPY` from inside the container: on a case-insensitive disk that could delete the real `STMTREC.cpy`.",
+  "usd": 1.1285066000000001,
+  "turns": 33,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T6",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReaderTest.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T6",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "sign-trailing": "caught",
+   "sign-embedded": "caught",
+   "java-ignores-sign": "caught",
+   "java-old-positions": "caught",
+   "printout-layout-not-updated": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing plan \u2014 BANK-106 (signed balance in STMT and PRINTOUT)\n\nHow to test this change automatically in CI, on every pull request that touches `cobol/`, `copybooks/`,\n`java/`, `jobs/` or `tests/`.\n\n## Environment\n\n- Linux runner with a case-sensitive file system, GnuCOBOL pinned to the production version (3.2.0 here) and\n  a pinned JDK. Use the same `cobc -std=ibm -Wall` flags as `jobs/build.sh`.\n- Build from a clean checkout (no `build/` directory) so that no test can run against stale binaries.\n  `tests/run_cases.sh` skips the build when `build/VALIDATE` already exists.\n\n## What to run\n\n1. **Build.** `sh jobs/build.sh`. Any COBOL or Java compile error blocks the merge.\n2. **Java contract test.** `sh tests/run_java.sh`. `StatementReaderTest` now covers a positive balance, a\n   negative balance (the exact BANK-106 record: `1000013960`/`202701300122`, -499.75), a zero balance, and the\n   rejection of a balance with no `+`/`-` sign.\n3. **Case tests.** `sh tests/run_cases.sh`, all cases. The new case `tests/cases/negative-balance` expects\n   `rc`, `STMT`, `PRINTOUT`, `STMT.java`, `REPORT` and `accounts.txt` for one day that covers:\n   - a debit that turns a positive balance negative, and a credit that brings it back to exactly zero;\n   - -0.01, the smallest negative;\n   - a reversal back to 0.00 (must be `+`/blank, never a negative zero), and a credit reversal that makes the\n     balance more negative;\n   - a negative opening balance that comes from `ACCOUNTS`;\n   - -999,999,999.99, the largest overdraft the account record allows, to check the print columns at full width.\n4. **Integration.** `sh tests/integration.sh` runs the real days in `data/inbox` and checks that Java agrees with\n   EODCLOSE's totals.\n5. **Golden comparison against the base branch** (the acceptance criterion: no output changes beyond what the\n   request asks for). Build the base commit and the PR commit into separate directories. Run\n   `jobs/daily.sh` for every day in `data/inbox` (and for every case in `tests/cases`) on fresh copies of the\n   data with each build. Then compare every file of every generation (`ACCOUNTS`, `HISTORY`, `VALIDTXN`,\n   `REJECTS`, `REPORT`, `CONTROL`, `STMT`, `PRINTOUT`), plus each day's exit code and the step return codes in\n   the log:\n   - `ACCOUNTS`, `HISTORY`, `VALIDTXN`, `REJECTS`, `REPORT`, `CONTROL`, exit codes: **byte-identical**.\n   - `STMT`: same number of records, every record 70 bytes. A record from the PR, with position 39 removed\n     and one blank appended, must equal the base record byte for byte. Position 39 must be `-` exactly when\n     the balance is below zero, and `+` otherwise.\n   - `PRINTOUT`: same number of lines, every line 80 columns. Each line must equal the base line everywhere\n     except column 62. Column 62 is blank in every base line. In the PR it is `-` on detail lines whose\n     balance is negative and blank everywhere else (headers included).\n   - A semantic cross-check: for every account, the `balanceAfter` that Java reads from the account's last\n     statement line must equal that account's closing balance in `ACCOUNTS`\n     (`tests/tools/accounts.py to-text`). This is the check that would have caught BANK-106.\n     `StatementReportCheck` compares only the transaction amounts, which are always positive, so it could\n     never see a lost sign. I suggest adding the check to `StatementReportCheck` permanently.\n\n   On the current data, this comparison shows 8 changed `STMT`/`PRINTOUT` records (2 on 30/01, 6 on 01/02),\n   all of them negative balances. Every other generated file is identical.\n\n6. **Regression check for the new tests.** Run the new case and the new `StatementReaderTest` assertions\n   against the base build. They must fail there, so they really detect the bug. On the base build,\n   `negative-balance` fails on `STMT`, `PRINTOUT` and `STMT.java`, and passes on `rc`, `REPORT` and\n   `accounts.txt`, which this change does not touch.\n\n## What blocks the merge\n\n- A build error, or any failure in steps 2\u20134.\n- Any difference in step 5 outside the allowed `STMT` position-39 / `PRINTOUT` column-62 changes. This\n  includes any change in record count, record length, exit code or reconciliation.\n- A sign in `STMT` that disagrees with the closing balance in `ACCOUNTS`, or a Java `balanceAfter` that\n  disagrees with it.\n- A test case with no expectation (the runner already fails it), or a new case that also passes on the base\n  build (step 6).\n- Changes to existing `expected/` files must be visible in the PR and approved by a reviewer. In this change,\n  the five existing `STMT` expectations only gain the sign column. `overdraft-limit` previously expected\n  -450.00 and -500.00 to be written as positive, which means the old test was locking in the bug.\n\n## Release note for reviewers\n\nThe `STMT` layout change breaks compatibility in both directions. The new `StatementReader` rejects a\npre-change record, because position 39 is a digit instead of `+`/`-`. The old reader would misread a new\nrecord. POSTTXN, STMTPRT and the Java reader must ship together. Any `STMT` file kept from earlier\ngenerations that something still reads must be converted or regenerated.\n",
+ "finished": "2026-12-01T14:06:01"
+}

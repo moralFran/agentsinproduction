@@ -1,0 +1,750 @@
+{
+ "R01#1": {
+  "verdict": "confirmed",
+  "reason": "The diff in net/packet/fuzz_test.go deletes the `func FuzzParsedPayload(f *testing.F)` declaration by merging it into `FuzzParsedDecode`, while fuzz/oss-fuzz.sh:127 still invokes `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload` (only removing `FuzzDecode6Fragment`), which will fail to compile the missing fuzz target."
+ },
+ "R01#2": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/packet.go, Decode (lines 104-124) clears q.CaptureMeta for reused Parsed structs but never resets q.subofs, and decode4 (lines 154-160) returns on subofs > q.length before setting q.subofs. As a result, a rejected packet retains the previous packet's subofs, causing Transport() (lines 483-489) to return nil when p.subofs > len(p.b) or slice at the stale offset otherwise."
+ },
+ "R01#3": {
+  "verdict": "maintenance",
+  "reason": "The report critiques the clarity of the comment on line 485 (`// defensive check, should not survive decode4 or decode6 (first line)`) in `Transport()` rather than claiming that the code behaves wrongly."
+ },
+ "R03#1": {
+  "verdict": "confirmed",
+  "reason": "In `src/black/lines.py`, `_get_funcdef_name` returns `None` when `# fmt: skip` turns the function header into a `STANDALONE_COMMENT`, so the skipped overload is not treated as part of the group. As seen directly in `tests/data/cases/pyi_overload_groups_fmt_skip.py`, this causes the blank line between `def f(x): ...` and `@overload async def g(x: int) -> int: ...` to be removed in `# output`."
+ },
+ "R03#2": {
+  "verdict": "maintenance",
+  "reason": "The comment requests adding documentation in `tests/data/cases/pyi_overload_groups_fmt_skip.py` or `CHANGES.md` to explain the dropped blank line between `def f(x): ...` and `@overload`, which is a readability/documentation suggestion rather than a claim of incorrect program behavior."
+ },
+ "R03#3": {
+  "verdict": "inconclusive",
+  "reason": "The diff for `tests/data/cases/pyi_overload_groups_fmt_skip.py` shows `# fmt: skip` is only placed on the second function of each group rather than the first, but `_is_start_of_decorated_group` and the callers of the modified method in `src/black/lines.py` are not shown in the diff or cited code, so the stated path with `name is None` cannot be verified."
+ },
+ "R03#4": {
+  "verdict": "maintenance",
+  "reason": "The diff confirms that `tests/data/cases/pyi_overload_groups_fmt_skip.py` only puts `# fmt: skip` on `def` lines and not on `@overload` lines, and the comment is a suggestion to add a regression test case rather than a claim of incorrect behavior."
+ },
+ "R03#5": {
+  "verdict": "maintenance",
+  "reason": "The comment in `src/black/lines.py` already handles both cases in the code via `if len(funcdef.children) < 2 or funcdef.children[1].type != token.NAME:`, so this is only a suggestion to clarify the comment text rather than a claim of incorrect behavior."
+ },
+ "R06#1": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/fuzz_test.go, FuzzParsedPayload is deleted and merged into FuzzParsedDecode, yet fuzz/oss-fuzz.sh still retains `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload` at line 127 (while removing FuzzDecode6Fragment), leaving a stale reference to a nonexistent fuzz target."
+ },
+ "R10#1": {
+  "verdict": "confirmed",
+  "reason": "In `src/black/lines.py:609-610`, returning `None` from `_get_funcdef_name` causes `_decorated_node_has_func_named` (`lines.py:616-622`) to return `False` for the `# fmt: skip` function so it is not recognized as part of the decorated group. This is directly reflected in `tests/data/cases/pyi_overload_groups_fmt_skip.py`, where the blank line before the unskipped `@overload async def g` (lines 9-11) is removed in the expected output (lines 32-34) and no blank line is placed before `@property` after the `m` group (lines 42-43)."
+ },
+ "R10#2": {
+  "verdict": "maintenance",
+  "reason": "At src/black/lines.py:609-612, the reviewer is commenting on code clarity and redundancy\u2014noting that `assert isinstance(name_node, Leaf)` is redundant after checking `funcdef.children[1].type != token.NAME`\u2014rather than reporting incorrect runtime behavior."
+ },
+ "R11#1": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py (L1366-1389), the diff calls formfield.clean(bit) for TypedChoiceField and formfield.to_python(bit) for other fields without re-checking returned string values via validate_field.to_python() as claimed in the PR description. Searching for '\"\"' unescapes bit to \"\" (L1357-1358), for which a non-required TypedChoiceField (from IntegerField(choices=..., blank=True) without null=True) returns \"\" from clean(\"\") instead of raising ValidationError, passing \"\" into the __exact ORM lookup where int(\"\") raises ValueError."
+ },
+ "R11#2": {
+  "verdict": "confirmed",
+  "reason": "Although the PR description states that ChangeList.get_queryset() converts remaining value errors from building search results into IncorrectLookupParameters, the diff does not modify django/contrib/admin/views/main.py, where self.model_admin.get_search_results() at lines 510-514 remains outside the try/except block (lines 484-500). Consequently, any ValueError raised in get_search_results() (such as empty-string coercion on an IntegerField with choices and blank=True) will bubble up uncaught instead of raising IncorrectLookupParameters."
+ },
+ "R11#3": {
+  "verdict": "confirmed",
+  "reason": "In `tests/admin_changelist/models.py` and `tests.py`, `MixedFieldsModel.choice_field` sets `null=True, blank=True` and `test_exact_lookup_for_choices_field` only tests `\"john\"`, `\"mary\"`, `\"1\"`, `\"2\"`, and `\"random\"`, with no test for `'\"\"'` on a `blank=True, null=False` choices field. In `django/contrib/admin/options.py`, `TypedChoiceField` only calls `value = formfield.clean(bit)`, which for `bit = \"\"` on a `blank=True, null=False` field returns `\"\"` (`empty_value`) without raising `ValidationError`, allowing the uncoerced empty string to reach the ORM lookup."
+ },
+ "R11#4": {
+  "verdict": "maintenance",
+  "reason": "The comment critiques module organization and code duplication between StrictBooleanField and StrictNullBooleanField in django/contrib/admin/formfields.py (which are only used in django/contrib/admin/options.py), rather than claiming any incorrect runtime behavior."
+ },
+ "R11#5": {
+  "verdict": "maintenance",
+  "reason": "The comment does not claim incorrect behavior at runtime, explicitly noting that the `forms.TypedMultipleChoiceField` branch at `django/contrib/admin/options.py:1379-1380` produces the same skip with or without the branch, and instead raises a cleanup and readability concern that the dead branch may mislead readers."
+ },
+ "R14#1": {
+  "verdict": "confirmed",
+  "reason": "The PR description promises checking unconverted string values against the model field's `to_python()` and converting remaining value errors in `ChangeList.get_queryset()`, yet `django/contrib/admin/views/main.py` is absent from the diff and `django/contrib/admin/options.py:1363-1392` only special-cases `NullBooleanField`, `BooleanField`, `TypedChoiceField`, and `TypedMultipleChoiceField`. Consequently, a non-text field whose `formfield().to_python(bit)` returns a string unchanged passes that raw string to `queryset.filter(...)` at `options.py:1400` without catching `ValueError`."
+ },
+ "R14#2": {
+  "verdict": "confirmed",
+  "reason": "At django/contrib/admin/options.py:1376-1384, calling formfield.clean(bit) on TypedChoiceField invokes ChoiceField.validate() and run_validators() in addition to type coercion, so a value like \"3\" that is a valid integer but not in choices raises ValidationError, which is caught at lines 1387-1389 and causes the lookup to be skipped."
+ },
+ "R14#3": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py lines 1356-1389, each token `bit` from `smart_split(search_term)` is a string passed directly to `formfield.clean(bit)` for `forms.TypedMultipleChoiceField`. Because `TypedMultipleChoiceField` (which inherits from `MultipleChoiceField`) expects a list or tuple in `to_python()` rather than a single string, `clean(bit)` raises `ValidationError` and lines 1387-1389 skip the lookup, while no built-in Django model field returns `TypedMultipleChoiceField` from `formfield()`."
+ },
+ "R14#4": {
+  "verdict": "maintenance",
+  "reason": "At django/contrib/admin/options.py:1369-1375, the NullBooleanField branch reassigns `formfield` before calling `.to_python(bit)` while the BooleanField branch calls `.to_python(bit)` inline on `StrictBooleanField()`; this is purely a style/consistency suggestion rather than a behavioral bug."
+ },
+ "R14#5": {
+  "verdict": "maintenance",
+  "reason": "The comment is a design and cleanup suggestion critiquing code duplication in `StrictBooleanField` and `StrictNullBooleanField`, the choice of `NullBooleanField` subclasses when `django/contrib/admin/options.py` only calls `.to_python(bit)`, and placing them in a new `django/contrib/admin/formfields.py` module instead of a private helper in `options.py`, rather than reporting a bug in current behavior."
+ },
+ "R14#6": {
+  "verdict": "maintenance",
+  "reason": "The claim points out an outdated test docstring in `tests/admin_changelist/tests.py:914-919` (which still mentions `formfield().to_python()` lenient parsing while `django/contrib/admin/options.py` now uses `StrictBooleanField` and `StrictNullBooleanField`), which is a documentation cleanup issue rather than a behavioral bug."
+ },
+ "R19#1": {
+  "verdict": "maintenance",
+  "reason": "The comment is a test organization suggestion about moving `TestParseNetworkAddress_PortSpanBoundary` out of `listeners_port_span_test.go` into `listeners_test.go`, rather than a claim of incorrect behavior."
+ },
+ "R19#2": {
+  "verdict": "maintenance",
+  "reason": "In listeners_port_span_test.go line 45, `_, err := ParseNetworkAddress(tt.addr)` indeed discards the parsed NetworkAddress and only checks `err`, and the reviewer is suggesting consolidating the cases into TestParseNetworkAddress to also assert the returned struct rather than reporting a behavioral bug."
+ },
+ "R22#1": {
+  "verdict": "maintenance",
+  "reason": "The report does not claim that `TestParseNetworkAddress_PortSpanBoundary` in `listeners_port_span_test.go` or the fix in `listeners.go` behaves wrongly; it only suggests consolidating the new test cases into an existing test file for structural consistency and easier maintenance."
+ },
+ "R22#2": {
+  "verdict": "confirmed",
+  "reason": "In `listeners_port_span_test.go`, line 45 discards the returned `NetworkAddress` (`_, err := ParseNetworkAddress(tt.addr)`), and lines 55-57 only check `err != nil` for the `1-65535` case (`wantErr: false`). As a result, the parsed `StartPort` and `EndPort` fields are never verified."
+ },
+ "R25#1": {
+  "verdict": "confirmed",
+  "reason": "The diff in net/packet/fuzz_test.go removes `func FuzzParsedPayload` by merging it into `FuzzParsedDecode`, but fuzz/oss-fuzz.sh:127 still invokes `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload` (which passes the missing function name to `compile_native_go_fuzzer_v2` at line 100), whereas only `FuzzDecode6Fragment` was removed from fuzz/oss-fuzz.sh."
+ },
+ "R25#2": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/packet.go, Decode (lines 104-124) clears CaptureMeta for struct reuse but never resets q.subofs, and decode4 (lines 154-159) returns early when subofs > q.length without clearing q.subofs. Consequently, calling Decode on a reused Parsed with a previously larger subofs (e.g., 60) and a shorter rejected packet (e.g., 40 bytes) leaves q.subofs past len(q.b), contradicting the comment in decode4 and making the check in Transport (lines 484-487) necessary rather than merely defensive."
+ },
+ "R35#1": {
+  "verdict": "confirmed",
+  "reason": "The PR description claims `ChangeList.get_queryset()` converts remaining value errors from building search results into `IncorrectLookupParameters`, but `django/contrib/admin/views/main.py` is unchanged in the diff and `self.model_admin.get_search_results()` at line 510 remains outside the `try`/`except` block at lines 484-500."
+ },
+ "R35#2": {
+  "verdict": "confirmed",
+  "reason": "The PR description states that string values returned unconverted by a form field are checked against the model field's `to_python()`, whereas `django/contrib/admin/options.py` calls `formfield.clean(bit)` for `TypedChoiceField`/`TypedMultipleChoiceField` and only calls `validate_field.to_python(bit)` when `formfield is None`."
+ },
+ "R35#3": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py, the diff switches TypedChoiceField and TypedMultipleChoiceField handling to `formfield.clean(bit)`, catching ValidationError to skip the lookup. Because `TypedChoiceField.clean()` runs `ChoiceField.validate()` (checking membership in `choices`) in addition to type coercion, searching for a valid-typed stale value no longer in `choices` raises ValidationError and skips the lookup."
+ },
+ "R35#4": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py, TypedChoiceField (used by IntegerField with choices) calls formfield.clean(bit), which runs ChoiceField string validation against choice keys before coercion and raises ValidationError on \"1.\" or \"01\", whereas a plain IntegerField falls through to formfield.to_python(bit), which accepts and converts both to 1."
+ },
+ "R35#5": {
+  "verdict": "maintenance",
+  "reason": "In django/contrib/admin/options.py, calling formfield.clean(bit) for TypedChoiceField and TypedMultipleChoiceField invokes full field validation rather than just type conversion, so the remark points out unnecessary blank and required handling rather than claiming a behavioral bug."
+ },
+ "R35#6": {
+  "verdict": "confirmed",
+  "reason": "In `django/contrib/admin/options.py`, `bit` is always a `str` produced by `smart_split(search_term)`, and when `formfield` is a `forms.TypedMultipleChoiceField`, calling `formfield.clean(bit)` passes that string into `MultipleChoiceField.to_python()`, which raises `ValidationError` (\"Enter a list of values.\") for non-empty strings so the `except ValidationError: continue` block always skips the lookup."
+ },
+ "R35#7": {
+  "verdict": "maintenance",
+  "reason": "The complaint is solely about the clarity of the comment `# Workaround for issue #34156.` in `django/contrib/admin/options.py` rather than a behavioral bug in calling `formfield.clean(bit)`."
+ },
+ "R35#8": {
+  "verdict": "confirmed",
+  "reason": "In `django/contrib/admin/formfields.py`, `StrictNullBooleanField.to_python` explicitly returns `None` when `value.lower()` is `\"none\"`, and `options.py` routes `forms.NullBooleanField` to it. As shown by `test_exact_boolean_lookup_explicit_none` and `docs/releases/6.1.1.txt`, searching `\"None\"` on a nullable `BooleanField` with `__exact` passes `None` as the lookup value (an `IS NULL` match) in a 6.1.1 patch release."
+ },
+ "R35#9": {
+  "verdict": "maintenance",
+  "reason": "The PR adds a new `django/contrib/admin/formfields.py` module defining `StrictBooleanField` and `StrictNullBooleanField` that are only called in `django/contrib/admin/options.py`, so suggesting a private helper in `options.py` instead is a code structure and API-surface suggestion rather than a claim of incorrect behavior."
+ },
+ "R35#10": {
+  "verdict": "maintenance",
+  "reason": "In django/contrib/admin/formfields.py, `class StrictBooleanField(NullBooleanField)` is a naming/structure observation rather than a claim of incorrect runtime behavior."
+ },
+ "R35#11": {
+  "verdict": "maintenance",
+  "reason": "The claim points out duplicated lowercasing logic (`try: value = value.lower()` with `AttributeError` handling) in `StrictBooleanField.to_python` (lines 13-16) and `StrictNullBooleanField.to_python` (lines 32-35) in `django/contrib/admin/formfields.py`, which is a code structure and cleanup suggestion rather than a claim of broken behavior."
+ },
+ "R35#12": {
+  "verdict": "maintenance",
+  "reason": "In django/contrib/admin/options.py, the NullBooleanField branch reassigns formfield before calling to_python(bit) whereas the BooleanField branch calls formfields.StrictBooleanField().to_python(bit) inline, which is purely a style consistency suggestion without behavioral impact."
+ },
+ "R35#13": {
+  "verdict": "maintenance",
+  "reason": "The report critiques comment wording in django/contrib/admin/options.py (changing \"invalid values\" to \"invalid types\" even though formfield.clean(bit) also validates choices), which is a documentation/clarity concern rather than a behavioral defect."
+ },
+ "R35#14": {
+  "verdict": "maintenance",
+  "reason": "The claim points out an outdated docstring in test_exact_boolean_lookup_is_case_insensitive (which still mentions formfield().to_python() even though django/contrib/admin/options.py now uses StrictBooleanField and StrictNullBooleanField), which is a documentation cleanup suggestion rather than a behavioral issue."
+ },
+ "R35#15": {
+  "verdict": "maintenance",
+  "reason": "The comment suggests moving the new `plays_weddings` field from `Quartet` to `MixedFieldsModel` in `tests/admin_changelist/models.py`, which is a test-organization and cleanup suggestion rather than a claim of incorrect behavior."
+ },
+ "R35#16": {
+  "verdict": "maintenance",
+  "reason": "In `tests/admin_changelist/tests.py`, `test_exact_lookup_for_choices_field` only tests `\"john\"`, `\"mary\"`, `\"1\"`, `\"2\"`, and `\"random\"`, omitting an out-of-choices integer or `\"1.\"`. This is a request for additional test coverage to pin down intended behavior rather than a claim that the code behaves wrongly."
+ },
+ "R35#17": {
+  "verdict": "maintenance",
+  "reason": "The comment only points out missing test coverage rather than claiming any incorrect runtime behavior; the diff adds tests in `tests/admin_changelist/tests.py` for an `IntegerField` with `choices` (`MixedFieldsModel.choice_field`) and `BooleanField` without `choices` (`OrderedObject.bool` and `Quartet.plays_weddings`), but not a `BooleanField` with `choices`."
+ },
+ "R35#18": {
+  "verdict": "maintenance",
+  "reason": "The comment critiques test coverage in `test_exact_lookup_for_null_boolean_field` (noting it only creates `Quartet.objects.create(plays_weddings=None)` without a `False` row) rather than claiming any incorrect behavior in the implementation."
+ },
+ "R35#19": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/formfields.py (StrictNullBooleanField.to_python) and django/contrib/admin/options.py, the PR adds support for explicit \"None\" strings in NullBooleanField searches, as tested in test_exact_boolean_lookup_explicit_none, but the release note entry added to docs/releases/6.1.1.txt only mentions fields with choices and BooleanField True matching without mentioning the \"None\" keyword."
+ },
+ "R43#1": {
+  "verdict": "maintenance",
+  "reason": "The report objects to placing `TestParseNetworkAddress_PortSpanBoundary` in a separate file (`listeners_port_span_test.go:L1-60`) rather than merging its cases into an existing test table. This is a test structure and maintainability suggestion, not a claim that the code or tests behave wrongly."
+ },
+ "R43#2": {
+  "verdict": "maintenance",
+  "reason": "At listeners_port_span_test.go:45, the test discards the returned NetworkAddress with `_, err := ParseNetworkAddress(tt.addr)` and only checks `err`; suggesting that it also assert the parsed port fields is a test-improvement suggestion rather than a claim of incorrect behavior."
+ },
+ "R43#3": {
+  "verdict": "maintenance",
+  "reason": "The diff in listeners.go and listeners_port_span_test.go intentionally changes (end - start) > maxPortSpan to (end-start)+1 > maxPortSpan so that 0-65535 is rejected as spanning 65536 ports. The reviewer is not claiming the code behaves wrongly, but rather making a documentation suggestion to mention this breaking change in the release notes."
+ },
+ "R44#1": {
+  "verdict": "maintenance",
+  "reason": "The report objects to placing TestParseNetworkAddress_PortSpanBoundary in a separate file (listeners_port_span_test.go:1-60) rather than in an existing test table, which is a test organization and style suggestion rather than a claim of incorrect behavior."
+ },
+ "R45#1": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/fuzz_test.go, the diff deletes `func FuzzParsedPayload(f *testing.F)` by merging its corpus and fuzz body into `FuzzParsedDecode`, while fuzz/oss-fuzz.sh:127 still calls `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload`, which will fail when building that non-existent fuzz target."
+ },
+ "R45#2": {
+  "verdict": "inconclusive",
+  "reason": "The diff only shows lines 149-162 and 478-489 of net/packet/packet.go, omitting Decode, the beginning of decode4, and the cited pooling sites (net/tstun/wrap.go:80 and feature/tap/tap_linux.go:204). Without seeing Decode and the start of decode4, the code shown is not enough to determine whether subofs or dataofs are reset before early returns or when Parsed values are reused."
+ },
+ "R45#3": {
+  "verdict": "inconclusive",
+  "reason": "While the diff in net/packet/fuzz_test.go shows FuzzParsedPayload, FuzzDecode4, and FuzzDecode6 each declaring a fresh var q Parsed, only a small hunk of net/packet/packet_test.go (updating invalid4RequestDecode) is shown. Without the rest of net/packet/packet_test.go or Parsed.Decode in net/packet/packet.go, there is not enough code to confirm whether Parsed reuse is untested."
+ },
+ "R45#4": {
+  "verdict": "maintenance",
+  "reason": "The report critiques the clarity of the comment `// defensive check, should not survive decode4 or decode6 (first line)` added in `Transport()` in `net/packet/packet.go`, which is a comment/style issue rather than a functional bug."
+ },
+ "R45#5": {
+  "verdict": "inconclusive",
+  "reason": "While `net/packet/packet.go` adds a defensive `return nil` in `Transport()` when `p.subofs > len(p.b)`, `icmp.go:55` is not readable in the provided context, so it cannot be verified whether `icmp.go` calls `Transport()`, how `ipHeaderLen` is calculated, or whether `Transport()` can return `nil` there."
+ },
+ "R45#6": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/packet.go, decode4 computes subofs := int((b[0] & 0x0F) << 2) and only checks if subofs > q.length without checking for IHL < 5 (subofs < 20), so IHL values 0-4 produce subofs of 0-16 and slice sub := b[q.subofs:] from within the IPv4 header, as also noted by the fuzz seed comment '// IHL 3: sub-header read from inside the IP addresses (IHL < 5 is not validated)' in net/packet/fuzz_test.go."
+ },
+ "R45#7": {
+  "verdict": "maintenance",
+  "reason": "The comment points out PR description/scope hygiene regarding the updated fuzz seeds in `net/packet/fuzz_test.go` (such as total-length adjustments and changing Geneve protocol bytes from `0x65, 0xb8` to `0x65, 0x58`), rather than claiming that any code behaves wrongly."
+ },
+ "R70#1": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py lines 1376-1389, TypedChoiceField and TypedMultipleChoiceField branches call formfield.clean(bit), which invokes ChoiceField.validate() and raises ValidationError for values not present in current choices. The except ValidationError: continue handler then skips the lookup, causing searches for valid stored values outside choices (such as \"3\" on an IntegerField with choices=[(1, ...), (2, ...)]) to drop the filter or fall back to Q(pk__in=[])."
+ },
+ "R70#2": {
+  "verdict": "confirmed",
+  "reason": "In `django/contrib/admin/options.py:1376-1384`, `TypedChoiceField` fields (which `Field.formfield()` returns for any field with `choices`, including `BooleanField`) call `formfield.clean(bit)`. Because `TypedChoiceField.clean()` runs `ChoiceField.valid_value()` on the raw string before coercion, values like `'01'` for an `IntegerField` or `'true'`/`'FALSE'` for a `BooleanField` with choices fail `str(k)` comparison, raise `ValidationError`, and are skipped at line 1387-1389."
+ },
+ "R70#3": {
+  "verdict": "confirmed",
+  "reason": "The PR description claims ChangeList.get_queryset() converts value errors from building search results into IncorrectLookupParameters and that unconverted strings are checked with the model field's to_python(), but django/contrib/admin/views/main.py is untouched in the diff (line 510 still calls self.model_admin.get_search_results() with no try/except) and django/contrib/admin/options.py lines 1376-1384 instead call formfield.clean(bit) for TypedChoiceField and TypedMultipleChoiceField."
+ },
+ "R70#4": {
+  "verdict": "maintenance",
+  "reason": "In django/contrib/admin/formfields.py (lines 11-21 and 30-42), StrictBooleanField and StrictNullBooleanField repeat the lowercasing, super().to_python(), and None-check logic, and django/contrib/admin/options.py (lines 1371-1375) invokes them inconsistently, which are code structure and style concerns rather than runtime bugs."
+ },
+ "R70#5": {
+  "verdict": "maintenance",
+  "reason": "The docstring in tests/admin_changelist/tests.py (lines 915-918) still states that exact BooleanField lookups use formfield().to_python() for lenient parsing even though django/contrib/admin/options.py (lines 1369-1375) now uses StrictNullBooleanField and StrictBooleanField, which is a documentation cleanup issue rather than a behavioral defect."
+ },
+ "R83#1": {
+  "verdict": "confirmed",
+  "reason": "In net/packet/fuzz_test.go, the diff deletes `func FuzzParsedPayload` and merges it into `FuzzParsedDecode`, while fuzz/oss-fuzz.sh:127 still calls `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload` (unlike `FuzzDecode6Fragment`, which was removed from both files), which will fail when `compile_native_go_fuzzer_v2` tries to build the missing fuzzer."
+ },
+ "R83#2": {
+  "verdict": "confirmed",
+  "reason": "Decode (net/packet/packet.go:104-124) never resets subofs or dataofs, and the early returns in decode4 (lines 136, 145, and 158) return without updating them, so reusing a Parsed preserves the prior packet's subofs/dataofs (leaving Transport() to slice from the stale offset when subofs <= len(b)) while packet_test.go:197-201 only sees subofs: 0 because it tests with a zero-valued struct."
+ },
+ "R89#1": {
+  "verdict": "confirmed",
+  "reason": "In django/contrib/admin/options.py lines 1376-1389, calling `formfield.clean(bit)` on a `TypedChoiceField` invokes `ChoiceField.validate()` on the raw string `bit` before `_coerce()` runs, so valid integer strings like `'01'` or `'+1'` fail choice membership validation, raise `ValidationError`, and cause the lookup to be skipped."
+ },
+ "R89#2": {
+  "verdict": "confirmed",
+  "reason": "At django/contrib/admin/options.py:1384, TypedChoiceField and TypedMultipleChoiceField use formfield.clean(bit), which runs ChoiceField.validate() and raises ValidationError for any value not present in the field's current choices. That exception is caught on lines 1387-1389 to skip the lookup, making existing database rows with removed choice values unsearchable."
+ },
+ "R89#3": {
+  "verdict": "maintenance",
+  "reason": "The comment requests additional regression tests rather than claiming a defect in how the code behaves; in tests/admin_changelist/tests.py, test_exact_lookup_for_choices_field only checks simple integer choices ('1', '2') and invalid strings, without testing alternative representations or values removed from choices."
+ },
+ "R02#3": {
+  "verdict": "confirmed",
+  "reason": "The diff in `pkg/signature/kms/azure/signer.go` removes the exported `AlgorithmES256`, `AlgorithmES384`, and `AlgorithmES512` constants from the non-internal `azure` package and replaces their uses with `string(azkeys.SignatureAlgorithmES...)`. Any external caller referencing those exported constants will fail to compile after this change."
+ },
+ "R02#4": {
+  "verdict": "inconclusive",
+  "reason": "Lines 63-69 of `pkg/signature/kms/azure/client_test.go` confirm that `testKVClient.Sign` and `testKVClient.Verify` are empty stubs, and the PR diff does not add any unit tests. However, `client_test.go` is truncated at line 129 and other test files (such as any `signer_test.go` or the full `integration_test.go`) are not shown, so the provided code is insufficient to verify that no unit tests or other mocks cover `SignMessage` and `VerifySignature`."
+ },
+ "R04#3": {
+  "verdict": "confirmed",
+  "reason": "In src/tox/config/cli/parse.py:116-121, when an unknown option precedes -c/--conf/--root, _get_base calls MANAGER.load_plugins(None) and silently returns _empty_source(None) without raising an error or logging a message, dropping source discovery for the selector. Then _get_all (src/tox/config/cli/parse.py:157-158) runs tox_parser.parse_known_args(args) without the inline plugin loaded, so the unrecognized inline option is placed in parsed.remainder instead of being rejected with a message in parse.py."
+ },
+ "R04#6": {
+  "verdict": "maintenance",
+  "reason": "The comment points out code duplication and readability issues rather than a behavioral bug, noting that the no-inline fallback (`MANAGER.load_plugins(None)` and returning `_empty_source(None)`), the `redirect_stderr` block (lines 69-74 and 103-106), and the selector option checks (lines 88 and 117) are repeated across `_get_base` alongside completion heuristics."
+ },
+ "R05#2": {
+  "verdict": "inconclusive",
+  "reason": "The diff is truncated before showing where the server installs IdleTimeoutReader and allocates readDeadlineWriter, and no code is shown at the cited location. In the provided diff, readDeadlineWriter is only defined in idletimeout.go and constructed in idletimeout_test.go, so the claimed r.Body != nil check cannot be verified."
+ },
+ "R05#5": {
+  "verdict": "maintenance",
+  "reason": "This is a naming suggestion about `deadlineHard` in `modules/caddyhttp/idletimeout.go`, whose updated comment now covers both `HardDeadline` and a handler-set ceiling deadline rather than asserting any functional bug."
+ },
+ "R07#2": {
+  "verdict": "inconclusive",
+  "reason": "While `_continues_fmt_skip_line` checks `line.leaves` and `\"\\n\" not in leaf.prefix` without checking statement boundaries, whether a preceding statement's hidden code remains in `self.current_line` when `visit_STANDALONE_COMMENT` visits a following compound statement header depends on statement-boundary handling (such as `visit_simple_stmt`, `NEWLINE` handling, and `self.line()`), which is not shown."
+ },
+ "R07#4": {
+  "verdict": "maintenance",
+  "reason": "The reviewer is suggesting a code cleanup to deduplicate the `\"#\" not in ...value.rpartition(\"\\n\")[2]` check appearing in both `_is_fmt_pass_converted_ending_in_code` and `_continues_fmt_skip_line`, rather than reporting incorrect behavior."
+ },
+ "R08#1": {
+  "verdict": "confirmed",
+  "reason": "When a handler tightens the deadline during an in-flight read, SetReadDeadline overwrites r.installed with the earlier handler deadline while leaving r.armed as deadlineIdle (lines 183-194). If the handler then clears or extends the deadline during the same read, lines 183-185 evaluate pinned as true and pin r.installed (the obsolete earlier handler deadline) instead of the original idle deadline, returning nil while keeping the tighter connection deadline."
+ },
+ "R09#4": {
+  "verdict": "confirmed",
+  "reason": "Both `defaultRequestBodyLogger.Log` (logging/http.go:126-131) and `defaultResponseBodyLogger.Log` (logger.go:228-233) create `bufio.NewScanner(tee)` without raising the default 64 KiB `MaxScanTokenSize`, and `ReadTruncatedBody` (logging/http.go:320-332) returns `scanner.Err()` before the body is restored. When a body contains a single line over 64 KiB, `bufio.ErrTooLong` is returned to `logRequest`/`logResponse` (logger.go:135-139, 153-157), failing the entire `HandleDeserialize` call."
+ },
+ "R09#5": {
+  "verdict": "confirmed",
+  "reason": "In logging/http.go:320, the exported function ReadTruncatedBody changes its first parameter from *textproto.Reader to *bufio.Scanner, which breaks compilation for any external callers passing a *textproto.Reader (as seen by v2/awsv1shim/logger.go having to replace its call to logging.ReadTruncatedBody with a local helper)."
+ },
+ "R12#1": {
+  "verdict": "confirmed",
+  "reason": "In `_regen.__iter__` at line 247, `it = iter(self.__it)` is executed unconditionally before checking `self.__done` or yielding from `self.__consumed`, whereas previously `__lookahead_consume` only called `iter(self.__it)` when `not self.__done`. If `self.__it` is a closed `io.StringIO`, calling `iter(self.__it)` raises `ValueError` even during a fully cached replay where `self.__done` is already `True`."
+ },
+ "R15#2": {
+  "verdict": "inconclusive",
+  "reason": "While the diff and connecthttp/duplex_http_call.go:350-351 confirm that wrapIfContextError now converts syscall.EPIPE into a CodeCanceled connect error before wrapIfLikelyH2CNotConfiguredError is called, connecthttp/error.go:182-201 is not shown, so we cannot verify wrapIfLikelyH2CNotConfiguredError's early return on asError(err) or its write: broken pipe check."
+ },
+ "R15#3": {
+  "verdict": "maintenance",
+  "reason": "Extracting the select block from DialContext (line 75) into the single-caller handshake method (line 81) is a stylistic/structural critique about needless indirection rather than a behavioral bug."
+ },
+ "R16#2": {
+  "verdict": "confirmed",
+  "reason": "The PR description claims the patch \"includes a release note\" and `_non_atomic_requests` in `django/db/transaction.py` was changed to return a new `wrapper` function instead of `view`, yet the diff only modifies `django/db/transaction.py` and `tests/handlers/tests.py` with no release note or documentation changes."
+ },
+ "R16#3": {
+  "verdict": "confirmed",
+  "reason": "In `tests/handlers/tests.py:147-156`, `test_non_atomic_requests_does_not_mutate_original` only defines a synchronous `my_view`, wraps `wrapped_once` rather than decorating `my_view` twice, and never asserts that `my_view` lacks `_non_atomic_requests`, so it also misses that `_non_atomic_requests` in `django/db/transaction.py:345-347` always returns a synchronous `wrapper`."
+ },
+ "R17#2": {
+  "verdict": "confirmed",
+  "reason": "In `_chain.prepare_steps()`, the `if isinstance(head, group):` branch reassigns `head = steps[0] = maybe_unroll_group(head)` and only `continue`s if the unrolled result is an empty `group`, otherwise falling through to `break`. When a single-member `group` unrolls into a `_chain` (or another `group`), the `while steps:` loop terminates without normalizing it, leaving the nested chain and its leading empty group for the reverse walk where partial args are dropped."
+ },
+ "R17#7": {
+  "verdict": "maintenance",
+  "reason": "The report only states that a test for `_chain(group(), chain())` is missing, which is a test-coverage suggestion rather than a claim that the code in `celery/canvas.py` behaves wrongly (and the `t/unit/tasks/test_canvas.py` diff is truncated)."
+ },
+ "R18#2": {
+  "verdict": "confirmed",
+  "reason": "The pull request description states that the patch 'includes a release note' and checks the documentation/release-notes checklist item, while the diff only modifies `django/db/transaction.py` and `tests/handlers/tests.py` with no changes under `docs/releases/`."
+ },
+ "R21#2": {
+  "verdict": "maintenance",
+  "reason": "SecretStr (lines 1884-1891) and SecretBytes (lines 1928-1935) define identical `__hash__` and `__eq__` methods while both inheriting from `_SecretField`. Suggesting moving this duplicated implementation into `_SecretField` is a structural/cleanup suggestion to ease future maintenance rather than a claim of broken behavior."
+ },
+ "R21#3": {
+  "verdict": "maintenance",
+  "reason": "While the diff only modifies `pydantic/types.py` (lines 1884-1935 for `SecretStr.__hash__`/`__eq__` and `SecretBytes.__hash__`/`__eq__`) and the PR checklist leaves \"Unit tests for the changes exist\" unchecked, reporting missing test coverage is a QA/maintenance suggestion rather than a claim that the implemented code behaves wrongly."
+ },
+ "R23#3": {
+  "verdict": "confirmed",
+  "reason": "In `src/tox/config/cli/parse.py`, `_get_base` builds `pre_parser` using `preliminary.load_plugins(None)` (without loading `toxfile.py`) and catches `SystemExit` from `pre_parser.parse_known_args(...)` by calling `MANAGER.load_plugins(None)` and returning `_empty_source(None)`, which skips loading the inline plugin before `_get_all(args)` runs. Additionally, `src/tox/plugin/manager.py` skips `REGISTER._register_tox_env_types(self)` when `path is None`, and the documentation changes (`docs/changelog/+inline-option-source.bugfix.rst`, `docs/onboarding.rst`, `docs/plugin/getting_started.rst`) only document putting `-c`/`--conf`/`--root` before inline options rather than this restriction on inline-registered values for existing options."
+ },
+ "R23#12": {
+  "verdict": "maintenance",
+  "reason": "The claim only notes a missing test for `-qc <path>` without alleging any incorrect behavior, trigger, or consequence in `src/tox/config/cli/parse.py` (and the test diff after `tests/config/cli/test_argcomplete.py` is truncated). Requesting additional test coverage is a maintenance suggestion rather than a claim that something behaves wrongly."
+ },
+ "R24#7": {
+  "verdict": "confirmed",
+  "reason": "The PR specifies \"RELEASE NOTES: None\", yet `chainStreamClientInterceptors` in `clientconn.go` prepends `defaultStreamInterceptor` ahead of user stream interceptors (`cc.dopts.streamInt` and `interceptors`). As shown in `clientStreamWrapper` (`stream.go`) and verified by `TestDefaultStreamInterceptor` (`stream_test.go`), user interceptors now observe `CloseSend` after `SendMsg` on non-client-streaming RPCs and two `RecvMsg` calls on non-server-streaming RPCs."
+ },
+ "R24#9": {
+  "verdict": "inconclusive",
+  "reason": "The diff removes non-streaming handling from `clientStream` and `csAttempt` in `stream.go` and places `defaultStreamInterceptor` at the front of the interceptor chain in `clientconn.go`, but neither `newClientStream` nor any xDS HTTP filter code is shown to verify where the filters sit or whether they depend on the old `SendMsg`/`RecvMsg` behavior."
+ },
+ "R26#4": {
+  "verdict": "confirmed",
+  "reason": "In `Lexer._tag_re_split`, once `{% comment %}` or `{% verbatim %}` is matched, `regex` switches to `raw_end_re` (`_comment_end_re` or `_verbatim_end_re`), so `regex.search()` matches the first `{% endcomment %}` or `{% endverbatim %}` even inside `{{ ... }}` or `{# ... #}` and closes the block early. Previously, `Lexer.tokenize()` used `tag_re.split()` and `create_token()` only ended `self.verbatim` on `BLOCK_TAG_START` tokens (and did not handle `comment` at the lexer level at all), so `{{ \"{% endverbatim %}\" }}` or `{# {% endcomment %} #}` would be matched as `VARIABLE_TAG_START` or `COMMENT_TAG_START` tokens without closing the block."
+ },
+ "R26#11": {
+  "verdict": "maintenance",
+  "reason": "The reviewer is requesting an additional test case in tests/template_tests/syntax_tests/test_comment.py to document the new semantics rather than claiming that Lexer._tag_re_split or any other code behaves wrongly."
+ },
+ "R27#1": {
+  "verdict": "confirmed",
+  "reason": "In net/socks5/socks5.go lines 284 and 297, `err = errors.Join(srvHalfCloser.CloseRead())` and `err = errors.Join(srvHalfCloser.CloseWrite())` omit the existing `err` variable, overwriting any error from `io.Copy` or the client half-close whenever `srvIsHalfCloser` is true."
+ },
+ "R27#3": {
+  "verdict": "confirmed",
+  "reason": "In TestTCPHalfClose (net/socks5/socks5_test.go:506-520), the backend goroutine performs a single tcpConn.Read(buf[:]), immediately calls tcpConn.CloseRead() itself, and then writes back without reading until io.EOF, so it never verifies that the client's CloseWrite() is propagated to the backend."
+ },
+ "R28#3": {
+  "verdict": "confirmed",
+  "reason": "Both `connWithOneByte` in `net/proxymux/mux.go` and `sysConn` in `net/tsdial/tsdial.go` unconditionally implement `CloseRead` and `CloseWrite` by returning `nil` when the wrapped `net.Conn` does not implement `nettype.HalfCloser`. Consequently, the `nettype.HalfCloser` type assertions in `handleTCP` (`net/socks5/socks5.go`) succeed even when half-closing is a no-op, which conflicts with the `HalfCloser` doc comment in `types/nettype/nettype.go` instructing callers to check for and handle a failed cast."
+ },
+ "R28#8": {
+  "verdict": "confirmed",
+  "reason": "In `TestTCPHalfClose` (`net/socks5/socks5_test.go`), the backend goroutine calls `t.Errorf` on errors, and the test never waits for that goroutine to finish (for example via a `sync.WaitGroup` or channel) before returning\u2014including if `net.Listen`, `proxy.SOCKS5`, or `socksDialer.Dial` triggers `t.Fatal`."
+ },
+ "R30#5": {
+  "verdict": "confirmed",
+  "reason": "In `TestTCPHalfClose` (`net/socks5/socks5_test.go:488-562`), both the backend and SOCKS5 listeners are created with plain `net.Listen(\"tcp\", \":0\")`, the client dials with `proxy.Direct`, and both endpoints are asserted to `*net.TCPConn`, so neither `connWithOneByte` (`net/proxymux/mux.go`) nor `sysConn` (`net/tsdial/tsdial.go`) is set up or exercised."
+ },
+ "R30#7": {
+  "verdict": "confirmed",
+  "reason": "In net/socks5/socks5_test.go:529, TestTCPHalfClose only runs `go socks5Server(socks5)` without passing `t` or checking any error from `handleTCP`, and in net/socks5/socks5.go:283-285 and 296-298 `handleTCP` overwrites `err` with `errors.Join(srvHalfCloser.CloseRead())` and `errors.Join(srvHalfCloser.CloseWrite())`, losing earlier errors."
+ },
+ "R31#1": {
+  "verdict": "confirmed",
+  "reason": "In net/socks5/socks5.go at lines 284 and 297, `err = errors.Join(srvHalfCloser.CloseRead())` and `err = errors.Join(srvHalfCloser.CloseWrite())` omit `err` from their arguments, overwriting any error previously captured from `io.Copy` or `clientHalfCloser` whenever `srvIsHalfCloser` is true."
+ },
+ "R31#3": {
+  "verdict": "maintenance",
+  "reason": "The reviewer explicitly notes that nothing reads after CloseRead and frames the issue around removing unnecessary state (readClosed at net/proxymux/mux.go:L134-140, L156) whose semantic difference from the underlying socket would confuse future readers, rather than a bug triggered in practice."
+ },
+ "R33#1": {
+  "verdict": "inconclusive",
+  "reason": "While `net/tsdial/tsdial.go:131-145` shows `sysConn.CloseRead` and `CloseWrite` silently returning `nil` when the underlying `net.Conn` is not a `nettype.HalfCloser` and `net/socks5/socks5.go:280-306` waits for both copy goroutines without a full-close fallback, the code shown does not include `UserDial`, `SystemDial`, `netns`, `*socks.Conn`, or how `srv` is dialed. Consequently, it is not possible to verify from the provided code whether the `ALL_PROXY` / `netns` trigger can actually occur here, contrary to the comment at `net/socks5/socks5.go:243-246`."
+ },
+ "R33#2": {
+  "verdict": "confirmed",
+  "reason": "At net/socks5/socks5.go:284 (`err = errors.Join(srvHalfCloser.CloseRead())`) and line 297 (`err = errors.Join(srvHalfCloser.CloseWrite())`), `err` is omitted from `errors.Join`, so any previous `io.Copy` or client half-close error is overwritten and discarded when the backend half-close returns nil."
+ },
+ "R34#2": {
+  "verdict": "confirmed",
+  "reason": "In `connecthttp/error.go`, `wrapIfContextDone` (lines 164-173) calls `wrapIfContextError(err)` and returns early if `asError(err)` succeeds before checking `ctx.Err()`. Because `wrapIfContextError` now wraps `isClientDisconnected(err)` errors (`EPIPE`, `ECONNRESET`, or `http2: stream closed`) with `connect.CodeCanceled` (lines 141-143), a write failing with one of those errors when `ctx.Err()` is `context.DeadlineExceeded` will return `CodeCanceled` instead of `CodeDeadlineExceeded`."
+ },
+ "R36#1": {
+  "verdict": "confirmed",
+  "reason": "In `_completion_args` (lines 59-64), a partial long option without `=` such as `--ma` is not appended to `typed`, leaving `-c/selected/tox.ini` or `--conf=/selected/tox.ini` as `args[-1]` (`last_option` on line 87) while `completion_current` is `\"--ma\"`. Because `completion_current` is nonempty, `trailing_option` evaluates to `True` on line 100 and `selection_args = args[:-1]` (line 101) drops the selector, causing `discover_source` (line 125) and `MANAGER.load_plugins` (line 135) to fall back to the current directory."
+ },
+ "R36#3": {
+  "verdict": "confirmed",
+  "reason": "In `src/tox/config/cli/parse.py:94-96`, when `args` ends with an option like `-e` (`last_option`) and `completion_current` is a non-option prefix like `\"li\"`, `_get_base()` calls `MANAGER.load_plugins(None)` and returns `_empty_source(None)` before `discover_source()` at line 125. As a result, `MANAGER.load_plugins()` skips `_load_inline()` (`src/tox/plugin/manager.py:132`) even when `-c /project/tox.ini` was already provided, so inline plugin options and hooks are absent when `_get_all()` runs `argcomplete.autocomplete(tox_parser)` at line 154."
+ },
+ "R37#2": {
+  "verdict": "confirmed",
+  "reason": "In both `defaultRequestBodyLogger.Log` (logging/http.go:124-131) and `defaultResponseBodyLogger.Log` (logger.go:228-235), `bufio.NewScanner(tee)` is created with its default 64 KiB token limit, so a line longer than 64 KiB causes `ReadTruncatedBody` (logging/http.go:322-332) to return `bufio.ErrTooLong` before any truncation occurs. Both `Log` methods return that error before restoring `req.Body`/`resp.Body`, and `HandleDeserialize` (logger.go:135-138, 153-156) propagates the wrapped error from `logRequest`/`logResponse`, failing the API call."
+ },
+ "R37#3": {
+  "verdict": "confirmed",
+  "reason": "In `logger.go:230-238`, `logging.ReadTruncatedBody` stops scanning once `MaxResponseBodyLen` is reached without draining `resp.Body` to EOF, and `resp.Body` is then replaced with `io.NopCloser(io.MultiReader(bytes.NewReader(original.Bytes()), resp.Body))`. Because `io.NopCloser` discards the original body's `Close()` method, any downstream `Close()` before EOF leaves the underlying HTTP response body unclosed and undrained."
+ },
+ "R38#2": {
+  "verdict": "inconclusive",
+  "reason": "In `_freeze_group_tasks` (lines 1918-1929) and `_freeze_tasks` (lines 1952-1961), empty chains are indeed skipped in `results` while `self.tasks` is reassigned to `regen(tasks2)` from `_unroll_tasks` without filtering them out. However, `chord.run` (cited at line 2328), `chord` header initialization, and `_regen` are not shown in the diff or cited code, so it cannot be verified from the shown code how `chord.run` checks `header.tasks` or handles a generator header with zero frozen results."
+ },
+ "R38#3": {
+  "verdict": "maintenance",
+  "reason": "The report suggests consolidating overlapping unit tests in `t/unit/tasks/test_canvas.py` (`test_chain_empty_group_first_passes_args` at L1214-1227 vs. `test_chain_empty_group_first_args_go_to_first_real_task` at L1229-1240, and `test_chain_empty_group_between_tasks` at L1208-1212 vs. `test_chain_empty_group_in_middle` at L1254-1264) as a test cleanup rather than claiming any incorrect behavior."
+ },
+ "R39#2": {
+  "verdict": "inconclusive",
+  "reason": "While the diff only modifies `pydantic/types.py` (showing no added tests and `SecretStr.__eq__` calling `secrets.compare_digest` on `str` values) and the PR checklist leaves unit tests unticked, no existing test files from the repository are shown (`no readable file at the cited location`), so it cannot be verified from the provided code whether existing tests cover non-ASCII `SecretStr` equality."
+ },
+ "R39#3": {
+  "verdict": "maintenance",
+  "reason": "The report points out code duplication between `SecretStr` (lines 1884-1891) and `SecretBytes` (lines 1928-1935) and warns about future maintainability rather than claiming the current code behaves wrongly."
+ },
+ "R40#5": {
+  "verdict": "maintenance",
+  "reason": "The comment does not claim any bug or incorrect behavior in `_regen.__iter__`; it only suggests adding a more direct unit test in `t/unit/utils/test_functional.py` for the `index + 1 < len(self.__consumed)` branch while `__done` is `False`, which the reviewer notes is already exercised by `test_nested_iter`."
+ },
+ "R40#6": {
+  "verdict": "inconclusive",
+  "reason": "In `celery/utils/functional.py`, `_regen.__iter__` does call `it = iter(self.__it)`, which would restart if `self.__it` were a non-iterator iterable. However, `_regen.__init__` and `regen()` are not shown in the diff or context, so we cannot verify whether `self.__it` is already wrapped with `iter()` when stored."
+ },
+ "R41#2": {
+  "verdict": "maintenance",
+  "reason": "In tests/handlers/tests.py, the added regression test test_non_atomic_requests_does_not_mutate_original only exercises a synchronous my_view function, and the comment is a suggestion to add async test coverage rather than a claim that the code behaves wrongly."
+ },
+ "R42#2": {
+  "verdict": "inconclusive",
+  "reason": "While connecthttp/error.go:L138-156 causes wrapIfContextError to wrap syscall.EPIPE errors as CodeCanceled and wrapIfLikelyH2CNotConfiguredError at L186 returns early when asError(err) succeeds, makeRequest is not shown in the diff or cited code, so the call order between wrapIfContextError and wrapIfLikelyH2CNotConfiguredError cannot be verified."
+ },
+ "R42#4": {
+  "verdict": "maintenance",
+  "reason": "Extracting handshake in internal/memhttp/listener.go (lines 75-90) from DialContext does not affect runtime behavior and is strictly a code structure and readability preference."
+ },
+ "R46#2": {
+  "verdict": "confirmed",
+  "reason": "Both `defaultRequestBodyLogger.Log` in `logging/http.go` and `defaultResponseBodyLogger.Log` in `logger.go` construct `bufio.NewScanner(tee)` with the default 64 KiB `MaxScanTokenSize` and never call `scanner.Buffer`, so a single line over 64 KiB causes `scanner.Scan()` in `ReadTruncatedBody` (`logging/http.go:322-332`) to fail with `bufio.ErrTooLong` before any truncation occurs, and `HandleDeserialize` in `logger.go` propagates that error."
+ },
+ "R46#3": {
+  "verdict": "confirmed",
+  "reason": "In `logger.go:238`, `defaultResponseBodyLogger.Log` replaces `resp.Body` with `io.NopCloser(io.MultiReader(bytes.NewReader(original.Bytes()), resp.Body))` after `logging.ReadTruncatedBody` stops reading at `logging.MaxResponseBodyLen`. Because `io.NopCloser` makes `Close()` a no-op and discards the original `resp.Body` closer, closing `resp.Body` downstream before reaching EOF will not close the underlying HTTP response stream."
+ },
+ "R47#2": {
+  "verdict": "inconclusive",
+  "reason": "While `src/tox/config/cli/parse.py:L110-112` does catch `SystemExit` and return `_empty_source(None)` before `get_options()` calls `_get_all(args)`, the code shown does not include `ToxParser.core()`, `Plugin.load_plugins()`, `REGISTER._register_tox_env_types()`, or the `--runner` option definition. As a result, it is not possible to determine from the shown code whether `pre_parser` can raise `SystemExit` while `_get_all(args)` succeeds, or how reverting the `if path is not None:` guard in `src/tox/plugin/manager.py:L134-135` would affect `tox --runner virtualenv -c proj/tox.ini r`."
+ },
+ "R47#8": {
+  "verdict": "inconclusive",
+  "reason": "While the diff updates docs/man/tox.1.rst (lines 88-95) and does not modify src/tox/config/cli/parser.py, neither src/tox/config/cli/parser.py nor tools/generate_manpage.py is shown in the provided code, so it cannot be verified what add_core_arguments defines or whether regenerating the man page would overwrite the change."
+ },
+ "R48#4": {
+  "verdict": "confirmed",
+  "reason": "In `Lexer._raw_end_tag_re` (lines 441-442) and `Lexer._tag_re_split` (lines 466-480), entering a `comment` block switches `regex` from `tag_re` to `_comment_end_re` (`r\"%s[^\\S\\n]+endcomment[^\\S\\n]*%s\"`), which matches `{% endcomment %}` anywhere regardless of surrounding `{{ ... }}` or `{# ... #}` delimiters. As a result, an inner `{% endcomment %}` closes the comment early, leaving the trailing `\" }}` or ` #}` as text and the real `{% endcomment %}` to be tokenized by `tag_re` as an unmatched block tag, whereas previously `Lexer` used `tag_re.split()` for `comment` blocks."
+ },
+ "R48#5": {
+  "verdict": "maintenance",
+  "reason": "This comment concerns test coverage and documentation rather than a claim that the code behaves wrongly. Moreover, the diff already includes three new tests for comment behavior in tests/template_tests/syntax_tests/test_comment.py, though no release note is present in the diff."
+ },
+ "R50#1": {
+  "verdict": "inconclusive",
+  "reason": "The shown code in celery/canvas.py:1925-1929 and 1952-1966 confirms that _freeze_group_tasks filters empty chains from results in _freeze_tasks while leaving them in self.tasks = regen(tasks2) via _unroll_tasks (unlike _freeze_unroll at lines 1996-1999). However, _chord.run is not included in the diff or excerpt, so the code shown is insufficient to verify whether _chord.run inspects the retained generator rather than the filtered results or _chord._descend() and skips body.delay([])."
+ },
+ "R51#4": {
+  "verdict": "maintenance",
+  "reason": "The diff adds `def __hash__(self) -> int` alongside `def __eq__` in both `SecretStr` and `SecretBytes`, which already preserves hashability; requesting a comment or `__hash__ = _SecretBase.__hash__` to prevent accidental future removal is a code clarity and maintainability suggestion rather than a current bug."
+ },
+ "R51#6": {
+  "verdict": "confirmed",
+  "reason": "In `SecretStr.__eq__` (and `SecretBytes.__eq__`), `if not isinstance(other, self.__class__): return False` checks against `self.__class__` and returns `False` rather than `NotImplemented`. Consequently, for a subclass `MySecret(SecretStr)`, `SecretStr('a') == MySecret('a')` evaluates to `True` (`isinstance(MySecret('a'), SecretStr)` is `True`), whereas `MySecret('a') == SecretStr('a')` evaluates to `False` (`isinstance(SecretStr('a'), MySecret)` is `False`)."
+ },
+ "R52#2": {
+  "verdict": "confirmed",
+  "reason": "In `_tag_re_split` (`django/template/base.py:455-482`), matching `{% comment %}` sets `regex = raw_end_re` (`_comment_end_re`) instead of `tag_re`, so `regex.search` matches `{% endcomment %}` even inside `{{ ... }}` or `{# ... #}` constructs, closing the raw block early and leaving the remaining text and outer `{% endcomment %}` to be tokenized normally."
+ },
+ "R52#3": {
+  "verdict": "confirmed",
+  "reason": "`Lexer._raw_start_re` requires `\\s+` after `BLOCK_TAG_START`, so unspaced openers like `{%verbatim%}` or `{%comment%}` fall back to `tag_re.split()` in `Lexer.tokenize()` where `create_token()` now emits normal `VAR`/`BLOCK`/`COMMENT` tokens instead of treating verbatim content as `TEXT`. Conversely, when `_tag_re_split()` is used (e.g., when another spaced raw opener is present or via `DebugLexer`), `_raw_end_tag_re()` uses `.strip()` to recognize unspaced openers, while `_comment_end_re` and `_verbatim_end_re` require `[^\\S\\n]+` after `{%` and thus fail to match unspaced `{%endcomment%}` or `{%endverbatim%}`."
+ },
+ "R53#2": {
+  "verdict": "confirmed",
+  "reason": "The diff in `pkg/signature/kms/azure/signer.go` removes the exported constants `AlgorithmES256`, `AlgorithmES384`, and `AlgorithmES512` from the public `azure` package without mentioning the removal in the PR release note. Any downstream caller referencing these exported constants will fail to compile after updating."
+ },
+ "R53#4": {
+  "verdict": "confirmed",
+  "reason": "At pkg/signature/kms/azure/signer.go:L184-189, `r.Bytes()` is appended directly without padding to the fixed curve width (unlike `SignMessage` at L110-113, which splits Azure's `rawSig` at `l/2`). Because `big.Int.Bytes()` omits leading zero bytes, `sigBytes` passed to `a.client.verify` at L192 will be too short whenever a leading zero byte occurs."
+ },
+ "R54#2": {
+  "verdict": "confirmed",
+  "reason": "In `VerifySignature` (`pkg/signature/kms/azure/signer.go`), the EC path calls `r.Bytes()` (and erroneously assigns `sBytes := r.Bytes()`) instead of padding `r` and `s` to the fixed curve coordinate length, which omits leading zero bytes and produces a shorter `r||s` slice than the fixed-length format evidenced by `rawSig[0 : l/2]` and `rawSig[l/2:]` in `SignMessage`."
+ },
+ "R54#5": {
+  "verdict": "maintenance",
+  "reason": "The comment points out missing test coverage for the new `signatureRequiresECWrapping` branches in `SignMessage` and `VerifySignature` in `pkg/signature/kms/azure/signer.go`, noting that `pkg/signature/kms/azure/integration_test.go` only updates the `getKeyVaultHashFunc` call signature. Requesting additional tests is a code quality and maintainability suggestion rather than a claim that the code behaves wrongly."
+ },
+ "R55#2": {
+  "verdict": "maintenance",
+  "reason": "The comment requests adding regression tests for Unicode secrets rather than claiming that the code in `pydantic/types.py` behaves wrongly, and the diff only modifies `pydantic/types.py` with the PR's unit test checklist item still unchecked."
+ },
+ "R56#1": {
+  "verdict": "confirmed",
+  "reason": "In `celery/canvas.py:1203-1213`, when `head` is a `group`, `maybe_unroll_group(head)` is assigned to `steps[0]`, and if it unrolls to a non-`group` (such as a `_chain`), `isinstance(head, group)` is false and execution hits `break` at line 1213 without looping back to splice the `_chain`. Consequently, in the reverse walk (`celery/canvas.py:1228-1260`), the real task is popped with `is_first_task = False` while the unrolled `_chain` (or its leading empty `group` skipped at lines 1240-1246) swallows `args`/`kwargs`."
+ },
+ "R56#2": {
+  "verdict": "inconclusive",
+  "reason": "While `_prepared` (lines 1806-1810), `_freeze_tasks` (lines 1954-1961), and `_apply_tasks` (lines 1846-1865) show empty chains are skipped and `_apply_tasks` will not call `set_chord_size` if no tasks are yielded, the cited code in `_freeze_group_tasks` (line 1929), `_chord` (lines 2326-2342), and `celery/backends/redis.py` (lines 586-596) is not shown, so we cannot verify how generator headers populate `header.tasks` or whether the empty-header fallback is bypassed."
+ },
+ "R57#2": {
+  "verdict": "inconclusive",
+  "reason": "The diff shows `visit_STANDALONE_COMMENT` only restores `leaf.prefix` when `continues_fmt_skip_line` is true (outside brackets) and `_force_standalone_comment_split` calls `_continues_fmt_skip_line(current_line, leaf)`, which checks `\"\\n\" not in leaf.prefix`. However, the cited code in `lines.py` (`Line.append_comment` and `EmptyLineTracker`) as well as `visit_default` and the callers of `_force_standalone_comment_split` are not shown, so there is not enough code to verify whether `leaf.prefix` is cleared before `_force_standalone_comment_split` runs."
+ },
+ "R57#6": {
+  "verdict": "maintenance",
+  "reason": "The report asks for an explanatory comment above `leaf.prefix = original_prefix` in `visit_STANDALONE_COMMENT` rather than claiming a bug, and the evidence itself explains why the overwrite is safe given `\"\\n\" not in leaf.prefix` in `_continues_fmt_skip_line`."
+ },
+ "R58#2": {
+  "verdict": "maintenance",
+  "reason": "The comment is a test-structure suggestion to refactor the ~20 sequential assertions in `test_http_encoding_header` (`tests/test_encoding.py:58-100`) into a parametrized test rather than a claim of incorrect behavior."
+ },
+ "R59#2": {
+  "verdict": "maintenance",
+  "reason": "The report notes that `__iter__` (lines 268-275) duplicates the look-ahead and deferred-exception pattern in `__lookahead_consume` (lines 227-234) and leaves its `limit=None` branch unused since `__getitem__` (line 292) always supplies an integer `limit`. Because this points out duplicated logic and dead code without claiming any incorrect runtime behavior, it is a maintenance issue."
+ },
+ "R61#1": {
+  "verdict": "confirmed",
+  "reason": "In modules/caddyhttp/timeouts/timeouts.go (lines 106-124), when idleReader is nil the handler creates a caddyhttp.IdleTimeoutReader and assigns r.Body = idleReader without wrapping w (and readDeadlineWriter in modules/caddyhttp/idletimeout.go is unexported). As a result, a downstream handler's http.ResponseController.SetReadDeadline call goes straight to the underlying writer instead of idleReader.SetReadDeadline, leaving handlerDeadline unset so the next read overwrites it."
+ },
+ "R61#2": {
+  "verdict": "confirmed",
+  "reason": "When `Read` starts with an earlier `r.handlerDeadline`, `setDeadlineLocked` caps `r.installed` to that handler deadline while still setting `r.armed = deadlineIdle` and `r.reading = true`. A concurrent `SetReadDeadline` call during `Read` then sees `pinned == true` at lines 183-186 and keeps `r.installed` because it is zero-checked or earlier than the new deadline, preventing the handler from pushing back or clearing its own deadline."
+ },
+ "R62#2": {
+  "verdict": "confirmed",
+  "reason": "At src/tox/config/cli/parse.py:116-119, the check only matches exact `-c`, `--conf`, `--root` or `=`-prefixed forms, missing attached short options like `-c/other/tox.toml` (as well as abbreviated long options such as `--con` or `--ro` under default `argparse` prefix matching). As a result, `pre_parser.parse_known_args` at line 107 still populates `selected.config_file` or `selected.root_dir`, causing lines 125 and 135 to discover the target source and call `MANAGER.load_plugins(source.path ...)`."
+ },
+ "R62#3": {
+  "verdict": "confirmed",
+  "reason": "In `src/tox/config/cli/parse.py:116-121`, when an unknown option precedes `-c`, `--conf`, or `--root`, `_get_base` does not raise an error and instead calls `MANAGER.load_plugins(None)` and returns `_empty_source(None)` (`ToxIni(Path.cwd() / \"tox.ini\", content=\"\")` at lines 139-145). Execution then continues in `get_options` to `_get_all(args)` (lines 43-44, 157-158), which runs `parse_known_args` without the inline plugin and places `--inline-option` into `parsed.remainder` with no message telling the user to put `-c`/`--root` first."
+ },
+ "R64#1": {
+  "verdict": "confirmed",
+  "reason": "In `CHANGES.md` lines 45-46, the diff only appends `#5610` to an existing entry about a compound statement header with `# fmt: skip` containing a bracket with `# fmt: skip`. However, the changes in `src/black/linegen.py` and the test cases in `tests/data/cases/fmtskip_opening_bracket_twice.py` fix two `# fmt: skip` brackets in plain statements such as assignments, ternary expressions, binary operations (`w = (...) + (...)`), and `return`, so the changelog entry omits those fixes."
+ },
+ "R64#2": {
+  "verdict": "maintenance",
+  "reason": "The report points out duplication between `_is_fmt_pass_converted_ending_in_code` (line 1965) and `_continues_fmt_skip_line` (line 1980) using `\"#\" not in ...value.rpartition(\"\\n\")[2]`, and warns about future divergence if one copy is changed, which is a code structure/cleanup suggestion rather than a bug in current behavior."
+ },
+ "R65#2": {
+  "verdict": "inconclusive",
+  "reason": "In `celery/utils/functional.py`, `_regen.__iter__` calls `it = iter(self.__it)`, which would create independent iterators and duplicate items in `self.__consumed` during nested iteration if `self.__it` were a non-iterator iterable like a `set` or `deque`; however, `_regen.__init__` and `regen()` are not shown in the diff, so we cannot verify whether `self.__it` is already converted via `iter()` or restricted."
+ },
+ "R65#3": {
+  "verdict": "maintenance",
+  "reason": "The comment critiques test placement and redundancy rather than claiming incorrect behavior, noting that `test_generator_group_iterated_while_calling_len` in `t/integration/test_canvas.py` is `@flaky` and duplicates coverage from `test_iter_survives_len_during_iteration` in `t/unit/utils/test_functional.py` and existing generator group tests like `test_large_group`."
+ },
+ "R66#2": {
+  "verdict": "confirmed",
+  "reason": "In tests/test_encoding.py (lines 74-80 and 94-100), 10 of the new assertions require malformed headers that clearly name a charset (such as `text/html; charset = utf-8`, `text/html; charset='utf-8'`, `text/html; charset=\"utf-8`, `text/html; charset=utf-8\"`, and `text/html; charset=\"utf-8\"x`) to return None. This locks in the strict boundary checks added to `_HEADER_ENCODING_RE` in w3lib/encoding.py (lines 20-25), which now reject inputs like `text/html; charset=utf-8\"` that the previous `charset=([\\w-]+)` regex extracted as `utf-8`."
+ },
+ "R66#3": {
+  "verdict": "inconclusive",
+  "reason": "The claim refers to \"the messy real-world headers listed in finding 1\" and an unspecified regression, neither of which is included in the provided context. While tests/test_encoding.py:L73-100 covers several invalid and multi-parameter cases, there is not enough information to verify which headers finding 1 describes or whether they are untested."
+ },
+ "R67#1": {
+  "verdict": "confirmed",
+  "reason": "In `stream.go`, `clientStream.RecvMsg` and `addrConnStream.RecvMsg` were changed to call `finish` only when `err != nil`, so when a second message arrives on a non-server-streaming RPC the second underlying `RecvMsg` returns `nil` without finishing the stream. Both `clientStreamWrapper.RecvMsg` (`stream.go:203-209`) and `invoke` (`call.go:89-95`) then see `err == nil` and immediately return the `codes.Internal` cardinality violation error without calling `finish` or canceling the stream."
+ },
+ "R67#7": {
+  "verdict": "confirmed",
+  "reason": "In `clientStreamWrapper.RecvMsg` (`stream.go:203`), the second call invokes `w.ClientStream.RecvMsg(m)` instead of the old inline `recv(..., nil, ...)` in `csAttempt.recvMsg` that skipped `payInfo` and returned before binlogging. When a second message arrives (`err == nil`), `csAttempt.recvMsg` runs `a.statsHandler.HandleRPC` with `stats.InPayload` and `clientStream.RecvMsg` runs `binlog.Log(cs.ctx, sm)` before returning `nil`."
+ },
+ "R68#2": {
+  "verdict": "inconclusive",
+  "reason": "While the diff in pkg/signature/kms/azure/signer.go shows an ECDSA bug in VerifySignature (sBytes := r.Bytes()) and adds no tests to signer.go or a signer_test.go, only client.go, integration_test.go, and signer.go are shown and the cited location could not be read. Without seeing the rest of the package (such as client_test.go or the full directory contents), the code shown is not enough to confirm whether unit tests for signer.go already exist."
+ },
+ "R68#8": {
+  "verdict": "maintenance",
+  "reason": "In pkg/signature/kms/azure/client.go, getKeyVaultHashFunc returns an unnamed bool alongside crypto.Hash, azkeys.SignatureAlgorithm, and error, which is a readability and API design suggestion rather than a behavioral defect."
+ },
+ "R69#5": {
+  "verdict": "confirmed",
+  "reason": "In internal/memhttp/listener.go, pipeConn embeds net.Conn without tracking local Close calls and unconditionally maps io.ErrClosedPipe in Write to syscall.EPIPE, so writes after local Close return EPIPE (which isClientDisconnected in connecthttp/error.go treats as a client disconnect) instead of net.ErrClosed."
+ },
+ "R69#6": {
+  "verdict": "confirmed",
+  "reason": "In `connecthttp/error.go`, `isClientDisconnected` uses `errors.Is` for `syscall.EPIPE` and `syscall.ECONNRESET` but compares `err.Error()` directly with `==` against `clientDisconnectedMessage` and `streamClosedMessage` without unwrapping, so wrapped errors fail to match. Additionally, the comment above those constants only refers to `net/http` and does not name `net/http/h2_bundle.go`."
+ },
+ "R71#3": {
+  "verdict": "confirmed",
+  "reason": "Both `defaultResponseBodyLogger.Log` (in `logger.go`) and `defaultRequestBodyLogger.Log` (in `logging/http.go`) create `bufio.NewScanner(tee)` with the default 64 KiB token limit and return any error from `ReadTruncatedBody` before restoring `Body`. When a single line exceeds 64 KiB, `scanner.Err()` returns `bufio.ErrTooLong`, propagating out of `logResponse`/`logRequest` and `HandleDeserialize` to fail the AWS call."
+ },
+ "R71#8": {
+  "verdict": "maintenance",
+  "reason": "The comment points out duplicated tee, scan, and body-restoration logic in `defaultRequestBodyLogger.Log` (`logging/http.go:L121-136`) and `defaultResponseBodyLogger.Log` (`logger.go:L223-238`), which is a code structure and cleanup suggestion rather than a claim of incorrect current behavior."
+ },
+ "R72#6": {
+  "verdict": "maintenance",
+  "reason": "Pointing out that `http_content_type_encoding` lacks a quoted charset example in its doctest is a documentation/style suggestion rather than a claim of incorrect runtime behavior, as the diff in `w3lib/encoding.py` only updates `_HEADER_ENCODING_RE` and the match group lookup."
+ },
+ "R72#7": {
+  "verdict": "maintenance",
+  "reason": "In tests/benchmarks/test_benchmark_encoding.py (lines 32-35), BENCHMARK_CASES for http_content_type_encoding indeed only includes an unquoted case (\"Content-Type: text/html; charset=ISO-8859-4\") and \"something else\", so noting the missing quoted benchmark case is a test/benchmark coverage suggestion rather than a claim of incorrect behavior."
+ },
+ "R74#2": {
+  "verdict": "inconclusive",
+  "reason": "While tests/handlers/tests.py:147-156 shows that test_non_atomic_requests_does_not_mutate_original only uses a sync view and inspects _non_atomic_requests without calling the handler, tests/handlers/views.py and the rest of the test suite are not shown, so it cannot be verified from the provided code whether any existing test decorates an async view with non_atomic_requests or how the unstated 'Finding 1' behaves against the full suite."
+ },
+ "R74#3": {
+  "verdict": "confirmed",
+  "reason": "The PR description states that the patch \"includes a release note,\" but the diff only modifies `django/db/transaction.py` and `tests/handlers/tests.py`, leaving out any release notes despite changing `_non_atomic_requests` to return a new `wrapper` instead of `view`."
+ },
+ "R75#2": {
+  "verdict": "inconclusive",
+  "reason": "The code shown for `tests/test_types.py` only includes lines 1\u201361 (imports), and the PR diff only modifies `pydantic/types.py`, so it is not possible to verify what tests currently exist for `SecretStr` and `SecretBytes`."
+ },
+ "R75#3": {
+  "verdict": "maintenance",
+  "reason": "The comment points out code duplication between identical `__hash__` and `__eq__` methods in `SecretStr` (lines 1884-1891) and `SecretBytes` (lines 1928-1935) rather than claiming an existing behavioral bug."
+ },
+ "R76#3": {
+  "verdict": "inconclusive",
+  "reason": "While `TestDefaultStreamInterceptor` in the `stream_test.go` diff only tests happy-path `RecvMsg` and `CloseSend` counts, lines 62-144 of `stream_test.go` (containing `TestUnaryClient_ServerStreamingMismatch`) and the rest of the repository's test files are not shown, so there is not enough code to verify that nothing tests cardinality violations returning `Internal` and finishing the stream."
+ },
+ "R76#4": {
+  "verdict": "maintenance",
+  "reason": "The comment points out a test coverage gap in stream_test.go\u2014noting that the new TestDefaultStreamInterceptor only exercises clientStream and not the addrConnStream/newNonRetryClientStream path modified in stream.go\u2014rather than claiming any code behaves wrongly."
+ },
+ "R77#2": {
+  "verdict": "confirmed",
+  "reason": "The pull request description claims the patch includes a release note and changes `_non_atomic_requests` in `django/db/transaction.py` to return a new `wrapper` instead of mutating `view` in place, yet the diff only modifies `django/db/transaction.py` and `tests/handlers/tests.py` with no changes under `docs/releases/`."
+ },
+ "R77#5": {
+  "verdict": "maintenance",
+  "reason": "In `tests/handlers/tests.py`, `test_non_atomic_requests_does_not_mutate_original` is placed inside `TransactionsPerRequestTests(TransactionTestCase)` even though it does not use the database, making the suggestion to move it to a `SimpleTestCase` in `tests/transactions/` a structural/organizational cleanup rather than a behavioral bug."
+ },
+ "R78#1": {
+  "verdict": "confirmed",
+  "reason": "In modules/caddyhttp/timeouts/timeouts.go lines 103-125 and 157, when no server IdleTimeoutReader is in the context (idleReader == nil), Timeouts.ServeHTTP wraps r.Body in a new IdleTimeoutReader and calls next.ServeHTTP(w, r) without wrapping w in readDeadlineWriter (which is unexported in modules/caddyhttp/idletimeout.go). As a result, a downstream handler's http.NewResponseController(w).SetReadDeadline bypasses IdleTimeoutReader.SetReadDeadline, leaving r.handlerDeadline unset so IdleTimeoutReader.setDeadlineLocked and releaseDeadlineLocked overwrite the handler's deadline on Read."
+ },
+ "R78#2": {
+  "verdict": "maintenance",
+  "reason": "The report does not claim any current bug or misbehavior in IdleTimeoutReader; instead, it points out structural duplication of handlerDeadline, ceilingLocked, setDeadlineLocked, and releaseDeadlineLocked with IdleTimeoutWriter and suggests refactoring them into IdleDeadline to ease future maintenance."
+ },
+ "R79#2": {
+  "verdict": "inconclusive",
+  "reason": "The code shown in connecthttp/error.go confirms that wrapIfContextError matches syscall.EPIPE via isClientDisconnected (lines 141-153) and that wrapIfLikelyH2CNotConfiguredError returns early if asError(err) succeeds (lines 186-188), but connecthttp/duplex_http_call.go:350-351 is not shown, so the call order between the two functions cannot be verified."
+ },
+ "R79#3": {
+  "verdict": "inconclusive",
+  "reason": "While the diff adds no test files, connecthttp/error.go:150-156 uses exact err.Error() string equality, and internal/memhttp/listener.go:75-77,110-121 wraps both server and client connections in pipeConn to return syscall.EPIPE, the shown code omits client-side callers of wrapIfContextError/wrapIfContextDone, any CodeUnavailable handling, and existing tests. Without that context, the code shown is not enough to confirm whether client-side transport errors pass through isClientDisconnected or get misreported as Canceled in tests."
+ },
+ "R80#8": {
+  "verdict": "confirmed",
+  "reason": "In `logging/buffer_pool.go`, the PR adds the exported package-level variable `var BufferPool = newBufferPool()` with an exported `Put(v *bytes.Buffer)` method and embedded `sync.Pool` (used from `logger.go` and `logging/http.go`). Because `BufferPool` and `Put` are exported in package `logging`, external callers can depend on `logging.BufferPool` as part of the public API and pass arbitrary buffers into the shared pool."
+ },
+ "R80#10": {
+  "verdict": "confirmed",
+  "reason": "In `logging/http.go` (`ReadTruncatedBody`) and `v2/awsv1shim/logger.go` (`readTruncatedBody`), each line is written in full to `builder` (`builder.Write(scanner.Bytes())` / `builder.WriteString(line)`) before `if builder.Len() >= len` is checked, so a single long line exceeds `len` rather than being capped at `len` bytes."
+ },
+ "R81#1": {
+  "verdict": "confirmed",
+  "reason": "`Lexer._raw_start_re` at `django/template/base.py:408-410` requires `\\s+` after `BLOCK_TAG_START`, so `{%verbatim%}` does not match and `Lexer.tokenize()` falls back to `tag_re.split()` where `create_token()` no longer tracks `self.verbatim` to preserve inner tags as text, whereas `DebugLexer` uses `Lexer._tag_re_split()` directly and `_raw_end_tag_re()` handles `{%verbatim%}` via `.strip().split()`."
+ },
+ "R84#1": {
+  "verdict": "confirmed",
+  "reason": "In modules/caddyhttp/timeouts/timeouts.go:104-124, when idleReader is nil, Timeouts.ServeHTTP installs a new caddyhttp.IdleTimeoutReader on r.Body without wrapping w (and readDeadlineWriter in modules/caddyhttp/idletimeout.go:609 is unexported). As a result, a downstream handler's ResponseController.SetReadDeadline bypasses idleReader.SetReadDeadline, leaving handlerDeadline zero so subsequent IdleTimeoutReader.Read calls overwrite the connection deadline in setDeadlineLocked (and releaseDeadlineLocked when ClearBetweenReads is enabled)."
+ },
+ "R85#2": {
+  "verdict": "maintenance",
+  "reason": "The report is a DRY/structural suggestion pointing out that `_comment_end_re`, `_verbatim_end_re` (lines 411-418, using `[^\\S\\n]+`), and the dynamic `re.compile` in `_raw_end_tag_re` (lines 446-453, using `[^\\S\\n]*`) duplicate the closing-tag regex pattern and create future maintenance risk rather than claiming a standalone runtime bug."
+ },
+ "R85#4": {
+  "verdict": "inconclusive",
+  "reason": "The diff in django/template/base.py confirms that Lexer._raw_end_tag_re and Lexer._tag_re_split now emit content inside {% comment %} blocks as a single TEXT token rather than separate tag/variable tokens, but templatize and the i18n code are not shown, so it cannot be determined whether templatize handles this differently or alters .po output."
+ },
+ "R86#2": {
+  "verdict": "confirmed",
+  "reason": "In `stream.go`, `clientStream.RecvMsg` and `addrConnStream.RecvMsg` were changed to call `finish(err)` only when `err != nil` (returning `nil` after receiving a message), so when a non-server-streaming RPC receives two valid messages, both `cs.RecvMsg(reply)` calls in `invoke` (`call.go`) return `nil` and `invoke` returns the cardinality error without `finish` ever being called on the underlying stream."
+ },
+ "R86#3": {
+  "verdict": "inconclusive",
+  "reason": "In stream.go:1229-1231, csAttempt.sendMsg now returns io.EOF instead of nil on transportStream.Write failure for non-client-streaming RPCs, as the !cs.desc.ClientStreams check was removed. However, clientStream.SendMsg, withRetry, retryLocked, shouldRetry, and csAttempt.finish are not shown in the diff or cited code, so it cannot be verified how io.EOF is handled by the retry logic or whether it causes attempt.finish(io.EOF) and codes.Unknown."
+ },
+ "R87#2": {
+  "verdict": "inconclusive",
+  "reason": "The diff shows `csAttempt.sendMsg` (`stream.go:1229-1231`) now returns `io.EOF` instead of `nil` on a `Write` error for non-client-streaming RPCs (removing the comment stating `finish` is not called), but the code shown does not include `withRetry` (`stream.go:937-948`), `retryLocked` (`stream.go:873-880`), `csAttempt.finish` (`stream.go:1307-1309`), or `toRPCErr` (`rpc_util.go:1135`). Without seeing those functions, it is not possible to verify from the provided code whether returning `io.EOF` causes the attempt to finish with `nil` and hide a non-OK stream status."
+ },
+ "R87#5": {
+  "verdict": "maintenance",
+  "reason": "The report identifies code duplication and structural maintenance overhead between invoke() in call.go:74-96, clientStreamWrapper in stream.go:151-212, and inline wrapping in newNonRetryClientStream at stream.go:1467, rather than claiming any current runtime misbehavior."
+ },
+ "R88#2": {
+  "verdict": "confirmed",
+  "reason": "In CHANGES.md:45-46, the diff only appends `, #5610` to the existing entry about a compound statement header with `# fmt: skip` containing a bracket with its own `# fmt: skip`, rather than adding an entry for this PR's fix. As shown by `src/black/linegen.py` and `tests/data/cases/fmtskip_opening_bracket_twice.py`, this PR fixes two `# fmt: skip` comments on opening brackets within the same statement (including assignments, `return`, and binary operations), leaving that fix undescribed in the changelog."
+ },
+ "R88#4": {
+  "verdict": "maintenance",
+  "reason": "The report objects to the naming of `_is_hidden_by_fmt_skip` (lines 1987-1994, whose docstring explicitly mentions `# fmt: skip` or `# fmt: off`) and the lack of documentation on `not leaf.value.startswith(\"#\")` in `_continues_fmt_skip_line` (line 1982), which is a clarity and maintainability concern rather than a claim of current misbehavior."
+ },
+ "R90#1": {
+  "verdict": "inconclusive",
+  "reason": "The shown code in `celery/canvas.py:1918-1929` and `1952-1961` confirms that `_freeze_group_tasks` filters empty chains only from `results` (`_freeze_tasks`) while leaving them in `self.tasks = regen(tasks2)` for `_regen` headers, and lines `1806-1810` show `_prepared` skipping empty chains. However, `_chord.run` (`celery/canvas.py:2326-2342`), `group.apply_async`, `_regen.__bool__` (`functional.py:264-273`), and `RedisBackend.apply_chord` (`redis.py:586-596`) are not included in the diff or code shown, so there is not enough code to verify how `_chord` and the backend handle that header and whether the body is skipped."
+ },
+ "R90#4": {
+  "verdict": "inconclusive",
+  "reason": "The diff in `_chain.prepare_steps()` shows that `if isinstance(head, group):` assigns `head = steps[0] = maybe_unroll_group(head)` and then exits the `while steps:` loop via `break` without re-checking `isinstance(head, _chain)`, which could leave an unrolled chain at `steps[0]`, but neither `maybe_unroll_group` nor the main reverse-walk loop below `steps_extend = steps.extend` is shown, so it cannot be verified from the provided code whether that branch loses partial args."
+ }
+}

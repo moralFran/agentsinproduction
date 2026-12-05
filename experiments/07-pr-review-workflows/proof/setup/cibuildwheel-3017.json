@@ -1,0 +1,23 @@
+{
+  "repo": "pypa/cibuildwheel",
+  "intro_pr": 3017,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider unit_test/venv_test.py -k test_virtualenv_host_call_ignores_target_env",
+  "test_paths": [
+    "unit_test/venv_test.py"
+  ],
+  "expect_fail": "At index 0 diff: \\{.*'PYTHON_GIL': '0'.*\\} != None",
+  "adapt": {
+    "base": [
+      "git checkout HEAD -- unit_test/venv_test.py && cat $V08_EXP/proof/adapted/cibuildwheel-3017/regression_test.py >> unit_test/venv_test.py"
+    ],
+    "pr": [
+      "git checkout HEAD -- unit_test/venv_test.py && cat $V08_EXP/proof/adapted/cibuildwheel-3017/regression_test.py >> unit_test/venv_test.py"
+    ]
+  },
+  "base_na": "the regression test also asserts venv_env['PIP_CERT'] == certifi.where(), a behaviour #3017 added (and the fix keeps); before #3017 virtualenv() never set PIP_CERT. Run on 29/11 at the base with the test appended: KeyError: 'PIP_CERT', while the regression assertion held (calls == [None])",
+  "proof_scope": "unit test only (unit_test/venv_test.py::test_virtualenv_host_call_ignores_target_env), as the brief asks; the integration tests under test/ need Docker",
+  "notes": "base and pr: the fix's test file imports uv_ca_warning (added by #3021, after #3017), so the harness copy failed at collection (ImportError); the adaptation keeps each state's own unit_test/venv_test.py and appends the fix's regression test verbatim (proof/adapted/cibuildwheel-3017/regression_test.py, plus the imports certifi and Version). fix: the fix diff did not apply at the PR merge (venv.py changed by #3019 and #3021 in between); the harness copied cibuildwheel/venv.py and unit_test/venv_test.py from the fix commit"
+}

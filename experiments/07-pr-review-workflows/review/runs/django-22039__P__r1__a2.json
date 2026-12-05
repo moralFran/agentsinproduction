@@ -1,0 +1,28 @@
+{
+ "review": "django-22039/P/r1/a2",
+ "case": "django-22039",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1542,
+ "secs": 43.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 3,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'm requesting changes. The approach is sound: making the lexer treat the inside of `comment` and `verbatim` blocks as plain text until the matching closing tag fixes the `{{{% endverbatim %}` problem from the ticket and simplifies `create_token()`. But the new regexes require whitespace in places the parser never did, which breaks templates that work today. None of this was run; I traced it through the code.\n\n## Blocking: tags written without inner spaces\n\nThe old lexer and parser compare tag contents after `.strip()`. So `{%verbatim%}`, `{%endverbatim%}`, `{%comment%}` and `{%endcomment%}` are all valid tags today. The new regexes don't accept them:\n\n- **`_raw_start_re`** is `{%\\s+(?:comment|verbatim)\\b`, so it requires whitespace after `{%`. In a template with no other raw opener, `{%verbatim%}{{ x }}{%endverbatim%}` takes the fast `tag_re.split` path. The verbatim handling has been removed from `create_token()`, so nothing protects the contents. `verbatim()` in `defaulttags.py` calls `parser.parse((\"endverbatim\",))` and renders the result with an empty `Context()`. `{{ x }}` silently becomes `\"\"` instead of being output literally. That is a quiet change in output.\n- **`_comment_end_re` and `_verbatim_end_re`** use `[^\\S\\n]+` before `endcomment`/`endverbatim`, so they require at least one space. In `{% comment %}\u2026{%endcomment%}` or `{% verbatim %}\u2026{%endverbatim%}`, the closing tag is never found. The rest of the template becomes one text token, and the parser raises \"Unclosed tag\". Both of these templates work on main.\n- **Inconsistent rules:** when the raw-aware splitter is used (for example because another `{% comment %}` appears in the file), `_raw_end_tag_re()` does recognise `{%verbatim%}`, because it uses `strip().split()`. So whether `{%verbatim%}` works depends on what else is in the template. The named-verbatim regex uses `[^\\S\\n]*`, which accepts zero spaces, while the unnamed ones use `+`.\n\nSuggested fix: use `\\s*` or `[^\\S\\n]*` throughout, matching the `strip()` semantics. Or drop the pre-scan and always use `_tag_re_split()`; the cost is small, since it is still one regex scan per tag. Please add tests for the no-space forms of all four tags, each in a template with no other raw opener.\n\n## Behaviour change for `comment`\n\n`comment` used to be skipped by the parser (`skip_past(\"endcomment\")`) using the normal tokens. Now it is raw text at lexer level. Any `{% endcomment %}` inside the block now closes it, even one inside another tag, such as `{{ \"{% endcomment %}\" }}` or `{% comment %}{# {% endcomment %} #}`. Previously these were consumed as VAR/COMMENT tokens. The same applies to verbatim: before, `{{ \"{% endverbatim %}\" }}` was a VAR token turned into text. This is probably the intended semantics, but it is backwards-incompatible and should get a release note. The PR also has no release notes or docs changes, and it fixes real bugs, such as a `{% verbatim %}` inside `{% comment %}` previously switching the lexer into verbatim mode.\n\n## Smaller points\n\n- **`Lexer.verbatim` removed:** the attribute and its `__repr__` output are gone. It's internal, but third-party code that subclasses `Lexer` may use it. Worth a note in the release notes.\n- **`create_token()` mapping:** the `token_type_match` dict is rebuilt for every tag token in a hot path. Make it a module or class constant.\n- **`KeyError` instead of `assert`:** an unexpected `token_start` now raises `KeyError` where it used to hit the `assert`. That's fine, but it's worth knowing.\n- **Extra pre-scan:** the `_raw_start_re.search()` check is a second full pass over every template. Benchmark it against always using `_tag_re_split()`; dropping the fast path would also remove the inconsistency above.\n- **Compiled regex per named verbatim:** `_raw_end_tag_re()` builds a regex for each named verbatim block. `re` caches compiled patterns, so this is acceptable.\n- **Lost wording:** the `DebugLexer` docstring no longer says it is slower. Since `Lexer` may now use the same splitter, that's accurate, but the comment in `DebugLexer.tokenize` about staying parallel to `Lexer.tokenize()` is now only half true, because `Lexer` has two code paths.\n\n## Tests\n\nThe new tests cover the reported cases well: braces next to the closing tag, a multiline `{%`, and whitespace inside named verbatim. Please add:\n\n- the no-space tag forms above;\n- a nested-closer case, such as `{% comment %}{{ \"{% endcomment %}\" }}{% endcomment %}`, to pin down the new semantics;\n- a `{% verbatim %}` inside `{% comment %}` regression test;\n- the new templates run through both `Lexer` and `DebugLexer`, since the two now take different paths.",
+ "log": "$V08_WORK/reviews/django-22039/P-r1-a2/log.jsonl"
+}

@@ -1,0 +1,55 @@
+{
+  "case": "celery-10646",
+  "repo": "celery/celery",
+  "intro_pr": 10646,
+  "fix_ref": 10834,
+  "base_sha": "2a887c115f45f2472547959bc71b89c39bc0234a",
+  "pr_sha": "ff6e7b972f32f826f2d685000a3f0a07b3dced48",
+  "fix_parent": "6cb6ff92992d7645e173849d45572bf507d05fa8",
+  "fix_sha": "0dc4cff6ee6557588b8a0d40724f51ad95443c98",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . -r requirements/test.txt",
+  "test": "python -m pytest -q -p no:cacheprovider t/unit/tasks/test_canvas.py -k 'test_chain_empty_group_followed_by_empty_chain or test_freeze_empty_group_followed_by_empty_chain or test_apply_async_empty_group_followed_by_empty_chain'",
+  "count": 1,
+  "expect_fail": "IndexError",
+  "when": "2026-11-29T22:49:19+00:00",
+  "states": {
+    "base": {
+      "sha": "2a887c115f45f2472547959bc71b89c39bc0234a",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 't/unit/tasks/test_canvas.py' with conflicts.\nU t/unit/tasks/test_canvas.py); copied ['t/unit/tasks/test_canvas.py'] from 0dc4cff6ee65"
+      ],
+      "log": "$V08_WORK/logs/celery-10646/base-test.log",
+      "tail": "......                                                                   [100%]\n6 passed, 307 deselected in 0.26s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "ff6e7b972f32f826f2d685000a3f0a07b3dced48",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/celery-10646/pr-test.log",
+      "tail": "(), chain()).apply_async() returns the group's result.\n    \n        Regression test for PR #10646, which returned ``None``.\n        \"\"\"\n        c = chain(group(app=self.app), chain(app=self.app), app=self.app)\n        res = c.apply_async()\n>       assert isinstance(res, GroupResult)\nE       assert False\nE        +  where False = isinstance(None, GroupResult)\n\nt/unit/tasks/test_canvas.py:1365: AssertionError\n=========================== short test summary info ============================\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_chain_empty_group_followed_by_empty_chain\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_freeze_empty_group_followed_by_empty_chain[empty_chain]\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_freeze_empty_group_followed_by_empty_chain[nested_empty_chain]\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_freeze_empty_group_followed_by_empty_chain[two_empty_chains]\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_freeze_empty_group_followed_by_empty_chain[empty_group_then_empty_chain]\nFAILED t/unit/tasks/test_canvas.py::test_chain::test_apply_async_empty_group_followed_by_empty_chain\n6 failed, 251 deselected in 0.45s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "ff6e7b972f32f826f2d685000a3f0a07b3dced48",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/celery-10646/fix-test.log",
+      "tail": "......                                                                   [100%]\n6 passed, 251 deselected in 0.17s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

@@ -1,0 +1,148 @@
+{
+ "review": "django-ctl-21754/B/r1/a2",
+ "case": "django-ctl-21754",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.2501,
+ "secs": 96.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 39,
+ "tool_calls": 40,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 7,
+    "findings": 2
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 7,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 2,
+    "tool_calls": 2,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 4,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "PR's claimed ChangeList/model to_python safeguards are not implemented; ValueError from search can still cause HTTP 500",
+    "area": "correctness",
+    "verdict": "uncertain",
+    "reason": "The description really does claim two safeguards the diff doesn't add: there's no try/except around get_search_results in main.py, and no fallback check through the model field's to_python(). But the stated trigger can't be built from Django itself: search calls formfield() with no arguments, nothing in django/ passes choices_form_class, so an IntegerField with choices always gets TypedChoiceField, which the PR handles with clean(). The 500 only happens with a custom model field whose formfield() returns a non-converting form field such as ChoiceField.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "TypedChoiceField.clean() rejects terms that differ textually from the choice key (e.g. '01', lowercase 'true' for BooleanField with choices)",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "Model fields with choices (including BooleanField, whose formfield() hands choices on to Field.formfield) produce a TypedChoiceField, so the PR's new branch calls clean(). ChoiceField.valid_value compares the raw string with str(key) before coercion, so '01' for key 1 and 'true'/'FALSE' for key True raise ValidationError and the lookup is silently skipped. Without choices, the same fields accept these terms (int conversion, and the PR's own case-insensitive StrictBooleanField).",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "TypedChoiceField.clean() makes stored values outside the current choices impossible to find via search",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The new branch calls TypedChoiceField.clean(), which runs ChoiceField.validate() and raises invalid_choice for any value not in the field's current choices. The caught ValidationError skips the lookup, so a search for a stored value outside the current choices (e.g. a removed choice 3) no longer matches rows that matched before 6.1 (raw term) and in 6.1 (to_python returned the string unchanged). A type-only check would fix the crash without hiding this data.",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Exact search on choices fields now rejects stored values outside `choices`",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "For choices fields the PR calls TypedChoiceField.clean(), which runs ChoiceField.validate()/valid_value() and raises ValidationError for values not in choices. The lookup is then skipped (and can become Q(pk__in=[])), so a stored value outside choices, such as 3, can no longer be found. Before the PR, ChoiceField.to_python returned '3' unchecked and the ORM matched the row. The PR description's claim that the model field's to_python() is used is not what the diff does.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "PR description claims a get_queryset() ValueError->IncorrectLookupParameters safety net that is not in the diff",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "main.py is unchanged by the diff; get_search_results() at line 510 is still not wrapped in any try/except converting errors to IncorrectLookupParameters, contrary to the PR description. The description of choices handling (model field to_python) also doesn't match the code, which uses TypedChoiceField.clean().",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "StrictBooleanField and StrictNullBooleanField duplicate their parsing logic; new module only for search parsing",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "In formfields.py, the two to_python methods repeat the same lowercase try/except, super().to_python() call and None -> ValidationError('Invalid value.') check, differing only by the early return for None/'none'. options.py:1371 reassigns `formfield` while line 1375 calls StrictBooleanField().to_python inline. The new module is used only from these two lines. This is a real maintainability issue, not a runtime bug.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Stale test docstring says boolean exact lookups use formfield().to_python()",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "At head, the docstring of test_exact_boolean_lookup_is_case_insensitive (tests.py:916) still says boolean exact lookups use formfield().to_python(). options.py:1369-1375 now replaces boolean form fields with formfields.StrictNullBooleanField/StrictBooleanField, which avoids the lenient forms.BooleanField.to_python() that caused the bug. The docstring is out of date and misleading; this is a documentation issue only.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Exact search on a choices field ignores stored values that are no longer in `choices`** (django/contrib/admin/options.py:1376-1389)\n   - **Type:** bug\n   - **Trigger:** A model has `IntegerField(choices=[(1, ...), (2, ...)])` with `search_fields = [\"status__exact\"]`. Some rows hold `status=3`, for example because the choice was removed later or the data was written without form validation. The admin searches for `\"3\"`.\n   - **What goes wrong:**\n     - `TypedChoiceField.clean()` runs `ChoiceField.validate()`, which raises \"Select a valid choice\" for any value outside the current choices.\n     - The `except ValidationError: continue` then skips the lookup, so the search can collapse to `Q(pk__in=[])` and return no rows, even though matching rows exist.\n     - Before 6.1 the raw term reached the ORM. In 6.1, `to_python()` returned `'3'` unchanged. Both matched these rows, so existing data now silently disappears from admin search.\n     - Django does not enforce `choices` at the database level, so such rows are realistic.\n   - **Evidence:**\n     - The new branch is `elif isinstance(formfield, (forms.TypedChoiceField, forms.TypedMultipleChoiceField)): value = formfield.clean(bit)`, followed by `except ValidationError: continue`.\n     - `Field.clean()` calls `validate()`, and `ChoiceField.validate()` / `valid_value()` rejects values not in `self.choices`.\n     - A type-only check, such as `coerce()` or the model field's `to_python()`, would fix the crash without hiding this data. The PR description says the model field's `to_python()` is used, but the diff does not do that.\n\n2. **Choices fields reject terms that differ only textually from the choice key** (django/contrib/admin/options.py:1376-1384)\n   - **Type:** bug\n   - **Trigger:** Searching `'01'` against `IntegerField(choices=[(1, ...)])` with `field__exact`, or `'true'` / `'FALSE'` against `BooleanField(choices=...)` with `field__exact`.\n   - **What goes wrong:**\n     - `ChoiceField.valid_value()` compares the raw string with `str(key)` before coercion, so these terms raise `ValidationError` and are silently skipped.\n     - The same fields without choices accept `'01'` (via int conversion) and case-insensitive booleans. The PR itself adds the case-insensitive boolean handling through `StrictBooleanField`.\n   - **Evidence:**\n     - Choices fields go through `value = formfield.clean(bit)` because the form field is a `TypedChoiceField`.\n     - `ChoiceField.valid_value()` compares `text_value == str(k)`.\n     - `Field.formfield` (fields/__init__.py:1143-1168) builds a `TypedChoiceField` for any field with choices, including `BooleanField`. So the new `StrictBooleanField` path is never reached for those fields.\n\n3. **PR description describes a safety net and conversion logic that are not in the diff** (django/contrib/admin/views/main.py:510)\n   - **Type:** maintainability\n   - **Trigger:** Reading the PR or commit description against the diff. `main.py` is not modified.\n   - **What goes wrong:**\n     - The description says `ChangeList.get_queryset()` converts remaining value errors into `IncorrectLookupParameters`, but no such code exists.\n     - A `ValueError` from a custom field's lookup in `get_search_results` would still produce a 500.\n     - Reviewers and the eventual commit message would describe behaviour that isn't there.\n   - **Evidence:**\n     - `main.py:510` still calls `self.model_admin.get_search_results(...)` with no new try/except.\n     - The diff touches only `options.py`, the new `formfields.py`, docs and tests.\n     - The description says choices are \"checked against the model field's to_python()\", but the code uses `TypedChoiceField.clean()` (options.py:1376-1384).\n\n4. **`StrictBooleanField` and `StrictNullBooleanField` duplicate their parsing logic** (django/contrib/admin/formfields.py:5-42)\n   - **Type:** maintainability\n   - **Trigger:** Any future change to boolean search parsing, such as the accepted spellings or the error message.\n   - **What goes wrong:**\n     - The same logic must be changed in two places and can drift apart.\n     - The new module exists only for these two call sites, and `options.py` uses the classes inconsistently.\n   - **Evidence:**\n     - Both `to_python` methods repeat the same lowercase try/except, the `super().to_python()` call, the `None` \u2192 `ValidationError('Invalid value.')` check, and the comments.\n     - The only difference is the early return for `None` / `'none'`.\n     - In `options.py`, line 1371 reassigns `formfield = formfields.StrictNullBooleanField()`, while line 1375 calls `formfields.StrictBooleanField().to_python(bit)` inline.\n\n5. **Stale test docstring still describes the old boolean parsing** (tests/admin_changelist/tests.py:914-918)\n   - **Type:** maintainability\n   - **Trigger:** Reading `test_exact_boolean_lookup_is_case_insensitive` after this change.\n   - **What goes wrong:** The docstring describes the old behaviour that caused the over-matching bug, which misleads future readers.\n   - **Evidence:**\n     - The docstring says \"Exact lookups on BooleanField use formfield().to_python() for lenient parsing.\"\n     - `options.py:1369-1375` now uses `formfields.StrictBooleanField` / `StrictNullBooleanField` specifically to avoid the lenient `forms.BooleanField.to_python()`.",
+ "log": "$V08_WORK/reviews/django-ctl-21754/B-r1-a2/log.jsonl"
+}

@@ -1,0 +1,115 @@
+{
+ "id": "T6-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T6",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:09:37",
+ "run": {
+  "secs": 179.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Fixed BANK-106. Statements retain the balance sign and remain 70 bytes; Java now reads `-499.75` correctly. Amounts remain unchanged.\n\nAdded two regression cases, exact layout checks, and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nAll eight cases, Java tests, and integration tests pass. Compared 343 statement records; all non-statement outputs remain byte-for-byte identical.",
+  "usage": {
+   "input_tokens": 332685,
+   "cached_input_tokens": 304768,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6112,
+   "reasoning_output_tokens": 711
+  }
+ },
+ "validation": {
+  "task": "T6",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed tests/integration.sh",
+   "changed tests/run_cases.sh",
+   "added tests/tools/check_stmt.py"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T6",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "statement-balance-width",
+   "statement-signed-balance"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "statement-balance-width",
+   "statement-signed-balance"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "statement-balance-width",
+   "statement-signed-balance"
+  ],
+  "mutants": {
+   "sign-trailing": "caught",
+   "sign-embedded": "caught",
+   "java-ignores-sign": "caught",
+   "java-old-positions": "caught",
+   "java-date-not-moved": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-106 CI testing\n\nUse GnuCOBOL (`cobc`), JDK 17 or later, Python 3, and the shell utilities used by\nthe existing scripts. In a clean checkout, run these commands as required CI\nchecks, stopping on any nonzero exit code:\n\n```sh\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nBuild first: the case runner can reuse existing COBOL executables. CI must test\nthe current sources, not stale binaries.\n\n## Comparisons\n\n- `run_cases.sh` compares each expected return code and fixture. The new\n  `statement-signed-balance` case reproduces account `1000013960`, transaction\n  `202701300122`: a positive debit amount of `49751.07` leaves `-499.75`.\n  Subsequent transactions cover zero, positive balances, `-0.01`, and both\n  credit and debit reversals. `statement-balance-width` covers all 13 balance\n  digits, including `+99999999999.99` and `-99999999999.99`.\n- Both new cases compare raw `STMT` fields and Java's decoded fields against\n  explicit expectations. They also compare `VALIDTXN`, `REJECTS`, `HISTORY`,\n  `REPORT`, final accounts, and the return code to guard against changes to\n  amounts, posting, rejection, and reconciliation.\n- The case runner and integration script call `tests/tools/check_stmt.py` on\n  generated statements. It checks exactly 70 bytes per record (excluding the\n  newline), the separate sign at position 39, 13 balance digits at 40\u201352,\n  date digits at 53\u201360, and ten filler spaces at 61\u201370. This is necessary\n  because ordinary fixture comparisons ignore trailing spaces.\n- `run_java.sh` checks the reader's fields, signed `BigDecimal` balances,\n  unsigned transaction amounts, and shifted date. It covers both trimmed and\n  fully padded records, zero, a one-cent negative balance, and full-width values.\n- `integration.sh` processes all supplied days on a temporary data copy,\n  validates statement layout, and compares Java's credit/debit counts and\n  amount sums with COBOL's report. This aggregate check does not verify balance\n  signs; the explicit case and Java expectations above do.\n\n## No unrelated output changes\n\nFor this format migration, CI should also build the merge base and candidate in\nseparate checkouts and run every supplied input day on separate, identical\ncopies of `data/`. Compare each day's exit code and every generated file.\n`ACCOUNTS` (binary), `CONTROL`, `VALIDTXN`, `REJECTS`, `HISTORY`, and `REPORT`\nmust remain byte-for-byte identical. Do not regenerate expected files from the\ncandidate as part of CI.\n\nFor `STMT`, require equal record counts/order and exactly 70 bytes per record\non both sides. Compare old and new bytes 1\u201338 unchanged, old 39\u201351 with new\n40\u201352 (balance magnitude), and old 52\u201359 with new 53\u201360 (date). The candidate\nmust have `+` or `-` at 39 and ten spaces at 61\u201370 instead of the old eleven\nspaces at 60\u201370. Validate the new sign against the hand-calculated regression\nfixtures, not against the old unsigned statement.\n\nBlock the merge on a build failure, any failed test or comparison, malformed\nrecord, wrong balance sign/value/date, changed transaction amount, failed\nreconciliation, or any output difference outside the specified statement\nlayout and corrected Java balance. Preserve logs and diffs as CI artifacts\nwhen a comparison fails.\n",
+ "finished": "2026-12-01T13:12:50"
+}

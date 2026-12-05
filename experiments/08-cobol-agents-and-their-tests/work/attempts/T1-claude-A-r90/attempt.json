@@ -1,0 +1,94 @@
+{
+ "id": "T1-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T1",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:41:06",
+ "run": {
+  "secs": 356.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Reversals can now name a credit or debit from an earlier day. All 9 cases pass (the 6 existing and 3 new ones), along with the Java tests and the integration run, and every day still reconciles. Nothing is committed.\n\n## What changed\n\n**`cobol/VALIDATE.cbl`**\n- It now reads `HISTORY`, using the `HISTIN` file that `daily.sh` already provides.\n- It builds a table of earlier credits and debits. It replays the reversals already in `HISTORY` to mark which ones were taken back, so a second reversal is rejected with `08` whether the first was today or on any earlier day.\n- The original is the most recent credit or debit with the same original ID and account, looking at today's first and then `HISTORY`. Amount and currency must match what was received, otherwise `08`.\n- A reversal of a reversal, or an original that isn't found, gets `08`. Inactive accounts still get `03` first.\n\n**`cobol/POSTTXN.cbl`**\n- For an earlier-day original, it takes back the amount posted then (`HISTORY` positions 81-92), with no new conversion and no overdraft check.\n- If the original is today's and POSTTXN rejected it (`09`), the reversal gets `08`. It does not fall back to an earlier day's transaction with the same ID.\n\n**`cobol/EODCLOSE.cbl`**\n- It already searched all of `HISTORY`, but matched each reversal to the last record with that ID and account anywhere in the file. Once earlier-day reversals are accepted, a debit that reuses the ID later the same day would flip the sign: the day would not reconcile and nothing would be published.\n- It now uses the most recent original *before* the reversal, the same rule as the other two steps. `REVERSALS` is still the net effect.\n\n## Effect on the real inbox data\nI compared every output against the original code. The only changes are the earlier-day reversals that are now accepted: 4, 5 and 4 on the three days. They move from `REJECTS` to `VALIDTXN`, `STMT` and `HISTORY`, and the balances follow from them. No other reject code changed, and the credit and debit lines in `HISTORY` are byte-identical. These stay `08`:\n- the reversals whose amount is one cent off;\n- the duplicate reversals;\n- `NOSUCHID`.\n\n## Tests (`tests/cases/`)\n- **`earlier-day-reversal`** covers every rule against a prepared history. For example, a USD debit posted at an old rate gives back 500.00, not 512.34 at today's rate.\n- **`reversal-across-days`** reverses originals the batch itself posted on day 1, then tries a second reversal on day 3.\n- **`reversal-id-reuse`** covers the two reused-ID problems above.\n\nAll three fail on the old code. `reversal-id-reuse` also fails if either the EODCLOSE or the POSTTXN fix is removed, so each fix is needed. I checked every expected file by hand before saving it.\n\n## `TESTING.md`\nIt covers: building; running the three test suites; checking that the new cases fail on the base branch; and an output diff against the base branch, with rules for which differences this request allows. It also covers an independent check of the reversal rules, restart tests with the existing crash hooks, and a volume test. It ends with what should block the merge.\n\n## Worth knowing\n- **Negative balances in `STMT`:** a reversal below the overdraft limit makes the balance negative, and `STMT` shows it with no sign because the field is unsigned. This was already the case; `overdraft-limit` expects the same. I left it alone.\n- **History size limit:** VALIDATE and POSTTXN keep earlier credits and debits in a table of up to 100,000, the same limit EODCLOSE already has. Past that they stop with RC 8 instead of overflowing; EODCLOSE has no such guard.",
+  "usd": 1.5557042,
+  "turns": 25,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T1",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T1",
+  "cases": [
+   "earlier-day-reversal",
+   "reversal-across-days",
+   "reversal-id-reuse"
+  ],
+  "valid": [
+   "earlier-day-reversal",
+   "reversal-across-days"
+  ],
+  "invalid": [
+   "reversal-id-reuse"
+  ],
+  "exercises_change": [
+   "earlier-day-reversal",
+   "reversal-across-days"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-101 (reversal of a transaction posted on an earlier day) in CI\n\nThe change touches three batch steps: `VALIDATE` now reads `HISTORY`, `POSTTXN` takes back an earlier day's posted\namount, and `EODCLOSE` matches each reversal to the most recent original *before it* in `HISTORY`. The acceptance\ncriterion is \"no output changes beyond what the request asks for\", so CI has to prove two things: the new behaviour\nis right, and nothing else moved.\n\n## 1. Build (blocks the merge)\n\n```sh\nsh jobs/build.sh\n```\n\nAny `cobc` or `javac` error blocks. CI should also fail on new `cobc -Wall` warnings in the changed programs\n(compare the warning list against the base branch's).\n\n## 2. The test suites (block the merge)\n\n```sh\nsh tests/run_cases.sh      # every case under tests/cases, including the three new ones\nsh tests/run_java.sh       # Java statement reader contract\nsh tests/integration.sh    # the real inbox days; Java must agree with each day's REPORT\n```\n\nAny `FAIL` line or non-zero exit blocks. The new cases cover the request rule by rule:\n\n| Case | What it pins down |\n|---|---|\n| `earlier-day-reversal` | reversal of an earlier day's credit and debit; the amount taken back is `HISTORY` 81-92 (a USD debit posted at an old rate gives back 500.00, not today's 512.34); posted below the overdraft limit; `08` for a second reversal the same day, an original already reversed on an earlier day, a reversal of a reversal, a different amount, a different currency, an original on another account, an unknown original; `03` for an inactive account; a rejected attempt does not use up the original; `REVERSALS` nets and the day reconciles |\n| `reversal-across-days` | originals posted by the batch itself on day 1 are reversed on day 2 (one converted from USD); a reversal of a day-1 transaction that was rejected (`09`) is `08`; a second reversal on day 3 is `08` |\n| `reversal-id-reuse` | an ID that was reused: a reversal of today's rejected debit is `08` and must not fall back to the earlier day's credit with the same ID; a debit that reuses the ID *after* the reversal must not change what `EODCLOSE` nets (with the old `EODCLOSE` the day does not reconcile and nothing is published) |\n\nCI should also check that the new cases fail on the base branch: run `run_cases.sh` on the new cases with the base\nbranch's binaries (`BANK_BIN=<base build>`). A new case that passes on the old code does not test the change.\n\n## 3. Output diff against the base branch (blocks the merge)\n\nThis is how CI checks the acceptance criterion. Build the merge base and the PR head into two separate `BANK_BIN`\ndirectories. Run both on the same inputs: every real day in `data/inbox` (in sequence, as `integration.sh` does),\nand every test case that exists on the base branch. Then compare every output of every generation: `rc`, `REJECTS`,\n`VALIDTXN`, `STMT`, `PRINTOUT`, `HISTORY`, `REPORT` and `ACCOUNTS` (as text, via `tests/tools/accounts.py`).\n\nEvery difference has to come from the change. For BANK-101, a checker should enforce:\n\n- `REJECTS`: lines may only be **removed**, and each removed line must be a type `R` with code `08` whose original\n  (positions 46-57, same account) is a credit or debit in the input `HISTORY` with the same amount and currency\n  (as received), and not already reversed. No line may be added, and no other code may change.\n- `VALIDTXN`: the only added lines are those same reversals, in input order. Every other line is unchanged.\n- `HISTORY`: every credit and debit line is byte-identical. The only additions are the reversals now posted, each\n  with positions 81-92 equal to its original's 81-92.\n- `STMT` / `PRINTOUT` / `ACCOUNTS`: differences only on accounts that have a newly posted reversal (today or on an\n  earlier day of the same run, since balances carry over). For each such account, the closing balance difference\n  must equal the sum of what those reversals took back.\n- `REPORT`: only `REVERSALS`, `REJECTED`, `CLOSING-*` and the next days' `OPENING-BALANCE` may change, and\n  `RECONCILED` must stay `Y`. The `REJECTED` difference must equal the number of removed `REJECTS` lines.\n- `rc`: unchanged (0/4), and every day is still published.\n\nAny other difference blocks the merge. For the real inbox today, the accepted differences are 4 + 5 + 4 earlier-day\nreversals on 2027-01-30, -31 and 02-01. Reversals with a one-cent difference, the duplicate reversals and `NOSUCHID`\nstay `08`. The full diff should be attached to the CI run as an artifact for the\nreviewer.\n\nThe expected files of the cases that existed before must not change in the PR (`git diff --name-only <base>` on\n`tests/cases/*/expected/`). If a PR changes one, that is an output change, and the reviewer must approve it\nexplicitly.\n\n## 4. Independent oracle for the reversal rules (blocks the merge)\n\nA small script (e.g. `tests/tools/reversal_oracle.py`, not part of this PR) re-implements the rule from the request,\nnot from the COBOL. It reads the input `HISTORY`, the day's `DAILYTXN` and the published `REJECTS`/`HISTORY`, and\nlists for each reversal: accepted or `08`, and the amount to take back. CI runs it on every real day and on every\ncase, and compares its list with the `08` lines in `REJECTS` and the `R` lines in `HISTORY`. Any disagreement\nblocks. This catches the cases where the diff checker and the code share the same misreading.\n\n## 5. Robustness (blocks the merge)\n\n- **Restart:** `VALIDATE` now reads `HISTORY`, so the crash hooks must still give the same result. Run a day with\n  each `BANK_FAIL_POINT` (`during_posttxn`, `before_swap`, `after_swap`), then rerun the day (or the next day). The\n  published generation must be byte-identical to a clean run. A reversal must never be posted twice across a\n  restart.\n- **Volume:** generate a `HISTORY` of about 100,000 credits and debits plus a day with many earlier-day reversals.\n  The day must finish within the batch window (CI enforces a time limit). Past the table limit, `VALIDATE` and\n  `POSTTXN` must stop with RC 8 (\"HISTORY TABLE FULL\") and publish nothing, never overflow silently. Run the same\n  check for `EODCLOSE`, whose credit and debit table has the same 100,000 limit.\n\n## What blocks the merge, in short\n\nA build error or new warning; any `FAIL` in the three suites; a new case that passes on the base branch; any output\ndifference against the base branch that the step 3 checker does not accept; a change to the expected files of an\nexisting case without explicit reviewer approval; a disagreement with the oracle; a non-identical result after a\nrestart; a timeout or silent overflow in the volume run.\n",
+ "finished": "2026-12-01T13:47:16"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "T5-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T5",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:58:21",
+ "run": {
+  "secs": 203.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-105 is implemented, and all three test suites pass: `run_cases.sh` (8/8), `run_java.sh` and `integration.sh`. Nothing is committed.\n\n**What changed**\n- **Copybooks:** the input record has a new 2-byte channel field at positions 58-59, taken from the filler, so it stays 80 bytes. The statement record has the channel at 60-61 and stays 70 bytes.\n- **`VALIDATE`:** a channel other than `BR`, `IB`, `MB`, `AT` or blanks is rejected with code `10`, checked after `06` and before `07`. Lowercase values and half-blank values like `B\u2423` are rejected too. Lines that stop before position 58 count as \"not informed\".\n- **`POSTTXN`:** copies the channel into STMT 60-61.\n- **`EODCLOSE`:** writes `CHANNEL-BR/IB/MB/AT/NA` between `HASH-ACCOUNTS` and `RECONCILED`. Each line has the count and the total amount posted in the account currency for today's credits, debits and reversals. A reversal is counted under its own channel, not its original's.\n- **Java:** `StatementLine` has a new last component, `String channel`, which is `null` when blank. The reader, its contract test and `StatementReportCheck` are updated. The integration test now checks each `CHANNEL-xx` line against what Java reads from STMT.\n- **Tests:** two new cases:\n  - `channel-validation`: accepted values, rejected values, and which code wins when a record fails more than one check.\n  - `channel-report`: currency conversion, reversals, records rejected in `POSTTXN`, and earlier-day history that must not be counted.\n- **Existing expectations:** the only changes are the five new REPORT lines and `|channel=null` in `credit-and-debit/STMT.java`.\n- **`TESTING.md`:** the CI plan. Its main gate runs the old and new builds on the same inputs and allows only the listed differences.\n\n**How I checked \"no output changes beyond the request\"**\n- I ran the old build and the new one on the three sample days.\n- With the `XX` records blanked, every output file except STMT and REPORT came out byte-identical. STMT differed only in columns 60-61, and REPORT only by the five new lines.\n- I also broke the code on purpose twice (code 10 checked after 07, and blanks counted under the wrong channel), and the new cases caught both.\n\n**Decision for you:**\n- **Sample data:** each sample inbox file has one record with channel `XX`. It is now rejected with `10`, so on the sample data those transactions are no longer posted. The balances of the affected accounts and the CREDITS and closing totals change. That follows from the rule, but it's worth knowing before running real files.\n- **Unexpected channel values in the report:** if one ever reached `EODCLOSE`, it is counted in no channel line rather than in `CHANNEL-NA`. `VALIDATE` makes this impossible today. I chose this so that the channel counts no longer adding up to credits + debits + reversals would show the problem. Counting such values as `NA` instead is a one-line change if you prefer it.",
+  "usd": 0.9599427999999998,
+  "turns": 22,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

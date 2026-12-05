@@ -1,0 +1,172 @@
+{
+ "frozen": "2026-11-29, before any review of the sample",
+ "budget_total_usd": 60,
+ "reps": 1,
+ "cap_per_review_usd": 6.0,
+ "seed": 20261129,
+ "bug_cases": [
+  "aws-sdk-go-base-1496",
+  "black-5610",
+  "caddy-8284",
+  "celery-10646",
+  "celery-10756",
+  "connect-go-985",
+  "django-21254",
+  "django-22039",
+  "grpc-go-9226",
+  "pydantic-13518",
+  "sigstore-2355",
+  "tailscale-21359",
+  "tox-4281",
+  "w3lib-291"
+ ],
+ "controls": [
+  "django-ctl-21754",
+  "black-ctl-5430",
+  "tailscale-ctl-21331",
+  "caddy-ctl-7975"
+ ],
+ "order": [
+  "black-ctl-5430",
+  "sigstore-2355",
+  "connect-go-985",
+  "tailscale-21359",
+  "black-5610",
+  "grpc-go-9226",
+  "django-22039",
+  "tox-4281",
+  "celery-10646",
+  "django-ctl-21754",
+  "celery-10756",
+  "django-21254",
+  "caddy-ctl-7975",
+  "tailscale-ctl-21331",
+  "caddy-8284",
+  "pydantic-13518",
+  "w3lib-291",
+  "aws-sdk-go-base-1496"
+ ],
+ "condition_order": {
+  "black-ctl-5430": [
+   "P",
+   "B",
+   "A",
+   "C"
+  ],
+  "sigstore-2355": [
+   "P",
+   "C",
+   "A",
+   "B"
+  ],
+  "connect-go-985": [
+   "A",
+   "C",
+   "B",
+   "P"
+  ],
+  "tailscale-21359": [
+   "P",
+   "B",
+   "A",
+   "C"
+  ],
+  "black-5610": [
+   "C",
+   "B",
+   "A",
+   "P"
+  ],
+  "grpc-go-9226": [
+   "A",
+   "B",
+   "P",
+   "C"
+  ],
+  "django-22039": [
+   "C",
+   "A",
+   "P",
+   "B"
+  ],
+  "tox-4281": [
+   "P",
+   "B",
+   "C",
+   "A"
+  ],
+  "celery-10646": [
+   "B",
+   "C",
+   "P",
+   "A"
+  ],
+  "django-ctl-21754": [
+   "B",
+   "A",
+   "C",
+   "P"
+  ],
+  "celery-10756": [
+   "P",
+   "A",
+   "B",
+   "C"
+  ],
+  "django-21254": [
+   "A",
+   "P",
+   "C",
+   "B"
+  ],
+  "caddy-ctl-7975": [
+   "C",
+   "P",
+   "A",
+   "B"
+  ],
+  "tailscale-ctl-21331": [
+   "C",
+   "P",
+   "B",
+   "A"
+  ],
+  "caddy-8284": [
+   "P",
+   "A",
+   "B",
+   "C"
+  ],
+  "pydantic-13518": [
+   "P",
+   "C",
+   "A",
+   "B"
+  ],
+  "w3lib-291": [
+   "A",
+   "B",
+   "P",
+   "C"
+  ],
+  "aws-sdk-go-base-1496": [
+   "B",
+   "C",
+   "A",
+   "P"
+  ]
+ },
+ "rules": {
+  "bug_cases": "the 20 proven cases minus the 4 with a recorded proof caveat (pipx-2229, cibuildwheel-3017, prometheus-19502, virtualenv-3417) and minus one of each correlated pair (black-5627, connect-go-1053): 14",
+  "controls": "2 per language, closest in changed lines to the bug cases' median (159), after leaving out prometheus-ctl-19796 (weak: an open PR mentions it) and cibuildwheel-ctl-2953 (its repo has no bug case in the sample): 4",
+  "excluded_reasons": {
+   "cibuildwheel-3017": "proof with a recorded caveat",
+   "pipx-2229": "proof with a recorded caveat",
+   "virtualenv-3417": "proof with a recorded caveat",
+   "prometheus-19502": "proof with a recorded caveat",
+   "black-5627": "same file and statement type as black-5610 (linegen.py, fmt: skip)",
+   "connect-go-1053": "its PR is the fix of connect-go-985 (same code path)"
+  },
+  "order": "cases shuffled with the seed; the four conditions of a case run as one block, in a seeded random order; a block starts only if its estimated cost fits under the total cap minus a US$3 reserve for judging"
+ }
+}

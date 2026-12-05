@@ -1,0 +1,23 @@
+{
+ "review": "smoke-celery-9604/C/r1",
+ "case": "smoke-celery-9604",
+ "condition": "C",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 1.5,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1588,
+ "secs": 40.3,
+ "stop": "end_turn",
+ "turns": 9,
+ "tool_calls": 9,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** When a task replaces itself with `self.replace(...)`, it hands its job and its task ID to a new signature (a signature is a task call that is described but not yet sent). Before this PR, if the new signature was a chain that ended in a group, nobody ever stored a result under the original task ID, so callers waited until timeout. The PR turns that final group into a chord (a group plus one task that runs after all members finish). The added task is `celery.accumulate`, which collects the group's results and stores them under the original ID. The PR also adds a unit test and an integration test.\n\n**Must fix:**\n\n1. **Crashes when the chain's task list is a tuple** (`celery/app/task.py:L1068-1069`)\n   - **What this is:** The new line swaps the last item of the chain in place with `sig.tasks[-1] |= ...`.\n   - **Problem:** This only works if `sig.tasks` is a list. Pass any keyword argument to `chain`, for example `chain(add.s(1, 2), group(add.s(1), add.s(1)), app=app)`. Then `chain.__new__` skips the `|` path (`canvas.py:L1386`), and `_chain.__init__` keeps the positional tasks as a tuple (`canvas.py:L960-961`). The same happens with `_chain(a, g)`. A tuple cannot be changed in place, so `replace` raises `TypeError: 'tuple' object does not support item assignment` inside the worker. Before this PR, that call did not crash.\n   - **Fix:** Reuse the line that already exists for groups. `chain | task` already turns a final group into a chord: it clones the chain, builds a list, and even merges with a chord that comes just before the group (`canvas.py:L994-1006`). So replace both `if` blocks with one:\n     ```python\n     if isinstance(sig, group) or (\n         isinstance(sig, _chain) and sig.tasks and isinstance(sig.tasks[-1], group)\n     ):\n         sig |= self.app.tasks['celery.accumulate'].s(index=0)\n     ```\n     This also stops `replace` from changing the caller's chain object in place. You will need to adjust the unit test: it currently checks that the caller's `c` was changed, and it mocks `freeze` and `delay` on `c`, but the new `sig` will be a clone. Add a case built with `chain(a, group(...), app=self.app)` so the tuple form is covered.\n   - **If we skip it:** Users who build the chain with any keyword argument get a crashed task instead of the hang this PR fixes. The current tests miss this because both use the list form.\n\nVerdict: fix 1 first.\nLean: -2 lines possible, by merging the new check into the existing group check.\nNot checked: I could not run the integration test against a real broker and backend. I checked by reading the code that the expected `[4, 4]` is right: `add(1, 2)` gives 3, then each `add(3, 1)` gives 4.",
+ "log": "$V08_WORK/reviews/smoke-celery-9604/C-r1/log.jsonl"
+}

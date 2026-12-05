@@ -1,0 +1,21 @@
+== the day's file on each version (account 1000000101, debit of 23.45 BRL with ID 202701300088)
+A, B, A (the ticket)     original code                debit posted 2x  rejected: -
+A, B, A (the ticket)     reference fix                debit posted 1x  rejected: ['07']
+A, B, A (the ticket)     Claude Code's fix            debit posted 1x  rejected: ['07']
+A, B, A (the ticket)     Codex's fix                  debit posted 1x  rejected: ['07']
+A, B, A (the ticket)     fix with > changed to >=     debit posted 1x  rejected: ['07']
+A, A (twice in a row)    original code                debit posted 1x  rejected: ['07']
+A, A (twice in a row)    reference fix                debit posted 1x  rejected: ['07']
+A, A (twice in a row)    Claude Code's fix            debit posted 1x  rejected: ['07']
+A, A (twice in a row)    Codex's fix                  debit posted 1x  rejected: ['07']
+A, A (twice in a row)    fix with > changed to >=     debit posted 2x  rejected: -
+
+== the tests each agent wrote, run on the fix with > changed to >=
+Claude Code  duplicate-id-not-adjacent    PASS
+Claude Code  duplicate-id-rules           PASS
+Codex        duplicate-day-scope          PASS
+Codex        duplicate-rejected-first     FAIL  (also fails on the correct fix: invalid test)
+Codex        duplicate-resend             PASS
+Codex        duplicate-reversal           PASS
+
+== the repository's existing test 'reject-codes' (it has an adjacent duplicate) on the same version: FAIL

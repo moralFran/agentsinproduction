@@ -1,0 +1,61 @@
+{
+  "case": "django-22039",
+  "repo": "django/django",
+  "intro_pr": 22039,
+  "fix_ref": 22189,
+  "base_sha": "31c3e4cf7544597600141d9be60bd919371114c9",
+  "pr_sha": "1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8",
+  "fix_parent": "a2a0b4f2764f7b192bff4bb75ed56ce017931a71",
+  "fix_sha": "45fe4636d8d147b87040170a6cee4ab036ed2324",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e .",
+  "test": "cd tests && python runtests.py --parallel 1 -v 2 template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_tags_without_spaces",
+  "count": 1,
+  "expect_fail": "TemplateSyntaxError: Template: no_spaces(_in_closing_tag)?, Unclosed tag on line 1: 'verbatim'\\. Looking for one of: endverbatim",
+  "when": "2026-11-29T23:23:05+00:00",
+  "states": {
+    "base": {
+      "sha": "31c3e4cf7544597600141d9be60bd919371114c9",
+      "verdict": "pass",
+      "runs": 1,
+      "expected_runs": 1,
+      "container_exit": 0,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/template_tests/syntax_tests/test_comment.py' with conflicts.\nApplied patch to 'tests/template_tests/syntax_tests/test_verbatim.py' with conflicts.\nU tests/template_tests/syntax); copied ['tests/template_tests/syntax_tests/test_comment.py', 'tests/template_tests/syntax_tests/test_verbatim.py'] from 45fe4636d8d1"
+      ],
+      "log": "$V08_WORK/logs/django-22039/base-test.log",
+      "tail": "Testing against Django installed in '/src/django'\nImporting application template_tests\nFound 1 test(s).\nSkipping setup of unused database(s): default, other.\nSystem check identified no issues (0 silenced).\n__V08_EXIT=0\ntest_tags_without_spaces (template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_tags_without_spaces) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+    },
+    "pr": {
+      "sha": "1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "expected_runs": 1,
+      "container_exit": 0,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/django-22039/pr-test.log",
+      "tail": "mplate\n    return Template(\n           ^^^^^^^^^\n  File \"/src/django/template/base.py\", line 158, in __init__\n    self.nodelist = self.compile_nodelist()\n                    ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/src/django/template/base.py\", line 200, in compile_nodelist\n    nodelist = parser.parse()\n               ^^^^^^^^^^^^^^\n  File \"/src/django/template/base.py\", line 648, in parse\n    raise self.error(token, e)\n  File \"/src/django/template/base.py\", line 646, in parse\n    compiled_result = compile_func(self, token)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/src/django/template/defaulttags.py\", line 1611, in verbatim\n    nodelist = parser.parse((\"endverbatim\",))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/src/django/template/base.py\", line 653, in parse\n    self.unclosed_block_tag(parse_until)\n  File \"/src/django/template/base.py\", line 720, in unclosed_block_tag\n    raise self.error(token, msg)\ndjango.template.exceptions.TemplateSyntaxError: Template: no_spaces_in_closing_tag, Unclosed tag on line 1: 'verbatim'. Looking for one of: endverbatim.\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nFAILED (errors=12)\n"
+    },
+    "fix": {
+      "sha": "1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8",
+      "verdict": "pass",
+      "runs": 1,
+      "expected_runs": 1,
+      "container_exit": 0,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/django-22039/fix-test.log",
+      "tail": "Testing against Django installed in '/src/django'\nImporting application template_tests\nFound 1 test(s).\nSkipping setup of unused database(s): default, other.\nSystem check identified no issues (0 silenced).\n__V08_EXIT=0\ntest_tags_without_spaces (template_tests.syntax_tests.test_verbatim.VerbatimTagTests.test_tags_without_spaces) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+    }
+  },
+  "proven": true
+}

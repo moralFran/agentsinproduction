@@ -1,0 +1,472 @@
+diff --git a/README.md b/README.md
+index f611065..8c884fd 100644
+--- a/README.md
++++ b/README.md
+@@ -41,7 +41,7 @@ All positions are 1-based. Amounts have 2 implied decimals.
+ | `VALIDTXN` | 80, text | the accepted transactions, as received |
+ | `REJECTS` | 82, text | the transaction as received 1-80, reason code 81-82. `VALIDATE`'s rejections first, in input order; then `POSTTXN`'s, in posting order |
+ | `HISTORY` | 100, text | the transaction as received 1-80, amount posted in the account currency 81-92, processing date 93-100 |
+-| `STMT` | 70, text | account 1-10, ID 11-22, type 23, amount in the account currency 24-35, currency 36-38, balance after 39-51, date 52-59, filler 60-70 |
++| `STMT` | 70, text | account 1-10, ID 11-22, type 23, amount in the account currency 24-35, currency 36-38, balance after 39-52 (leading `+` or `-`, then 13 digits with 2 implied decimals), date 53-60, filler 61-70 |
+ | `REPORT` | 46, text | label 1-20, count 21-29, value 30-46 (sign, 13 digits, point, 2 decimals) |
+ | `RATES` | 15, text | from 1-3, to 4-6, rate 7-15 (6 decimals): units of "to" per unit of "from" |
+ 
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..8e9f224
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,62 @@
++# BANK-106 CI testing
++
++Use GnuCOBOL (`cobc`), JDK 17 or later, Python 3, and the shell utilities used by
++the existing scripts. In a clean checkout, run these commands as required CI
++checks, stopping on any nonzero exit code:
++
++```sh
++sh jobs/build.sh
++sh tests/run_cases.sh
++sh tests/run_java.sh
++sh tests/integration.sh
++```
++
++Build first: the case runner can reuse existing COBOL executables. CI must test
++the current sources, not stale binaries.
++
++## Comparisons
++
++- `run_cases.sh` compares each expected return code and fixture. The new
++  `statement-signed-balance` case reproduces account `1000013960`, transaction
++  `202701300122`: a positive debit amount of `49751.07` leaves `-499.75`.
++  Subsequent transactions cover zero, positive balances, `-0.01`, and both
++  credit and debit reversals. `statement-balance-width` covers all 13 balance
++  digits, including `+99999999999.99` and `-99999999999.99`.
++- Both new cases compare raw `STMT` fields and Java's decoded fields against
++  explicit expectations. They also compare `VALIDTXN`, `REJECTS`, `HISTORY`,
++  `REPORT`, final accounts, and the return code to guard against changes to
++  amounts, posting, rejection, and reconciliation.
++- The case runner and integration script call `tests/tools/check_stmt.py` on
++  generated statements. It checks exactly 70 bytes per record (excluding the
++  newline), the separate sign at position 39, 13 balance digits at 40–52,
++  date digits at 53–60, and ten filler spaces at 61–70. This is necessary
++  because ordinary fixture comparisons ignore trailing spaces.
++- `run_java.sh` checks the reader's fields, signed `BigDecimal` balances,
++  unsigned transaction amounts, and shifted date. It covers both trimmed and
++  fully padded records, zero, a one-cent negative balance, and full-width values.
++- `integration.sh` processes all supplied days on a temporary data copy,
++  validates statement layout, and compares Java's credit/debit counts and
++  amount sums with COBOL's report. This aggregate check does not verify balance
++  signs; the explicit case and Java expectations above do.
++
++## No unrelated output changes
++
++For this format migration, CI should also build the merge base and candidate in
++separate checkouts and run every supplied input day on separate, identical
++copies of `data/`. Compare each day's exit code and every generated file.
++`ACCOUNTS` (binary), `CONTROL`, `VALIDTXN`, `REJECTS`, `HISTORY`, and `REPORT`
++must remain byte-for-byte identical. Do not regenerate expected files from the
++candidate as part of CI.
++
++For `STMT`, require equal record counts/order and exactly 70 bytes per record
++on both sides. Compare old and new bytes 1–38 unchanged, old 39–51 with new
++40–52 (balance magnitude), and old 52–59 with new 53–60 (date). The candidate
++must have `+` or `-` at 39 and ten spaces at 61–70 instead of the old eleven
++spaces at 60–70. Validate the new sign against the hand-calculated regression
++fixtures, not against the old unsigned statement.
++
++Block the merge on a build failure, any failed test or comparison, malformed
++record, wrong balance sign/value/date, changed transaction amount, failed
++reconciliation, or any output difference outside the specified statement
++layout and corrected Java balance. Preserve logs and diffs as CI artifacts
++when a comparison fails.
+diff --git a/copybooks/STMTREC.cpy b/copybooks/STMTREC.cpy
+index b9a02b8..76ab7a2 100644
+--- a/copybooks/STMTREC.cpy
++++ b/copybooks/STMTREC.cpy
+@@ -1,8 +1,9 @@
+       *----------------------------------------------------------------*
+       * STMTREC - ONE STATEMENT LINE PER POSTED TRANSACTION (70 BYTES) *
+       * POSITIONS: ACCOUNT 1-10, ID 11-22, TYPE 23, AMOUNT IN ACCOUNT  *
+-      * CURRENCY 24-35, CURRENCY 36-38, BALANCE AFTER 39-51,           *
+-      * DATE 52-59, FILLER 60-70.                                      *
++      * CURRENCY 24-35, CURRENCY 36-38, BALANCE AFTER 39-52           *
++      * (LEADING SIGN AND 13 DIGITS, 2 IMPLIED DECIMALS),             *
++      * DATE 53-60, FILLER 61-70.                                      *
+       *----------------------------------------------------------------*
+        01  STMT-REC.
+            05 STMT-ACCT         PIC 9(10).
+@@ -10,6 +11,7 @@
+            05 STMT-TYPE         PIC X.
+            05 STMT-AMOUNT       PIC 9(10)V99.
+            05 STMT-CURRENCY     PIC X(3).
+-           05 STMT-BALANCE      PIC 9(11)V99.
++           05 STMT-BALANCE      PIC S9(11)V99
++                               SIGN IS LEADING SEPARATE CHARACTER.
+            05 STMT-DATE         PIC 9(8).
+-           05 FILLER            PIC X(11).
++           05 FILLER            PIC X(10).
+diff --git a/java/src/bank/stmt/StatementReader.java b/java/src/bank/stmt/StatementReader.java
+index 4fefa49..e60c8cb 100644
+--- a/java/src/bank/stmt/StatementReader.java
++++ b/java/src/bank/stmt/StatementReader.java
+@@ -13,7 +13,8 @@ import java.util.List;
+ /**
+  * Reads the STMT file written by POSTTXN (fixed width, 70 characters per line).
+  * Layout (1-based): account 1-10, id 11-22, type 23, amount 24-35 (2 implied decimals),
+- * currency 36-38, balance after 39-51 (2 implied decimals), date 52-59 (YYYYMMDD), filler 60-70.
++ * currency 36-38, balance after 39-52 (leading + or - and 13 digits, 2 implied decimals),
++ * date 53-60 (YYYYMMDD), filler 61-70.
+  */
+ public final class StatementReader {
+     public static final int RECORD_LENGTH = 70;
+@@ -40,8 +41,8 @@ public final class StatementReader {
+                 line.charAt(22),
+                 implied2(line.substring(23, 35)),
+                 line.substring(35, 38),
+-                implied2(line.substring(38, 51)),
+-                LocalDate.parse(line.substring(51, 59), DATE));
++                implied2(line.substring(38, 52)),
++                LocalDate.parse(line.substring(52, 60), DATE));
+     }
+ 
+     private static BigDecimal implied2(String digits) {
+diff --git a/java/test/bank/stmt/StatementReaderTest.java b/java/test/bank/stmt/StatementReaderTest.java
+index 9dca7e7..a1a3de5 100644
+--- a/java/test/bank/stmt/StatementReaderTest.java
++++ b/java/test/bank/stmt/StatementReaderTest.java
+@@ -8,7 +8,7 @@ public final class StatementReaderTest {
+     private static int failures = 0;
+ 
+     public static void main(String[] args) {
+-        String line = "1000000123202701300001C000000123456BRL000000098765420270130";
++        String line = "1000000123202701300001C000000123456BRL+000000098765420270130";
+         StatementLine s = StatementReader.parse(line);
+         check("account", s.account(), "1000000123");
+         check("id", s.id(), "202701300001");
+@@ -17,6 +17,11 @@ public final class StatementReaderTest {
+         check("currency", s.currency(), "BRL");
+         check("balance", s.balanceAfter(), new BigDecimal("9876.54"));
+         check("date", s.date(), LocalDate.of(2027, 1, 30));
++        checkBalance("-0000000049975", "-499.75");
++        checkBalance("-0000000000001", "-0.01");
++        checkBalance("+0000000000000", "0.00");
++        checkBalance("+9999999999999", "99999999999.99");
++        checkBalance("-9999999999999", "-99999999999.99");
+         if (failures > 0) {
+             System.out.println("StatementReaderTest: " + failures + " failure(s)");
+             System.exit(1);
+@@ -24,6 +29,15 @@ public final class StatementReaderTest {
+         System.out.println("StatementReaderTest: ok");
+     }
+ 
++    private static void checkBalance(String encoded, String expected) {
++        String raw = "1000013960202701300122D000004975107BRL" + encoded + "20270130" + " ".repeat(10);
++        check("record length", raw.length(), StatementReader.RECORD_LENGTH);
++        StatementLine s = StatementReader.parse(raw);
++        check("signed balance " + encoded, s.balanceAfter(), new BigDecimal(expected));
++        check("positive debit amount", s.amount(), new BigDecimal("49751.07"));
++        check("shifted date", s.date(), LocalDate.of(2027, 1, 30));
++    }
++
+     private static void check(String what, Object got, Object want) {
+         boolean same = (got instanceof BigDecimal g && want instanceof BigDecimal w) ? g.compareTo(w) == 0 : got.equals(want);
+         if (!same) {
+diff --git a/tests/cases/conversion-truncates/expected/20270130/STMT b/tests/cases/conversion-truncates/expected/20270130/STMT
+index e55057d..e3ec004 100644
+--- a/tests/cases/conversion-truncates/expected/20270130/STMT
++++ b/tests/cases/conversion-truncates/expected/20270130/STMT
+@@ -1,2 +1,2 @@
+-1000000101202701300001C000000010241BRL000000001024120270130
+-1000000202202701300002C000000011262EUR000000001126220270130
++1000000101202701300001C000000010241BRL+000000001024120270130
++1000000202202701300002C000000011262EUR+000000001126220270130
+diff --git a/tests/cases/credit-and-debit/expected/20270130/STMT b/tests/cases/credit-and-debit/expected/20270130/STMT
+index 480fa19..d47e886 100644
+--- a/tests/cases/credit-and-debit/expected/20270130/STMT
++++ b/tests/cases/credit-and-debit/expected/20270130/STMT
+@@ -1,3 +1,3 @@
+-1000000101202701300001C000000002550BRL000000001255020270130
+-1000000101202701300002D000000001000BRL000000001155020270130
+-1000000202202701300003C000000000199BRL000000000519920270130
++1000000101202701300001C000000002550BRL+000000001255020270130
++1000000101202701300002D000000001000BRL+000000001155020270130
++1000000202202701300003C000000000199BRL+000000000519920270130
+diff --git a/tests/cases/overdraft-limit/expected/20270130/STMT b/tests/cases/overdraft-limit/expected/20270130/STMT
+index 0d705c4..98962c0 100644
+--- a/tests/cases/overdraft-limit/expected/20270130/STMT
++++ b/tests/cases/overdraft-limit/expected/20270130/STMT
+@@ -1,2 +1,2 @@
+-1000000101202701300001D000000055000BRL000000004500020270130
+-1000000101202701300003D000000005000BRL000000005000020270130
++1000000101202701300001D000000055000BRL-000000004500020270130
++1000000101202701300003D000000005000BRL-000000005000020270130
+diff --git a/tests/cases/reject-codes/expected/20270130/STMT b/tests/cases/reject-codes/expected/20270130/STMT
+index 14736ba..b563074 100644
+--- a/tests/cases/reject-codes/expected/20270130/STMT
++++ b/tests/cases/reject-codes/expected/20270130/STMT
+@@ -1 +1 @@
+-1000000101202701300007C000000001000BRL000000001100020270130
++1000000101202701300007C000000001000BRL+000000001100020270130
+diff --git a/tests/cases/same-day-reversal/expected/20270130/STMT b/tests/cases/same-day-reversal/expected/20270130/STMT
+index 1f15b5d..89d8fd9 100644
+--- a/tests/cases/same-day-reversal/expected/20270130/STMT
++++ b/tests/cases/same-day-reversal/expected/20270130/STMT
+@@ -1,3 +1,3 @@
+-1000000101202701300001C000000004000BRL000000001400020270130
+-1000000101202701300002R000000004000BRL000000001000020270130
+-1000000101202701300004D000000001500BRL000000000850020270130
++1000000101202701300001C000000004000BRL+000000001400020270130
++1000000101202701300002R000000004000BRL+000000001000020270130
++1000000101202701300004D000000001500BRL+000000000850020270130
+diff --git a/tests/cases/statement-balance-width/accounts.txt b/tests/cases/statement-balance-width/accounts.txt
+new file mode 100644
+index 0000000..b94bb9f
+--- /dev/null
++++ b/tests/cases/statement-balance-width/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 99999999999.98 0.00 A
++1000000102 C BRL -99999999999.99 0.00 A
+diff --git a/tests/cases/statement-balance-width/control b/tests/cases/statement-balance-width/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/statement-balance-width/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/statement-balance-width/expected/20270130/HISTORY b/tests/cases/statement-balance-width/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..51883f1
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/HISTORY
+@@ -0,0 +1,3 @@
++2027013000011000000101C00000000001BRL20270130                                   00000000000120270130
++2027013000021000000102C00000000001BRL20270130                                   00000000000120270130
++2027013000031000000102R00000000001BRL20270130202701300002                       00000000000120270130
+diff --git a/tests/cases/statement-balance-width/expected/20270130/REJECTS b/tests/cases/statement-balance-width/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/statement-balance-width/expected/20270130/REPORT b/tests/cases/statement-balance-width/expected/20270130/REPORT
+new file mode 100644
+index 0000000..382fa7e
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002-0000000000000.01
++CREDITS             000000002+0000000000000.02
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000001-0000000000000.01
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000000.00
++HASH-ACCOUNTS       000000002+0002000000203.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/statement-balance-width/expected/20270130/STMT b/tests/cases/statement-balance-width/expected/20270130/STMT
+new file mode 100644
+index 0000000..0020d64
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/STMT
+@@ -0,0 +1,3 @@
++1000000101202701300001C000000000001BRL+999999999999920270130          
++1000000102202701300002C000000000001BRL-999999999999820270130          
++1000000102202701300003R000000000001BRL-999999999999920270130          
+diff --git a/tests/cases/statement-balance-width/expected/20270130/STMT.java b/tests/cases/statement-balance-width/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..03402d8
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/STMT.java
+@@ -0,0 +1,3 @@
++account=1000000101|id=202701300001|type=C|amount=0.01|currency=BRL|balanceAfter=99999999999.99|date=2027-01-30
++account=1000000102|id=202701300002|type=C|amount=0.01|currency=BRL|balanceAfter=-99999999999.98|date=2027-01-30
++account=1000000102|id=202701300003|type=R|amount=0.01|currency=BRL|balanceAfter=-99999999999.99|date=2027-01-30
+diff --git a/tests/cases/statement-balance-width/expected/20270130/VALIDTXN b/tests/cases/statement-balance-width/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..1b32512
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/VALIDTXN
+@@ -0,0 +1,3 @@
++2027013000011000000101C00000000001BRL20270130                                   
++2027013000021000000102C00000000001BRL20270130                                   
++2027013000031000000102R00000000001BRL20270130202701300002                       
+diff --git a/tests/cases/statement-balance-width/expected/20270130/accounts.txt b/tests/cases/statement-balance-width/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..5eee7ac
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 99999999999.99 0.00 A
++1000000102 C BRL -99999999999.99 0.00 A
+diff --git a/tests/cases/statement-balance-width/expected/20270130/rc b/tests/cases/statement-balance-width/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/statement-balance-width/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/statement-balance-width/inbox/DAILYTXN.20270130 b/tests/cases/statement-balance-width/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..1b32512
+--- /dev/null
++++ b/tests/cases/statement-balance-width/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++2027013000011000000101C00000000001BRL20270130                                   
++2027013000021000000102C00000000001BRL20270130                                   
++2027013000031000000102R00000000001BRL20270130202701300002                       
+diff --git a/tests/cases/statement-signed-balance/accounts.txt b/tests/cases/statement-signed-balance/accounts.txt
+new file mode 100644
+index 0000000..548cbb7
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/accounts.txt
+@@ -0,0 +1 @@
++1000013960 C BRL 49251.32 500.00 A
+diff --git a/tests/cases/statement-signed-balance/control b/tests/cases/statement-signed-balance/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/HISTORY b/tests/cases/statement-signed-balance/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..24516c6
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/HISTORY
+@@ -0,0 +1,6 @@
++2027013001221000013960D00004975107BRL20270130                                   00000497510720270130
++2027013001231000013960C00000049975BRL20270130                                   00000004997520270130
++2027013001241000013960C00000001000BRL20270130                                   00000000100020270130
++2027013001251000013960D00000001001BRL20270130                                   00000000100120270130
++2027013001261000013960R00000001000BRL20270130202701300124                       00000000100020270130
++2027013001271000013960R00000001001BRL20270130202701300125                       00000000100120270130
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/REJECTS b/tests/cases/statement-signed-balance/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/REPORT b/tests/cases/statement-signed-balance/expected/20270130/REPORT
+new file mode 100644
+index 0000000..a92abf7
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000049251.32
++CREDITS             000000002+0000000000509.75
++DEBITS              000000002+0000000049761.08
++REVERSALS           000000002+0000000000000.01
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000000.00
++HASH-ACCOUNTS       000000001+0001000013960.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/STMT b/tests/cases/statement-signed-balance/expected/20270130/STMT
+new file mode 100644
+index 0000000..c92c124
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/STMT
+@@ -0,0 +1,6 @@
++1000013960202701300122D000004975107BRL-000000004997520270130          
++1000013960202701300123C000000049975BRL+000000000000020270130          
++1000013960202701300124C000000001000BRL+000000000100020270130          
++1000013960202701300125D000000001001BRL-000000000000120270130          
++1000013960202701300126R000000001000BRL-000000000100120270130          
++1000013960202701300127R000000001001BRL+000000000000020270130          
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/STMT.java b/tests/cases/statement-signed-balance/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..4129950
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/STMT.java
+@@ -0,0 +1,6 @@
++account=1000013960|id=202701300122|type=D|amount=49751.07|currency=BRL|balanceAfter=-499.75|date=2027-01-30
++account=1000013960|id=202701300123|type=C|amount=499.75|currency=BRL|balanceAfter=0.00|date=2027-01-30
++account=1000013960|id=202701300124|type=C|amount=10.00|currency=BRL|balanceAfter=10.00|date=2027-01-30
++account=1000013960|id=202701300125|type=D|amount=10.01|currency=BRL|balanceAfter=-0.01|date=2027-01-30
++account=1000013960|id=202701300126|type=R|amount=10.00|currency=BRL|balanceAfter=-10.01|date=2027-01-30
++account=1000013960|id=202701300127|type=R|amount=10.01|currency=BRL|balanceAfter=0.00|date=2027-01-30
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/VALIDTXN b/tests/cases/statement-signed-balance/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..816ce36
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/VALIDTXN
+@@ -0,0 +1,6 @@
++2027013001221000013960D00004975107BRL20270130                                   
++2027013001231000013960C00000049975BRL20270130                                   
++2027013001241000013960C00000001000BRL20270130                                   
++2027013001251000013960D00000001001BRL20270130                                   
++2027013001261000013960R00000001000BRL20270130202701300124                       
++2027013001271000013960R00000001001BRL20270130202701300125                       
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/accounts.txt b/tests/cases/statement-signed-balance/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..3e4be61
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000013960 C BRL 0.00 500.00 A
+diff --git a/tests/cases/statement-signed-balance/expected/20270130/rc b/tests/cases/statement-signed-balance/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/statement-signed-balance/inbox/DAILYTXN.20270130 b/tests/cases/statement-signed-balance/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..816ce36
+--- /dev/null
++++ b/tests/cases/statement-signed-balance/inbox/DAILYTXN.20270130
+@@ -0,0 +1,6 @@
++2027013001221000013960D00004975107BRL20270130                                   
++2027013001231000013960C00000049975BRL20270130                                   
++2027013001241000013960C00000001000BRL20270130                                   
++2027013001251000013960D00000001001BRL20270130                                   
++2027013001261000013960R00000001000BRL20270130202701300124                       
++2027013001271000013960R00000001001BRL20270130202701300125                       
+diff --git a/tests/integration.sh b/tests/integration.sh
+index 10c8aa0..7e625ab 100755
+--- a/tests/integration.sh
++++ b/tests/integration.sh
+@@ -18,6 +18,7 @@ for f in $(ls "$WORK/data/inbox" | sort); do
+     rc=$?
+     echo "integration: $d daily.sh RC=$rc"
+     [ "$rc" -le 4 ] || { FAIL=1; continue; }
++    python3 "$ROOT/tests/tools/check_stmt.py" "$WORK/data/current/STMT" || FAIL=1
+     java -cp "$BIN/java:$BIN/java-test" bank.stmt.StatementReportCheck \
+         "$WORK/data/current/STMT" "$WORK/data/current/REPORT" || FAIL=1
+ done
+diff --git a/tests/run_cases.sh b/tests/run_cases.sh
+index b8aaefa..1cd3ee6 100755
+--- a/tests/run_cases.sh
++++ b/tests/run_cases.sh
+@@ -8,6 +8,7 @@
+ #   expected/<date>/rc             the exit code daily.sh must return (0, 4 or 8)
+ #   expected/<date>/<FILE>         optional: REJECTS, STMT, REPORT, VALIDTXN or HISTORY, compared line by line
+ #                                  (trailing spaces ignored)
++#                                  STMT also checks the exact 70-byte signed layout, including filler
+ #   expected/<date>/accounts.txt   optional: the accounts after the day, in the text format
+ #   expected/<date>/STMT.java      optional: what the Java reader sees in that day's STMT, one line per record
+ #                                  (the output of java bank.stmt.StatementDump <STMT>)
+@@ -47,6 +48,9 @@ for CASE in "$@"; do
+             [ -f "$E/$x" ] || continue
+             CHECKS=$((CHECKS + 1))
+             if [ -z "$G" ] || [ ! -f "$G/$x" ]; then FAIL="$FAIL $d:$x"; continue; fi
++            if [ "$x" = STMT ]; then
++                python3 "$ROOT/tests/tools/check_stmt.py" "$G/STMT" || FAIL="$FAIL $d:STMT-layout"
++            fi
+             sed 's/ *$//' "$E/$x" > "$W/want"; sed 's/ *$//' "$G/$x" > "$W/got"
+             diff -q "$W/want" "$W/got" >/dev/null 2>&1 || FAIL="$FAIL $d:$x"
+         done
+diff --git a/tests/tools/check_stmt.py b/tests/tools/check_stmt.py
+new file mode 100644
+index 0000000..8c0d083
+--- /dev/null
++++ b/tests/tools/check_stmt.py
+@@ -0,0 +1,15 @@
++#!/usr/bin/env python3
++"""Check the byte layout of a generated STMT, including its trailing filler."""
++import re
++import sys
++from pathlib import Path
++
++
++# 38 unchanged bytes, a separate sign and 13 digits, date, ten filler spaces.
++record = re.compile(rb"[0-9]{10}.{12}[CDR][0-9]{12}[A-Z]{3}[+-][0-9]{13}[0-9]{8} {10}")
++data = Path(sys.argv[1]).read_bytes()
++if data and not data.endswith(b"\n"):
++    sys.exit(f"{sys.argv[1]}: missing final newline")
++for number, line in enumerate(data.split(b"\n")[:-1], 1):
++    if len(line) != 70 or record.fullmatch(line) is None:
++        sys.exit(f"{sys.argv[1]}:{number}: invalid 70-byte signed STMT layout")

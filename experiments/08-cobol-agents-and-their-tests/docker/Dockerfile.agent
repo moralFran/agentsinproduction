@@ -1,0 +1,12 @@
+# V9 agent image: the toolchain (GnuCOBOL 3.2, JDK, Python) plus the two agent CLIs at pinned versions.
+# The agent runs as a non-root user; the repository is mounted at /work/repo at run time; nothing else of the
+# experiment is in the image.
+FROM aip-v09-toolchain
+RUN apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends nodejs npm ca-certificates git ripgrep procps >/dev/null \
+ && rm -rf /var/lib/apt/lists/* \
+ && npm install -g --silent @anthropic-ai/claude-code@2.1.332 @openai/codex@0.172.0 \
+ && npm cache clean --force >/dev/null 2>&1 || true
+RUN useradd -m -s /bin/bash dev
+USER dev
+WORKDIR /work/repo

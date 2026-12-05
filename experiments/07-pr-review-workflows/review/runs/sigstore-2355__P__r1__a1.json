@@ -1,0 +1,28 @@
+{
+ "review": "sigstore-2355/P/r1/a1",
+ "case": "sigstore-2355",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1306,
+ "secs": 27.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found a definite bug in the verify path, so this PR needs changes before it can merge. RSA signing and verifying should work as written, but the change breaks ECDSA verification, which works today.\n\n## Blocking\n\n**1. `VerifySignature` now builds the ECDSA signature from `r` twice (`signer.go:184-185`)**\n\n```go\nrBytes := r.Bytes()\nsBytes := r.Bytes()   // should be s.Bytes()\n```\n\nThe bytes sent to Azure become `r||r` instead of `r||s`, so every valid ECDSA signature will fail to verify. Before this PR the code appended `r.Bytes()` and `s.Bytes()` inline and was correct; the bug came in with the refactor. Nothing catches it because the package has no unit tests for `signer.go`, only `client_test.go` and the integration test. Please add a sign-then-verify round-trip test for both an EC key and an RSA key, using a mocked client.\n\n**2. Removing the exported constants is a breaking API change (`signer.go`)**\n\n`azure.AlgorithmES256`, `AlgorithmES384` and `AlgorithmES512` were exported, and this PR deletes them. They aren't used elsewhere in this repo, but other code may depend on them, and this module is versioned on its own (`pkg/signature/kms/azure/go.mod`). Either keep them, for example as `AlgorithmES256 = string(azkeys.SignatureAlgorithmES256)`, and add RS variants, or record the removal in the release notes as a breaking change. Keeping them seems better for a bugfix PR.\n\n## Worth fixing while you're here\n\n**3. The ECDSA `r||s` encoding isn't fixed-width (existing bug, but these lines are already being rewritten)**\n\n`big.Int.Bytes()` drops leading zero bytes. Azure expects ES256/384/512 signatures as `r||s` with each half exactly the curve's byte length. About 1 in 128 valid signatures has a short `r` or `s`, and those fail verification at random. Use `r.FillBytes(make([]byte, n))` and `s.FillBytes(...)`, where `n = (curve.Params().BitSize+7)/8`. You could return the curve size, or the public key, from `getKeyVaultHashFunc` instead of a bare `bool`.\n\n**4. `SupportedAlgorithms()` now lists RS256/384/512, but `createKey` can only make EC keys**\n\n`createKey` always uses `Kty: azkeys.KeyTypeEC` (with an odd `KeySize: 2048`), and `CreateKey` ignores its algorithm argument. A caller such as `cosign generate-key-pair --kms azurekms://...` that checks the requested algorithm against `SupportedAlgorithms()` and asks for `RS256` will get an EC key with no error. Either make `createKey` honour the algorithm (RSA key type and size for the RS variants, the matching curve for ES), or make it clear that RSA support only covers keys that already exist.\n\n## Minor\n\n- **Hash depends on key size:** the RSA branch ties the hash to the key size (2048\u2192SHA-256, 3072\u2192SHA-384, 4096\u2192SHA-512). Azure allows any RS* algorithm with any RSA key size, so a 4096-bit key can't be used with SHA-256. This isn't a regression, but a comment explaining the choice would help.\n- **PSS is silently ignored:** `RS*` means PKCS#1 v1.5. If someone calls the `crypto.Signer` from `CryptoSigner` with `*rsa.PSSOptions`, they get a PKCS#1 v1.5 signature without any error. Consider returning an error for PSS options, or mapping them to `PS*`.\n- **Unnamed `bool` return:** the new return value from `getKeyVaultHashFunc` is easy to misread at call sites. A named return value (e.g. `isEC bool`), or returning the key type, would be clearer.\n- **Style:** remove the blank line between `newBytes, err := b.Bytes()` and its `if err != nil` check. Also, `err` inside the `if` block shadows the outer `err`, which some linters will flag.\n- **Docs:** the description says \"No docs necessary\", but the README in `pkg/signature/kms/azure/` (and the cosign KMS docs, if they list supported key types) should mention that RSA keys now work.",
+ "log": "$V08_WORK/reviews/sigstore-2355/P-r1-a1/log.jsonl"
+}

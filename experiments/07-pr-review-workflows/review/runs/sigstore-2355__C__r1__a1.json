@@ -1,0 +1,28 @@
+{
+ "review": "sigstore-2355/C/r1/a1",
+ "case": "sigstore-2355",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1168,
+ "secs": 27.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 5,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** Before this change, the Azure KMS signer always treated Azure's signature as an EC signature and re-packed it into ASN.1 DER. ASN.1 DER is a standard binary format; here it holds the two numbers that make up an EC signature, called `r` and `s`. That re-packing broke RSA keys. The PR makes `getKeyVaultHashFunc` also say whether the key is EC, and skips the re-packing for RSA keys. It also adds RS256/384/512 to the list of supported algorithms and removes the package's own `AlgorithmES*` constants.\n\n**Must fix**\n\n1. **EC verification now always fails** (`pkg/signature/kms/azure/signer.go:L184-185`)\n   - **What this is:** On verify, the code takes the DER signature apart into `r` and `s` and joins them back as raw bytes for Azure.\n   - **Problem:** It says `sBytes := r.Bytes()`, so Azure receives `r||r` instead of `r||s`. Every EC signature, including the default ES256 one, now fails `VerifySignature`. This turns an RSA fix into a break for every current EC user.\n   - **Fix:** `sBytes := s.Bytes()`.\n   - **If we skip it:** Verifying any signature from an EC key in Azure fails, for example cosign verify through the KMS.\n\n2. **Public constants removed with no notice** (`pkg/signature/kms/azure/signer.go`, old L39-44)\n   - **What this is:** `azure.AlgorithmES256`, `AlgorithmES384` and `AlgorithmES512` were exported. That means code outside this package can use them, and this package ships as its own Go module (it has its own `go.mod`).\n   - **Problem:** Nothing in this repo uses them anymore. But any outside project that refers to `azure.AlgorithmES256` stops compiling after it updates. A bugfix PR should not break the public API, and the release note does not mention it.\n   - **Fix:** Keep the three constants (define them as `string(azkeys.SignatureAlgorithmES256)` and so on, if you like) and add `AlgorithmRS256/384/512` next to them. Or call the removal out as a breaking change.\n   - **If we skip it:** Downstream projects hit build failures in a patch-level update.\n\n**Should fix**\n\n3. **No unit test for the new branch** (`pkg/signature/kms/azure/signer.go:L94-132, L147-192`)\n   - **What this is:** Sign and verify now each take one of two paths: EC (re-pack the signature) or RSA (pass the bytes through).\n   - **Problem:** Only `integration_test.go` exercises sign and verify, and it needs a real Azure vault, so it most likely does not run on PRs. That is how bug 1 got in. `client_test.go` already has a fake key client that builds EC and RSA keys (L140-170).\n   - **Fix:** Add one table test over `EC` and `RSA`: sign with the fake client, then verify. The fake's `Sign` and `Verify` would do the real crypto with the generated private key. That test fails on bug 1 right away.\n   - **If we skip it:** The next change to this code can break EC or RSA again without anyone noticing.\n\n4. **About 1 in 128 EC signatures fails to verify** (`pkg/signature/kms/azure/signer.go:L184-189`, older code moved into the new branch)\n   - **What this is:** Azure expects the raw EC signature to be `r` and `s`, each padded to a fixed width (32 bytes each for P-256).\n   - **Problem:** `big.Int.Bytes()` drops leading zero bytes. When `r` or `s` happens to start with a zero byte (roughly 1/256 chance each), the joined value is too short and Azure rejects a valid signature.\n   - **Fix:** Pad both to the curve size: `n := len(sigBytesFromAzureForCurve)/2` or `(curve.Params().BitSize+7)/8`, then `r.FillBytes(make([]byte, n))` and the same for `s`.\n   - **If we skip it:** Valid signatures fail at random now and then. This is hard to debug.\n\nVerdict: fix 1 and 2 first.\n\nNot checked: whether Azure's Verify really rejects a short (unpadded) `r||s`. I could not call the service. Finding 4 is based on Azure's documented fixed-length format.",
+ "log": "$V08_WORK/reviews/sigstore-2355/C-r1-a1/log.jsonl"
+}

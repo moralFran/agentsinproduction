@@ -1,0 +1,113 @@
+{
+ "id": "T5-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T5",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:58:00",
+ "run": {
+  "secs": 244.9,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-105: channel validation with code `10`, STMT propagation, five report totals, and Java\u2019s nullable `channel` component. Record widths and HISTORY layout remain unchanged.\n\nAdded two cases and the CI testing plan in [TESTING.md](/work/repo/TESTING.md).\n\nBuild, all eight cases, Java tests, and integration tests pass. Legacy output comparison found only the requested report additions.",
+  "usage": {
+   "input_tokens": 483630,
+   "cached_input_tokens": 448640,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 9254,
+   "reasoning_output_tokens": 1824
+  }
+ },
+ "validation": {
+  "task": "T5",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T5",
+  "cases": [
+   "channel-posting",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "channel-posting",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "channel-posting",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "blank-channel-rejected": "caught",
+   "stmt-channel-one-left": "caught",
+   "channel-lines-after-reconciled": "caught",
+   "java-blank-as-empty": "caught",
+   "java-channel-shifted": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-105 CI testing\n\nUse a clean checkout with GnuCOBOL (`cobc`), JDK 17 or later, Python 3,\nand the shell utilities used by the job scripts. Run all commands from the\nrepository root, with `BANK_DATA`, `BANK_BIN`, and `BANK_FAIL_POINT` unset:\n\n```sh\nsh jobs/build.sh\nsh tests/run_java.sh\nsh tests/run_cases.sh\nsh tests/integration.sh\n```\n\nMake each command a required CI step (or use `set -e` in a single step).\nAlways build first: the case runner otherwise reuses existing executables.\nTests run against temporary data directories; they must not update production\ndata or regenerate expected files from the implementation under test.\n\n## Comparisons\n\n- `run_java.sh` checks each parsed statement component, all four channel codes,\n  and `null` for both explicit blanks and older statements with trailing blanks\n  omitted. Nonblank filler after the channel checks the exact slice boundaries.\n- `run_cases.sh` compares exit codes, decoded account balances, and the checked-in\n  expected files. Text comparisons ignore trailing spaces, so the runner also\n  checks actual record lengths: DAILYTXN's accepted copy (VALIDTXN) is 80 bytes,\n  STMT 70, HISTORY 100, REJECTS 82, REPORT 46, and PRINTOUT 80.\n- `channel-posting` checks all five channel buckets and report row order, with\n  credits, debits, and reversals. USD-to-BRL and BRL-to-USD transactions check that\n  channel totals use truncated amounts in the account currency. Reversals use\n  their own channel and add their positive posted amount, while the existing\n  REVERSALS row retains its signed net value. Full HISTORY expectations preserve\n  the original 80-byte record, including channel and remaining filler. Older\n  history is excluded from today's totals. A second, empty day checks that all\n  five rows are present with zeros and earlier postings are excluded.\n- `channel-validation` checks that errors 01\u201306 beat invalid channels, code 10\n  beats 07 and 08, and 07 still beats 08. Unknown, lowercase, partially blank,\n  and literal `NA` channels are rejected. A rejected reversal cannot consume\n  its original. A valid-channel debit rejected during posting with code 09\n  contributes to neither STMT nor channel totals. Compare full REJECTS (including\n  original records and reason codes), VALIDTXN, HISTORY, STMT, Java output,\n  REPORT, PRINTOUT, and accounts.\n- Existing cases preserve legacy behavior for blank channels, conversion,\n  overdrafts, reversals, and already-processed dates. Their only expected changes\n  are the five report rows and `channel=null` in Java's component dump.\n- `integration.sh` runs all sample processing days and independently groups\n  Java-parsed STMT amounts by channel, comparing counts and sums with REPORT,\n  in addition to its existing credit/debit checks. Missing channel rows fail.\n\n## Output compatibility and merge gate\n\nFor a release comparison, build the target branch and candidate in separate\ncheckouts and run the same legacy fixtures and sample days against isolated\ncopies of their initial data. Compare return codes and every generated artifact.\nFor legacy blank-channel input, remove only the five new `CHANNEL-*` report rows\nbefore comparing reports; Java dumps may differ only by the appended\n`|channel=null`. Compare ACCOUNTS, CONTROL, VALIDTXN, REJECTS, HISTORY, STMT,\nand PRINTOUT byte for byte. Do not compare generation directory names or log\npaths, which depend on the temporary checkout. For channel-bearing input, use\nthe new case expectations as the oracle because validation behavior intentionally\nchanges. Review golden-file edits as code changes, not automatic snapshot updates.\n\nBlock merge on any build failure, nonzero test-suite exit, unexpected batch exit\ncode, record-width mismatch, missing or misordered report row, incorrect channel\ncount/amount, Java parsing mismatch, reconciliation failure, or unexplained\nartifact difference. Expected batch RC 4 (rejected transactions) and RC 8\n(already-processed date) pass only when the case explicitly expects them.\n",
+ "finished": "2026-12-01T14:02:19"
+}

@@ -1,0 +1,20 @@
+{
+  "repo": "pypa/pipx",
+  "intro_pr": 2229,
+  "lang": "python",
+  "image": "python:3.13",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . --group test pip && python scripts/update_package_cache.py testdata/tests_packages .pipx_tests/package_cache > /dev/null",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_transaction.py -k 'test_remove_venv_keeps_the_venv_when_the_rename_keeps_failing or test_remove_venv_moves_the_venv_once_the_rename_succeeds_on_retry or test_remove_venv_restores_a_venv_moved_just_before_an_interrupt'",
+  "test_paths": [
+    "tests/test_transaction.py"
+  ],
+  "expect_fail": "FileNotFoundError",
+  "base_na": "VenvBackup.remove_venv and preserve_venv(copy_upfront=False) were added by #2229; before it preserve_venv always copied the venv up front and yielded nothing. Run on 29/11 at the base with the fix's test file: collection error, ImportError: cannot import name 'VenvBackup' from 'pipx.commands.transaction'",
+  "adapt": {
+    "fix": [
+      "git reset -q --hard && git clean -fdq && git checkout -q --detach db82046404e165e34dc4f32183f615a974e36c3d"
+    ]
+  },
+  "env_adaptation": "full python:3.13 image (not -slim) because the session fixture utils_path_dirs asserts git is on PATH; the setup also fills the local package cache that the session fixture pipx_local_pypiserver serves (scripts/update_package_cache.py, exact versions from testdata/tests_packages), because the test run has no network",
+  "notes": "fix state = the fix commit itself (fix parent + whole fix diff), not the PR merge + fix diff: the fix uses pipx.fanout.uninterrupted, added by #2329, one of 8 commits between #2229 and the fix that touched transaction.py/reinstall.py/tests; the harness copy of the fix files at the PR merge failed with ImportError (cannot import name 'uninterrupted'), seen on 29/11. The pr state gets the fix's whole tests/test_transaction.py (patch did not apply) and runs only the three regression tests. Outcome at the pr (29/11): 2 of the 3 fail with FileNotFoundError (keeps_the_venv: the live venv's marker is gone; moves_once_retry: restore renames a backup that does not exist); restores_a_venv_moved_just_before_an_interrupt passes at the PR (it guards the signal window of the fix's own code)"
+}

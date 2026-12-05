@@ -1,0 +1,26 @@
+{
+  "repo": "sigstore/sigstore",
+  "intro_pr": 2355,
+  "lang": "go",
+  "image": "golang:1",
+  "setup": "cd pkg/signature/kms/azure && go mod download && go list -test -deps . > /dev/null",
+  "test": "cd pkg/signature/kms/azure && go test -count=1 -v -run '^TestV08VerifySignatureRoundTripFullWidth$' .",
+  "test_paths": [
+    "pkg/signature/kms/azure/signer_roundtrip_test.go"
+  ],
+  "adapt": {
+    "base": [
+      "cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+    ],
+    "pr": [
+      "cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+    ],
+    "fix": [
+      "cp $V08_EXP/proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go pkg/signature/kms/azure/"
+    ]
+  },
+  "expect_fail": "VerifySignature failed on a valid signature with distinct full-width r and s: failed vault verification \\(raw signature sent to Key Vault: full length true, second half equal to the first, r\\|\\|r: true\\)",
+  "count": 5,
+  "proof_scope": "adapted test only (TestV08VerifySignatureRoundTripFullWidth, subtests P-256, P-384, P-521); the fix's own tests (signer_roundtrip_test.go: TestVerifySignatureRoundTrip, TestVerifySignatureECFixedWidthEncoding) are transplanted into base and pr as usual but not run",
+  "notes": "ADAPTATION WRITTEN BY US (29/11): proof/adapted/sigstore-2355/v08_fullwidth_roundtrip_test.go, copied into pkg/signature/kms/azure/ in every state by adapt. Derived from the fix's TestVerifySignatureRoundTrip (#2410, 5b3d739): same SignMessage -> VerifySignature round trip with real ECDSA behind a mock Key Vault that speaks fixed-width r||s, 10 signatures per curve, but EC only and the mock re-signs until r and s are distinct and both full width, so no zero-padding is ever needed. Reason (external review of 29/11): the fix's TestVerifySignatureECFixedWidthEncoding mixes the PR's regression (r duplicated in place of s: r||r) with a defect that predates #2355 (no zero-padding: signer.go at b34fd13 appends r.Bytes() and s.Bytes() unpadded), and the fix's random round trip would hit that padding defect at base about once per 128 EC signatures. The padding problem is not part of this case. The mock's Verify also records whether the raw signature's second half equals its first half, so expect_fail pins the PR failure to r||r. 5 repetitions (random keys and signatures each run). The module has its own go.mod (replace github.com/sigstore/sigstore => ../../../../), so setup and test run from pkg/signature/kms/azure."
+}

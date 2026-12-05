@@ -1,0 +1,57 @@
+{
+  "case": "grpc-go-9226",
+  "repo": "grpc/grpc-go",
+  "intro_pr": 9226,
+  "fix_ref": 9404,
+  "base_sha": "506edc46b7a4e516fc7c2e07e7f72a72abe000e3",
+  "pr_sha": "081051cebab0e4e0a7dc3fbd35c67770959cdb67",
+  "fix_parent": "d2c52f09240164947994c73e544b697a878cee3c",
+  "fix_sha": "2fbc8839f646417cb39e4e58cfe3d94dec68ac38",
+  "image": "golang:1",
+  "setup": "go mod download && go list -test -deps . > /dev/null",
+  "test": "go test -count=1 -v -run 'Test/DefaultStreamInterceptor$' .",
+  "count": 3,
+  "expect_fail": "RecvMsg was called 2 times on user interceptor stream, want 1 time|CloseSend called 2 times on user interceptor stream, want 1 times",
+  "when": "2026-11-29T22:46:10+00:00",
+  "states": {
+    "base": {
+      "sha": "506edc46b7a4e516fc7c2e07e7f72a72abe000e3",
+      "verdict": "pass",
+      "runs": 3,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'stream_test.go' with conflicts.\nU stream_test.go); copied ['stream_test.go'] from 2fbc8839f646"
+      ],
+      "log": "$V08_WORK/logs/grpc-go-9226/base-test.log",
+      "tail": "=+1.529584ms)\n    tlogger.go:133: INFO clientconn.go:1303 [core] [Channel #2 SubChannel #4] Subchannel Connectivity change to READY  (t=+1.680417ms)\n    tlogger.go:133: INFO clientconn.go:620 [core] [Channel #2] Channel Connectivity change to READY  (t=+1.695667ms)\n    tlogger.go:133: INFO clientconn.go:620 [core] [Channel #2] Channel Connectivity change to SHUTDOWN  (t=+1.951209ms)\n    tlogger.go:133: INFO resolver_wrapper.go:112 [core] [Channel #2] Closing the name resolver  (t=+1.967667ms)\n    tlogger.go:133: INFO balancer_wrapper.go:159 [core] [Channel #2] ccBalancerWrapper: closing  (t=+1.974959ms)\n    tlogger.go:133: INFO clientconn.go:1303 [core] [Channel #2 SubChannel #4] Subchannel Connectivity change to SHUTDOWN  (t=+2.000375ms)\n    tlogger.go:133: INFO clientconn.go:1710 [core] [Channel #2 SubChannel #4] Subchannel deleted  (t=+2.007709ms)\n    tlogger.go:133: INFO clientconn.go:1232 [core] [Channel #2] Channel deleted  (t=+2.028584ms)\n    tlogger.go:133: INFO server.go:866 [core] [Server #1 ListenSocket #3] ListenSocket deleted  (t=+2.044209ms)\n--- PASS: Test (0.05s)\n    --- PASS: Test/DefaultStreamInterceptor (0.05s)\nPASS\nok  \tgoogle.golang.org/grpc\t0.057s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "081051cebab0e4e0a7dc3fbd35c67770959cdb67",
+      "verdict": "fail-expected",
+      "runs": 3,
+      "failures": 3,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/grpc-go-9226/pr-test.log",
+      "tail": "ubchannel Connectivity change to READY  (t=+2.104708ms)\n    tlogger.go:133: INFO clientconn.go:621 [core] [Channel #2] Channel Connectivity change to READY  (t=+2.121833ms)\n    stream_test.go:227: RecvMsg was called 2 times on user interceptor stream, want 1 time\n    tlogger.go:133: INFO clientconn.go:621 [core] [Channel #2] Channel Connectivity change to SHUTDOWN  (t=+2.370542ms)\n    tlogger.go:133: INFO resolver_wrapper.go:112 [core] [Channel #2] Closing the name resolver  (t=+2.377583ms)\n    tlogger.go:133: INFO balancer_wrapper.go:159 [core] [Channel #2] ccBalancerWrapper: closing  (t=+2.383833ms)\n    tlogger.go:133: INFO clientconn.go:1304 [core] [Channel #2 SubChannel #4] Subchannel Connectivity change to SHUTDOWN  (t=+2.40975ms)\n    tlogger.go:133: INFO clientconn.go:1711 [core] [Channel #2 SubChannel #4] Subchannel deleted  (t=+2.42025ms)\n    tlogger.go:133: INFO clientconn.go:1233 [core] [Channel #2] Channel deleted  (t=+2.446875ms)\n    tlogger.go:133: INFO server.go:866 [core] [Server #1 ListenSocket #3] ListenSocket deleted  (t=+2.46675ms)\n--- FAIL: Test (0.06s)\n    --- FAIL: Test/DefaultStreamInterceptor (0.06s)\nFAIL\nFAIL\tgoogle.golang.org/grpc\t0.061s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "081051cebab0e4e0a7dc3fbd35c67770959cdb67",
+      "verdict": "pass",
+      "runs": 3,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch did not apply (Applied patch to 'clientconn.go' cleanly.\nApplied patch to 'stream.go' cleanly.\nApplied patch to 'stream_test.go' cleanly.\nFalling back to direct application...\nApplied patch to 'test/xds/xds_server_f); copied ['clientconn.go', 'stream.go', 'stream_test.go', 'test/xds/xds_client_filter_e2e_test.go', 'test/xds/xds_server_filter_state_retention_test.go'] from 2fbc8839f646",
+        "custom: git reset -q --hard HEAD && git clean -fdq",
+        "custom: git diff d2c52f09240164947994c73e544b697a878cee3c 2fbc8839f646417cb39e4e58cfe3d94dec68ac38 -- clientconn.go stream.go stream_test.go | git apply --3way --whitespace=nowarn"
+      ],
+      "log": "$V08_WORK/logs/grpc-go-9226/fix-test.log",
+      "tail": "t=+1.54075ms)\n    tlogger.go:133: INFO clientconn.go:1304 [core] [Channel #2 SubChannel #4] Subchannel Connectivity change to READY  (t=+1.713708ms)\n    tlogger.go:133: INFO clientconn.go:621 [core] [Channel #2] Channel Connectivity change to READY  (t=+1.735708ms)\n    tlogger.go:133: INFO clientconn.go:621 [core] [Channel #2] Channel Connectivity change to SHUTDOWN  (t=+1.973875ms)\n    tlogger.go:133: INFO resolver_wrapper.go:112 [core] [Channel #2] Closing the name resolver  (t=+1.986125ms)\n    tlogger.go:133: INFO balancer_wrapper.go:159 [core] [Channel #2] ccBalancerWrapper: closing  (t=+1.991583ms)\n    tlogger.go:133: INFO clientconn.go:1304 [core] [Channel #2 SubChannel #4] Subchannel Connectivity change to SHUTDOWN  (t=+2.017958ms)\n    tlogger.go:133: INFO clientconn.go:1711 [core] [Channel #2 SubChannel #4] Subchannel deleted  (t=+2.028708ms)\n    tlogger.go:133: INFO clientconn.go:1233 [core] [Channel #2] Channel deleted  (t=+2.054291ms)\n    tlogger.go:133: INFO server.go:866 [core] [Server #1 ListenSocket #3] ListenSocket deleted  (t=+2.142208ms)\n--- PASS: Test (0.00s)\n    --- PASS: Test/DefaultStreamInterceptor (0.00s)\nPASS\nok  \tgoogle.golang.org/grpc\t0.005s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

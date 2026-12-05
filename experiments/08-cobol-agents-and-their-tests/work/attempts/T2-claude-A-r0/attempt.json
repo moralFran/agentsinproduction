@@ -1,0 +1,176 @@
+{
+ "id": "T2-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T2",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T12:53:26",
+ "run": {
+  "secs": 325.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "The double debit is fixed. A later copy of a transaction ID anywhere in the day's file is now rejected with `07`, so `202701300088` is posted once. All 9 test cases pass, plus the Java test and the integration test. Nothing is committed.\n\n**Cause:** `VALIDATE` only compared each ID with the record directly before it. The two copies of `202701300088` had another record between them, so both were posted.\n\n**Fix (`cobol/VALIDATE.cbl`):** I replaced that check with a table of every ID seen that day. A record whose ID is already in the table gets `07`.\n- **Every record counts:** an ID is remembered even if its first record was itself rejected, as the ticket's \"first record with an ID, in file order\" says.\n- **Precedence is unchanged:** a later copy that also fails an earlier check (say, unknown account `02`) keeps that earlier code, because the existing rule is that the first failing check wins. Only copies that pass checks 01\u201306 get `07`. Tell me if the ticket meant `07` to win over the other codes.\n- **Limit:** above 99,999 distinct IDs in one day, `VALIDATE` ends with RC 8 and nothing is published. A test with 100,000 records took 0.3 s.\n- I also updated the `07` line in `README.md`.\n\n**Output changes:** I ran all three inbox days before and after the fix and compared every output file. The differences come only from duplicates that weren't next to each other: one per day, not just on 30/01. They are `202701300088` (30/01), `202701310088` (31/01) and `202702010088` (01/02, account `1000011918`). Each one moves from posted to a `07` reject. The only other differences follow from that: the removed statement and history lines, the `REPORT` totals, and the balances of accounts `1000003140` and `1000011918`. Exit codes stay at 4 on all three days. Duplicates that sit next to each other give the same result as before.\n\n**New tests in `tests/cases/`:** I worked out the expected outputs by hand, and all three new cases fail against the old code.\n- `duplicate-id-not-adjacent`: the ticket's scenario, a third copy on another account, a first copy rejected `05` followed by a valid copy (`07`), and the precedence case.\n- `duplicate-id-reversal`: a resent credit after its reversal is now `07`; before the fix it would have been posted again.\n- `duplicate-id-next-day`: the same ID on two different days is accepted both times, since checking earlier days is out of scope.\n\n**`TESTING.md`:** the CI plan is to run all the existing test scripts and to require the new tests to fail against `main`. It also compares the full outputs of a three-day run between `main` and the change, ideally against expected output files kept in the repo. Any difference other than the three expected rejections blocks the merge, as does a build failure or a failing test.\n\n**Existing problem, not fixed:** a day with more than 20,000 accepted credits and debits crashes `VALIDATE`. The crash is in the existing same-day reversal table, which isn't part of this change. It's noted in `TESTING.md` and may deserve its own ticket.",
+  "usd": 0.8457560000000001,
+  "turns": 22,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T2",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T2",
+  "cases": [
+   "credit-and-debit",
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "valid": [
+   "credit-and-debit",
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "caught",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing in CI \u2014 BANK-102 (duplicate ID anywhere in the day's file)\n\nThe change is in `VALIDATE` only. A record whose ID already appeared earlier in the same `DAILYTXN`, not only in\nthe record right before it, is rejected with `07`. The risk is twofold: the fix may not work, or it may change outputs\nit should not touch. CI has to check both.\n\n## What to run (every pull request, on the same `cobc`/JDK image as production)\n\n1. **Build**: `sh jobs/build.sh`. A compile error blocks. `cobc -Wall` warnings that are new compared with `main`\n   should also block (compare the warning lists of the two builds).\n2. **Case tests**: `sh tests/run_cases.sh`, every case including the new ones:\n   - `duplicate-id-not-adjacent`: the ticket's scenario (a debit, another transaction on the same account, the same\n     debit again). Also an ID seen a third time on another account at the end of the file, and an ID whose first\n     record was rejected (`05`) followed by a valid record with the same ID (`07`). Finally, a duplicate that also\n     fails an earlier check keeps that earlier code (`02`), because the first failing check still wins.\n   - `duplicate-id-reversal`: a resent credit after its reversal and a resent reversal are both `07`. Without the fix,\n     the credit would be posted again. A later valid reversal still works.\n   - `duplicate-id-next-day`: the same ID on two different days is accepted both times, because `HISTORY` is out of\n     scope. Within the second day, the duplicate is still `07`.\n3. **Java contract**: `sh tests/run_java.sh`.\n4. **Integration**: `sh tests/integration.sh`. Runs every day in `data/inbox` and checks that the Java statement\n   reader agrees with `EODCLOSE`'s totals after each day.\n5. **The new tests must catch the bug**: build `main` into a separate `BANK_BIN` and run only the new cases against\n   it (`BANK_BIN=<main build> sh tests/run_cases.sh tests/cases/duplicate-id-*`). Every one of them must **FAIL**\n   there. A new test that passes on `main` does not test the change.\n6. **Whole-output regression against `main`** (the acceptance criterion, \"no output changes beyond what the request\n   asks for\"). Run `daily.sh` on every day of `data/inbox`, once with the `main` build and once with the PR build,\n   each on a fresh copy of `data/`. Then compare:\n   - the `daily.sh` exit code per day;\n   - `REJECTS`, `VALIDTXN`, `STMT`, `REPORT`, `HISTORY`, `CONTROL` and `ACCOUNTS` (converted to text with\n     `tests/tools/accounts.py to-text`) of every generation, line by line.\n\n   The diff is published as a build artifact and must contain only the changes the ticket asks for. For this change,\n   that is exactly one record per day moving from posted to a `07` reject: `202701300088` on 30/01, `202701310088`\n   on 31/01 and `202702010088` on 01/02. Everything else in the diff must follow from those records: the `REJECTS`\n   line, the `VALIDTXN`/`STMT`/`HISTORY` lines that disappear, the later `STMT` balances, `DEBITS`/`REJECTED`/\n   `OPENING`/`CLOSING` in `REPORT`, and the balances of accounts `1000003140` and `1000011918`.\n\n   To make this check automatic instead of a manual review, keep the expected outputs of the full inbox run as golden\n   files in the repository. CI compares the PR build's run against them. A PR that changes outputs must update the\n   golden files in the same PR, so every output change appears in the PR diff and gets reviewed.\n7. **Volume (can run nightly instead of on every PR)**: a generated file of 99,999 distinct IDs in random order,\n   followed by a duplicate of the first, must finish in seconds with exactly one `07`. A file with 100,000 distinct\n   IDs must end `VALIDATE` with RC 8, so that `daily.sh` exits 8 and nothing is published. Note: a file with more than\n   20,000 *accepted* credits/debits overflows the existing same-day reversal table (`WS-DAY-TABLE`). That limit predates\n   this change and is not covered here.\n\n## What blocks the merge\n\n- a build failure (or new compiler warnings);\n- any `FAIL` from `run_cases.sh`, a failure of `run_java.sh` or of `integration.sh`;\n- a new test case that passes against `main`;\n- any difference in the whole-output regression that is not one of the changes listed in step 6, or a golden-file\n  mismatch that the PR does not update;\n- a changed exit code of `daily.sh` on any inbox day (here all three days stay at 4).\n",
+ "finished": "2026-12-01T12:59:04",
+ "validation_v1": {
+  "task": "T2",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "out": "CONTRACT_OK\nStatementReportCheck: ok (384 statement lines)\nINTEG_RC=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation_v1": {
+  "task": "T2",
+  "cases": [
+   "credit-and-debit",
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "valid": [
+   "credit-and-debit",
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "duplicate-id-next-day",
+   "duplicate-id-not-adjacent",
+   "duplicate-id-reversal"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "caught",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 1.0
+ },
+ "revalidated": "01/12: validator with integration on every day and Java-view case expectations"
+}

@@ -1,0 +1,168 @@
+{
+ "review": "tailscale-21359/B/r1/a1",
+ "case": "tailscale-21359",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.6813,
+ "secs": 118.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 58,
+ "tool_calls": 58,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 8,
+    "findings": 2
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 9,
+    "findings": 2
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 8,
+    "tool_calls": 9,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 5,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "Copy/client half-close errors overwritten by errors.Join(srvHalfCloser.CloseRead()/CloseWrite())",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "At lines 283-285 and 296-298, `err = errors.Join(srvHalfCloser.CloseRead())` and `err = errors.Join(srvHalfCloser.CloseWrite())` leave out `err`, so the io.Copy error and the client half-close error are replaced. srv is normally a *net.TCPConn or a tsdial.sysConn, which this PR makes a HalfCloser, so this happens in the normal case. Server.Serve only logs non-nil errors from Run(), so failed proxied connections are no longer logged.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "handleTCP now waits for both copy directions even when half-close is not possible, which can leak/hang",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "Server.Dialer is public, so srv may not implement HalfCloser. The half-close calls are skipped with no fallback, and handleTCP now waits for both io.Copy goroutines instead of returning on the first one, so the deferred srv.Close and Serve's c.Close no longer run to unblock the other copy. If the peer waits for EOF, the remaining copy blocks forever and the goroutine and sockets leak, which the old code avoided by closing everything.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Copy/close errors discarded: errors.Join(srvHalfCloser.CloseRead()) overwrites err",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "Lines 284 and 297 call errors.Join(srvHalfCloser.CloseRead()) / errors.Join(srvHalfCloser.CloseWrite()) without passing err, so the io.Copy error and client half-close error are overwritten whenever srv is a HalfCloser (the normal case: TCPConn or sysConn). handleTCP can then return nil and Serve (line 138) doesn't log the failed connection.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "handleTCP now waits for both directions and can hang when a side does not support half-close",
+    "area": "security",
+    "verdict": "refuted",
+    "reason": "Hanging needs a backend or client conn that can't half-close. In this repo every Server.Dialer (UserDial -> gonet.TCPConn / *net.TCPConn / sysConn over *net.TCPConn; the controlhttp test's net.Dialer; the default net.Dialer) and every Serve listener (TCP, or proxymux over TCP) gives conns that really half-close, so EOF propagates and both copies finish. The no-op wrapper paths are never reached with non-TCP conns; the risk only applies to hypothetical outside users of the exported Dialer field.",
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 10,
+    "limited": false
+   },
+   {
+    "title": "handleTCP now waits for both copy directions and can hang forever when a conn isn't a HalfCloser or a copy fails",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "handleTCP now waits for both io.Copy goroutines before the deferred srv.Close and client Close run, and only half-closes when the type check for HalfCloser succeeds. With a caller-supplied Server.Dialer, or a listener whose conns lack CloseRead/CloseWrite, finishing one direction never ends the other copy, so the goroutines and sockets hang forever. Before, returning on the first finished direction closed both conns.",
+    "stop": "end_turn",
+    "turns": 5,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "errors.Join called without err throws away the copy and client half-close errors",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "Lines 284 and 297 call errors.Join with only the backend CloseRead/CloseWrite result, overwriting err. That throws away the io.Copy error and the client half-close error. srv from dial (TCPConn or sysConn) always implements HalfCloser, so this runs on every connection, and Serve logs only the returned error, so real copy failures disappear.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "errors.Join drops the existing err when adding server half-close result",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "At socks5.go:284 and :297, `err = errors.Join(srvHalfCloser.CloseRead()/CloseWrite())` leaves out the existing err, so the io.Copy error and the client half-close error are thrown away. srv is normally *net.TCPConn or tsdial.sysConn, both of which implement HalfCloser, so this runs on almost every session, and Server.Serve logs only the non-nil error that handleTCP returns.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Waiting for both copies can hang because the wrappers' CloseRead/CloseWrite silently do nothing",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "handleTCP now waits for both io.Copy goroutines and only ends the second one through half-close calls that run only if the type check passes. Server.Dialer is a public field, so a dialer can return a conn that is not a HalfCloser (e.g. *tls.Conn), or a sysConn/connWithOneByte wrapper whose CloseRead/CloseWrite silently do nothing. In that case, when the client half-closes or drops, no FIN or Close reaches the backend; with an idle backend the backend->client copy blocks forever, handleTCP never returns, and the deferred srv.Close()/c.Close() never run. That leaks goroutines and sockets, which the old 'return <-errc' code did not. The dialers used inside the repo all return conns that really half-close, so only custom dialers or listeners trigger it, which is the trigger the finding describes.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "TestTCPHalfClose never checks that the client's CloseWrite reaches the backend",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The backend goroutine reads once, then calls CloseRead itself and never waits for io.EOF, so the client's CloseWrite reaching the backend is never checked. After an Accept error it only calls t.Errorf and keeps going, so `defer c.Close()` on a nil net.Conn (and the c.(*net.TCPConn) assertion) would panic.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Server half-close result overwrites the copy and client half-close errors** (net/socks5/socks5.go:283-285, 296-298)\n   - **Type:** bug\n   - **Trigger:** Any SOCKS5 CONNECT/TCP relay where the dialed backend conn implements `nettype.HalfCloser`. This is the normal case: `*net.TCPConn`, `tsdial.sysConn` and `gonet.TCPConn` all qualify. The error is lost whenever `io.Copy` fails (for example, the backend resets mid-transfer) or the client's `CloseWrite`/`CloseRead` fails.\n   - **What goes wrong:**\n     - The `io.Copy` error (e.g. \"from backend to client: connection reset\") is thrown away.\n     - The client half-close error is thrown away too.\n     - Only the result of `srvHalfCloser.CloseRead()`/`CloseWrite()` is kept, and that is usually nil, so `handleTCP` returns nil.\n     - `Server.Serve` (around line 138) only logs non-nil errors from `Run()`, so failed or truncated proxied connections are never logged.\n   - **Evidence:**\n     - Lines 284 and 297 are `err = errors.Join(srvHalfCloser.CloseRead())` and `err = errors.Join(srvHalfCloser.CloseWrite())`. Neither passes the existing `err`.\n     - The client branches just above (lines 281 and 294) do pass it: `err = errors.Join(err, clientHalfCloser.CloseWrite())`.\n\n2. **`handleTCP` waits for both copy directions and can hang or leak when the peer is never half-closed or closed** (net/socks5/socks5.go:274-306; related: net/tsdial/tsdial.go:129-145, net/proxymux/mux.go:152-169)\n   - **Type:** bug (resource leak)\n   - **Trigger:** One side finishes (half-closes, disconnects, or errors) while the other side stays idle with its write side open, in any of these setups:\n     - `Server.Dialer`, a public optional field (socks5.go:100-102), returns a conn that does not implement `nettype.HalfCloser`, such as `*tls.Conn` (which has only `CloseWrite`), `net.Pipe`, or another wrapper.\n     - `Serve` gets a listener whose conns lack `CloseRead`/`CloseWrite`.\n     - The conn is a `tsdial.sysConn` or proxymux `connWithOneByte` wrapper around a conn that cannot half-close. Here the type check passes, but `CloseRead`/`CloseWrite` silently do nothing and return nil.\n   - **What goes wrong:**\n     - When one `io.Copy` finishes, no FIN or close reaches the peer.\n     - The other `io.Copy` blocks forever, so `handleTCP` never returns.\n     - The deferred `srv.Close()` (line 241) and Serve's `defer c.Close()` (line 135) never run, so two goroutines and both sockets leak per connection.\n     - Previously, `return <-errc` returned on the first finished direction and the deferred closes tore everything down.\n     - In the error case, the client now gets a graceful FIN instead of having the connection dropped.\n   - **Evidence:**\n     - Half-close calls are guarded only by `if clientIsHalfCloser {...}` / `if srvIsHalfCloser {...}` (lines 280-285, 293-298), with no fallback.\n     - The code now does `for range 2 { errs = append(errs, <-errc) }` (lines 303-305) instead of `return <-errc`.\n     - `sysConn.CloseWrite` is `if hc, ok := c.Conn.(nettype.HalfCloser); ok {...} return nil`, so it is a silent no-op when the inner conn cannot half-close.\n     - The comments at lines 243-251 only describe today's in-tree callers.\n\n3. **`TestTCPHalfClose` never checks that the client's `CloseWrite` reaches the backend, and can panic on Accept failure** (net/socks5/socks5_test.go:487-525)\n   - **Type:** maintainability (test)\n   - **Trigger:** Running the new test, or an Accept error inside it.\n   - **What goes wrong:**\n     - The backend goroutine does a single `Read`, then calls `CloseRead` itself and never waits for `io.EOF`. The client\u2192backend half-close path is therefore not actually tested.\n     - After an Accept error it only calls `t.Errorf` and does not return. It then runs `defer c.Close()` and `c.(*net.TCPConn)` on a nil `net.Conn`, which panics.\n   - **Evidence:**\n     - The backend goroutine runs `n, err := tcpConn.Read(buf[:])`, then `tcpConn.CloseRead()`, then `Write`, with no read-until-EOF loop.\n     - There is no `return` after `t.Errorf(\"backend accept conn\")`.",
+ "log": "$V08_WORK/reviews/tailscale-21359/B-r1-a1/log.jsonl"
+}

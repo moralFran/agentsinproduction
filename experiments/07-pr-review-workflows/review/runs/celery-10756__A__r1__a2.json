@@ -1,0 +1,28 @@
+{
+ "review": "celery-10756/A/r1/a2",
+ "case": "celery-10756",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1511,
+ "secs": 43.3,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 5,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found no problems in this PR.\n\nWhat I checked:\n\n- **The new `__iter__` loop** (`celery/utils/functional.py:242-276`), compared with the old version that used `__lookahead_consume` (`216-240`):\n  - **The reported bug is fixed.** The loop now keeps its own `index` and checks `len(self.__consumed)` and `self.__done` each time round. So when `len()`/`.data` (`308-312`), negative indexing (`287-288`) or a nested loop uses up the source iterator, the outer loop still yields the rest of `__consumed` instead of stopping early.\n  - **Lazy behaviour is unchanged.** Items already in `__consumed` are yielded without looking ahead. The one-item look-ahead only starts once `pulling` is true. That matches the old order: first `yield from self.__consumed`, then `__lookahead_consume`.\n  - **`bool()` is unchanged.** `__bool__` (`296-305`) still reads at most two items, the same as before. This is what `test_nonzero__does_not_consume_more_than_first_item` and `test_lookahead_consume` expect.\n  - **Exceptions are still deferred the same way.** If an error happens while looking ahead, the `finally: yield` hands out the current item first and the error is raised on the next `next()`. An error on the first read (line 259) is raised straight away, as old line 220 did. So the \"full iter does overconsume\" subtest still holds.\n  - **`__done` is set correctly.** It is now also set when the first read in a fresh loop hits `StopIteration` (line 261). The old code returned there without setting it, so this is a small improvement. `test_done_does_not_lag` still passes: the look-ahead sets `__done` before the last item is yielded.\n- **`test_partial_reconcretisation`** (a source that can be iterated more than once). Each `__iter__` call still makes a fresh `iter(self.__it)`, so the known duplication that this xfail test tracks behaves as before.\n- **Callers of `_regen.map`** (`canvas.py:1742`, `2216`). These are used for stamping, not during iteration. Swapping `__consumed` or `__it` partway through a loop was not safe in the old code either, so this is not a new problem.\n- **How `canvas.py` uses `regen`** (`977`, `1551`, `1656`, `1945-1947`). They rely only on iterating, indexing, `len` and `map`, and the new code keeps all of these working the same way.\n- **The tests.** The new unit tests cover the reported cases (`len()`, negative indexing and nested loops during iteration) and check that already-read items aren't looked ahead (#3021). The integration test follows the usual `@flaky` / `assert_ping` style used by the tests around it.\n\nPerformance: each step does a constant amount of extra work, so I saw nothing to report.\n\nSecurity and data integrity: none apply. The change removes a case where items were silently dropped.",
+ "log": "$V08_WORK/reviews/celery-10756/A-r1-a2/log.jsonl"
+}

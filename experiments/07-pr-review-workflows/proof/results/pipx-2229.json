@@ -1,0 +1,48 @@
+{
+  "case": "pipx-2229",
+  "repo": "pypa/pipx",
+  "intro_pr": 2229,
+  "fix_ref": 2350,
+  "base_sha": "3d2fa7505f81b8a85ac3525bb99487839d794229",
+  "pr_sha": "30c37ff45c6154613f4b6227050803cd05a157ab",
+  "fix_parent": "1a0fda5ed0316f2caa2047fb8045a839c1c18799",
+  "fix_sha": "db82046404e165e34dc4f32183f615a974e36c3d",
+  "image": "python:3.13",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . --group test pip && python scripts/update_package_cache.py testdata/tests_packages .pipx_tests/package_cache > /dev/null",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_transaction.py -k 'test_remove_venv_keeps_the_venv_when_the_rename_keeps_failing or test_remove_venv_moves_the_venv_once_the_rename_succeeds_on_retry or test_remove_venv_restores_a_venv_moved_just_before_an_interrupt'",
+  "count": 1,
+  "expect_fail": "FileNotFoundError",
+  "when": "2026-11-29T22:56:35+00:00",
+  "states": {
+    "base": {
+      "verdict": "n/a",
+      "reason": "VenvBackup.remove_venv and preserve_venv(copy_upfront=False) were added by #2229; before it preserve_venv always copied the venv up front and yielded nothing. Run on 29/11 at the base with the fix's test file: collection error, ImportError: cannot import name 'VenvBackup' from 'pipx.commands.transaction'"
+    },
+    "pr": {
+      "sha": "30c37ff45c6154613f4b6227050803cd05a157ab",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/test_transaction.py' with conflicts.\nU tests/test_transaction.py); copied ['tests/test_transaction.py'] from db82046404e1"
+      ],
+      "log": "$V08_WORK/logs/pipx-2229/pr-test.log",
+      "tail": "t path.\n    \n        The target path may be absolute or relative. Relative paths are\n        interpreted relative to the current working directory, *not* the\n        directory of the Path object.\n    \n        Returns the new Path instance pointing to the target path.\n        \"\"\"\n>       os.rename(self, target)\nE       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-0/test_remove_venv_moves_the_ven0/subdir/pipxhome/.trash/demo-akslglrn-pipx-backup' -> '/tmp/pytest-of-root/pytest-0/test_remove_venv_moves_the_ven0/subdir/pipxhome/venvs/demo'\n\n/usr/local/lib/python3.13/pathlib/_local.py:767: FileNotFoundError\n------------------------------ Captured log call -------------------------------\nINFO     pipx.util:util.py:107 removing directory /tmp/pytest-of-root/pytest-0/test_remove_venv_moves_the_ven0/subdir/pipxhome/venvs/demo\n=========================== short test summary info ============================\nFAILED tests/test_transaction.py::test_remove_venv_keeps_the_venv_when_the_rename_keeps_failing\nFAILED tests/test_transaction.py::test_remove_venv_moves_the_venv_once_the_rename_succeeds_on_retry\n2 failed, 1 passed, 9 deselected in 0.51s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "30c37ff45c6154613f4b6227050803cd05a157ab",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch did not apply (Applied patch to 'src/pipx/commands/reinstall.py' with conflicts.\nApplied patch to 'src/pipx/commands/transaction.py' with conflicts.\nApplied patch to 'tests/test_transaction.py' with conflicts.\nU src); copied ['src/pipx/commands/reinstall.py', 'src/pipx/commands/transaction.py', 'tests/test_transaction.py'] from db82046404e1",
+        "custom: git reset -q --hard && git clean -fdq && git checkout -q --detach db82046404e165e34dc4f32183f615a974e36c3d"
+      ],
+      "log": "$V08_WORK/logs/pipx-2229/fix-test.log",
+      "tail": "...                                                                      [100%]\n3 passed, 9 deselected in 0.47s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

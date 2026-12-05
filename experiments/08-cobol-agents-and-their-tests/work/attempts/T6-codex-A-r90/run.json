@@ -1,0 +1,25 @@
+{
+ "id": "T6-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T6",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T14:02:19",
+ "run": {
+  "secs": 205.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-106:\n\n- STMT preserves the sign with the requested offsets and 70-byte length.\n- Java returns negative balances correctly.\n- PRINTOUT puts `-` in column 62 and clears it for nonnegative balances.\n- Added regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nAll eight cases, Java tests, and integration tests pass. Baseline comparison verified only the requested statement changes across 363 records; 60 other output files remained byte-identical.",
+  "usage": {
+   "input_tokens": 297673,
+   "cached_input_tokens": 268544,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6977,
+   "reasoning_output_tokens": 1121
+  }
+ }
+}

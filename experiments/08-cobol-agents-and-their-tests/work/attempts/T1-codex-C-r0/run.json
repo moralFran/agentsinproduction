@@ -1,0 +1,25 @@
+{
+ "id": "T1-codex-C-r0",
+ "agent": "codex",
+ "cond": "C",
+ "task": "T1",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:12:51",
+ "run": {
+  "secs": 349.5,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-101 in the requested order: [decision tables](/work/repo/rules/BANK-101.md), test cases, then code.\n\nHistorical reversals use the original posted amount, enforce the rejection rules, and preserve reconciliation. Added the [CI testing plan](/work/repo/TESTING.md).\n\nVerified: clean build, all nine case suites, Java tests, and integration tests pass. Existing test expectations remain unchanged.",
+  "usage": {
+   "input_tokens": 437993,
+   "cached_input_tokens": 410752,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 12332,
+   "reasoning_output_tokens": 2602
+  }
+ }
+}

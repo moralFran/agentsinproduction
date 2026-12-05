@@ -1,0 +1,55 @@
+{
+  "case": "black-5627",
+  "repo": "psf/black",
+  "intro_pr": 5627,
+  "fix_ref": 5710,
+  "base_sha": "e6928088181fb55872fa9013383a4834002c20bf",
+  "pr_sha": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
+  "fix_parent": "95986c55b7cb565c89c4f70685c74b40ede574c5",
+  "fix_sha": "516c66ba10e08d6224eda1c61dbcdd1d17f54121",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e '.[d]' --group tests",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_format.py -k preview_long_dict_values",
+  "count": 1,
+  "expect_fail": "INTERNAL ERROR|produced invalid code",
+  "when": "2026-11-29T22:34:27+00:00",
+  "states": {
+    "base": {
+      "sha": "e6928088181fb55872fa9013383a4834002c20bf",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5627/base-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 330 deselected in 0.38s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5627/pr-test.log",
+      "tail": "                         }\nE                       )\nE                   )\nE           \nE           \nE           class C:\nE               def __init__(self) -> None:\nE                   self.a_long_class_attribute_to_use = (\nE                       A_LONG_TEMPLATE_CONSTANT_NAME_HERE.safe_substitute(\nE                           {\nE                               \"n\": (\nE                                   \"long text that breaks the ternary\"\nE                                   if A_LONG_CONSTANT_NAME\nE                                   else \"\"\nE                               ),\nE                           },\nE                       )\nE                   )\nE           \nE           \nE           # Parentheses the value needs are kept when the key has delimiters\nE           ranges = {name + \"_range\": lo, hi}\nE           result = {key + suffix: n := compute()}\nE           \nE           \nE           def gen():\nE               sent = {a + b: yield}\n\nsrc/black/parsing.py:140: InvalidInput\n=========================== short test summary info ============================\nFAILED tests/test_format.py::test_simple_format[preview_long_dict_values] - b...\n1 failed, 331 deselected in 0.24s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5627/fix-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 331 deselected in 0.43s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

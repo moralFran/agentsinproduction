@@ -1,0 +1,28 @@
+{
+ "review": "w3lib-291/P/r1/a2",
+ "case": "w3lib-291",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.15,
+ "secs": 38.8,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 8,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "The change does what it says for quoted charsets, but it also makes the function stricter. The PR says existing unquoted values keep working, and that is not true. I'd ask for changes: keep the quoted-string support and drop the two boundary checks, or justify them separately.\n\n## Summary of the change\n`_HEADER_ENCODING_RE` changes from `charset=([\\w-]+)` to a regex that:\n1. accepts `charset=\"token\"` as well as `charset=token`,\n2. requires that `charset` be at the start of the string or come right after `;` (start boundary),\n3. requires the value to be followed by optional SP/HTAB and then `;` or end of string (end boundary).\n\nOnly (1) fixes the problem described in the PR. (2) and (3) change behaviour for inputs that already worked.\n\n## Main concern: the stricter matching breaks headers that used to work\n\nThis function is what Scrapy and other crawlers use to get the encoding from `Content-Type` headers on real servers, and many of those headers break the RFC. Browsers parse this header very loosely (WHATWG's \"extract a character encoding from a Content-Type\" algorithm), and the old regex was loose in a similar way. All of the following used to return an encoding and now return `None`:\n\n| Input | Before | After | Why it now fails |\n|---|---|---|---|\n| `text/html charset=utf-8` (missing `;`, common in the wild) | `utf-8` | `None` | start boundary |\n| `text/html; charset=utf-8,text/html` (repeated headers joined with a comma) | `utf-8` | `None` | end boundary (`,`) |\n| `text/html; charset=utf-8\\r\\n` (CRLF not stripped) | `utf-8` | `None` | `[ \\t]*` doesn't consume `\\r`, and `$` only matches before `\\n` |\n| `text/html; charset=utf-8\"` | `utf-8` | `None` | end boundary |\n| `text/html; charset=x-mac.roman` and other values with token characters outside `[\\w-]` (`.`, `+`, `:` \u2026) | partial match | `None` | end boundary |\n| `text/html;charset=utf-8 /* junk */` | `utf-8` | `None` | end boundary |\n\nWhen the header lookup now fails, `html_to_unicode` falls back to BOM, then meta tags, then autodetection, so these pages can quietly get a different encoding. That's a real regression for a small feature. The new tests lock in several of these regressions as \"invalid\" cases, for example `charset=utf-8\"` \u2192 `None` (before this PR it returned `utf-8`).\n\nThe PR description also overstates its case: the RFC defines what senders should produce, not how strictly receivers must reject input. Rejecting `xcharset=` is a reasonable improvement on its own, but it is a separate behaviour change from adding quote support and should be argued separately.\n\n**Suggestion:** keep this PR to the actual fix, e.g.\n```python\n_HEADER_ENCODING_RE = re.compile(r'charset=(?:\"([\\w-]+)\"|([\\w-]+))', re.IGNORECASE)\n```\nor simply `r'charset=\"?([\\w-]+)'`, which keeps the old single group and doesn't need the `group(1) or group(2)` change. If you still want the boundary checks, put them in their own PR with a changelog entry, and consider only the start boundary (`(?:^|[;\\s])charset=`), which carries much less risk.\n\n## Smaller points\n- **Tests:** about 20 new assertions are added to the single `test_http_encoding_header` method, so the first failure hides all the rest. Please use `@pytest.mark.parametrize` with valid and invalid cases split. Also add one `html_to_unicode(ct('\"utf-8\"'), ...)`-style case so the end-to-end path is covered.\n- **Docstring:** consider adding a quoted example to the `http_content_type_encoding` doctest.\n- **Benchmarks:** `tests/benchmarks/test_benchmark_encoding.py` only covers the unquoted case. Adding a quoted case there would be cheap.\n- **Unrelated but similar:** the regexes for `<meta>` charsets in the HTML body (`_CONTENT2_RE`, etc.) also use `[\\w-]+`. That's out of scope here; just noting it for consistency.\n\n## Verdict\nAdding quoted-charset support is a good idea and the main idea is right. Please drop the boundary checks or split them into a separate PR. If they stay, update the \"Compatibility\" section to list the inputs that no longer match.",
+ "log": "$V08_WORK/reviews/w3lib-291/P-r1-a2/log.jsonl"
+}

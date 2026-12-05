@@ -1,0 +1,58 @@
+{
+  "case": "virtualenv-3417",
+  "repo": "pypa/virtualenv",
+  "intro_pr": 3417,
+  "fix_ref": 3670,
+  "base_sha": "70a010204e1adff2536222a00b19a529291b3256",
+  "pr_sha": "2519941bed33ee0d3ac99277f67913e439e476a9",
+  "fix_parent": "5ad358586c5f15e5bccd9defdf34feed08000e78",
+  "fix_sha": "a6d010a0511af384c53e535ead8c3373645dded2",
+  "image": "python:3.13-slim",
+  "setup": "uv venv -q --clear --python /usr/local/bin/python3 /src/.venv && uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py::test_pip_launcher_keeps_line_feed_path_in_header[shell-header]'",
+  "count": 1,
+  "expect_fail": "SyntaxError: unterminated string literal \\(detected at line \\d+\\)",
+  "when": "2026-11-29T22:47:25+00:00",
+  "states": {
+    "base": {
+      "sha": "70a010204e1adff2536222a00b19a529291b3256",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py' with conflicts.\nU tests/unit/seed/embed/test_bootstrap_link_via_app_data.py); copied ['tests/unit/seed/embed/test_bootstrap_link_via_app_data.py'] from a6d010a0511a",
+        "custom: git checkout HEAD -- tests/unit/seed/embed/test_bootstrap_link_via_app_data.py && cat $V08_EXP/proof/adapted/virtualenv-3417/regression_test.py >> tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+      ],
+      "log": "$V08_WORK/logs/virtualenv-3417/base-test.log",
+      "tail": ".                                                                        [100%]\n1 passed in 1.60s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "2519941bed33ee0d3ac99277f67913e439e476a9",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py' with conflicts.\nU tests/unit/seed/embed/test_bootstrap_link_via_app_data.py); copied ['tests/unit/seed/embed/test_bootstrap_link_via_app_data.py'] from a6d010a0511a",
+        "custom: git checkout HEAD -- tests/unit/seed/embed/test_bootstrap_link_via_app_data.py && cat $V08_EXP/proof/adapted/virtualenv-3417/regression_test.py >> tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+      ],
+      "log": "$V08_WORK/logs/virtualenv-3417/pr-test.log",
+      "tail": "ytest-0/session-app-data0/py_info/5/36bf624bf2c0735c972fc3df3d5be37a20a567ba3b154fe51ecf655606570dc8.lock\nDEBUG    filelock:_api.py:1163 Lock 281473254645136 acquired on /tmp/pytest-of-root/pytest-0/session-app-data0/py_info/5/36bf624bf2c0735c972fc3df3d5be37a20a567ba3b154fe51ecf655606570dc8.lock\nDEBUG    filelock:_api.py:1460 Attempting to release lock 281473254645136 on /tmp/pytest-of-root/pytest-0/session-app-data0/py_info/5/36bf624bf2c0735c972fc3df3d5be37a20a567ba3b154fe51ecf655606570dc8.lock\nDEBUG    filelock:_api.py:1469 Lock 281473254645136 released on /tmp/pytest-of-root/pytest-0/session-app-data0/py_info/5/36bf624bf2c0735c972fc3df3d5be37a20a567ba3b154fe51ecf655606570dc8.lock\nDEBUG    filelock:_api.py:1460 Attempting to release lock 281473254820608 on /tmp/pytest-of-root/pytest-0/session-app-data0/py_info/5/.lock\nDEBUG    filelock:_api.py:1469 Lock 281473254820608 released on /tmp/pytest-of-root/pytest-0/session-app-data0/py_info/5/.lock\n=========================== short test summary info ============================\nFAILED tests/unit/seed/embed/test_bootstrap_link_via_app_data.py::test_pip_launcher_keeps_line_feed_path_in_header[shell-header]\n1 failed in 1.47s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "2519941bed33ee0d3ac99277f67913e439e476a9",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch did not apply (Applied patch to 'src/virtualenv/seed/embed/pip_invoke.py' with conflicts.\nApplied patch to 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py' with conflicts.\nU src/virtualenv/seed/embed/pip_); copied ['src/virtualenv/seed/embed/pip_invoke.py', 'tests/unit/seed/embed/test_bootstrap_link_via_app_data.py'] from a6d010a0511a",
+        "custom: git reset -q --hard && git clean -fdq && git checkout -q --detach a6d010a0511af384c53e535ead8c3373645dded2"
+      ],
+      "log": "$V08_WORK/logs/virtualenv-3417/fix-test.log",
+      "tail": ".                                                                        [100%]\n1 passed in 1.67s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-21359/C/r1/a1",
+ "case": "tailscale-21359",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2149,
+ "secs": 61.7,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 8,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** Before this change, the SOCKS5 proxy's TCP forwarding stopped as soon as either side finished sending, and then it closed the whole connection. Now, when one side stops sending, the proxy passes that on as a \"half-close\" (closing only one direction of the connection) and keeps the other direction open until both are done. To make this work, it adds a shared `nettype.HalfCloser` interface and puts `CloseRead`/`CloseWrite` on the wrapper types in `proxymux` and `tsdial`.\n\n**Must fix**\n\n1. **Copy errors are silently dropped** (`net/socks5/socks5.go:L283-285`, `L296-298`)\n   - **What this is:** Each copy goroutine builds `err` from the `io.Copy` failure. It then adds any errors from the half-close calls.\n   - **Problem:** The last step is `err = errors.Join(srvHalfCloser.CloseRead())`. This is missing `err` as the first argument, so it replaces `err` instead of adding to it. When the server side is a half-closer (which is the normal case), any \"from backend to client: \u2026\" or \"from client to backend: \u2026\" error is thrown away. `Serve` then never logs the real failure, such as a connection reset.\n   - **Fix:** Write `errors.Join(err, srvHalfCloser.CloseRead())` and `errors.Join(err, srvHalfCloser.CloseWrite())`. That is two words.\n   - **If we skip it:** Proxy failures vanish from the logs, and debugging a broken connection gets much harder.\n\n**Should fix**\n\n2. **Connections can hang forever when one side can't really half-close** (`net/socks5/socks5.go:L301-306`, `net/proxymux/mux.go:L154-169`, `net/tsdial/tsdial.go:L129-145`)\n   - **What this is:** `handleTCP` now waits for both directions to finish before it closes anything.\n   - **Problem:** That only works if the half-close actually reaches the other end. Two cases break:\n     - The `Dialer` returns a conn with no half-close support. `net/socks5` is a public package and `Server.Dialer` can be anything, for example a `net.Pipe` or a custom wrapper.\n     - The underlying conn can't half-close. The new wrappers still pass the type check, but their methods silently do nothing.\n\n     Concrete case: the backend sends its reply and closes. Nothing tells the client, so a client that reads until EOF waits forever. Meanwhile the proxy waits forever for the client. Before this change, the deferred `Close` ended both sides. The code comments say \"always TCP today\", but nothing enforces that.\n   - **Fix:** Only wait for both goroutines when both sides really support half-close. Otherwise keep the old `return <-errc`. A simple version: check `srvIsHalfCloser && clientIsHalfCloser` up front, and have the wrappers not claim support they don't have. For example, return an error instead of nil when the inner conn isn't a `HalfCloser`, and fall back to a full close in that case.\n   - **If we skip it:** Every such connection leaks two goroutines and two sockets. The expected load is a long-running tailscaled/tsnet proxy that sees many connections, so these leaks pile up.\n\n3. **`readClosed` in `connWithOneByte` is not needed** (`net/proxymux/mux.go:L134-140`, `L156`)\n   - **What this is:** It's a flag that makes `Read` return `net.ErrClosed` after `CloseRead`.\n   - **Problem:** Calling `CloseRead` on the inner TCP conn already makes later reads return EOF. The flag also changes the result from EOF to `net.ErrClosed`, and nobody reads after `CloseRead` anyway. It is also unsynchronized state that a future caller on another goroutine could race on.\n   - **Fix:** Delete the field and its check. `CloseRead` just forwards the call.\n   - **If we skip it:** It's extra state with slightly different meaning from the real socket, which someone will have to understand later.\n\n4. **The test doesn't check that the half-close is actually passed on** (`net/socks5/socks5_test.go:L487-562`)\n   - **What this is:** It's the new test for half-close behavior.\n   - **Problem:** The backend reads once and replies. It never checks that it then sees EOF, which is the sign that the client's half-close came through. The test also wouldn't catch finding 1 or the proxymux wrapper. On top of that, if `Accept` fails, the backend goroutine uses a nil `c` and crashes. Nothing waits for that goroutine, so a late `t.Errorf` can run after the test has ended.\n   - **Fix:** In the backend, after reading the message, do one more `Read` and require `io.EOF`. Send the backend goroutine's result back over a channel and wait for it at the end of the test. Return right after the `Accept` error.\n   - **If we skip it:** A later change could stop passing on the FIN (the TCP signal for \"done sending\") and this test would still pass.\n\nVerdict: fix 1 and 2 first.\nLean: -5 lines possible.\nNot checked: whether `netx.RaceDial` returns the dialed conn unwrapped. If it wraps it, the half-close check on `srv` would fail on dual-stack dials.",
+ "log": "$V08_WORK/reviews/tailscale-21359/C-r1-a1/log.jsonl"
+}

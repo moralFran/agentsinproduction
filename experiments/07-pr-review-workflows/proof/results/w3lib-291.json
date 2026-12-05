@@ -1,0 +1,58 @@
+{
+  "case": "w3lib-291",
+  "repo": "scrapy/w3lib",
+  "intro_pr": 291,
+  "fix_ref": 293,
+  "base_sha": "ed5bf29a967b8de27e017ab9936b64717c01842b",
+  "pr_sha": "54ee9e68b10f9e16b5dd222df3c271e0fa0a7d31",
+  "fix_parent": "534a98612a3e1b22c9312c3392d0371c1ab39696",
+  "fix_sha": "644314bbfea3f070a54ca5a1332978bd9de74f57",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . pytest",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_v08_regression.py -k 'not quoted'",
+  "count": 1,
+  "expect_fail": "AssertionError: assert None == 'utf-8'|assert 'utf-16' == 'utf-8'",
+  "when": "2026-11-29T22:51:56+00:00",
+  "states": {
+    "base": {
+      "sha": "ed5bf29a967b8de27e017ab9936b64717c01842b",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'tests/test_encoding.py' with conflicts.\nU tests/test_encoding.py); copied ['tests/test_encoding.py'] from 644314bbfea3",
+        "custom: cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+      ],
+      "log": "$V08_WORK/logs/w3lib-291/base-test.log",
+      "tail": "...                                                                      [100%]\n3 passed, 1 deselected in 0.01s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "54ee9e68b10f9e16b5dd222df3c271e0fa0a7d31",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied",
+        "custom: cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+      ],
+      "log": "$V08_WORK/logs/w3lib-291/pr-test.log",
+      "tail": "charset=utf-8, text/plain; charset=utf-16'\nexpected = 'utf-8'\n\n    @pytest.mark.parametrize(\n        (\"header\", \"expected\"),\n        [\n            pytest.param(\"text/html;charset=utf-8, text/html\", \"utf-8\", id=\"comma\"),\n            pytest.param('text/html; charset=\"utf-8\", text/html', \"utf-8\", id=\"quoted-comma\"),\n            pytest.param(\"Content-Type: text/html; charset=utf-8\\r\\n\", \"utf-8\", id=\"crlf\"),\n            pytest.param(\"text/html; charset=utf-8, text/plain; charset=utf-16\", \"utf-8\", id=\"comma-two-essences\"),\n        ],\n    )\n    def test_charset_followed_by_more(header: str, expected: str) -> None:\n>       assert http_content_type_encoding(header) == expected\nE       AssertionError: assert 'utf-16' == 'utf-8'\nE         \nE         - utf-8\nE         + utf-16\n\ntests/test_v08_regression.py:21: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_v08_regression.py::test_charset_followed_by_more[comma] - A...\nFAILED tests/test_v08_regression.py::test_charset_followed_by_more[crlf] - As...\nFAILED tests/test_v08_regression.py::test_charset_followed_by_more[comma-two-essences]\n3 failed, 1 deselected in 0.01s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "54ee9e68b10f9e16b5dd222df3c271e0fa0a7d31",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied",
+        "custom: cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+      ],
+      "log": "$V08_WORK/logs/w3lib-291/fix-test.log",
+      "tail": "...                                                                      [100%]\n3 passed, 1 deselected in 0.01s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

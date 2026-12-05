@@ -1,0 +1,10 @@
+{
+  "repo": "django/django",
+  "intro_pr": 21254,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e .",
+  "test": "cd tests && python runtests.py --parallel 1 -v 2 handlers.tests.TransactionsPerRequestTests.test_no_auto_transaction_async",
+  "test_paths": ["tests/handlers/tests.py", "tests/handlers/urls.py", "tests/handlers/views.py"],
+  "expect_fail": "returned an unawaited coroutine instead"
+}

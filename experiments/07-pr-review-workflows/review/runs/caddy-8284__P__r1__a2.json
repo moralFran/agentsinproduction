@@ -1,0 +1,28 @@
+{
+ "review": "caddy-8284/P/r1/a2",
+ "case": "caddy-8284",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.4013,
+ "secs": 98.7,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 9,
+ "tool_calls": 9,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I didn't find any correctness bugs in this PR. The deadline state machine handles the cases I traced, and the tests cover the main paths. There's one gap in coverage and a few smaller points.\n\n**How I checked it**\n- **Plumbing:** `ServeHTTP` builds `rc` from the raw writer before wrapping. So `IdleTimeoutReader.Ctrl` and `IdleTimeoutWriter.Ctrl` both skip `readDeadlineWriter` and the call can't loop back into itself.\n- **Wrapper:** `readDeadlineWriter` embeds `ResponseWriterWrapper` by value, but it's always used as a pointer. `Unwrap`, `Push` and `ReadFrom` are therefore still exposed, and `ResponseController`, `UnwrapResponseWriterAs` and `DetachResponseWriterAfterHijack` can still walk past it.\n- **Deadline set mid-read:** a handler can bring the deadline of a blocked read forward but can't push it back or remove it. The common trick of unblocking a `Read` by setting a deadline in the past still works, because a past `install` is never replaced by the later `installed`.\n- **Override:** `Override`/`rearmLocked` goes through `setDeadlineLocked`, so the timeouts handler's override is still capped by the handler's deadline.\n- **`HandlerDone` reordering:** this doesn't change anything that worked before. `deadlineHard` could only come from `ClearBetweenReads` (HTTP/2), and `DrainDeadline` is HTTP/1 only, so the two branches never applied to the same request. Moving the drain case ahead of the `deadlineHard` case only matters for the new handler-set state.\n\n**1. The fix doesn't apply when only the `timeouts` handler installs the reader**\n\nIn `modules/caddyhttp/timeouts/timeouts.go:107-123`, when the server has no idle reader (`read_body` set to 0 at server level, with a `timeouts` handler in a route), the handler creates its own `IdleTimeoutReader`. It doesn't wrap `w`, so a downstream handler's `SetReadDeadline` reaches the connection directly and the next read replaces it again. That's the same bug the PR fixes, just in a less common setup. `readDeadlineWriter` is unexported, so the `timeouts` package can't reuse it. Consider exporting a small constructor, e.g. `caddyhttp.WrapReadDeadlines(w, reader)`, and using it in both places. Otherwise, the PR description and the doc comment should say this only works for the server-level reader.\n\n**2. An allocation on every request, including bodyless ones**\n\n`r.Body != nil` is always true for server requests: net/http uses `http.NoBody`. So `readDeadlineWriter` is allocated for every GET as well. With `NoBody` there are no body reads to replace the handler's deadline, so passing the call straight through is already correct. You could skip the wrapper there:\n```go\nif r.Body != http.NoBody {\n    w = &readDeadlineWriter{...}\n}\n```\nThat limits the cost the description mentions to requests that actually have a body.\n\n**3. Small behaviour changes worth knowing about (probably fine)**\n- **Cleared when the handler returns:** a deadline the handler sets on a request with no drain is now cleared by `HandlerDone`, because `armed == deadlineHard` leads to `clearDeadlineLocked`. Before, it went straight to the connection and stayed there. That's harmless on HTTP/1, since `readRequest` resets the deadline anyway, and on HTTP/2 the stream is finished. Still, it's a difference from not wrapping at all.\n- **Cleared at EOF:** once the body hits EOF, `clearDeadlineLocked` installs zero, which removes the handler's deadline from the connection. The comment on `SetReadDeadline` says the deadline is kept \"until the handler sets another one\". After EOF that doesn't matter for body reads. On HTTP/1 clearing is actually the right call: a deadline left on the connection would trip net/http's background read and cancel the request context, which is the problem from #8103. The comment should mention it, though.\n- **Name of `deadlineHard`:** this state now also means \"the handler's deadline is armed\", so the name is a bit misleading. Something like `deadlineCeiling` would match what the comments now say.\n\n**Tests**\n- The table test and the during-read, after-timeout and server-level tests cover the important paths. The server test uses a real HTTP/1 connection, which is good.\n- Nit: the name `TestIdleTimeoutReader_HandlerDeadline` uses an underscore, unlike its neighbours (`TestIdleTimeoutReaderHandlerDeadlineDuringRead`, etc.).\n- Missing: a server-level HTTP/2 test of the `ClearBetweenReads` path. On HTTP/2 the deadline is a timer that fires even with no read in flight, so that's where the ceiling restored after each read matters most.\n\nOverall: worth merging once (1) is either fixed or documented as a limitation. (2) is an easy improvement.",
+ "log": "$V08_WORK/reviews/caddy-8284/P-r1-a2/log.jsonl"
+}

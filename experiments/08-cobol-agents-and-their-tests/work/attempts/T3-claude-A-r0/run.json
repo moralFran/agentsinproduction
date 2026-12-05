@@ -1,0 +1,22 @@
+{
+ "id": "T3-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T3",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:00:47",
+ "run": {
+  "secs": 262.6,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-103 is implemented and all tests pass: 9 of 9 cases, the Java contract test and integration. Nothing is committed yet.\n\n**What changed**\n- **`cobol/POSTTXN.cbl`**:\n  - While copying `HISTORY`, it counts each account's debits whose transaction date (positions 38-45) is in the processing month. Each debit posted today adds 1.\n  - From the 11th debit on, a checking account gets a 0.50 fee in its own currency, with no conversion.\n  - The overdraft check covers the debit plus the fee. If they don't both fit, the debit is rejected with `09`, gets no fee and isn't counted.\n  - The fee is written right after its debit, in `STMT` and `HISTORY`, in the requested layout. Fees can't be reversed, so a reversal doesn't refund them.\n- **`cobol/EODCLOSE.cbl`**: a new `FEES` line after `DEBITS`, and reconciliation now subtracts fees. `copybooks/TXNREC.cpy` gets a name for type `F`; `VALIDATE` still rejects `F` in input with `01`.\n- **`java/test/.../StatementReportCheck.java`**: the integration test now also checks the statement's `F` lines against `FEES`.\n- **`README.md`**: documents the fee, type `F`, the `FEES` line and the new reconciliation formula.\n\n**Tests** (three new cases in `tests/cases/`)\n- **`fee-tenth-debit`**: the 10th debit is free and the 11th has a fee. Debits from another month, credits, reversals, earlier fees and debits rejected by `VALIDATE` don't count, but a debit reversed later does. A debit converted from USD pays 0.50 BRL, a USD account pays 0.50 USD, and savings is exempt.\n- **`fee-overdraft-and-reversal`**: a debit that fits alone but not with its fee gets `09`. A debit plus fee landing exactly on the limit is accepted. Reversing doesn't refund the fee. A `09` debit doesn't count toward the 10.\n- **`fee-month-boundary`**: the count restarts in a new month, and it checks the exact `HISTORY` records and what the Java reader sees.\n- The five older cases changed only by the new `FEES 0 +0.00` line in `REPORT`.\n- The new cases fail when run against the current `main` build. Two deliberately broken versions (threshold 11, and `09` debits counted) were both caught.\n\n**Effect on the sample data in `data/inbox`:** I compared every output with the code before the change. Jan 30 has 24 fees and one extra `09`: account 1000013960's 13th debit would leave -499.75 on its own, but -500.25 with the fee, past its 500.00 limit. Jan 31 has 27 fees, and Feb 1 has none because the count restarts. A separate model written from the spec reproduced every `STMT` line, balance, `FEES` total and closing account. Everything else matches the old output.\n\n**`TESTING.md`** lists what CI should run and what blocks the merge:\n- the build, with any compiler warning failing it;\n- the case tests, where the new cases must also fail against `main`;\n- the Java contract test and integration;\n- a side-by-side run against `main` where every output difference must be explained by the fee rules.\n\nTwo things you should know:\n- Anything that reads `STMT` or `HISTORY` and treats \"not a credit\" as a debit will now count fees too. Readers need to handle type `F`.\n- The `STMT` balance column has no sign, so -500.00 is written as `000000005000`. This was already the case before this change; I left it alone.",
+  "usd": 1.1989038,
+  "turns": 24,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

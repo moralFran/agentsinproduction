@@ -1,0 +1,22 @@
+{
+ "id": "T5-claude-C-r0",
+ "agent": "claude",
+ "cond": "C",
+ "task": "T5",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:25:24",
+ "run": {
+  "secs": 295.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-105 is implemented, and the build plus all three test suites pass. I followed the order you asked for: decision tables, then tests, then code. Nothing is committed.\n\n**1. Decision tables: `rules/BANK-105.md`.** These cover R1 (the valid channels and code 10), R2 (how code 10 interacts with every other reject code), R3 (STMT 60-61), R4 (the five `CHANNEL-` report lines), R5 (Java `channel`), R6 (HISTORY unchanged) and R7 (nothing else changes). A closing section maps each table to the tests that cover it.\n\n**2. Tests, written before the code** (I checked that they fail on `main`):\n- **`channel-reject-codes`:** each valid channel and blanks are accepted. `XX`, `br`, `B `, ` B` and `00` get code 10. Codes 01\u201306 still win over 10, and 10 wins over 07 and 08. A reversal rejected with 10 doesn't use up its original, and a reversal pointing to a 10-rejected record gets 08.\n- **`channel-statement-report`** (two days, with older history): the channel in STMT 60-61, a reversal keeps its own channel, and converted amounts are truncated. Debits and reversals are added in the channel totals, not netted. Older history isn't counted, and a channel with no transactions still gets its line. It also checks `STMT.java` and `HISTORY`.\n- **Existing cases:** each `REPORT` gains the five lines (all in `CHANNEL-NA`), and `STMT.java` gains `channel=null`. Nothing else in them changed.\n- **Java:** `StatementReaderTest` now checks `channel`. `StatementReportCheck`, run by `integration.sh`, now compares each `CHANNEL-xx` line with what Java reads from `STMT`.\n\n**3. Code:**\n- The two copybooks (`TXNREC`, `STMTREC`) define the new channel field.\n- `VALIDATE` checks the channel after 06 and before 07, and `POSTTXN` writes it to `STMT`.\n- `EODCLOSE` writes the five lines.\n- `StatementLine` gets `String channel` as its last component, `null` when blank.\n- README updated.\n\n**Things to know:**\n- **Real data changes.** Each `data/inbox` file has one record with channel `XX`, and these are now rejected with code 10. I compared all outputs before and after the change:\n  - With the channel blanked in the input, everything is byte-identical apart from the new report lines.\n  - With the real input, removing those three records from `main`'s input explains every remaining difference.\n  - Return codes stay at 4.\n- **Choices the request didn't spell out:**\n  - A reversal is counted under its own channel, not its original's.\n  - Channel values add up the posted amounts, not netted.\n  - A record rejected with 10 still counts as \"the previous ID\" for the duplicate check (07), as rejected records already did.\n- **I fixed one mistake of my own:** a closing balance I typed by hand in an expected file was wrong (the code was right).\n- **`build/` is untracked and not in `.gitignore`.** Also, `run_cases.sh` reuses an existing build, so a stale binary could make tests pass. `TESTING.md` says CI should always build from scratch.\n\n**4. `TESTING.md`** describes the CI plan: a clean build, the Java contract test, the cases, integration, format and total checks, and a before/after comparison against `main`. It ends with the list of failures that should block the merge. I ran the before/after comparison by hand for this change, as described above.",
+  "usd": 1.5307208000000003,
+  "turns": 32,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

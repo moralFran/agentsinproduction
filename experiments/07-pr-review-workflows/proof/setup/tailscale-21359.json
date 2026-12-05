@@ -1,0 +1,15 @@
+{
+  "repo": "tailscale/tailscale",
+  "intro_pr": 21359,
+  "lang": "go",
+  "image": "golang:1",
+  "setup": "go mod download && go list -test -deps ./net/socks5/ > /dev/null",
+  "test": "go test -count=1 -v -run '^TestTCPBackendReset$' ./net/socks5/",
+  "test_paths": [
+    "net/socks5/socks5_test.go"
+  ],
+  "expect_fail": "timeout waiting for the proxy to give up on the client connection",
+  "count": 10,
+  "proof_scope": "TestTCPBackendReset only. Exploratory run on 29/11 of the fix's three TCP tests in each state, once (logs in v08-work/logs/tailscale-21359/explore-29-11/): base = TestTCPHalfClose FAIL (client read got \"\": half-close forwarding did not exist before #21359, it is the PR's feature), TestTCPBackendReset PASS, TestTCPBackendResetMidResponse FAIL (client read 2635008 of 16777216 bytes: base returned on the first direction to finish and closed the backend, pre-existing); pr = TestTCPHalfClose FAIL (Conn.Run: shutdown: transport endpoint is not connected, the PR's ENOTCONN symptom, also on Linux), TestTCPBackendReset FAIL (10 s timeout, the proxy never tears down the client connection), TestTCPBackendResetMidResponse PASS; fix = all three PASS. Only TestTCPBackendReset passes at base, fails at the PR and passes with the fix; TestTCPHalfClose does show a PR defect (ENOTCONN) but cannot pass at base, and MidResponse guards the fix's own drain-after-reset design (fails at base, passes at the PR), so neither is a three-state proof of #21359.",
+  "notes": "intro_base_sha in candidates.json (35848427) is the first of the PR's two rebase-merged commits (types/nettype: add HalfCloser type), not the commit before the PR (16d19a7, the PR's base.sha). It only changes types/nettype/nettype.go and wgengine/netstack/netstack.go: git diff 16d19a7 35848427 -- net/socks5 is empty and net/socks5 imports neither package, so for this test the base state is equivalent to 16d19a7. Timing/network test (loopback TCP, RST via SO_LINGER 0): 10 repetitions per state; at the PR each failing run takes the test's 10 s timeout. At base the fix's test-file patch does not apply (it edits TestTCPHalfClose, which #21359 added), so prove.py copies net/socks5/socks5_test.go whole from b8dc406; it compiles at base."
+}

@@ -1,0 +1,28 @@
+{
+ "review": "django-ctl-21754/C/r1/a2",
+ "case": "django-ctl-21754",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2411,
+ "secs": 59.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 8,
+ "tool_calls": 9,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** In the admin changelist search, a `search_fields` entry like `field__exact` on a non-text field checks each search word before it is used in a query. This PR changes how that check works. Boolean fields now get strict parsing (\"true\", \"false\", \"1\", \"0\", and \"none\" for nullable fields). Fields with `choices` now run the full form `clean()`, which rejects values that are not one of the choices.\n\n**Must fix:**\n\n1. **The PR description promises two safety nets that are not in the code** (`django/contrib/admin/options.py:L1366-1389`, `django/contrib/admin/views/main.py:L509-514`)\n   - **What this is:** The description says two things. First, raw strings that come back from a form field are checked again with the model field's `to_python()`. Second, `ChangeList.get_queryset()` turns a `ValueError` from the search into `IncorrectLookupParameters`, a \"bad filter\" error the admin shows nicely instead of a 500 page.\n   - **Problem:** Neither exists in the diff. `get_search_results()` is still called outside any `try` (main.py L510). One case still crashes: take `IntegerField(choices=..., blank=True)` without `null=True`, and search for `\"\"` (two quote marks). `TypedChoiceField.clean(\"\")` passes, because the field is not required, and returns `\"\"` (its default `empty_value`). Then `choice_field__exact=\"\"` runs `int(\"\")` and raises `ValueError`, which shows as HTTP 500.\n   - **Fix:** Either add the missing check or fix the description. The smallest code fix: after `formfield.clean(bit)`, skip the lookup when the result is still `\"\"` (`if value == \"\": continue`). Or wrap the `get_search_results()` call in main.py with the same `except Exception: raise IncorrectLookupParameters` that the filter code above it already uses.\n   - **If we skip it:** The commit message and release note claim protection that does not exist, and one input still gives a 500.\n\n**Should fix:**\n\n2. **No test for the empty quoted term on a choices field** (`tests/admin_changelist/tests.py`)\n   - **What this is:** The new choices tests cover \"john\", \"1\" and \"random\".\n   - **Problem:** Nothing tests `'\"\"'` against a choices field with `blank=True`. That is exactly the case from finding 1.\n   - **Fix:** Add `('\"\"', [])` to the loop in `test_exact_lookup_for_choices_field`. To trigger the crash, the model field must be `blank=True, null=False`, or you need a second field set up that way.\n   - **If we skip it:** The remaining crash stays hidden.\n\n3. **A new public-looking module with two near-identical classes** (`django/contrib/admin/formfields.py:L1-42`)\n   - **What this is:** `StrictBooleanField` and `StrictNullBooleanField` each lowercase the value, call `NullBooleanField.to_python()`, and raise on `None`. Only the \"none\" handling differs.\n   - **Problem:** Both classes must change together. A new module under `django.contrib.admin` also looks like public API, which is unusual to add in a bugfix release (6.1.1). All of this is used in one place.\n   - **Fix:** Merge both boolean branches into one inline branch and delete the module:\n     ```python\n     elif isinstance(formfield, forms.BooleanField):\n         bit_lower = bit.lower()\n         value = forms.NullBooleanField().to_python(bit_lower)\n         if value is None and not (validate_field.null and bit_lower == \"none\"):\n             continue\n     ```\n     This works because `forms.NullBooleanField` is a subclass of `forms.BooleanField`, so one `isinstance` check covers both.\n   - **If we skip it:** About 40 extra lines and a new module that someone may start importing.\n\n4. **The `TypedMultipleChoiceField` branch can never do anything** (`django/contrib/admin/options.py:L1379-1380`)\n   - **What this is:** It sends that form field type through `clean()`.\n   - **Problem:** No Django model field returns this form field. Even for a third-party field that did, `MultipleChoiceField.to_python()` rejects any plain string with \"invalid_list\". So the result is the same skip with or without this branch.\n   - **Fix:** Check only `isinstance(formfield, forms.TypedChoiceField)`.\n   - **If we skip it:** Readers will think multi-choice search is handled when it is not.\n\nVerdict: fix 1 first.\nLean: -40 lines possible.\nNot checked: I could not run the tests. I assumed the normal admin load: a few staff users, so scale is not a concern here.",
+ "log": "$V08_WORK/reviews/django-ctl-21754/C-r1-a2/log.jsonl"
+}

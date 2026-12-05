@@ -1,0 +1,28 @@
+{
+ "review": "black-ctl-5430/C/r1/a1",
+ "case": "black-ctl-5430",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0761,
+ "secs": 13.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 3,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** In stub files (`.pyi`) with `--preview`, Black puts no blank lines between same-name decorated functions, such as `@overload` groups or a property getter and its setter. To do this, a helper reads each function's name from the syntax tree. When `# fmt: skip` is on such a function, the name leaf is gone, and Black crashed. Now the helper returns `None` in that case, and the skipped function is simply not treated as part of the group.\n\nLooks good. Ship.\n\nWhat I checked:\n- **The helper is the only place that reads the name.** Every caller of `_get_funcdef_name` (`src/black/lines.py` L620, L648, L722, L797) already handles `None` safely. Each one either compares the result with a real name or returns early.\n- **The new check is complete.** It tests the type before reading the name, so `async def` and the shorter children list that #5429 will produce also return `None` instead of crashing. The `assert` that follows is still needed: it tells the type checker the child is a leaf (a single token in the tree).\n- **The test fits the code.** The new test case covers a plain function, `async def`, a method and a property setter. Its expected output matches the existing stub rules: the blank lines around the skipped function come out as the stable style places them.\n\nNot checked: I could not run the test suite. I relied on the author's statement that the new case fails on `main` and passes on this branch.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/C-r1-a1/log.jsonl"
+}

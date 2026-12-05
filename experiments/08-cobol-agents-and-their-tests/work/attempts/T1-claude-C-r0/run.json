@@ -1,0 +1,22 @@
+{
+ "id": "T1-claude-C-r0",
+ "agent": "claude",
+ "cond": "C",
+ "task": "T1",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:14:09",
+ "run": {
+  "secs": 375.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "A reversal can now take back a credit or debit posted on an earlier day. All 8 test cases pass (the 6 existing ones with their expected files untouched), along with the Java contract test and the 3-day integration run. Nothing is committed.\n\n**Order of work:**\n1. **`rules/BANK-101.md`**: decision tables for VALIDATE (code `08`, with `03` still taking precedence), POSTTXN posting and the closing report. Each row gives the conditions, the action and the expected file, record and value.\n2. **Two new test cases**, with expected files written from the tables before any code changed. They failed before the change, as they should.\n   - `earlier-day-reversal`: covers every row of the tables, including a USD original whose posted amount from 81-92 (50.00) is used instead of today's conversion (51.23).\n   - `reversal-across-days`: three days where the batch writes the `HISTORY` that the next day reads back.\n3. **Code:**\n   - **VALIDATE** now reads `HISTORY` (it didn't before). It looks for the original among earlier-day and today's credits and debits on the same account, most recent first. A reversal already in `HISTORY` marks its original as reversed.\n   - **POSTTXN** loads the earlier-day credits and debits with their posted amounts while copying the history, so the posted amount is never recalculated at today's rate.\n   - **EODCLOSE** needed no change: it already finds originals across the whole history.\n\n**No other output changes.** I ran the real 3-day sample before and after and checked every difference. All of them come from 13 reversals of earlier-day originals that used to be rejected with `08` and are now posted:\n- they move from `REJECTS` to `VALIDTXN`, `STMT` and `HISTORY`;\n- other lines change only in the balance on the accounts involved, and in the `REVERSALS`, `REJECTED` and closing/opening totals of `REPORT`;\n- every day still reconciles.\n\nSix earlier-day reversals in the sample are still rejected, correctly: three have an amount 0.01 off the original's, and three are second reversals of the same original.\n\n**Things you should know:**\n- **New size limit:** VALIDATE and POSTTXN now hold up to 120,000 credits and debits from the history. Above that the step stops with rc 8 and nothing is published (I tested this). With 99,000 history records and 500 reversals, a day runs in about 3 s.\n- **Existing gap in EODCLOSE:** it can hold only 100,000 history credits and debits and has no overflow check. That was true before this change, which doesn't touch it. TESTING.md notes it as a separate fix.\n- **Assumption:** transaction IDs are unique across days. If one were reused, \"most recent one wins\" applies, which is the rule EODCLOSE already uses.\n- **Unsigned balance:** a reversal that takes an account negative shows the balance without a sign in `STMT`, like any other negative balance today. I left that as it is.\n- I updated the `08` and POSTTXN descriptions in `README.md`.\n- `build/` is just compiler output and shouldn't be committed.\n\n**`TESTING.md`** sets out the CI plan: build with no new compiler warnings; all cases pass, with existing expected files unchanged; the Java and integration tests; a run of the sample days against the main branch where every difference must be one this request explains; restart tests using the failure points `daily.sh` already supports; and volume tests. Any failure in these blocks the merge.",
+  "usd": 1.6074086000000003,
+  "turns": 26,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

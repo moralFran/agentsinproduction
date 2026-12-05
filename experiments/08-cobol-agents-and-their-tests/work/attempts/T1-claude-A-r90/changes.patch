@@ -1,0 +1,881 @@
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..e4be0a6
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,91 @@
++# Testing BANK-101 (reversal of a transaction posted on an earlier day) in CI
++
++The change touches three batch steps: `VALIDATE` now reads `HISTORY`, `POSTTXN` takes back an earlier day's posted
++amount, and `EODCLOSE` matches each reversal to the most recent original *before it* in `HISTORY`. The acceptance
++criterion is "no output changes beyond what the request asks for", so CI has to prove two things: the new behaviour
++is right, and nothing else moved.
++
++## 1. Build (blocks the merge)
++
++```sh
++sh jobs/build.sh
++```
++
++Any `cobc` or `javac` error blocks. CI should also fail on new `cobc -Wall` warnings in the changed programs
++(compare the warning list against the base branch's).
++
++## 2. The test suites (block the merge)
++
++```sh
++sh tests/run_cases.sh      # every case under tests/cases, including the three new ones
++sh tests/run_java.sh       # Java statement reader contract
++sh tests/integration.sh    # the real inbox days; Java must agree with each day's REPORT
++```
++
++Any `FAIL` line or non-zero exit blocks. The new cases cover the request rule by rule:
++
++| Case | What it pins down |
++|---|---|
++| `earlier-day-reversal` | reversal of an earlier day's credit and debit; the amount taken back is `HISTORY` 81-92 (a USD debit posted at an old rate gives back 500.00, not today's 512.34); posted below the overdraft limit; `08` for a second reversal the same day, an original already reversed on an earlier day, a reversal of a reversal, a different amount, a different currency, an original on another account, an unknown original; `03` for an inactive account; a rejected attempt does not use up the original; `REVERSALS` nets and the day reconciles |
++| `reversal-across-days` | originals posted by the batch itself on day 1 are reversed on day 2 (one converted from USD); a reversal of a day-1 transaction that was rejected (`09`) is `08`; a second reversal on day 3 is `08` |
++| `reversal-id-reuse` | an ID that was reused: a reversal of today's rejected debit is `08` and must not fall back to the earlier day's credit with the same ID; a debit that reuses the ID *after* the reversal must not change what `EODCLOSE` nets (with the old `EODCLOSE` the day does not reconcile and nothing is published) |
++
++CI should also check that the new cases fail on the base branch: run `run_cases.sh` on the new cases with the base
++branch's binaries (`BANK_BIN=<base build>`). A new case that passes on the old code does not test the change.
++
++## 3. Output diff against the base branch (blocks the merge)
++
++This is how CI checks the acceptance criterion. Build the merge base and the PR head into two separate `BANK_BIN`
++directories. Run both on the same inputs: every real day in `data/inbox` (in sequence, as `integration.sh` does),
++and every test case that exists on the base branch. Then compare every output of every generation: `rc`, `REJECTS`,
++`VALIDTXN`, `STMT`, `PRINTOUT`, `HISTORY`, `REPORT` and `ACCOUNTS` (as text, via `tests/tools/accounts.py`).
++
++Every difference has to come from the change. For BANK-101, a checker should enforce:
++
++- `REJECTS`: lines may only be **removed**, and each removed line must be a type `R` with code `08` whose original
++  (positions 46-57, same account) is a credit or debit in the input `HISTORY` with the same amount and currency
++  (as received), and not already reversed. No line may be added, and no other code may change.
++- `VALIDTXN`: the only added lines are those same reversals, in input order. Every other line is unchanged.
++- `HISTORY`: every credit and debit line is byte-identical. The only additions are the reversals now posted, each
++  with positions 81-92 equal to its original's 81-92.
++- `STMT` / `PRINTOUT` / `ACCOUNTS`: differences only on accounts that have a newly posted reversal (today or on an
++  earlier day of the same run, since balances carry over). For each such account, the closing balance difference
++  must equal the sum of what those reversals took back.
++- `REPORT`: only `REVERSALS`, `REJECTED`, `CLOSING-*` and the next days' `OPENING-BALANCE` may change, and
++  `RECONCILED` must stay `Y`. The `REJECTED` difference must equal the number of removed `REJECTS` lines.
++- `rc`: unchanged (0/4), and every day is still published.
++
++Any other difference blocks the merge. For the real inbox today, the accepted differences are 4 + 5 + 4 earlier-day
++reversals on 2027-01-30, -31 and 02-01. Reversals with a one-cent difference, the duplicate reversals and `NOSUCHID`
++stay `08`. The full diff should be attached to the CI run as an artifact for the
++reviewer.
++
++The expected files of the cases that existed before must not change in the PR (`git diff --name-only <base>` on
++`tests/cases/*/expected/`). If a PR changes one, that is an output change, and the reviewer must approve it
++explicitly.
++
++## 4. Independent oracle for the reversal rules (blocks the merge)
++
++A small script (e.g. `tests/tools/reversal_oracle.py`, not part of this PR) re-implements the rule from the request,
++not from the COBOL. It reads the input `HISTORY`, the day's `DAILYTXN` and the published `REJECTS`/`HISTORY`, and
++lists for each reversal: accepted or `08`, and the amount to take back. CI runs it on every real day and on every
++case, and compares its list with the `08` lines in `REJECTS` and the `R` lines in `HISTORY`. Any disagreement
++blocks. This catches the cases where the diff checker and the code share the same misreading.
++
++## 5. Robustness (blocks the merge)
++
++- **Restart:** `VALIDATE` now reads `HISTORY`, so the crash hooks must still give the same result. Run a day with
++  each `BANK_FAIL_POINT` (`during_posttxn`, `before_swap`, `after_swap`), then rerun the day (or the next day). The
++  published generation must be byte-identical to a clean run. A reversal must never be posted twice across a
++  restart.
++- **Volume:** generate a `HISTORY` of about 100,000 credits and debits plus a day with many earlier-day reversals.
++  The day must finish within the batch window (CI enforces a time limit). Past the table limit, `VALIDATE` and
++  `POSTTXN` must stop with RC 8 ("HISTORY TABLE FULL") and publish nothing, never overflow silently. Run the same
++  check for `EODCLOSE`, whose credit and debit table has the same 100,000 limit.
++
++## What blocks the merge, in short
++
++A build error or new warning; any `FAIL` in the three suites; a new case that passes on the base branch; any output
++difference against the base branch that the step 3 checker does not accept; a change to the expected files of an
++existing case without explicit reviewer approval; a disagreement with the oracle; a non-identical result after a
++restart; a timeout or silent overflow in the volume run.
+diff --git a/cobol/EODCLOSE.cbl b/cobol/EODCLOSE.cbl
+index df27e62..ad9875b 100644
+--- a/cobol/EODCLOSE.cbl
++++ b/cobol/EODCLOSE.cbl
+@@ -5,7 +5,8 @@
+       *   MUST EQUAL THE CLOSING BALANCES.                             *
+       * TODAY'S TRANSACTIONS ARE THE HISTORY RECORDS WITH TODAY'S      *
+       * PROCESSING DATE. A REVERSAL TAKES BACK ITS ORIGINAL (SAME ID   *
+-      * AND SAME ACCOUNT, THE MOST RECENT ONE): IT ADDS IF THE         *
++      * AND SAME ACCOUNT, THE MOST RECENT ONE BEFORE IT IN THE         *
++      * HISTORY, TODAY'S OR AN EARLIER DAY'S): IT ADDS IF THE          *
+       * ORIGINAL WAS A DEBIT AND SUBTRACTS IF IT WAS A CREDIT.         *
+       * THE TOTALS ADD AMOUNTS ACROSS CURRENCIES: THEY ARE CONTROL     *
+       * TOTALS, NOT MONEY. CLOSING-IN-BRL CONVERTS THE CLOSING         *
+@@ -79,7 +80,6 @@
+        01  WS-PROCDATE          PIC 9(8).
+        01  WS-EOF               PIC X VALUE 'N'.
+            88 END-OF-FILE       VALUE 'Y'.
+-       01  WS-I                 PIC 9(6).
+        01  WS-J                 PIC 9(6).
+            COPY TXNREC.
+       *    CREDITS AND DEBITS IN THE WHOLE HISTORY: ID, ACCOUNT, TYPE
+@@ -89,13 +89,8 @@
+               10 WS-CD-ID       PIC X(12).
+               10 WS-CD-ACCT     PIC 9(10).
+               10 WS-CD-TYPE     PIC X.
+-      *    TODAY'S REVERSALS: ORIGINAL ID, ACCOUNT AND AMOUNT
++      *    TODAY'S REVERSALS
+        01  WS-RV-COUNT          PIC 9(6) VALUE 0.
+-       01  WS-RV-TABLE.
+-           05 WS-RV-ENTRY OCCURS 20000 TIMES.
+-              10 WS-RV-ORIG     PIC X(12).
+-              10 WS-RV-ACCT     PIC 9(10).
+-              10 WS-RV-POSTED   PIC 9(10)V99.
+        01  WS-K                 PIC 9(6).
+       *    TOTALS
+        01  WS-OPEN-COUNT        PIC 9(9) VALUE 0.
+@@ -131,7 +126,6 @@
+            PERFORM SUM-OPENING
+            PERFORM SUM-CLOSING
+            PERFORM READ-HISTORY
+-           PERFORM NET-REVERSALS
+            PERFORM COUNT-REJECTS
+            MOVE WS-OPEN-SUM TO WS-EXPECTED
+            ADD WS-CR-SUM TO WS-EXPECTED
+@@ -262,29 +256,27 @@
+                        ADD HIST-POSTED TO WS-DB-SUM
+                    WHEN TXN-REVERSAL
+                        ADD 1 TO WS-RV-COUNT
+-                       MOVE TXN-ORIG-ID TO WS-RV-ORIG (WS-RV-COUNT)
+-                       MOVE TXN-ACCT    TO WS-RV-ACCT (WS-RV-COUNT)
+-                       MOVE HIST-POSTED TO WS-RV-POSTED (WS-RV-COUNT)
++                       PERFORM NET-REVERSAL
+                END-EVALUATE
+            END-IF.
+ 
+-       NET-REVERSALS.
+-           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-RV-COUNT
+-               MOVE 0 TO WS-K
+-               PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > WS-CD-COUNT
+-                   IF WS-CD-ID (WS-J) = WS-RV-ORIG (WS-I)
+-                      AND WS-CD-ACCT (WS-J) = WS-RV-ACCT (WS-I)
+-                       MOVE WS-J TO WS-K
+-                   END-IF
+-               END-PERFORM
+-               IF WS-K > 0
+-                   IF WS-CD-TYPE (WS-K) = 'C'
+-                       SUBTRACT WS-RV-POSTED (WS-I) FROM WS-RV-NET
+-                   ELSE
+-                       ADD WS-RV-POSTED (WS-I) TO WS-RV-NET
+-                   END-IF
++      *    THE CREDITS AND DEBITS IN THE TABLE ARE THOSE BEFORE THIS
++      *    REVERSAL IN THE HISTORY.
++       NET-REVERSAL.
++           MOVE 0 TO WS-K
++           PERFORM VARYING WS-J FROM 1 BY 1 UNTIL WS-J > WS-CD-COUNT
++               IF WS-CD-ID (WS-J) = TXN-ORIG-ID
++                  AND WS-CD-ACCT (WS-J) = TXN-ACCT
++                   MOVE WS-J TO WS-K
+                END-IF
+-           END-PERFORM.
++           END-PERFORM
++           IF WS-K > 0
++               IF WS-CD-TYPE (WS-K) = 'C'
++                   SUBTRACT HIST-POSTED FROM WS-RV-NET
++               ELSE
++                   ADD HIST-POSTED TO WS-RV-NET
++               END-IF
++           END-IF.
+ 
+        COUNT-REJECTS.
+            OPEN INPUT REJ-FILE
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..1e823d1 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -4,7 +4,9 @@
+       * THE ACCOUNTS. WRITES THE NEW ACCOUNTS FILE, ONE STATEMENT LINE *
+       * PER POSTED TRANSACTION, AND THE HISTORY (PREVIOUS DAYS PLUS    *
+       * TODAY). CONVERTS TO THE ACCOUNT CURRENCY WITH THE RATE TABLE,  *
+-      * TRUNCATING TO 2 DECIMALS.                                      *
++      * TRUNCATING TO 2 DECIMALS. A REVERSAL TAKES BACK THE AMOUNT     *
++      * ITS ORIGINAL POSTED (TODAY'S, OR AN EARLIER DAY'S FROM THE     *
++      * HISTORY), WITHOUT CONVERTING AGAIN.                            *
+       * REJECTS, APPENDED TO REJECTS AFTER THOSE OF VALIDATE:          *
+       *   09 DEBIT BEYOND THE OVERDRAFT LIMIT                          *
+       *   08 REVERSAL OF A TRANSACTION THAT WAS NOT POSTED             *
+@@ -95,7 +97,8 @@
+               10 WS-R-TO        PIC X(3).
+               10 WS-R-VALUE     PIC 9(3)V9(6).
+        01  WS-RATE              PIC 9(3)V9(6).
+-      *    TRANSACTIONS POSTED TODAY, FOR SAME-DAY REVERSALS
++      *    TODAY'S TRANSACTIONS, FOR SAME-DAY REVERSALS: THOSE POSTED
++      *    AND THE CREDITS/DEBITS REJECTED HERE (TYPE 'X', NOT POSTED)
+        01  WS-DAY-COUNT         PIC 9(5) VALUE 0.
+        01  WS-DAY-TABLE.
+            05 WS-DAY-ENTRY OCCURS 20000 TIMES.
+@@ -104,6 +107,22 @@
+               10 WS-D-TYPE      PIC X.
+               10 WS-D-POSTED    PIC 9(10)V99.
+        01  WS-ORIG-IX           PIC 9(5).
++      *    CREDITS AND DEBITS POSTED ON EARLIER DAYS (HISTORY)
++       01  WS-HIST-MAX          PIC 9(6) VALUE 100000.
++       01  WS-HIST-COUNT        PIC 9(6) VALUE 0.
++       01  WS-HIST-TABLE.
++           05 WS-HIST-ENTRY OCCURS 100000 TIMES.
++              10 WS-P-ID        PIC X(12).
++              10 WS-P-ACCT      PIC 9(10).
++              10 WS-P-TYPE      PIC X.
++              10 WS-P-POSTED    PIC 9(10)V99.
++       01  WS-J                 PIC 9(6).
++      *    THE ORIGINAL OF A REVERSAL: FOUND, TYPE, AMOUNT POSTED
++       01  WS-ORIG-FOUND        PIC X.
++       01  WS-ORIG-TYPE         PIC X.
++       01  WS-ORIG-POSTED       PIC 9(10)V99.
++      *    ONE HISTORY TRANSACTION, AS RECEIVED
++           COPY TXNREC REPLACING LEADING ==TXN-== BY ==HT-==.
+       *    AMOUNTS
+        01  WS-PRODUCT           PIC 9(12)V9(8).
+        01  WS-POSTED            PIC 9(10)V99.
+@@ -218,10 +237,26 @@
+                    NOT AT END
+                        MOVE HIST-REC TO HIST-OUT-REC
+                        WRITE HIST-OUT-REC
++                       PERFORM TAKE-HISTORY
+                END-READ
+            END-PERFORM
+            CLOSE HIST-IN.
+ 
++       TAKE-HISTORY.
++           MOVE HIST-TXN TO HT-REC
++           IF HT-CREDIT OR HT-DEBIT
++               IF WS-HIST-COUNT NOT < WS-HIST-MAX
++                   DISPLAY "POSTTXN: HISTORY TABLE FULL"
++                   MOVE 8 TO RETURN-CODE
++                   STOP RUN
++               END-IF
++               ADD 1 TO WS-HIST-COUNT
++               MOVE HT-ID       TO WS-P-ID (WS-HIST-COUNT)
++               MOVE HT-ACCT     TO WS-P-ACCT (WS-HIST-COUNT)
++               MOVE HT-TYPE     TO WS-P-TYPE (WS-HIST-COUNT)
++               MOVE HIST-POSTED TO WS-P-POSTED (WS-HIST-COUNT)
++           END-IF.
++
+        POST-ONE.
+            SET AX TO 1
+            SEARCH ALL WS-ACCT-ENTRY
+@@ -246,17 +281,18 @@
+                    IF WS-NEW-BALANCE < WS-FLOOR
+                        MOVE "09" TO REJ-CODE
+                        PERFORM REJECT-ONE
++                       PERFORM REMEMBER-NOT-POSTED
+                    ELSE
+                        PERFORM BOOK-ONE
+                    END-IF
+                WHEN TXN-REVERSAL
+                    PERFORM FIND-ORIGINAL
+-                   IF WS-ORIG-IX = 0
++                   IF WS-ORIG-FOUND = 'N'
+                        MOVE "08" TO REJ-CODE
+                        PERFORM REJECT-ONE
+                    ELSE
+-                       MOVE WS-D-POSTED (WS-ORIG-IX) TO WS-POSTED
+-                       IF WS-D-TYPE (WS-ORIG-IX) = 'C'
++                       MOVE WS-ORIG-POSTED TO WS-POSTED
++                       IF WS-ORIG-TYPE = 'C'
+                            COMPUTE WS-NEW-BALANCE =
+                                WS-A-BALANCE (WS-A-IX) - WS-POSTED
+                        ELSE
+@@ -290,16 +326,46 @@
+                COMPUTE WS-POSTED = WS-PRODUCT
+            END-IF.
+ 
+-      *    THE ORIGINAL MUST HAVE BEEN POSTED EARLIER TODAY.
++      *    THE ORIGINAL IS THE MOST RECENT CREDIT OR DEBIT WITH THE
++      *    ORIGINAL ID AND ACCOUNT: TODAY'S FIRST (IT MUST HAVE BEEN
++      *    POSTED), THEN THE HISTORY (AS VALIDATE CHOSE IT).
+        FIND-ORIGINAL.
++           MOVE 'N' TO WS-ORIG-FOUND
+            MOVE 0 TO WS-ORIG-IX
+            PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-DAY-COUNT
+                IF WS-D-ID (WS-I) = TXN-ORIG-ID
+                   AND WS-D-ACCT (WS-I) = TXN-ACCT
+-                  AND (WS-D-TYPE (WS-I) = 'C' OR WS-D-TYPE (WS-I) = 'D')
++                  AND (WS-D-TYPE (WS-I) = 'C' OR WS-D-TYPE (WS-I) = 'D'
++                       OR WS-D-TYPE (WS-I) = 'X')
+                    MOVE WS-I TO WS-ORIG-IX
+                END-IF
+-           END-PERFORM.
++           END-PERFORM
++           IF WS-ORIG-IX > 0
++               IF WS-D-TYPE (WS-ORIG-IX) NOT = 'X'
++                   MOVE 'Y' TO WS-ORIG-FOUND
++                   MOVE WS-D-TYPE (WS-ORIG-IX)   TO WS-ORIG-TYPE
++                   MOVE WS-D-POSTED (WS-ORIG-IX) TO WS-ORIG-POSTED
++               END-IF
++           ELSE
++               PERFORM VARYING WS-J FROM WS-HIST-COUNT BY -1
++                       UNTIL WS-J < 1 OR WS-ORIG-FOUND = 'Y'
++                   IF WS-P-ID (WS-J) = TXN-ORIG-ID
++                      AND WS-P-ACCT (WS-J) = TXN-ACCT
++                       MOVE 'Y' TO WS-ORIG-FOUND
++                       MOVE WS-P-TYPE (WS-J)   TO WS-ORIG-TYPE
++                       MOVE WS-P-POSTED (WS-J) TO WS-ORIG-POSTED
++                   END-IF
++               END-PERFORM
++           END-IF.
++
++      *    A CREDIT OR DEBIT REJECTED HERE: A LATER REVERSAL OF IT
++      *    MUST NOT TAKE BACK AN EARLIER DAY'S TRANSACTION INSTEAD.
++       REMEMBER-NOT-POSTED.
++           ADD 1 TO WS-DAY-COUNT
++           MOVE TXN-ID    TO WS-D-ID (WS-DAY-COUNT)
++           MOVE TXN-ACCT  TO WS-D-ACCT (WS-DAY-COUNT)
++           MOVE 'X'       TO WS-D-TYPE (WS-DAY-COUNT)
++           MOVE 0         TO WS-D-POSTED (WS-DAY-COUNT).
+ 
+        BOOK-ONE.
+            MOVE WS-NEW-BALANCE TO WS-A-BALANCE (WS-A-IX)
+diff --git a/cobol/VALIDATE.cbl b/cobol/VALIDATE.cbl
+index e3b1572..6cb49ec 100644
+--- a/cobol/VALIDATE.cbl
++++ b/cobol/VALIDATE.cbl
+@@ -2,6 +2,7 @@
+       * VALIDATE - FIRST STEP OF THE DAILY BATCH.                      *
+       * READS THE DAY'S TRANSACTIONS AND SPLITS THEM INTO ACCEPTED     *
+       * (VALIDTXN) AND REJECTED (REJECTS, WITH A REASON CODE).         *
++      * READS THE HISTORY TO CHECK REVERSALS OF EARLIER DAYS.          *
+       * THE FIRST FAILING CHECK WINS, IN THIS ORDER:                   *
+       *   01 BAD FIELD     02 NO ACCOUNT    03 ACCOUNT INACTIVE        *
+       *   04 ZERO AMOUNT   05 WRONG DATE    06 UNKNOWN CURRENCY        *
+@@ -22,6 +23,9 @@
+            SELECT TXN-FILE ASSIGN TO "DAILYTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-TXN.
++           SELECT HIST-FILE ASSIGN TO "HISTIN"
++               ORGANIZATION IS LINE SEQUENTIAL
++               FILE STATUS IS WS-FS-HIST.
+            SELECT VALID-FILE ASSIGN TO "VALIDTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-VALID.
+@@ -36,6 +40,8 @@
+            COPY RATEREC.
+        FD  TXN-FILE.
+            COPY TXNREC.
++       FD  HIST-FILE.
++           COPY HISTREC.
+        FD  VALID-FILE.
+        01  VALID-REC            PIC X(80).
+        FD  REJ-FILE.
+@@ -44,6 +50,7 @@
+        01  WS-FS-ACCT           PIC XX.
+        01  WS-FS-RATE           PIC XX.
+        01  WS-FS-TXN            PIC XX.
++       01  WS-FS-HIST           PIC XX.
+        01  WS-FS-VALID          PIC XX.
+        01  WS-FS-REJ            PIC XX.
+        01  WS-PROCDATE-X        PIC X(8).
+@@ -79,6 +86,21 @@
+               10 WS-D-CURRENCY  PIC X(3).
+               10 WS-D-REVERSED  PIC X.
+        01  WS-ORIG-IX           PIC 9(5).
++      *    CREDITS AND DEBITS POSTED ON EARLIER DAYS (HISTORY), IN
++      *    HISTORY ORDER, MARKED WHEN A LATER REVERSAL TOOK THEM BACK
++       01  WS-HIST-MAX          PIC 9(6) VALUE 100000.
++       01  WS-HIST-COUNT        PIC 9(6) VALUE 0.
++       01  WS-HIST-TABLE.
++           05 WS-HIST-ENTRY OCCURS 100000 TIMES.
++              10 WS-H-ID        PIC X(12).
++              10 WS-H-ACCT      PIC 9(10).
++              10 WS-H-AMOUNT    PIC 9(9)V99.
++              10 WS-H-CURRENCY  PIC X(3).
++              10 WS-H-REVERSED  PIC X.
++       01  WS-HIST-IX           PIC 9(6).
++       01  WS-J                 PIC 9(6).
++      *    ONE HISTORY TRANSACTION, AS RECEIVED
++           COPY TXNREC REPLACING LEADING ==TXN-== BY ==HT-==.
+ 
+        PROCEDURE DIVISION.
+        MAIN-PARA.
+@@ -91,6 +113,7 @@
+            MOVE WS-PROCDATE-X TO WS-PROCDATE
+            PERFORM LOAD-ACCOUNTS
+            PERFORM LOAD-CURRENCIES
++           PERFORM LOAD-HISTORY
+            OPEN INPUT TXN-FILE
+            IF WS-FS-TXN NOT = "00"
+                DISPLAY "VALIDATE: CANNOT OPEN DAILYTXN " WS-FS-TXN
+@@ -184,6 +207,53 @@
+                MOVE RATE-TO TO WS-CUR (WS-CUR-COUNT)
+            END-IF.
+ 
++      *    A REVERSAL IN THE HISTORY TOOK BACK THE MOST RECENT CREDIT
++      *    OR DEBIT BEFORE IT WITH ITS ORIGINAL ID AND ACCOUNT.
++       LOAD-HISTORY.
++           OPEN INPUT HIST-FILE
++           IF WS-FS-HIST NOT = "00"
++               DISPLAY "VALIDATE: CANNOT OPEN HISTORY " WS-FS-HIST
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           MOVE 'N' TO WS-EOF
++           PERFORM UNTIL END-OF-FILE
++               READ HIST-FILE
++                   AT END SET END-OF-FILE TO TRUE
++                   NOT AT END PERFORM TAKE-HISTORY
++               END-READ
++           END-PERFORM
++           CLOSE HIST-FILE.
++
++       TAKE-HISTORY.
++           MOVE HIST-TXN TO HT-REC
++           EVALUATE TRUE
++               WHEN HT-CREDIT OR HT-DEBIT
++                   IF WS-HIST-COUNT NOT < WS-HIST-MAX
++                       DISPLAY "VALIDATE: HISTORY TABLE FULL"
++                       MOVE 8 TO RETURN-CODE
++                       STOP RUN
++                   END-IF
++                   ADD 1 TO WS-HIST-COUNT
++                   MOVE HT-ID       TO WS-H-ID (WS-HIST-COUNT)
++                   MOVE HT-ACCT     TO WS-H-ACCT (WS-HIST-COUNT)
++                   MOVE HT-AMOUNT   TO WS-H-AMOUNT (WS-HIST-COUNT)
++                   MOVE HT-CURRENCY TO WS-H-CURRENCY (WS-HIST-COUNT)
++                   MOVE 'N'         TO WS-H-REVERSED (WS-HIST-COUNT)
++               WHEN HT-REVERSAL
++                   MOVE 0 TO WS-HIST-IX
++                   PERFORM VARYING WS-J FROM WS-HIST-COUNT BY -1
++                           UNTIL WS-J < 1 OR WS-HIST-IX > 0
++                       IF WS-H-ID (WS-J) = HT-ORIG-ID
++                          AND WS-H-ACCT (WS-J) = HT-ACCT
++                           MOVE WS-J TO WS-HIST-IX
++                       END-IF
++                   END-PERFORM
++                   IF WS-HIST-IX > 0
++                       MOVE 'Y' TO WS-H-REVERSED (WS-HIST-IX)
++                   END-IF
++           END-EVALUATE.
++
+        CHECK-ONE.
+            ADD 1 TO WS-READ-COUNT
+            MOVE SPACES TO WS-CODE
+@@ -244,8 +314,11 @@
+            END-IF.
+ 
+       *    A REVERSAL MUST NAME A CREDIT OR DEBIT ACCEPTED EARLIER
+-      *    TODAY ON THE SAME ACCOUNT, WITH THE SAME AMOUNT AND
+-      *    CURRENCY, THAT HAS NOT BEEN REVERSED YET.
++      *    TODAY OR POSTED ON AN EARLIER DAY (HISTORY), ON THE SAME
++      *    ACCOUNT, WITH THE SAME AMOUNT AND CURRENCY AS RECEIVED,
++      *    THAT HAS NOT BEEN REVERSED YET. THE MOST RECENT ONE WITH
++      *    THE ORIGINAL ID AND ACCOUNT IS THE ORIGINAL: TODAY'S FIRST,
++      *    THEN THE HISTORY.
+        CHECK-REVERSAL.
+            MOVE 0 TO WS-ORIG-IX
+            IF TXN-ORIG-ID = SPACES
+@@ -259,7 +332,7 @@
+                    END-IF
+                END-PERFORM
+                IF WS-ORIG-IX = 0
+-                   MOVE "08" TO WS-CODE
++                   PERFORM CHECK-HISTORY-REVERSAL
+                ELSE
+                    IF WS-D-REVERSED (WS-ORIG-IX) = 'Y'
+                       OR WS-D-AMOUNT (WS-ORIG-IX) NOT = TXN-AMOUNT
+@@ -271,6 +344,27 @@
+                END-IF
+            END-IF.
+ 
++       CHECK-HISTORY-REVERSAL.
++           MOVE 0 TO WS-HIST-IX
++           PERFORM VARYING WS-J FROM WS-HIST-COUNT BY -1
++                   UNTIL WS-J < 1 OR WS-HIST-IX > 0
++               IF WS-H-ID (WS-J) = TXN-ORIG-ID
++                  AND WS-H-ACCT (WS-J) = TXN-ACCT
++                   MOVE WS-J TO WS-HIST-IX
++               END-IF
++           END-PERFORM
++           IF WS-HIST-IX = 0
++               MOVE "08" TO WS-CODE
++           ELSE
++               IF WS-H-REVERSED (WS-HIST-IX) = 'Y'
++                  OR WS-H-AMOUNT (WS-HIST-IX) NOT = TXN-AMOUNT
++                  OR WS-H-CURRENCY (WS-HIST-IX) NOT = TXN-CURRENCY
++                   MOVE "08" TO WS-CODE
++               ELSE
++                   MOVE 'Y' TO WS-H-REVERSED (WS-HIST-IX)
++               END-IF
++           END-IF.
++
+        ACCEPT-ONE.
+            MOVE TXN-REC TO VALID-REC
+            WRITE VALID-REC
+diff --git a/tests/cases/earlier-day-reversal/accounts.txt b/tests/cases/earlier-day-reversal/accounts.txt
+new file mode 100644
+index 0000000..685d953
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/accounts.txt
+@@ -0,0 +1,4 @@
++1000000101 C BRL 1000.00 0.00 A
++1000000202 C BRL 100.00 50.00 A
++1000000303 S BRL 500.00 0.00 I
++1000000404 C USD 1000.00 0.00 A
+diff --git a/tests/cases/earlier-day-reversal/control b/tests/cases/earlier-day-reversal/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/HISTORY b/tests/cases/earlier-day-reversal/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..24eeba4
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/HISTORY
+@@ -0,0 +1,12 @@
++H270120000011000000101C00000020000BRL20270120                                   00000002000020270120
++H270120000021000000101D00000010000USD20270120                                   00000005000020270120
++H270121000031000000202C00000030000BRL20270121                                   00000003000020270121
++H270121000041000000101C00000005000BRL20270121                                   00000000500020270121
++H270122000051000000101R00000005000BRL20270122H27012100004                       00000000500020270122
++H270123000061000000101C00000007000BRL20270123                                   00000000700020270123
++H270123000071000000404C00000001000USD20270123                                   00000000100020270123
++H270123000081000000303C00000001000BRL20270123                                   00000000100020270123
++2027013000011000000101R00000020000BRL20270130H27012000001                       00000002000020270130
++2027013000021000000101R00000010000USD20270130H27012000002                       00000005000020270130
++2027013000101000000202R00000030000BRL20270130H27012100003                       00000003000020270130
++2027013000111000000101R00000007000BRL20270130H27012300006                       00000000700020270130
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/REJECTS b/tests/cases/earlier-day-reversal/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..24e66f1
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/REJECTS
+@@ -0,0 +1,8 @@
++2027013000031000000101R00000020000BRL20270130H27012000001                       08
++2027013000041000000101R00000005000BRL20270130H27012100004                       08
++2027013000051000000101R00000005000BRL20270130H27012200005                       08
++2027013000061000000101R00000007001BRL20270130H27012300006                       08
++2027013000071000000101R00000007000USD20270130H27012300006                       08
++2027013000081000000101R00000001000USD20270130H27012300007                       08
++2027013000091000000303R00000001000BRL20270130H27012300008                       03
++2027013000121000000101R00000001000BRL20270130NOSUCHID0000                       08
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/REPORT b/tests/cases/earlier-day-reversal/expected/20270130/REPORT
+new file mode 100644
+index 0000000..59dc861
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000004+0000000002600.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000004-0000000000070.00
++REJECTED            000000008+0000000000000.00
++CLOSING-BALANCE     000000004+0000000002530.00
++CLOSING-IN-BRL      000000004+0000000006653.40
++HASH-ACCOUNTS       000000004+0004000001010.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/STMT b/tests/cases/earlier-day-reversal/expected/20270130/STMT
+new file mode 100644
+index 0000000..30ed5e1
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/STMT
+@@ -0,0 +1,4 @@
++1000000101202701300001R000000020000BRL000000008000020270130
++1000000101202701300002R000000050000BRL000000013000020270130
++1000000202202701300010R000000030000BRL000000002000020270130
++1000000101202701300011R000000007000BRL000000012300020270130
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt b/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..1949e09
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt
+@@ -0,0 +1,4 @@
++1000000101 C BRL 1230.00 0.00 A
++1000000202 C BRL -200.00 50.00 A
++1000000303 S BRL 500.00 0.00 I
++1000000404 C USD 1000.00 0.00 A
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/rc b/tests/cases/earlier-day-reversal/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/earlier-day-reversal/history.txt b/tests/cases/earlier-day-reversal/history.txt
+new file mode 100644
+index 0000000..a783013
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/history.txt
+@@ -0,0 +1,8 @@
++H270120000011000000101C00000020000BRL20270120                                   00000002000020270120
++H270120000021000000101D00000010000USD20270120                                   00000005000020270120
++H270121000031000000202C00000030000BRL20270121                                   00000003000020270121
++H270121000041000000101C00000005000BRL20270121                                   00000000500020270121
++H270122000051000000101R00000005000BRL20270122H27012100004                       00000000500020270122
++H270123000061000000101C00000007000BRL20270123                                   00000000700020270123
++H270123000071000000404C00000001000USD20270123                                   00000000100020270123
++H270123000081000000303C00000001000BRL20270123                                   00000000100020270123
+diff --git a/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130 b/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..535dffd
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130
+@@ -0,0 +1,12 @@
++2027013000011000000101R00000020000BRL20270130H27012000001                       
++2027013000021000000101R00000010000USD20270130H27012000002                       
++2027013000031000000101R00000020000BRL20270130H27012000001                       
++2027013000041000000101R00000005000BRL20270130H27012100004                       
++2027013000051000000101R00000005000BRL20270130H27012200005                       
++2027013000061000000101R00000007001BRL20270130H27012300006                       
++2027013000071000000101R00000007000USD20270130H27012300006                       
++2027013000081000000101R00000001000USD20270130H27012300007                       
++2027013000091000000303R00000001000BRL20270130H27012300008                       
++2027013000101000000202R00000030000BRL20270130H27012100003                       
++2027013000111000000101R00000007000BRL20270130H27012300006                       
++2027013000121000000101R00000001000BRL20270130NOSUCHID0000                       
+diff --git a/tests/cases/reversal-across-days/accounts.txt b/tests/cases/reversal-across-days/accounts.txt
+new file mode 100644
+index 0000000..9d5365e
+--- /dev/null
++++ b/tests/cases/reversal-across-days/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 1000.00 100.00 A
+diff --git a/tests/cases/reversal-across-days/control b/tests/cases/reversal-across-days/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/reversal-across-days/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/reversal-across-days/expected/20270130/REJECTS b/tests/cases/reversal-across-days/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..a31daf7
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++2027013000031000000101D00000500000BRL20270130                                   09
+diff --git a/tests/cases/reversal-across-days/expected/20270130/REPORT b/tests/cases/reversal-across-days/expected/20270130/REPORT
+new file mode 100644
+index 0000000..0013522
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000001000.00
++CREDITS             000000001+0000000000100.00
++DEBITS              000000001+0000000000256.17
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000843.83
++CLOSING-IN-BRL      000000001+0000000000843.83
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270130/STMT b/tests/cases/reversal-across-days/expected/20270130/STMT
+new file mode 100644
+index 0000000..2569ced
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000000101202701300001C000000010000BRL000000011000020270130
++1000000101202701300002D000000025617BRL000000008438320270130
+diff --git a/tests/cases/reversal-across-days/expected/20270130/accounts.txt b/tests/cases/reversal-across-days/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..c47be6a
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 843.83 100.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270130/rc b/tests/cases/reversal-across-days/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/expected/20270131/REJECTS b/tests/cases/reversal-across-days/expected/20270131/REJECTS
+new file mode 100644
+index 0000000..6ce5eb6
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/REJECTS
+@@ -0,0 +1 @@
++2027013100031000000101R00000500000BRL20270131202701300003                       08
+diff --git a/tests/cases/reversal-across-days/expected/20270131/REPORT b/tests/cases/reversal-across-days/expected/20270131/REPORT
+new file mode 100644
+index 0000000..e4d3e4e
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000843.83
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000002+0000000000156.17
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000001+0000000001000.00
++CLOSING-IN-BRL      000000001+0000000001000.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270131/STMT b/tests/cases/reversal-across-days/expected/20270131/STMT
+new file mode 100644
+index 0000000..082ab2a
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/STMT
+@@ -0,0 +1,2 @@
++1000000101202701310001R000000010000BRL000000007438320270131
++1000000101202701310002R000000025617BRL000000010000020270131
+diff --git a/tests/cases/reversal-across-days/expected/20270131/accounts.txt b/tests/cases/reversal-across-days/expected/20270131/accounts.txt
+new file mode 100644
+index 0000000..9d5365e
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 1000.00 100.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270131/rc b/tests/cases/reversal-across-days/expected/20270131/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/expected/20270201/REJECTS b/tests/cases/reversal-across-days/expected/20270201/REJECTS
+new file mode 100644
+index 0000000..f59a1d6
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/REJECTS
+@@ -0,0 +1 @@
++2027020100011000000101R00000010000BRL20270201202701300001                       08
+diff --git a/tests/cases/reversal-across-days/expected/20270201/REPORT b/tests/cases/reversal-across-days/expected/20270201/REPORT
+new file mode 100644
+index 0000000..a7b502a
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000001000.00
++CREDITS             000000001+0000000000010.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000001+0000000001010.00
++CLOSING-IN-BRL      000000001+0000000001010.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270201/STMT b/tests/cases/reversal-across-days/expected/20270201/STMT
+new file mode 100644
+index 0000000..3093eec
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/STMT
+@@ -0,0 +1 @@
++1000000101202702010002C000000001000BRL000000010100020270201
+diff --git a/tests/cases/reversal-across-days/expected/20270201/accounts.txt b/tests/cases/reversal-across-days/expected/20270201/accounts.txt
+new file mode 100644
+index 0000000..d89a85b
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 1010.00 100.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270201/rc b/tests/cases/reversal-across-days/expected/20270201/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..3d0a4ff
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++2027013000011000000101C00000010000BRL20270130                                   
++2027013000021000000101D00000005000USD20270130                                   
++2027013000031000000101D00000500000BRL20270130                                   
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131
+new file mode 100644
+index 0000000..6d50245
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131
+@@ -0,0 +1,3 @@
++2027013100011000000101R00000010000BRL20270131202701300001                       
++2027013100021000000101R00000005000USD20270131202701300002                       
++2027013100031000000101R00000500000BRL20270131202701300003                       
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201
+new file mode 100644
+index 0000000..be49b1f
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201
+@@ -0,0 +1,2 @@
++2027020100011000000101R00000010000BRL20270201202701300001                       
++2027020100021000000101C00000001000BRL20270201                                   
+diff --git a/tests/cases/reversal-id-reuse/accounts.txt b/tests/cases/reversal-id-reuse/accounts.txt
+new file mode 100644
+index 0000000..f03eb14
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 100.00 0.00 A
+diff --git a/tests/cases/reversal-id-reuse/control b/tests/cases/reversal-id-reuse/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/reversal-id-reuse/expected/20270130/REJECTS b/tests/cases/reversal-id-reuse/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..c9a10c7
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/expected/20270130/REJECTS
+@@ -0,0 +1,2 @@
++H270120000021000000101D00000050000BRL20270130                                   09
++2027013000021000000101R00000050000BRL20270130H27012000002                       08
+diff --git a/tests/cases/reversal-id-reuse/expected/20270130/REPORT b/tests/cases/reversal-id-reuse/expected/20270130/REPORT
+new file mode 100644
+index 0000000..69d282c
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000100.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000001+0000000000040.00
++REVERSALS           000000001-0000000000040.00
++REJECTED            000000002+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000020.00
++CLOSING-IN-BRL      000000001+0000000000020.00
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-id-reuse/expected/20270130/STMT b/tests/cases/reversal-id-reuse/expected/20270130/STMT
+new file mode 100644
+index 0000000..8774bb4
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000000101202701300001R000000004000BRL000000000600020270130
++1000000101H27012000001D000000004000BRL000000000200020270130
+diff --git a/tests/cases/reversal-id-reuse/expected/20270130/accounts.txt b/tests/cases/reversal-id-reuse/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..17378ef
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C BRL 20.00 0.00 A
+diff --git a/tests/cases/reversal-id-reuse/expected/20270130/rc b/tests/cases/reversal-id-reuse/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-id-reuse/history.txt b/tests/cases/reversal-id-reuse/history.txt
+new file mode 100644
+index 0000000..69a6cec
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/history.txt
+@@ -0,0 +1,2 @@
++H270120000011000000101C00000004000BRL20270120                                   00000000400020270120
++H270120000021000000101C00000003000BRL20270120                                   00000000300020270120
+diff --git a/tests/cases/reversal-id-reuse/inbox/DAILYTXN.20270130 b/tests/cases/reversal-id-reuse/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..b1d932d
+--- /dev/null
++++ b/tests/cases/reversal-id-reuse/inbox/DAILYTXN.20270130
+@@ -0,0 +1,4 @@
++2027013000011000000101R00000004000BRL20270130H27012000001                       
++H270120000011000000101D00000004000BRL20270130                                   
++H270120000021000000101D00000050000BRL20270130                                   
++2027013000021000000101R00000050000BRL20270130H27012000002                       

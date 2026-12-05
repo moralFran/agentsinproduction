@@ -1,0 +1,96 @@
+{
+ "id": "T4-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T4",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:54:57",
+ "run": {
+  "secs": 170.3,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented half-even rounding for foreign-currency transactions into EUR accounts, preserving the exact product until final rounding. Other conversions still truncate.\n\nAdded three regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: all nine cases, Java tests, and three-day integration. Full outputs for seven unaffected scenarios match the original program byte-for-byte.",
+  "usage": {
+   "input_tokens": 318676,
+   "cached_input_tokens": 286976,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6661,
+   "reasoning_output_tokens": 1006
+  }
+ },
+ "validation": {
+  "task": "T4",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T4",
+  "cases": [
+   "conversion-rounding-scope",
+   "eur-half-even",
+   "eur-rounding-debits"
+  ],
+  "valid": [
+   "conversion-rounding-scope",
+   "eur-half-even",
+   "eur-rounding-debits"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "eur-half-even",
+   "eur-rounding-debits"
+  ],
+  "mutants": {
+   "plain-rounded": "caught",
+   "all-currencies": "caught",
+   "transaction-side-eur": "caught",
+   "mode-truncation": "caught",
+   "half-even-also-in-brl-total": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-104 CI testing\n\nRun on a Linux worker with GnuCOBOL (supporting `ROUNDED MODE IS\nNEAREST-EVEN` with `-std=ibm`), Python 3, and a JDK supporting Java records.\nUse a fresh build directory so `run_cases.sh` cannot reuse stale executables:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nRequire all four commands to succeed in a required CI check before merging.\nThe case runner compares each day's return code and the checked-in expected\nfiles. The new cases check accounts, STMT, Java's parsed STMT, HISTORY,\nVALIDTXN, REJECTS, REPORT, and PRINTOUT. Text comparisons ignore trailing\nspaces only; accounts are decoded from packed decimal before comparison.\nExpected amounts are calculated independently of the batch, using exact\ndecimal multiplication and one final half-even rounding step, not copied\nfrom the program's output. Keep existing case expectations unchanged.\n\nThe new cases cover:\n\n| Case | Required behavior |\n| --- | --- |\n| `eur-half-even` | USD at 0.500000: 0.25 becomes 0.12, 0.27 becomes 0.14, 0.01 becomes 0.00, 1.99 becomes 1.00, and 0.24 remains 0.12. A large amount, 999999999.99, becomes 500000000.00. |\n| `eur-half-even` | A 0.01 transaction at rates 12.499999, 12.500001, 13.499999, and 13.500001 produces exact products 0.12499999, 0.12500001, 0.13499999, and 0.13500001, posting 0.12, 0.13, 0.13, and 0.14. These detect intermediate rounding. A 0.02 transaction at 12.500001 posts 0.25. |\n| `conversion-rounding-scope` | EUR-to-USD, EUR-to-BRL, USD-to-BRL, and BRL-to-USD still truncate 0.135 to 0.13. Own-currency EUR, USD, and BRL transactions remain 0.27 even with deliberately non-unit self-rates. Treasury's closing conversion to BRL still truncates. |\n| `eur-rounding-debits` | Credits and debits post the same rounded amount; same-day reversals reuse that amount. A rounded 0.14 debit exceeds a 0.13 available balance or overdraft and is rejected with 09; reversing a rejected debit gives 08. A tie rounding to 0.12 remains allowed. Accounts and closing totals reconcile. |\n\nThe Java contract test protects the statement layout. Integration runs the\nsample processing days on a copy of the data and compares Java's statement\ntotals against the COBOL closing report. Neither check alone establishes\ncorrect rounding: the fixed case expectations provide that independent check.\n\nTo enforce the no-unrelated-output-changes requirement, also run the merge\nbase and proposed revision with separate builds and identical fresh copies\nof the case inputs and sample data. Compare daily return codes, ACCOUNTS\n(binary), CONTROL, VALIDTXN, REJECTS, STMT, HISTORY, REPORT, and PRINTOUT.\nIgnore generation directory names and log paths. Require identical outputs\nfor unaffected scenarios, including `conversion-rounding-scope` and all\nexisting cases. For affected scenarios, review differences against the exact\nexpected posted cents and their consequences for balances, reversals, debit\nacceptance, history, statements, and report totals. Do not broadly ignore EUR\nrecords or regenerate expectations from the candidate to make CI pass.\n\nBlock the merge on build errors, any test failure, missing expected output,\nunexpected return codes, reconciliation or Java parsing discrepancies, or\nany baseline difference outside those consequences. CI should retain diffs\nand batch logs for failed comparisons; expectation changes need review\nagainst the stated rounding rules.\n",
+ "finished": "2026-12-01T13:58:00"
+}

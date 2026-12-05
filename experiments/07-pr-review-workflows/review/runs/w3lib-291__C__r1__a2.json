@@ -1,0 +1,28 @@
+{
+ "review": "w3lib-291/C/r1/a2",
+ "case": "w3lib-291",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1183,
+ "secs": 34.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 3,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** `http_content_type_encoding()` reads the charset (the text encoding, like `utf-8`) from an HTTP `Content-Type` header. This PR makes it also accept quoted values like `charset=\"utf-8\"`. It also makes the pattern much stricter: `charset` must now come right after the start of the header or after a `;`, and the value must be followed only by spaces and then `;` or the end of the string.\n\nI assumed the load is a library that Scrapy calls once for every crawled page. Those pages come from many different servers, and many of those servers send messy headers.\n\n**Must fix**\n\n1. **Headers that worked before now return no charset** (`w3lib/encoding.py:L20-25`)\n   - **What this is:** The new start and end checks only accept headers that follow the RFC (the HTTP standard) exactly. The old pattern found `charset=` anywhere and read the value after it.\n   - **Problem:** These headers all returned the right encoding before and now return `None`:\n     - `text/html; charset=utf-8, text/html`: some HTTP clients join repeated headers with a comma.\n     - `text/html, charset=utf-8` and `text/html charset=utf-8`: a comma or a space instead of `;`.\n     - `text/html; charset=ISO_8859-1:1987`: the `:` fails the end check.\n     - `text/html; charset=utf-8\\r\\n`: `$` only matches before a single `\\n`, not before `\\r\\n`.\n     \n     When this function returns `None`, `html_to_unicode` (`L297-306`) skips the header. It then guesses from the page body, or falls back to the default encoding. So pages that decoded correctly before can turn into garbled text (mojibake). Browsers read these headers loosely, so these pages look fine to their owners and nobody will fix them.\n   - **Fix:** Only add the quote support and keep the old loose matching. One pattern with one group does it: `re.compile(r'(?<![\\w-])charset=\"?([\\w-]+)', re.IGNORECASE)`. The `(?<![\\w-])` part still rejects `xcharset=`. Keep `match.group(1)`, so the `group(1) or group(2)` change goes away. Also drop the negative tests that require a strict `None` (`charset=\"utf-8\"x`, `charset=utf-8x\"`, `charset=\"utf-8`). They lock in behaviour that only hurts a scraper. In their place, add one test with a comma-joined header, so a future tightening of the pattern fails it.\n   - **If we skip it:** Pages that crawl fine today start decoding wrongly after an upgrade, with no error to tell anyone. That kind of bug is very hard to trace.\n\n**Should fix**\n\n2. **The tests check RFC strictness instead of real-world input** (`tests/test_encoding.py:L73-100`)\n   - **What this is:** About half of the new test lines check that malformed headers return `None`.\n   - **Problem:** For an encoding sniffer, returning `None` on a header that clearly names a charset is the wrong result, not a safety feature. There is no test for the messy headers listed in finding 1, so this regression passed the whole test suite.\n   - **Fix:** Covered by the fix for finding 1. Keep the positive quoted cases, the `xcharset`/`mycharset` cases, and the multi-parameter cases. Remove the \"trailing junk \u2192 None\" cases and add the comma-joined case.\n   - **If we skip it:** The next change can make the pattern stricter again and no test will catch it.\n\nVerdict: fix 1 and 2 first.\nLean: -10 lines possible (one-line pattern, back to `match.group(1)`, fewer negative tests).\nNot checked: how Scrapy builds the header string it passes in (for example, whether it joins repeated headers or strips `\\r\\n`). This decides how often the comma and `\\r\\n` cases happen in practice.",
+ "log": "$V08_WORK/reviews/w3lib-291/C-r1-a2/log.jsonl"
+}

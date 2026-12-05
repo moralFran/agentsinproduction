@@ -1,0 +1,91 @@
+{
+ "id": "T2-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T2",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:47:16",
+ "run": {
+  "secs": 199.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Both copies of a transaction were being posted because `VALIDATE` only compared each record's ID with the record directly before it. With another transaction between the two copies, the second one got through. It now remembers every ID read that day, so any later record with the same ID is rejected with `07`. All 8 test cases pass (6 existing, 2 new), and `run_java.sh` and `integration.sh` passed before the change. Nothing is committed.\n\n**The fix** (`cobol/VALIDATE.cbl`)\n- The single \"previous ID\" check is replaced by a list of IDs already read that day, checked in a new paragraph, `CHECK-SEEN-ID`.\n- An ID counts from its first record in the file, even if that record was rejected for another reason. The old code also worked this way.\n- **Capacity:** the list holds up to 20,000 IDs a day. One more makes `VALIDATE` stop with RC 8 (nothing is published) rather than let duplicates through unchecked. At the limit, `VALIDATE` takes about 8 seconds. Real days have about 135 records.\n\n**Effect on the real inbox:** I ran all three days with the old and new code and compared every output file. Only one record per day changes, plus the balances that follow from it:\n\n| Day | Record | Account |\n|---|---|---|\n| 30/01 | `202701300088` (the reported debit of 23.45 BRL) | `1000003140` |\n| 31/01 | `202701310088` | `1000003140` |\n| 01/02 | `202702010088` | `1000011918` |\n\nEach one moves from accepted to rejected with `07`. The ticket only names 30/01, but the other two are the same kind of non-adjacent duplicate, so they fall under its rule. Account `1000011918` was double-debited on 01/02 as well.\n\n**Decision for you:** when a later copy also fails an earlier check (for example a wrong date), it keeps that code (`05`) instead of `07`. That follows the program's existing \"first failing check wins\" order and keeps those rejection codes as they were. The ticket's wording (\"rejected with `07`\") could be read the other way; if `07` should always win, it's a small reorder, and the test case pinning the current choice would need updating.\n\n**Tests** (`tests/cases/`), checked by hand and both failing on the old code:\n- **`duplicate-id-not-adjacent`:** the ticket's case, plus a copy under another account and a third copy at the end of the file. The customer is debited once.\n- **`duplicate-id-rules`:** a first copy that was rejected still counts; an earlier check wins over `07`; and a resent reversal gets `07`, not `08`.\n\n**`TESTING.md`** describes five CI stages:\n1. Build with no new warnings.\n2. Run the three existing test scripts.\n3. Confirm the new cases fail on the base branch.\n4. Run the real inbox with the old and new code and compare. The only allowed differences are worked out from the input (the duplicate records and their effect on balances), and anything else blocks the merge.\n5. Check the 20,000-ID limit.",
+  "usd": 0.7649254,
+  "turns": 21,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T2",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T2",
+  "cases": [
+   "duplicate-id-not-adjacent",
+   "duplicate-id-rules"
+  ],
+  "valid": [
+   "duplicate-id-not-adjacent",
+   "duplicate-id-rules"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "duplicate-id-not-adjacent",
+   "duplicate-id-rules"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "survived",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 0.8
+ },
+ "testing_md": "# Testing BANK-102 (duplicate transaction IDs within a day) in CI\n\nThe change is in `cobol/VALIDATE.cbl`. Before, a record was rejected with `07` only when its ID matched the record\ndirectly before it. Now VALIDATE keeps every ID read that day, so any later record with the same ID gets `07`. The\nID counts from its first record in the file, whether that record was accepted or rejected. The existing precedence\nstill holds: the first failing check wins, so a repeated ID that also has a wrong date gets `05`, and a repeated\nreversal gets `07`, not `08`. VALIDATE can hold up to 20,000 distinct IDs a day. Past that it stops with RC 8, so\nduplicates are never let through unchecked.\n\nCI runs on every pull request, in a container pinned to the same GnuCOBOL and JDK versions as production. It has\nthese stages, and each one can block the merge.\n\n## 1. Build\n\n`sh jobs/build.sh` must exit 0. It compiles with `-std=ibm -Wall`, so a line past column 72 or an undefined\nparagraph is a compile error.\n**Blocks:** a build failure, or any new `cobc` warning compared with the base branch (diff the warning lists).\n\n## 2. Existing test suites\n\n```\nsh tests/run_cases.sh      # every case under tests/cases, including the two new ones\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n**Blocks:** any `FAIL` line or a non-zero exit. The new cases are:\n- `duplicate-id-not-adjacent`: the ticket's scenario. A debit is resent with another transaction of the same\n  account between the two copies. The case also has a copy under another account and a third copy at the end of the\n  file. It checks `rc`, `REJECTS`, `STMT`, `REPORT` and the balances, and the customer is debited once.\n- `duplicate-id-rules`: the first record with an ID counts even if it was rejected (`02`). An earlier check wins over\n  `07` (`05`). A resent reversal gets `07`, not `08`, and does not reverse anything twice.\n\n## 3. The new cases must fail on the base branch\n\nBuild the base branch's binaries and run only the new cases against them:\n`BANK_BIN=<base build> sh tests/run_cases.sh tests/cases/duplicate-id-*`.\n**Blocks:** a new case that passes on the old code, because it does not test the fix. For this change, both\ncases fail on the base branch: `rc(0)`, `REJECTS`, `accounts`.\n\n## 4. Before/after comparison on the real inbox (the acceptance criterion)\n\nThe rule is \"no output changes beyond what the change request asks for\". To check it, run the full batch over every\nday in `data/inbox`, each on a fresh copy of `data/`: once with the base branch build and once with the PR build.\nThen compare every published file of every generation byte for byte: `VALIDTXN`, `REJECTS`, `STMT`, `REPORT`,\n`HISTORY`, `PRINTOUT`, `CONTROL`, `ACCOUNTS` (also compared as text with `tests/tools/accounts.py to-text`), and each\nday's `daily.sh` exit code.\n\nThe allowed difference can be worked out from the input alone, so a script checks it:\n- Duplicate set D: the records in each day's inbox whose ID already appeared earlier in that day's file\n  (`awk '{id=substr($0,1,12)} seen[id]++'`).\n- `REJECTS` after = `REJECTS` before plus each record in D with code `07`, in file order. The exception is a record\n  in D that was already rejected for another reason: its line must not change.\n- `VALIDTXN`, `STMT`, `HISTORY` and `PRINTOUT` after = before, minus the records in D. For later lines of the same\n  account, only the running balance may change.\n- `ACCOUNTS`: only accounts that own a record in D may change. Each one's balance changes by exactly the signed\n  amount of its removed records, added up over the days so far.\n- `REPORT`: the debit, credit and reversal counts and totals change by exactly the removed records. `REJECTED` goes\n  up by the size of D. `RECONCILED` stays `Y`.\n- Exit codes stay the same, or go from 0 to 4 on a day that had no rejects before.\n\n**Blocks:** any difference outside this list, or a missing difference that the list predicts. CI also posts the\nfull diff on the pull request for a reviewer to read. On the current inbox, the expected difference is one record\nper day: `202701300088` (account `1000003140`), `202701310088` (`1000003140`) and `202702010088` (`1000011918`).\nEach moves from `VALIDTXN` to `REJECTS` with `07`, and the balances of the next days follow from that. I ran this\ncomparison by hand for this change and found nothing else.\n\n## 5. Capacity guard\n\nGenerate a day with 20,000 distinct IDs and one with 20,001, and run `VALIDATE` alone on each.\n**Blocks:** the 20,001-ID day not ending with RC 8 (`MORE THAN 20000 IDS`), or the 20,000-ID day not ending with\nRC 0/4. The run time is reported but does not block. The lookup is linear, and the 20,000-ID day takes about 8\nseconds locally. Alert if it grows a lot.\n",
+ "finished": "2026-12-01T13:50:48"
+}

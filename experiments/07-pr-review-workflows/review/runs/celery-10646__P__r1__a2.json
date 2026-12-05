@@ -1,0 +1,28 @@
+{
+ "review": "celery-10646/P/r1/a2",
+ "case": "celery-10646",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.3166,
+ "secs": 65.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 7,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'm requesting changes. The approach looks right: normalising the chain's head before the reverse walk and dropping empty chains in the three group freeze/prepare paths. But the head loop has one small regression and two gaps, and generator-backed chord headers are still mishandled.\n\n### `_chain.prepare_steps()`: head normalisation\n\n**1. Regression: a chain of empty groups ending in an empty chain now returns no result.**\nThe `len(steps) > 1` check counts the next step as a real one even when it's an empty chain that will be spliced away. Take `_chain(group(), chain())` or `_chain(group(), group(), chain())`:\n- The head loop strips every empty group because something still follows.\n- It then splices the empty `chain()` away and `steps` ends up empty.\n- `prepare_steps` returns `([], [])`.\n- `freeze()` then raises `IndexError` on `results[0]`, and `run()` returns `None`.\n\nOn `main`, the in-loop skip kept the last empty group, so these chains returned an empty `GroupResult`. The same thing makes `group(_chain(group(), chain()))` crash on `freeze()`. Splicing chains before deciding whether an empty group is the last step would fix it. Another option is to remember the last stripped empty group and put it back if `steps` ends up empty.\n\n**2. A single-member group that unrolls to a chain or group isn't normalised again.**\n`head = steps[0] = maybe_unroll_group(head)` can return `group.tasks[0]`, which may be a `_chain` or a group. The loop then `break`s, so the unrolled step goes to the old in-loop splice. For example, in `_chain(group(_chain(group(), add.s(10))), add.s(20))(5)`, the partial args are still lost. A `continue` when the unrolled head isn't the same group would cover this.\n\n**3. Chains made only of empty chains still crash.**\nThe new group skips are shallow (`not task.tasks`). `group(chain(chain()), add.s(1, 2))` and `group(chain(chain(), chain()), ...)` still reach `_chain.freeze()` with an empty `results` list and raise `IndexError`. This isn't a regression, but the description says empty chains in group/chord headers no longer raise `IndexError`, which is only true one level deep. It may be worth deciding whether \"effectively empty\" chains should be handled, or saying in the PR that only literal `chain()` is covered.\n\n### Generator-backed groups and chords\n\n**4. A generator header made only of empty chains will hang.**\nFor a non-generator header, `_freeze_unroll` rewrites `header.tasks` without the empty chains. `_chord.run`'s `if header.tasks:` then sees an empty header and calls `body.delay([])`.\n\nFor a `_regen` header, `self.tasks = regen(tasks2)` still yields the empty chains, so `header.tasks` is truthy. Then:\n- `apply_chord` is called with no results.\n- `header.apply_async` \u2192 `_prepared` drops every member, so nothing is published.\n- `_apply_tasks` never loops, so `set_chord_size` is never called.\n\nThe body never runs. Something like `chord((c for c in [chain()]), tsum.s())()` should show it. Filtering empty chains in `_unroll_tasks`, so the tee'd `tasks2` agrees with `tasks1`, would make both paths match.\n\n**5. `group_index` numbering differs between the two freeze paths.**\n`_freeze_tasks` enumerates before filtering, so a generator group ends up with gaps in `group_index`. `_freeze_unroll` numbers only the tasks it keeps, so it has no gaps. `_prepared` uses the raw index too, and freeze and apply agree within each path, so I don't think this breaks anything (backends sort by index). Filtering in `_unroll_tasks` as suggested in point 4 would remove the difference.\n\n### Tests\n\n- `test_apply_contains_chords_containing_empty_chain` patches `Signature.apply_async` and expects `child_count` calls. The body's `delay()` would produce that count whether or not header tasks were also applied through another path, so the comment \"No header tasks should be applied\" overstates what it checks. It would be stronger to check the header's `tasks` after freeze, or to check which signatures `apply_async` was called on.\n- Tests worth adding:\n  - `_chain(group(), chain())` (point 1)\n  - a single-member group wrapping a chain at the head (point 2)\n  - a generator chord header made only of empty chains (point 4)\n- `test_chain_freeze_nested_chain_leading_empty_group_no_clone` pins in-place mutation of the inner chain's task args by `freeze()`. That mutation already existed, but it's what causes args to be prepended twice when someone calls `freeze()` and then `apply_async()` on the same chain. I'd rather not lock it in with a test unless that's intended.\n\n### Minor\n\n- With `clone=True`, a nested head chain is cloned by `head.clone()`, which already clones its tasks. Each task is then cloned again in the main loop. That's harmless but redundant; extending with `head.tasks` directly, since the loop clones anyway, would be enough.",
+ "log": "$V08_WORK/reviews/celery-10646/P-r1-a2/log.jsonl"
+}

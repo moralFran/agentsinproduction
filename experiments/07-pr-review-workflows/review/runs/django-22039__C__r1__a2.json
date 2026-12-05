@@ -1,0 +1,28 @@
+{
+ "review": "django-22039/C/r1/a2",
+ "case": "django-22039",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2554,
+ "secs": 65.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 5,
+ "tool_calls": 8,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** The template lexer is the step that cuts template text into tags and plain text. With this change, once it sees `{% comment %}` or `{% verbatim %}`, it only looks for the matching end tag, and treats everything in between as plain text. Before, a lone `{` right before `{% endverbatim %}` could hide the end tag. The old `self.verbatim` state flag goes away, and `DebugLexer` now uses the shared splitter.\n\n**Must fix**\n\n1. **`{%verbatim%}` without spaces stops working** (`django/template/base.py:L408-418`)\n   - **What this is:** `_raw_start_re` decides whether the template needs the new raw-aware splitter. `_comment_end_re` and `_verbatim_end_re` find the closing tag.\n   - **Problem:** All three require at least one space after `{%` (`\\s+` / `[^\\S\\n]+`). The old code stripped spaces first, so `{%verbatim%}` and `{%endverbatim%}` worked. Now `{%verbatim%}{{ x }}{%endverbatim%}` takes the fast path, and since the old verbatim state is gone, `{{ x }}` is treated as a real variable. The output is `\"\"` instead of `{{ x }}`. There is a second case: `{% comment %}\u2026{%endcomment%}` (or the same with verbatim). The opening tag starts raw mode, but the end regex never matches. The rest of the file becomes text, and you get \"Unclosed tag 'comment'\". Both templates render correctly today.\n   - **Fix:** Use `\\s*` in `_raw_start_re` and `[^\\S\\n]*` in both end regexes. The named-verbatim regex already uses `*`. Add one test with the no-space forms, e.g. `{%verbatim%}{{ x }}{%endverbatim%}` and `{% comment %}x{%endcomment%}`.\n   - **If we skip it:** Existing templates that skip the spaces break after upgrade: either silently wrong output or a syntax error.\n\n**Should fix**\n\n2. **Three near-copies of the end-tag regex** (`django/template/base.py:L411-418, L441-453`)\n   - **What this is:** `_comment_end_re` and `_verbatim_end_re` are fixed regexes. The named-verbatim branch builds a third one from the same pattern.\n   - **Problem:** They have already drifted apart. Two use `+` and one uses `*`, and that difference is exactly what causes finding 1. Every future change has to be made three times.\n   - **Fix:** Pick the end text once: `end = \"endcomment\" if bits[0] == \"comment\" else \"end\" + token_string[2:-2].strip()`. Then always build the regex with the named-verbatim builder. `re` caches compiled patterns, so this is not slower. Both class attributes can go.\n   - **If we skip it:** The next whitespace or syntax fix lands in one place and not the others.\n\n**Nice to have**\n\n3. **Dict rebuilt for every token** (`django/template/base.py:L518-522`)\n   - **What this is:** `create_token` runs once per tag in every template it compiles.\n   - **Problem:** It builds a new three-entry dict each time just to look up the token type.\n   - **Fix:** Move the dict to a module-level constant next to `BLOCK_TAG_START` and friends, or keep the old `if`/`elif` chain.\n   - **If we skip it:** A small extra cost every time a template compiles. Not urgent, because templates are usually cached.\n\nVerdict: fix 1 first.\nLean: -8 lines possible.\nNot checked: I assumed the usual Django load (templates compiled once, then cached), so speed is low risk. I did not run the i18n `templatize` tests. Comment content now reaches `templatize` as one text token with the raw `{% %}`/`{{ }}` still in it, so translator comments containing template syntax may come out slightly different in `.po` files.",
+ "log": "$V08_WORK/reviews/django-22039/C-r1-a2/log.jsonl"
+}

@@ -1,0 +1,28 @@
+{
+ "review": "black-5610/A/r1/a1",
+ "case": "black-5610",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.7212,
+ "secs": 175.0,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 19,
+ "tool_calls": 25,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "1. **A statement that ends in hidden code gets glued to the next compound statement header** (`src/black/linegen.py:495-498`, `1968-1984`). Type: bug (a regression this PR introduces).\n\n   **Trigger:** a statement whose hidden code ends in code (a bracket with `# fmt: skip`). On the very next line, with no blank line in between, comes an `if`/`while`/`for`/`with` header that has its own `# fmt: skip` on an opening bracket:\n   ```python\n   x = (  # fmt: skip\n       1\n   )\n   if (  # fmt: skip\n       a\n   ):\n       pass\n   ```\n\n   **What goes wrong:** `_continues_fmt_skip_line` only checks that the new leaf's prefix has no `\"\\n\"`. It never checks that the two hidden parts belong to the same statement. Black outputs `)if (  # fmt: skip`, which is not valid Python, so it fails with \"INTERNAL ERROR: Black produced invalid code\". Before this PR, `visit_STANDALONE_COMMENT` always called `self.line()` outside brackets, so the `if` line was split off correctly.\n\n   **Evidence:**\n   - **How `if (  # fmt: skip` is hidden.** In `_generate_ignored_nodes_from_fmt_skip` (`comments.py:912-965`), the walk collects `[if, atom]`. It climbs to `if_stmt` and stops at the previous statement's `NEWLINE`. `_handle_regular_fmt_block` (`comments.py:485-487, 610-618`) then inserts the STANDALONE_COMMENT at `if_stmt.children[0]` with `prefix=first.prefix`. That prefix is the `if` leaf's prefix. With no blank line it is `\"\"` at top level, or just the indentation inside a block. Either way it has no `\"\\n\"`, because the newline belongs to the previous `NEWLINE` token.\n   - **Nothing flushes the line before the header.** `visit_simple_stmt` calls `self.line()` only before its own statement (`linegen.py:365`). A `NEWLINE` leaf is never appended (`linegen.py:177`). `visit_stmt` calls `self.line()` only when a child is a NAME keyword (`linegen.py:260-262`), and here the `if` keyword has been replaced by the STANDALONE_COMMENT. So when that comment is visited, `current_line` still holds `[ST1]`. `ST1` ends in `)` with no `#`, `ST2` is hidden code that doesn't start with `#`, and its prefix has no newline. `_continues_fmt_skip_line` returns True and `self.line()` is skipped.\n   - **The split doesn't undo it.** `_force_standalone_comment_split` uses the same check (`linegen.py:1943`), so it keeps the two parts on one line too.\n   - `for x in (  # fmt: skip`, `while (  # fmt: skip` and `with (  # fmt: skip` take the same path; all four headers are supported in `tests/data/cases/fmtskip_header_bracket_5402.py`. The new tests miss this because every `if` header in them comes after a blank line, so its prefix contains `\"\\n\"`.\n\n   **Suggested fix:** also require that nothing separates the two hidden parts at the statement level. For example, check that the leaf before the new hidden part is not a `NEWLINE`/`INDENT`/`DEDENT`, or call `self.line()` at the start of a compound statement whose keyword was hidden. Add a test with two such statements on consecutive lines.\n\n2. **The docstring of `_is_hidden_by_fmt_skip` doesn't match its name or the PR description** (`src/black/linegen.py:1987-1994`). Type: maintainability.\n\n   **Trigger:** anyone reading or reusing the helper.\n\n   **What goes wrong:** the docstring says the leaf holds code hidden \"by `# fmt: skip` or `# fmt: off`\", and the function really does accept `# fmt: off` blocks. Those blocks are only ruled out by the separate `not leaf.value.startswith(\"#\")` check in `_continues_fmt_skip_line`. The block text starts with the `# fmt: off` comment (`comments.py:578`). The name, and the PR description (\"not a `# fmt: off` block\"), suggest the helper does that filtering itself. Reusing it elsewhere would quietly let `# fmt: off` blocks through.\n\n   **Evidence:** `_is_hidden_by_fmt_skip` checks only `type`, `fmt_pass_converted_first_leaf` and `line_ranges_selected`. Separately, the \"last line has no `#`\" test is now written twice: in `_is_fmt_pass_converted_ending_in_code` (`linegen.py:1965`) and in `_continues_fmt_skip_line` (`linegen.py:1981`). It could be one shared helper.\n\nAlso checked, no problems found:\n- The `visit_test` change: a STANDALONE_COMMENT is inserted into the parent of the first hidden node, so if one sits at `test.children[0]`, its first leaf can only be this node's own `if`/`else`.\n- The prefix restore in `visit_STANDALONE_COMMENT`: it is needed, because `generate_comments` \u2192 `normalize_trailing_prefix` rewrites the prefix.\n- Brackets: inside them, `standalone_comment_split` still splits as before, so behaviour there doesn't change.\n- Decorator case: an unbalanced `(` in a decorator's trailer hides the whole `decorated` statement, so it can't hit finding 1.\n- Backslash continuations: their prefix contains `\"\\n\"`, so they keep the old behaviour.",
+ "log": "$V08_WORK/reviews/black-5610/A-r1-a1/log.jsonl"
+}

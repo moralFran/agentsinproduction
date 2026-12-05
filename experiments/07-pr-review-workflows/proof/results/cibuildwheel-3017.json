@@ -1,0 +1,48 @@
+{
+  "case": "cibuildwheel-3017",
+  "repo": "pypa/cibuildwheel",
+  "intro_pr": 3017,
+  "fix_ref": 3023,
+  "base_sha": "8c2dcd2e96041a619f5ff03c9638d7941e2553a4",
+  "pr_sha": "5891574f2a763988a8d41520576fae65a641ac8c",
+  "fix_parent": "5d621c9ca0d6568ef0fd59fa8e5bfe9e326cab6e",
+  "fix_sha": "2956993e36a1612a6e56017619b869e0cb33a90d",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider unit_test/venv_test.py -k test_virtualenv_host_call_ignores_target_env",
+  "count": 1,
+  "expect_fail": "At index 0 diff: \\{.*'PYTHON_GIL': '0'.*\\} != None",
+  "when": "2026-11-29T22:43:44+00:00",
+  "states": {
+    "base": {
+      "verdict": "n/a",
+      "reason": "the regression test also asserts venv_env['PIP_CERT'] == certifi.where(), a behaviour #3017 added (and the fix keeps); before #3017 virtualenv() never set PIP_CERT. Run on 29/11 at the base with the test appended: KeyError: 'PIP_CERT', while the regression assertion held (calls == [None])"
+    },
+    "pr": {
+      "sha": "5891574f2a763988a8d41520576fae65a641ac8c",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'unit_test/venv_test.py' with conflicts.\nU unit_test/venv_test.py); copied ['unit_test/venv_test.py'] from 2956993e36a1",
+        "custom: git checkout HEAD -- unit_test/venv_test.py && cat $V08_EXP/proof/adapted/cibuildwheel-3017/regression_test.py >> unit_test/venv_test.py"
+      ],
+      "log": "$V08_WORK/logs/cibuildwheel-3017/pr-test.log",
+      "tail": "ion=\"26.0.1\",\n        )\n    \n        assert venv_env[\"PYTHON_GIL\"] == \"0\"\n        assert venv_env[\"PIP_CERT\"] == certifi.where()\n>       assert calls == [None]\nE       AssertionError: assert [{'PATH': '',.../cacert.pem'}] == [None]\nE         \nE         At index 0 diff: {'PATH': '', 'PYTHON_GIL': '0', 'PIP_CERT': '/src/.venv/lib/python3.12/site-packages/certifi/cacert.pem'} != None\nE         Use -v to get more diff\n\ncalls      = [{'PATH': '', 'PYTHON_GIL': '0', 'PIP_CERT': '/src/.venv/lib/python3.12/site-packages/certifi/cacert.pem'}]\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0xffff98cae0c0>\ntmp_path   = PosixPath('/tmp/pytest-of-root/pytest-0/test_virtualenv_host_call_igno0')\nvenv_env   = {'PATH': '/tmp/pytest-of-root/pytest-0/test_virtualenv_host_call_igno0/venv/bin:/src/.venv/bin:', 'PYTHON_GIL': '0', '.../site-packages/certifi/cacert.pem', 'VIRTUAL_ENV': '/tmp/pytest-of-root/pytest-0/test_virtualenv_host_call_igno0/venv'}\n\nunit_test/venv_test.py:115: AssertionError\n=========================== short test summary info ============================\nFAILED unit_test/venv_test.py::test_virtualenv_host_call_ignores_target_env\n1 failed, 7 deselected in 0.13s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "5891574f2a763988a8d41520576fae65a641ac8c",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch did not apply (Applied patch to 'cibuildwheel/venv.py' with conflicts.\nApplied patch to 'unit_test/venv_test.py' with conflicts.\nU cibuildwheel/venv.py\nU unit_test/venv_test.py); copied ['cibuildwheel/venv.py', 'unit_test/venv_test.py'] from 2956993e36a1"
+      ],
+      "log": "$V08_WORK/logs/cibuildwheel-3017/fix-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 13 deselected in 0.08s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

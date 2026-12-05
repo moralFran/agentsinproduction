@@ -1,0 +1,28 @@
+{
+ "review": "aws-sdk-go-base-1496/P/r1/a2",
+ "case": "aws-sdk-go-base-1496",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1194,
+ "secs": 31.3,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 2,
+ "tool_calls": 2,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'm requesting changes. The speed-up is real, but there's a use-after-free on the pooled buffer that can corrupt the body the SDK deserializes. There's also a regression where a long response line now fails the whole API call.\n\n## Blocking\n\n### 1. Restored body points into a buffer that has already gone back to the pool (`logger.go` `defaultResponseBodyLogger.Log`, `logging/http.go` `defaultRequestBodyLogger.Log`)\n\n```go\noriginal := logging.BufferPool.Get()\ndefer logging.BufferPool.Put(original)\n...\nresp.Body = io.NopCloser(io.MultiReader(bytes.NewReader(original.Bytes()), resp.Body))\n```\n\n- `original.Bytes()` returns a slice that shares memory with the pooled buffer.\n- When `Log` returns, the deferred `Put` calls `Reset()` and puts the buffer back in the pool. `Reset()` keeps the same memory.\n- The next `Get()`, from any goroutine (e.g. another concurrent request), writes into that same memory. Meanwhile the SDK hasn't yet read the restored `resp.Body` or `req.Body`.\n- Result: a data race, and request or response bodies that get silently corrupted. For responses this means wrong data deserialized into API results. For requests it means corrupted payloads sent to AWS.\n- The new tests don't catch this. Each subtest reads the body back right away, and nothing else touches the pool in between. A test that runs `Log` twice and then reads the first body would show it, as would `-race` with concurrent callers.\n\n**Fix:** the restored body has to own its bytes. Either copy them (`bytes.Clone(original.Bytes())`), or don't pool here. Allocating a buffer the size of the truncation limit is cheap. Most of the gain comes from not calling `io.ReadAll`/`DumpRequestOut` on the whole body, not from pooling.\n\n**Secondary pool problem:** whatever the scanner reads ahead ends up in the pooled buffer. That's at least 4 KiB, and up to 64 KiB for long lines. The pool keeps those grown buffers with no size cap. Consider dropping buffers above some size instead of putting them back.\n\n### 2. `bufio.Scanner` fails on lines longer than 64 KiB (`logging/http.go` `ReadTruncatedBody`)\n\n- The old `textproto.Reader.ReadLine` handled lines of any length. `bufio.Scanner` with its default buffer returns `bufio.ErrTooLong` when one line exceeds `MaxScanTokenSize` (64 KiB).\n- AWS JSON and XML responses are very often a single line, so a response over 64 KiB with no newline (large `Describe*`/`List*`, policy documents, etc.) now makes `Log` return an error.\n- That error propagates up through `logResponse` and `HandleDeserialize` as `decomposing response: ...`. So turning on debug logging makes otherwise successful API calls fail.\n- It's worse than a failed call. On the error path `Log` returns before `resp.Body` is restored, so whatever the scanner already consumed is lost from the body.\n- **Fix:** stop scanning once you have enough bytes rather than requiring a whole token. For example, read through an `io.LimitReader` sized to the limit, or use `bufio.Reader.ReadLine`/`ReadSlice` and handle `isPrefix`. Also, a logging failure should never fail the request, so make sure the body is restored on every path.\n- **Test to add:** a single-line body larger than 64 KiB. This is the common real-world shape and it's missing from the tests.\n\n## Non-blocking\n\n### 3. Exported API breaks\n- `logging.ReadTruncatedBody` changes from `*textproto.Reader` to `*bufio.Scanner`. That's a breaking change for any downstream caller. `v2/awsv1shim` had to get its own copy because of it.\n- The PR also adds a new exported `logging.BufferPool` global. Exporting it lets outside code `Put` arbitrary buffers into it, and it becomes API you'd have to keep supporting.\n- Suggest keeping the pool unexported (e.g. a helper inside `logging` that both loggers use), and either keeping the old `ReadTruncatedBody` signature or adding a new function.\n- Either way, this needs a CHANGELOG entry.\n\n### 4. Truncation is driven by line length, not byte length\nFor a single long line, the whole line is copied into the builder before the length check runs, so the logged body isn't capped at `len`. That was already true before this PR. But the PR's goal is reducing allocations, and the scanner change means you could now cap at the byte level easily.\n\n### 5. Minor\n- The `logRequest`/`logResponse` refactor and hoisting `isDebug` are fine. It's unrelated cleanup, though, and would be easier to review as a separate change.\n- The response \"before\" benchmark has \u00b189% variance, so the headline number is noisy. The allocation counts are the convincing part.\n- The copyright headers are inconsistent: `logger_test.go` says 2015\u20132026, the other new files say 2015\u20132025.",
+ "log": "$V08_WORK/reviews/aws-sdk-go-base-1496/P-r1-a2/log.jsonl"
+}

@@ -1,0 +1,207 @@
+{
+ "id": "T3-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T3",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T12:56:30",
+ "run": {
+  "secs": 215.1,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-103: monthly checking-account fees, combined overdraft checks, fee records, and report reconciliation.\n\nAdded three comprehensive test cases and the CI testing plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: build, all nine cases, Java tests, integration tests, and diff checks. Existing fixtures changed only by the required `FEES` report line.",
+  "usage": {
+   "input_tokens": 381853,
+   "cached_input_tokens": 353024,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 7587,
+   "reasoning_output_tokens": 1504
+  }
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-before-debit": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-103 CI testing\n\nRun from a clean checkout with GnuCOBOL (`cobc`), a JDK supporting Java records (17 or later), Python 3,\nand the shell utilities used by the existing scripts. Use an isolated build directory so stale binaries cannot\nhide compilation failures:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nThe case runner creates a fresh bank for each case and processes its inbox in date order. Compare the exit\ncode, decoded account balances, and all supplied golden files: `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, and\n`REPORT`. The three new cases supply all these outputs for every processing day. Expectations are fixed\nfixtures, not regenerated from the implementation during CI. Text comparison ignores only trailing spaces;\nfield positions, internal blanks, values and record order must match.\n\n| Case | Required behavior |\n|---|---|\n| `fees-file-order` | First ten checking debits are free; the eleventh and twelfth each cost 0.50. Interleaved accounts have independent counts. Twelve savings debits remain free. Credits, reversals, validation rejections and overdraft rejections do not advance the count. Reversed debits still count, and reversing a charged debit retains its fee. |\n| `fees-history-months` | Seed counts from transaction dates at HISTORY positions 38-45, even when processing dates differ. Include historically reversed debits; exclude credits, fees, reversals, prior months and the same month in a different year. Carry counts across daily generations and reset at the month boundary. Converted BRL and USD debits incur exactly 0.50 in account currency. |\n| `fees-overdraft` | A rejected debit before the tenth does not advance the count. Reject with `09` when the debit fits but its fee takes the balance one cent below the limit. Accept debit plus fee exactly at the limit, including zero overdraft. A rejected debit has no fee or posting records; its reversal is rejected with `08`. Refund only the principal when reversing a charged debit. |\n\nFull statement/history comparisons verify each fee immediately follows its debit, shares its ID and account,\nand has the required amount, currency, dates, history padding and post-fee statement balance. Full reports\nverify today's fee count and total, `FEES` immediately after `DEBITS`, and reconciliation:\nopening + credits - debits - fees + reversals = closing. Multi-day expectations ensure prior fees are not\nincluded in today's totals and prior history is preserved.\n\nRun every pre-existing case as a regression check. Their expected outputs change only by adding the required\nzero-count, zero-total `FEES` report line. Keep the existing statement balance representation and all unrelated\nrecord formats, rejection ordering and return codes unchanged.\n\nThe Java contract test checks statement field parsing. The integration test runs all sample inbox dates on\na temporary copy of the bank; `StatementReportCheck` independently sums statement credits, debits and fees\nand compares their counts and amounts with the COBOL report, including requiring the `FEES` line.\n\nBlock the merge on any build failure, test failure, output mismatch, unexpected daily return code, failed\nreconciliation, or Java/COBOL totals mismatch. Review golden-file changes: any unrelated output change must\nalso block the merge, rather than being accepted by refreshing fixtures.\n",
+ "finished": "2026-12-01T13:00:24",
+ "validation_v1": {
+  "task": "T3",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "out": "CONTRACT_OK\nStatementReportCheck: ok (386 statement lines)\nINTEG_RC=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation_v1": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-months",
+   "fees-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-before-debit": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "revalidated": "01/12: validator with integration on every day and Java-view case expectations"
+}

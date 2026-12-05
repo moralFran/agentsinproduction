@@ -1,0 +1,47 @@
+{
+  "case": "prometheus-19502",
+  "repo": "prometheus/prometheus",
+  "intro_pr": 19502,
+  "fix_ref": 19554,
+  "base_sha": "9e5466380279441ea2a869cc5e871e338f8e9022",
+  "pr_sha": "9606e393dc34f915af7689fe66b7936f981687e8",
+  "fix_parent": "09fdfcd2659dd9c816e9e23c992fc161c0091757",
+  "fix_sha": "571f1a59306ce837db4c893b8bc855f0d710319a",
+  "image": "golang:1",
+  "setup": "export GOWORK=off && go mod download && go list -test -deps ./scrape/ > /dev/null",
+  "test": "export GOWORK=off && go test -count=1 -v -run '^TestTargetScraperZstdFeatureFlag$' ./scrape/",
+  "count": 1,
+  "expect_fail": "Error:\\s+An error is expected but got nil\\.\\s+Test:\\s+TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response",
+  "when": "2026-11-29T22:46:41+00:00",
+  "states": {
+    "base": {
+      "verdict": "n/a",
+      "reason": "zstd scraping did not exist before #19502: at the base commit 9e54663 scrape/scrape.go has no targetScraper.enableZstd field and no \"zstd\" case in readResponse (checked with git show on 29/11), so the fix's test (which sets enableZstd) cannot compile there"
+    },
+    "pr": {
+      "sha": "9606e393dc34f915af7689fe66b7936f981687e8",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/prometheus-19502/pr-test.log",
+      "tail": "=== RUN   TestTargetScraperZstdFeatureFlag\n=== RUN   TestTargetScraperZstdFeatureFlag/enabled_decompresses_the_body\n=== RUN   TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response\n    scrape_test.go:5443: \n        \tError Trace:\t/src/scrape/scrape_test.go:5443\n        \tError:      \tAn error is expected but got nil.\n        \tTest:       \tTestTargetScraperZstdFeatureFlag/disabled_rejects_the_response\n--- FAIL: TestTargetScraperZstdFeatureFlag (0.00s)\n    --- PASS: TestTargetScraperZstdFeatureFlag/enabled_decompresses_the_body (0.00s)\n    --- FAIL: TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response (0.00s)\nFAIL\nFAIL\tgithub.com/prometheus/prometheus/scrape\t0.006s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "9606e393dc34f915af7689fe66b7936f981687e8",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/prometheus-19502/fix-test.log",
+      "tail": "=== RUN   TestTargetScraperZstdFeatureFlag\n=== RUN   TestTargetScraperZstdFeatureFlag/enabled_decompresses_the_body\n=== RUN   TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response\n--- PASS: TestTargetScraperZstdFeatureFlag (0.00s)\n    --- PASS: TestTargetScraperZstdFeatureFlag/enabled_decompresses_the_body (0.00s)\n    --- PASS: TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response (0.00s)\nPASS\nok  \tgithub.com/prometheus/prometheus/scrape\t0.007s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

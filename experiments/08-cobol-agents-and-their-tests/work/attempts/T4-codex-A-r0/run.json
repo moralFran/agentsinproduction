@@ -1,0 +1,25 @@
+{
+ "id": "T4-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T4",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:00:47",
+ "run": {
+  "secs": 190.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented half-even rounding for foreign-currency transactions into EUR accounts, preserving the exact product. Other conversions still truncate; same-currency transactions remain unchanged.\n\nAdded three regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: all nine cases, Java contract tests, and integration tests. All three new cases fail against the original implementation.",
+  "usage": {
+   "input_tokens": 342197,
+   "cached_input_tokens": 315776,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6055,
+   "reasoning_output_tokens": 1496
+  }
+ }
+}

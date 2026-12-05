@@ -1,0 +1,13 @@
+{
+ "case": "pydantic-13518",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 63.6,
+ "report": "The change breaks equality for valid Unicode SecretStr values. An isolated reproduction confirmed the regression; full tests could not run because pydantic_core is unavailable.\n\nReview comment:\n\n- [P1] Handle non-ASCII secrets before calling compare_digest \u2014 $V08_WORK/codex/pydantic-13518/repo/pydantic/types.py:1891-1891\n  When either secret contains non-ASCII characters, `secrets.compare_digest()` raises `TypeError` because string operands must be ASCII. For example, `SecretStr('caf\u00e9') == SecretStr('caf\u00e9')` now raises instead of returning `True`. This also breaks comparisons between models containing such secrets. Compare suitable byte encodings instead, and add regression tests for equal and unequal Unicode secrets.",
+ "raw_report_chars": 758,
+ "log": "$V08_WORK/codex/pydantic-13518/stderr.log"
+}

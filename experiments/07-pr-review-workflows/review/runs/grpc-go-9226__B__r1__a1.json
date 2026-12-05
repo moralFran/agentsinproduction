@@ -1,0 +1,168 @@
+{
+ "review": "grpc-go-9226/B/r1/a1",
+ "case": "grpc-go-9226",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 2.3307,
+ "secs": 191.7,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 72,
+ "tool_calls": 75,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 17,
+    "tool_calls": 18,
+    "findings": 3
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 5,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 15,
+    "tool_calls": 16,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 7,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "Cardinality violation on non-server-streaming RPCs no longer finishes the client stream (stats End, pick Done, OnFinish, cancel skipped; goroutine leak)",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "clientStream.RecvMsg now calls finish only when err != nil (stream.go:1122). When the server sends a second message, the second underlying RecvMsg returns nil, and invoke/clientStreamWrapper return their own codes.Internal error without calling finish. Stats End, pick Done, endOfClientStream and cs.cancel are skipped: never for unary RPCs (no watcher goroutine), and only when the user's ctx or the ClientConn ends for client-streaming ones.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Write failure on unary/server-streaming RPCs now finishes the attempt with a nil error, hiding the real status from balancers and stats",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "For a failed Write on a non-client-streaming RPC, sendMsg now returns io.EOF instead of nil. When the stream status is not OK, withRetry calls retryLocked(a, io.EOF), which runs attempt.finish(toRPCErr(io.EOF)). toRPCErr leaves io.EOF unchanged and finish maps it to nil, so balancer Done, stats End and the trace all record success, and the later real status can't change that because the attempt is already finished. Before the PR, sendMsg returned nil and the attempt was finished with the real status in RecvMsg. The ClientMessage binary-log entry is also skipped now because err is io.EOF.",
+    "stop": "end_turn",
+    "turns": 6,
+    "tool_calls": 6,
+    "limited": false
+   },
+   {
+    "title": "TestDefaultStreamInterceptor CloseSend check is vacuous",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The generated StreamingOutputCall client always calls x.ClientStream.CloseSend() right after SendMsg (test_grpc.pb.go:132). That call passes through clientStreamWrapper's embedded CloseSend into interceptorStream, so closeSend is set to true even without the wrapper's automatic CloseSend, and the assertion can never fail.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Cardinality-violation path no longer finishes the client stream, leaking the transport stream, context and active-call accounting",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "After the PR, the second underlying RecvMsg returns nil when an extra message arrives, so clientStream.RecvMsg/addrConnStream.RecvMsg never call finish. Then clientStreamWrapper.RecvMsg and invoke (call.go:93-94) build and return the cardinality error without calling finish or cancel. That skips attempt.finish (closing the transport stream, balancer Done), the after hooks, the binlog trailer, endOfClientStream (idleness/active-call accounting) and cs.cancel, which the old in-attempt error path all ran.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Cardinality-violation error path no longer finishes the client stream (leaks idleness count, LB Done, stats End, transport stream)",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "After the PR, clientStream.RecvMsg calls finish only when err != nil. When the server sends a second message, the second RecvMsg returns nil and invoke (or clientStreamWrapper.RecvMsg) returns its own cardinality error without calling finish. Unary streams have no watcher goroutine (desc == unaryStreamDesc), so OnCallEnd, LB Done, stats End and transport cleanup never happen. Previously csAttempt.recvMsg returned this error and finish ran.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "Mandatory default stream interceptor and full-path trailer read add per-RPC allocations",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "defaultStreamInterceptor is always added to the front of the interceptor list (clientconn.go:558), so streamInt is never nil and NewStream (stream.go:247) always goes through it, allocating a clientStreamWrapper (plus chain closures when user interceptors exist). The unary trailer read moved from recv(..., nil) to a second cs.RecvMsg (call.go:89), which allocates payloadInfo/recvInfo when a stats handler or binary logging is set (stream.go:1105-1108, 1240-1242) and goes through withRetry. The extra per-RPC allocations happen as described.",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 6,
+    "limited": false
+   },
+   {
+    "title": "Cardinality violation (extra response message) no longer finishes the client stream",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "After the PR, csAttempt.recvMsg returns nil after one message and clientStream.RecvMsg calls finish only when err != nil. When the server sends an extra message, the second RecvMsg in invoke and in clientStreamWrapper returns nil, and the cardinality error is built outside the stream without calling cs.finish. That skips cancel, the stats End event, after-hooks and binlog, and closing the transport stream. Unary RPCs have no context-watcher goroutine to clean up (stream.go:510), and the reply is overwritten by the second message.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "RPC-type handling duplicated in invoke, clientStreamWrapper and newNonRetryClientStream",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "invoke() calls newClientStream directly, so it bypasses the interceptor chain and defaultStreamInterceptor. It repeats the wrapper's EOF handling, CloseSend call, second RecvMsg and the identical cardinality error string (call.go:74-96 vs stream.go:151-211). newNonRetryClientStream also builds clientStreamWrapper inline at stream.go:1467, leaving three copies of the same behaviour to keep in sync.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "clientStreamWrapper comments misstate which RPC types get the special handling",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "clientStreamWrapper.SendMsg applies EOF->nil and auto-CloseSend whenever !desc.ClientStreams, and RecvMsg does the trailer read whenever !desc.ServerStreams. Both conditions include unary descriptors, but the comments say 'only server-streaming' and 'only client streaming'. Plain unary calls through invoke() skip the wrapper, but unary-shaped descriptors still reach it via cc.NewStream (defaultStreamInterceptor is always first in the chain) and via newNonRetryClientStream, which now wraps directly. So the comments misstate the code's conditions. This only affects readability.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Cardinality violation no longer finishes the client stream**\n   - **Location:** call.go:85-96; stream.go:189-215 (clientStreamWrapper.RecvMsg); stream.go:1122-1125 (clientStream.RecvMsg); stream.go:1571-1613 (addrConnStream.RecvMsg)\n   - **Type:** bug (also security and performance impact)\n   - **Trigger:** The server sends more than one response message on a unary RPC (via Invoke) or a client-streaming RPC (via clientStreamWrapper.RecvMsg). Examples are the TestUnaryRPC_ServerCallSendMsgTwice and TestUnaryClient_ServerStreamingMismatch scenarios.\n   - **What goes wrong:** The second underlying RecvMsg returns nil, so cs.finish / as.finish never runs. invoke and the wrapper then build and return their own codes.Internal \"cardinality violation\" error with no cleanup. As a result:\n     - attempt.finish is skipped, so the transport stream is never closed or reset, balancer pickResult.Done is never called (for example, least_request's outstanding count is never decremented), and stats End is never emitted.\n     - The after-hooks and the binlog trailer are skipped.\n     - endOfClientStream is skipped, so OnFinish, idlenessMgr.OnCallEnd and the channelz counters never run.\n     - cs.cancel is never called.\n     - Unary RPCs have no watcher goroutine (stream.go:510 skips it for unaryStreamDesc), so cleanup never happens.\n     - For client-streaming RPCs, the watcher goroutine stays alive until the user's ctx or the ClientConn ends.\n     - The leaked streams count against MaxConcurrentStreams and the channel can never go idle, so a malicious server can exhaust client resources.\n     - The caller's reply is also overwritten by the second message.\n   - **Evidence:**\n     - Before the PR, csAttempt.recvMsg returned the cardinality error, and clientStream.RecvMsg then called cs.finish(err).\n     - Now csAttempt.recvMsg returns nil after a successful message (stream.go:1297), and clientStream.RecvMsg calls finish only when err != nil (stream.go:1122).\n     - call.go:93-94 and the wrapper's identical branch return status.Error(codes.Internal, ...) without calling finish or cancel.\n     - finish (stream.go:1159-1217) is the only place that calls attempt.finish, endOfClientStream and cs.cancel.\n\n2. **A failed write on unary/server-streaming RPCs finishes the attempt with a nil error, hiding the real status**\n   - **Location:** stream.go:1229-1231 (csAttempt.sendMsg), with stream.go:937-948 and 873-880\n   - **Type:** bug\n   - **Trigger:** A unary or server-streaming RPC whose request Write fails because the server already ended the stream with a non-OK status (for example, an early Unimplemented or auth rejection) or because the connection broke.\n   - **What goes wrong:** sendMsg now returns io.EOF. Because the stream status is not OK, withRetry calls retryLocked(a, io.EOF), which runs attempt.finish(toRPCErr(io.EOF)). That call is treated as success:\n     - pickResult.Done gets Err=nil, so outlier detection and similar logic count a success.\n     - stats.End.Error is nil.\n     - The trace logs OK.\n     - The later cs.finish(statusErr) cannot correct this because the attempt is already finished.\n     - The binary-log ClientMessage entry is no longer written.\n   - **Evidence:**\n     - Before the PR, sendMsg returned nil for !ClientStreams, so withRetry took the onSuccess path and RecvMsg finished the attempt with the real status.\n     - withRetry (line 940) takes onSuccess only when the status is OK.\n     - toRPCErr returns io.EOF unchanged (rpc_util.go:1135).\n     - csAttempt.finish maps io.EOF to nil (stream.go:1307-1309).\n\n3. **TestDefaultStreamInterceptor's CloseSend check is vacuous**\n   - **Location:** stream_test.go:228-236\n   - **Type:** maintainability\n   - **Trigger:** Removing the wrapper's automatic CloseSend and running the test.\n   - **What goes wrong:** The test still passes, so it does not check that the wrapper calls CloseSend after SendMsg on non-client-streaming RPCs.\n   - **Evidence:** The generated StreamingOutputCall calls x.ClientStream.CloseSend() right after SendMsg (interop/grpc_testing/test_grpc.pb.go:129-134). That call reaches interceptorStream through the wrapper's embedded CloseSend, so closeSend is always true.\n\n4. **The mandatory default stream interceptor and the full-path trailer read add per-RPC allocations**\n   - **Location:** clientconn.go:558; stream.go:216-224, 247; stream.go:1105-1108, 1240-1242; call.go:89\n   - **Type:** performance\n   - **Trigger:** Every NewStream call, and every unary RPC when a stats handler or binary logging is configured.\n   - **What goes wrong:**\n     - streamInt is never nil, so every stream goes through the interceptor path. Each one allocates a clientStreamWrapper (plus chain closures when user interceptors exist), and every message takes an extra interface call.\n     - The unary trailer read now goes through cs.RecvMsg / withRetry and allocates payloadInfo or recvInfo.\n   - **Evidence:**\n     - `interceptors = append([]StreamClientInterceptor{defaultStreamInterceptor}, interceptors...)` always makes the chain non-empty.\n     - recvMsg allocates `payInfo = &payloadInfo{}` when a stats handler is set and payInfo is nil.\n     - The removed code read the trailer with recv(..., nil, ...), passing nil payInfo.\n\n5. **RPC-type handling is duplicated in invoke, clientStreamWrapper and newNonRetryClientStream**\n   - **Location:** call.go:74-96; stream.go:151-224; stream.go:1467\n   - **Type:** maintainability\n   - **Trigger:** invoke() calls newClientStream directly, bypassing the interceptor chain and therefore defaultStreamInterceptor.\n   - **What goes wrong:** One behaviour now has three entry points that must be kept in sync, and fixes (such as for finding 1) must be made in each.\n   - **Evidence:**\n     - invoke repeats the wrapper's EOF swallowing, CloseSend call (including the same xDS comment), second RecvMsg, and the identical cardinality error string.\n     - newNonRetryClientStream builds &clientStreamWrapper{...} inline at stream.go:1467 instead of going through defaultStreamInterceptor.\n\n6. **clientStreamWrapper comments misstate which RPC types get the special handling**\n   - **Location:** stream.go:158-160, 188-190\n   - **Type:** maintainability\n   - **Trigger:** Reading the wrapper's doc comments to learn when EOF conversion, auto-CloseSend and the trailer read apply.\n   - **What goes wrong:** The comments say \"only server-streaming RPCs\" (SendMsg) and \"only client streaming RPCs\" (RecvMsg), but both branches also apply to unary descriptors. Those reach the wrapper via cc.NewStream and via newNonRetryClientStream. This misleads readers of the one place now meant to define these semantics.\n   - **Evidence:** SendMsg branches on `if w.desc.ClientStreams { return err }`, and RecvMsg branches on `if w.desc.ServerStreams { return nil }`. Both conditions include unary descriptors.",
+ "log": "$V08_WORK/reviews/grpc-go-9226/B-r1-a1/log.jsonl"
+}

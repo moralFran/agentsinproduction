@@ -1,0 +1,28 @@
+{
+ "review": "pydantic-13518/C/r1/a2",
+ "case": "pydantic-13518",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0678,
+ "secs": 19.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "What this change does: `SecretStr` and `SecretBytes` now compare their values with `secrets.compare_digest()`. This is a \"constant-time\" comparison: it takes the same time whether the first or the last character differs, so an attacker cannot guess a secret by timing it. The PR also updates some docstrings.\n\n**Must fix**\n\n1. **Comparing two `SecretStr` values with non-ASCII text crashes** (`pydantic/types.py:L1887-1891`)\n   - **What this is:** The new `SecretStr.__eq__` passes both raw `str` values to `secrets.compare_digest()`.\n   - **Problem:** For `str` input, `compare_digest` only accepts ASCII text (plain English letters, digits and symbols). Any other character makes it raise `TypeError: comparing strings with non-ASCII characters is not supported`. So `SecretStr('p\u00e4ssw\u00f6rd') == SecretStr('p\u00e4ssw\u00f6rd')` used to return `True` and now crashes. The same crash hits any other code that compares these objects, such as model `==` checks, `in` checks on lists, and dict lookups when two hashes collide. Passwords with accents, emoji or non-Latin scripts are common.\n   - **Fix:** Encode both values first: `secrets.compare_digest(self.get_secret_value().encode(), other.get_secret_value().encode())`. Then add a test with a non-ASCII secret next to `tests/test_types.py:4462`.\n   - **If we skip it:** Users with non-ASCII secrets get a crash in a minor release, and it is hard to trace back to this change.\n\n**Should fix**\n\n2. **No tests for the new comparison** (`tests/test_types.py`)\n   - **What this is:** The only tests are the old `SecretStr('abc') == SecretStr('abc')` and `SecretBytes(b'abc') == SecretBytes(b'abc')` checks.\n   - **Problem:** Nothing tests unequal values, a different type (`SecretStr('a') == 'a'` should be `False`), hashing, or non-ASCII text. A test with non-ASCII text would have caught finding 1.\n   - **Fix:** Add one test with several cases: equal, unequal, other type, non-ASCII `str`, and that `hash()` still works so the objects can go in a set.\n   - **If we skip it:** The next change to this code can break equality without any test failing.\n\n3. **The same `__eq__` and `__hash__` are copied into two classes** (`pydantic/types.py:L1884-1891`, `L1928-1935`)\n   - **What this is:** `SecretStr` and `SecretBytes` each get the same two methods. They are the only subclasses of `_SecretField`.\n   - **Problem:** The two copies must always change together. Finding 1 shows this: the fix is needed for `str` only, and it is easy to fix one copy and forget the other.\n   - **Fix:** Define the methods once on `_SecretField` and encode only when the value is a `str`. For example: `a, b = self.get_secret_value(), other.get_secret_value()`, then `if isinstance(a, str): a, b = a.encode(), b.encode()`, then `return secrets.compare_digest(a, b)`. You still need `__hash__` there, because Python removes the inherited hash when a class defines `__eq__`.\n   - **If we skip it:** Two copies to keep in sync.\n\nVerdict: fix 1 first.\nLean: -8 lines possible.",
+ "log": "$V08_WORK/reviews/pydantic-13518/C-r1-a2/log.jsonl"
+}

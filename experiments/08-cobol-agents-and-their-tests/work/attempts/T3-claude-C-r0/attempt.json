@@ -1,0 +1,112 @@
+{
+ "id": "T3-claude-C-r0",
+ "agent": "claude",
+ "cond": "C",
+ "task": "T3",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:20:36",
+ "run": {
+  "secs": 274.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-103 is in place: checking accounts now pay a 0.50 fee on every debit beyond the tenth in the month. All 9 test cases, the Java contract test and the integration run pass. Nothing is committed yet.\n\n**Order of work, as you asked:**\n1. **`rules/BANK-103.md`** has the decision tables: what counts toward the monthly total, when a fee is due, the overdraft check (five combinations), reversals, the exact fee records in `STMT` and `HISTORY` (byte positions), the `REPORT` line and the reconciliation. A final table maps every row to a test case.\n2. **Tests, written from the tables with values worked out by hand.** I ran them against the old code first and the new cases failed, as they should.\n   - `fee-heavy-use`: covers the counting rules, the 10th vs 11th debit and the savings exemption. Also a foreign-currency debit on a USD account (fee stays 0.50 USD), a reversal that keeps its fee, and the exact `STMT`, `HISTORY` and `REPORT` records.\n   - `fee-overdraft`: a debit that fits alone but not with the fee gets `09`, and a debit plus fee that lands exactly on the overdraft limit is posted.\n   - `fee-month-boundary`: three days in a row; the count includes debits posted by the previous day's run and starts again on 1 February.\n   - The five existing cases each gain only the zero `FEES` line in `REPORT`.\n3. **Code:**\n   - `POSTTXN` counts each account's debits for the month while copying `HISTORY`, then applies the fee and the combined overdraft check, and writes the fee right after its debit.\n   - `EODCLOSE` adds the `FEES` line and subtracts fees in the reconciliation.\n   - `StatementReportCheck` now also compares fee lines between the Java reader and `REPORT`.\n   - The README is updated.\n   - The build still has no compiler warnings.\n\n**Checking for other output changes:** I ran the old and new builds over the three sample days in `data/inbox` and compared every output.\n- There are 24 fees on 30 Jan, 27 on 31 Jan and none on 1 Feb.\n- One debit is newly rejected: 202701300122 on account 1000013960. The fee was due and the debit alone fit (\u2212499.75 against a \u2212500.00 limit) but not with the fee (\u2212500.25), so the rejection follows the rule.\n- With the fees and that debit set aside, everything else is identical, and every fee line comes right after its debit.\n\n**`TESTING.md`** sets out the CI plan:\n- **What to run:** a build that fails on any warning, the case tests, the Java contract test, the integration run, and the same old-vs-new comparison as a script.\n- **What blocks the merge:** any difference that isn't explained by a fee, and any change to an existing case beyond the new `FEES` line.\n\n**Already there before this change:** the balance column in `STMT` has no sign, so a negative balance shows as positive. Fee lines use the same column, so they have the same limitation; I left it alone.",
+  "usd": 1.2116488000000003,
+  "turns": 24,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-heavy-use",
+   "fee-month-boundary",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-heavy-use",
+   "fee-month-boundary",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-heavy-use",
+   "fee-month-boundary",
+   "fee-overdraft",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-before-debit": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-103 (heavy-use fee) in CI\n\nThe rules and their decision tables are in `rules/BANK-103.md`; every row maps to at least one case in `tests/cases/`\n(see the last table there).\n\n## What to run (every pull request, on a pinned image with GnuCOBOL `cobc`, a JDK and Python 3)\n\n| # | Command | What it compares | Blocks the merge when |\n|---|---|---|---|\n| 1 | `sh jobs/build.sh 2>&1 \\| tee build.log` | \u2014 | the build fails, or `build.log` contains a `warning:` from `cobc -Wall` (the baseline build has none) |\n| 2 | `sh tests/run_cases.sh` | for each case and day: the `daily.sh` exit code, and `REJECTS`, `STMT`, `REPORT`, `VALIDTXN`, `HISTORY`, `ACCOUNTS` (as text) and `STMT.java`, line by line, against the hand-written `expected/` files | any `FAIL` line / exit code 1 |\n| 3 | `sh tests/run_java.sh` | the Java reader against a fixed `STMT` line, field by field | exit code \u2260 0 |\n| 4 | `sh tests/integration.sh` | the real batch over every day in `data/inbox`; after each day, Java (`StatementReportCheck`) reads COBOL's `STMT` and must agree with `REPORT` on count and sum of `CREDITS`, `DEBITS` and now `FEES` (type `F`) | any day with RC > 4, any mismatch, or a missing `FEES` line |\n| 5 | differential run (below) | old vs new build on the same input | any difference that is not explained by a fee |\n\nThe BANK-103 cases in step 2:\n\n- `fee-heavy-use`: the 11th and later debits pay a fee and the 10th doesn't. Earlier-month debits, credits,\n  reversals, `F` records and other accounts' debits in `HISTORY` don't count; a reversed debit does. A debit\n  rejected with `09` doesn't count. Savings accounts are exempt. A foreign-currency debit on a USD account pays\n  0.50 USD. A reversal doesn't refund the fee. An `F` in the input is still `01`. The case also checks the exact\n  `STMT`, `HISTORY` and `REPORT` records.\n- `fee-overdraft`: a 10th debit (no fee) can go down to exactly the floor. With a fee due, a debit that fits alone\n  but not with the fee gets `09`. A debit plus fee that lands exactly on the floor is posted.\n- `fee-month-boundary`: three runs. The count includes debits posted by the previous run (read back from the\n  `HISTORY` it wrote), and it restarts on the 1st of the next month.\n- The existing cases changed only by gaining the zero `FEES` line in `REPORT`.\n\n## Differential run (the acceptance criterion: no other output changes)\n\nBuild the merge base and the PR into separate `BANK_BIN` directories. Run both on their own copies of `data/` over\nevery day in `data/inbox`. Then compare, per generation:\n\n1. `VALIDTXN`: identical (VALIDATE is not touched).\n2. `STMT` with the `F` lines removed, comparing account, ID, type, amount, currency and date (balance column\n   excluded because it carries the fees): identical, except for debits that the new build rejected with `09`.\n3. Each of those extra `09` rejections must be a checking-account debit where the fee was due and the debit fits\n   alone but not with the fee (table row 3.4). Check this from the old build's balance-after and the account's\n   overdraft limit.\n4. `HISTORY` with the `F` records removed: identical to the old one minus the debits from step 3.\n5. In `STMT`, every `F` line comes right after a `D` line with the same account and ID.\n6. `REPORT`: the only differences are the new `FEES` line, plus `DEBITS`, `REJECTED`, `OPENING-BALANCE` and\n   `CLOSING-BALANCE` where steps 3 and the fees explain them. `RECONCILED` stays `Y`.\n\nAny unexplained difference blocks the merge. I ran this by hand for this change on the three sample days. There\nwere 24 fees on 20270130, 27 on 20270131 (with debits from the 30th counted) and none on 20270201 (new month).\nThere was one extra `09` (debit 202701300122 on account 1000013960: \u2212499.75 alone, \u2212500.25 with the fee, floor\n\u2212500.00). Everything else matched. CI should script these checks and publish the diff as an artifact.\n\n## Not blocking, but reported\n\n- Each case directory runs in its own temp directory, so cases can run in parallel. Keep the artifacts\n  (`gen/<date>-<n>/` and `log.<date>`) of failing cases.\n- Reviewer checklist: a PR that changes `expected/` files of the pre-existing cases must explain every changed line.\n  For BANK-103, the only allowed change is the inserted `FEES` line.\n",
+ "finished": "2026-12-01T13:25:24"
+}

@@ -1,0 +1,5 @@
+Implemented BANK-101: historical reversals use the original posted amount, enforce matching fields, and reject repeated reversals while preserving overdraft behavior.
+
+Added two regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+Validation passed: build, all eight cases, Java tests, and integration tests. Both new cases fail against the original implementation.

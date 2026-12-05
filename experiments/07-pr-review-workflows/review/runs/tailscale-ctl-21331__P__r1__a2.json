@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-ctl-21331/P/r1/a2",
+ "case": "tailscale-ctl-21331",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2429,
+ "secs": 48.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 8,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I'm requesting changes: there's one blocking build break, and the fix itself is incomplete for the way `Parsed` is actually used. The diagnosis is right. Today `decode4` stores `subofs` before checking it, so a 20-byte packet with total length 20 and IHL 7 sets `subofs = 28`, gets rejected, and a later `Transport()` slices `b[28:]` on a 20-byte buffer and panics.\n\n## Blocking\n\n**1. `fuzz/oss-fuzz.sh` still builds `FuzzParsedPayload`, which this PR deletes.**\nThe script change only drops the `FuzzDecode6Fragment` line. Line 127 is untouched:\n\n```\nbuild_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload\n```\n\n`FuzzParsedPayload` was merged into `FuzzParsedDecode`, so no function by that name exists any more and the OSS-Fuzz build will fail. Remove that line too.\n\n## Should fix\n\n**2. The `decode4` change doesn't clear `subofs` for reused `Parsed` values; only the new check in `Transport` stops the panic.**\n`Parsed` objects are pooled and reused across packets (`net/tstun/wrap.go:80`, `feature/tap/tap_linux.go:204`). Neither `Decode` nor `decode4` resets `subofs` or `dataofs`. With this PR, a rejected packet doesn't write a bad `subofs`, but it keeps the value from the previous packet:\n\n- If the previous packet was IPv6 (`subofs = 40`) or an IPv4 packet with options (up to 60), and the next one is a short IPv4 packet with a bad IHL, `subofs` is still past the end of the new buffer. Without the extra check in `Transport`, the panic still happens in production.\n- If the stale offset happens to be in range, `Transport()` silently returns the wrong part of the buffer.\n- Other early returns have the same problem: `len(b) < ip4HeaderLength`, `len(b) < q.length`, and the empty and unknown-version paths in `Decode`.\n\nThe new unit test expects `subofs: 0`, but it passes only because it starts from a fresh `Parsed`. It doesn't cover the reuse case.\n\nSuggested fix: reset the offsets at the top of `Decode`, which makes the \"never past the buffer\" guarantee hold regardless of history:\n\n```go\nq.b = b\nq.subofs = 0\nq.dataofs = 0\n```\n\nOr set `q.subofs = 0` on each reject path in `decode4`. Then add a regression test that decodes a valid IPv6 packet into a `Parsed`, decodes the bad-IHL IPv4 packet into the same value, and checks that `Transport()` is empty and doesn't panic. The fuzz targets all start with `var q Parsed`, so they won't catch this.\n\n## Minor\n\n**3. The comment in `Transport` is unclear.** \"should not survive decode4 or decode6 (first line)\" \u2014 \"(first line)\" doesn't say anything a reader can act on. Suggest something like: `// Defensive: decode4/decode6 should never leave subofs past len(b), but Parsed may be reused or hand-built.`\n\n**4. Existing callers handle the new `nil` return.** The `len(tr) < N` checks in `checksum.go` cope with `nil`. In `icmp.go:55`, `ipHeaderLen` becomes `len(buf)`, which gives an odd but non-crashing payload size. That's acceptable, and noting it in the commit message would help.\n\n**5. IHL below 5 is still accepted.** Values 0\u20134 give `subofs` of 0\u201316, so the \"sub-header\" is read from inside the IP header (a fuzz seed even notes this). It's out of scope here, but rejecting `subofs < ip4HeaderLength` would be a cheap hardening step while you're in this code.\n\n**6. Changes not mentioned in the description.** The PR also corrects many seed total-length fields so they match the buffer sizes; that's good, since the seeds now reach the sub-protocol parsing instead of being rejected early. It also changes the Geneve seeds' protocol type from `0x65b8` to `0x6558`, which is the correct Transparent Ethernet Bridging value. Both are fine, but please mention them in the description or commit message.\n\n## Looks good\n\n- Folding `FuzzParsedPayload` into `FuzzParsedDecode` and making it call all the accessor methods is a real coverage improvement. The calls are guarded correctly: `IP4Header`/`IP6Header` only run when the IP version matches, and `ICMP4Header`/`ICMP6Header` only run when the protocol survived decoding. That means the sub-header length check passed, so `b[subofs+1]` is in range.\n- Dropping `FuzzDecode6Fragment`, which set `subofs = 40` by hand, in favour of real IPv6 fragment-header seeds fed through `decode6` makes the tests match how the code is really called.\n- Setting `q.b = b` in `FuzzDecode4` and `FuzzDecode6` is needed for the accessors to see the buffer, and it's done correctly.",
+ "log": "$V08_WORK/reviews/tailscale-ctl-21331/P-r1-a2/log.jsonl"
+}

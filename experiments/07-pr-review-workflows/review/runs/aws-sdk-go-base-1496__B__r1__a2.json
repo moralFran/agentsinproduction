@@ -1,0 +1,208 @@
+{
+ "review": "aws-sdk-go-base-1496/B/r1/a2",
+ "case": "aws-sdk-go-base-1496",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.9327,
+ "secs": 98.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 41,
+ "tool_calls": 34,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 4
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 2,
+    "tool_calls": 2,
+    "findings": 3
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 4
+   }
+  ],
+  "verified": [
+   {
+    "title": "Restored body aliases pooled buffer that is returned to the pool before the body is read",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The restored req.Body/resp.Body reads from original.Bytes() (bytes.NewReader does not copy), but the deferred BufferPool.Put resets the buffer and returns it to the pool when Log returns, before the SDK reads the body (SetStream and the next handler run after logRequest). A concurrent Get gets the same backing array and overwrites it through its TeeReader, which silently corrupts the body that gets sent or deserialized.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "bufio.Scanner 64KiB token limit makes requests fail on long single-line bodies and loses the body on error",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "With debug logging on, a body line over 64KiB makes the default bufio.Scanner fail with ErrTooLong. ReadTruncatedBody returns that error, and Log returns before restoring the body. The error goes up through DecomposeHTTPRequest/decomposeHTTPResponse and logRequest/logResponse to HandleDeserialize, so the API call fails. The bytes already read are lost. The old textproto.ReadLine had no line-length limit.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Restored response body wraps original in NopCloser; underlying body is never closed and no longer drained",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "logger.go:238 wraps the real resp.Body in a NopCloser inside a MultiReader, so Close() never reaches the network body. Unlike the old io.ReadAll, debug logging now reads only about 4 KB, so the body is no longer drained to EOF. Ordinary success responses are still drained by smithy's closeResponseBody, and error deserializers read the full body. But streaming responses (other than S3 GetObject) that the caller closes early are never closed or drained, so the connection leaks. The finding's named triggers are mostly covered, but the bug is real.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Breaking change to exported logging.ReadTruncatedBody signature",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The exported logging.ReadTruncatedBody changes its parameter from *textproto.Reader to *bufio.Scanner, so outside code calling it with a textproto reader no longer compiles. The separate in-repo module v2/awsv1shim (which pulls in the root module through a replace directive) had to add a private copy of the old function, which shows the break.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Restored request/response body reads from a pooled buffer after it is returned to the pool (use-after-release, cross-request data corruption)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "Log puts the pooled buffer back with a deferred Put (which resets it) while resp.Body/req.Body still holds a bytes.Reader over original.Bytes(), the same memory. The bodies are read later (request by the transport after SetStream, response by the SDK deserialiser). A concurrent Get gets that buffer and overwrites the memory, so the payloads are silently replaced with another call's data.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "bufio.Scanner default 64KB token limit makes logging fail the API call for large single-line bodies",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "ReadTruncatedBody now uses bufio.NewScanner with the default 64KB per-line limit and returns scanner.Err(). A body over 64KB with no newline (typical for AWS JSON) gives bufio.ErrTooLong before truncation can happen. Log returns before restoring the body, and DecomposeHTTPRequest/decomposeHTTPResponse -> logRequest/logResponse -> HandleDeserialize return the error, so the operation fails when debug logging is on. The old textproto ReadLine had no such limit.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Response body wrapped in NopCloser without being fully read: underlying body never closed (connection leak)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The new defaultResponseBodyLogger.Log reads only about MaxResponseBodyLen bytes through a TeeReader and scanner, then sets resp.Body to NopCloser(MultiReader(buffer, originalBody)). The original network body is no longer closable: the SDK's Close() hits NopCloser and does nothing. The old code used io.ReadAll, which read the body to EOF and let the transport free the connection. Now, for bodies over about 4KB that are not read fully (decoders that stop before EOF, error paths, streaming outputs other than S3 GetObject), the underlying http.Response.Body is never closed or read to the end, so the connection and file descriptor leak whenever debug logging is on.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Pooled buffer returned to sync.Pool while restored request/response body still aliases its memory",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "Log stores bytes.NewReader(original.Bytes()) in req/resp.Body, which uses the pooled buffer's memory, then a deferred Put resets the buffer and returns it to sync.Pool as soon as Log returns. The request body is only read later by the transport (after SetStream/next.HandleDeserialize), and the response body later by the deserializer. A concurrent or later Get of the same buffer writes over that memory from offset 0, so bodies get corrupted and there is a data race.",
+    "stop": "end_turn",
+    "turns": 1,
+    "tool_calls": 0,
+    "limited": false
+   },
+   {
+    "title": "bufio.Scanner 64KiB token limit makes debug logging fail API calls with large single-line bodies",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "ReadTruncatedBody now uses a default bufio.Scanner (64KiB max token, no Buffer call); a body whose first line exceeds 64KiB, which is common for single-line JSON-protocol responses and requests, makes Scan fail with ErrTooLong. The error goes up through Log -> decomposeHTTPResponse/DecomposeHTTPRequest -> logResponse/logRequest -> HandleDeserialize and fails the API call. The body is not restored on this path. The old textproto.ReadLine had no line-length limit.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Restored body aliases pooled buffer that is returned to the pool on function exit",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "Both Log implementations wrap original.Bytes() (pooled buffer backing array, not a copy) into the restored body, then the deferred BufferPool.Put resets and returns that same buffer to the shared sync.Pool. The middleware sits innermost in Deserialize, so the transport reads the request body, and the operation deserializer reads the response body, only after Log has returned. A concurrent or later Get of that buffer writes over the bytes from offset 0, so corrupted payloads get sent or deserialised.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "bufio.Scanner fails on lines >64KiB, failing the API call and leaving body partially consumed",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "ReadTruncatedBody now uses a default bufio.Scanner (64KiB max token); a body line >64KiB makes Scan fail with ErrTooLong before truncation can happen. The error is returned before the body is restored in both defaultResponseBodyLogger.Log and defaultRequestBodyLogger.Log, and HandleDeserialize passes it up through logRequest/logResponse, so the AWS call fails only because debug logging is on. The old textproto ReadLine handled lines of any length.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Truncation logic duplicated into awsv1shim with inaccurate 'equivalent' comment",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The PR copies the old textproto truncate-and-mask loop into v2/awsv1shim/logger.go instead of reusing logging.ReadTruncatedBody, even though the shim's go.mod replaces the base module with ../.., so it could wrap its reader in bufio.NewScanner and call the shared function. The comment calling the copy 'equivalent' is wrong: the new scanner-based version fails with bufio.ErrTooLong on lines over 64 KiB, while the shim's textproto ReadLine reads lines of any length. The copies already differ and must be kept in sync by hand.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Exported API surface changed/added for an internal optimisation (ReadTruncatedBody signature break, global BufferPool)",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The exported logging.ReadTruncatedBody changes its parameter from *textproto.Reader to *bufio.Scanner in the public package of the published module. The shim module had to copy the old function to keep working, which shows the break. logging.BufferPool is a new exported global used only internally, and both callers already misuse it: they defer Put (which resets the buffer and returns it to the pool) while the restored body still reads from original.Bytes().",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Restored request/response body reads from a pooled buffer that has already gone back to the pool** (logging/http.go:121-138; logger.go:223-240; logging/buffer_pool.go:31-34)\n   - **Type:** bug. It also has a security side, because one request's data can leak into another.\n   - **Trigger:** Debug logging is enabled and SDK operations run concurrently (e.g. Terraform `TF_LOG=debug` with parallelism). A later or concurrent `BufferPool.Get()` receives the same buffer before the SDK has read the restored `req.Body`/`resp.Body`.\n   - **What goes wrong:**\n     - When `Log` returns, the deferred `Put` resets the buffer and returns it to the `sync.Pool`.\n     - `req.Body`/`resp.Body` still read from that buffer's backing array.\n     - Another goroutine's `Get` plus `TeeReader` overwrites those bytes from offset 0.\n     - The request bodies that are signed and sent to AWS, or the response bodies handed to the deserializer, are silently replaced with another call's bytes.\n     - Results include a data race, signature or hash mismatches, wrong payloads sent, garbage responses, and cross-request data leakage.\n   - **Evidence:**\n     - The code does `original := BufferPool.Get(); defer BufferPool.Put(original)`.\n     - It then sets `req.Body = io.NopCloser(io.MultiReader(bytes.NewReader(original.Bytes()), req.Body))`, and the same pattern is used for `resp.Body`.\n     - `bytes.NewReader` does not copy the bytes.\n     - `Put` does `v.Reset(); p.Pool.Put(v)`, and `Reset` keeps the backing array.\n     - The request body is only read later, by the transport, after `SetStream(rc.Body)` at logger.go:141 and `next.HandleDeserialize`.\n     - The response body is only read later, by the deserializer, after `logResponse` returns.\n\n2. **bufio.Scanner's 64 KiB line limit makes debug logging fail API calls and lose part of the body** (logging/http.go:320-332; callers at logging/http.go:124-131 and logger.go:225-233)\n   - **Type:** bug.\n   - **Trigger:** Debug logging is enabled and a request or response body contains a line longer than 64 KiB. This is typical for single-line JSON-protocol payloads, such as DynamoDB Scan/Query or large Describe/List responses.\n   - **What goes wrong:**\n     - `scanner.Err()` returns `bufio.ErrTooLong` before any truncation can happen.\n     - `Log` returns that error before it restores the body, so the bytes already consumed through the `TeeReader` are lost.\n     - `HandleDeserialize` returns \"decomposing request/response: bufio.Scanner: token too long\".\n     - As a result, a valid operation fails only because debug logging is on.\n     - The old `textproto.ReadLine` had no line-length limit.\n   - **Evidence:**\n     - `bufio.NewScanner(tee)` is created without a `scanner.Buffer` call, so it uses the default `MaxScanTokenSize` of 64 KiB.\n     - The code is `for scanner.Scan() {...}; if err := scanner.Err(); err != nil { return \"\", err }`, and the length check only runs after a full token has been scanned.\n     - In `Log`, `if err != nil { return err }` comes before the body is restored.\n     - `logRequest`/`logResponse` wrap the error as `fmt.Errorf(\"decomposing ...: %w\", err)`, and `HandleDeserialize` returns it (logger.go:136-138, 154-156).\n\n3. **Response body wrapped in NopCloser so the real body is never closed or drained, leaking connections** (logger.go:226-240)\n   - **Type:** bug.\n   - **Trigger:** Debug logging is enabled and a response over about 4 KB is not read to EOF. Examples are decoders that stop early, error paths, partial decodes, and streaming outputs other than S3 GetObject that the caller closes early.\n   - **What goes wrong:**\n     - The SDK's `Close()` on `resp.Body` hits the `NopCloser` and does nothing, so the real network body is never closed.\n     - The old code used `io.ReadAll`, which drained the body to EOF; the new code reads only about `MaxResponseBodyLen` (about 4 KB).\n     - The transport therefore cannot reuse or free the connection, and connections and file descriptors leak.\n     - Ordinary success responses are still drained by smithy's `closeResponseBody`, and error deserializers read the full body, so the leak is limited to the cases listed in the trigger.\n   - **Evidence:** `resp.Body = io.NopCloser(io.MultiReader(bytes.NewReader(original.Bytes()), resp.Body))`. After this, the original body is reachable only as a `Reader`, and its `Close` is dropped.\n\n4. **Exported API changed and widened for an internal optimisation: `ReadTruncatedBody` signature break and a global `BufferPool`** (logging/http.go:320; logging/buffer_pool.go:11)\n   - **Type:** maintainability.\n   - **Trigger:** An outside module calls `logging.ReadTruncatedBody` with a `*textproto.Reader`, or uses `logging.BufferPool`.\n   - **What goes wrong:**\n     - External code that calls `ReadTruncatedBody` the old way stops compiling.\n     - The exported, mutable global pool's buffers must not outlive the call, which invites misuse. Both in-repo callers already misuse it (finding 1).\n   - **Evidence:**\n     - The signature changed from `func ReadTruncatedBody(reader *textproto.Reader, len int)` to `func ReadTruncatedBody(scanner *bufio.Scanner, len int)`.\n     - The in-repo v2/awsv1shim module had to add a private copy of the old function to keep working, which shows the break.\n     - `var BufferPool = newBufferPool()` is exported with an unexported type, yet only logger.go and logging/http.go use it.\n\n5. **Truncation logic duplicated into awsv1shim, with an inaccurate \"equivalent\" comment** (v2/awsv1shim/logger.go:253-276)\n   - **Type:** maintainability.\n   - **Trigger:** Any future change to the truncation or masking behaviour.\n   - **What goes wrong:**\n     - Two copies of the truncate-and-mask logic now have to be kept in sync by hand.\n     - The copies already behave differently: the shared scanner-based version fails on lines over 64 KiB, while the shim's textproto copy handles lines of any length.\n   - **Evidence:**\n     - The shim's go.mod has `replace github.com/hashicorp/aws-sdk-go-base/v2 => ../..`, so it could wrap its reader in `bufio.NewScanner` and call `logging.ReadTruncatedBody`.\n     - Instead it copies the old textproto loop and comments that the copy is \"equivalent to logging.ReadTruncatedBody\".",
+ "log": "$V08_WORK/reviews/aws-sdk-go-base-1496/B-r1-a2/log.jsonl"
+}

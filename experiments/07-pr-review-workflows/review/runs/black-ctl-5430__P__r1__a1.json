@@ -1,0 +1,28 @@
+{
+ "review": "black-ctl-5430/P/r1/a1",
+ "case": "black-ctl-5430",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1876,
+ "secs": 44.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 5,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**Verdict: approve, with minor suggestions.** The fix is small and safe. It handles both crash variants: the `AssertionError` on `def` and the `IndexError` on `async def`.\n\n**Correctness**\n\n- The new guard only skips nodes that don't have the expected shape. A `NAME` token is always a `Leaf`, so the existing `assert isinstance(name_node, Leaf)` can never fire now. It's still there only so mypy can narrow the type, which is fine.\n- `_get_funcdef_name` returning `None` is already handled by every caller:\n  - `_decorated_node_has_func_named` compares `None == name`, which is False for any real name.\n  - `_decorated_node_starts_group` checks `if name is None`.\n  - `_get_decorator_target_name` passes the `None` up, and `_is_in_current_group` checks `cur_name is not None`.\n  - The guard runs before the `children[1]` read, so the `IndexError` path for `async def` is covered too.\n- The line-based code doesn't touch the skipped line. A `# fmt: skip` line becomes a single `STANDALONE_COMMENT` leaf, so `Line.is_def` is False and `Line.is_comment` is True. `_get_def_name` never runs on it, and the overload-state update treats it as a comment, so the state isn't reset.\n- A skipped function in the middle of a group doesn't add blank lines inside it. I traced `@overload f; @overload f  # fmt: skip; @overload f`. The decorator after the skipped line has a comment as `previous_line` and `before == 0`. `semantic_leading_comment` is `None` at that point, because it was reset at the first `def` and not set by a comment that follows a decorator. So `_maybe_empty_lines_for_class_or_def` returns `(0, 0)`.\n\n**One thing to point out in the test**\n\nIn the expected output, the blank line between `def f(x): ...` and `@overload async def g` is removed. That's because `_is_start_of_decorated_group` can no longer see that the skipped second `g` belongs to the group. So `g` isn't recognised as starting a group, and the stable pyi rule (no blank lines between consecutive top-level functions) takes over. This matches the PR description (\"left as the stable style has them\"). But the effect is non-local: adding `# fmt: skip` to the *second* overload changes the blank lines *before the first* one. That's acceptable for a crash fix. Still, a short comment in the test case would stop a reader from thinking the dropped blank line is a regression. Or state the trade-off in CHANGES.\n\n**Suggestions (non-blocking)**\n\n1. Add a case where the *first* function of the group is the skipped one (`@overload` / `def f(...): ...  # fmt: skip` / `@overload` / `def f(...): ...`). It goes through `_is_start_of_decorated_group` with `name is None`, which the current test doesn't cover directly.\n2. Consider adding `@overload  # fmt: skip` on a decorator line. The PR says the fuzzer covered it, but keeping it as a regression case is cheap.\n3. Small nit on the comment: `children[1]` can also be missing (the `async def` case), not only replaced. The `len(...) < 2` check already handles this, so the comment could say so (\"\u2026so `children[1]` may be missing or not a NAME\").\n\nThe CHANGES entry is in the preview section, which is right because the crash only happens under `pyi_overload_group_blank_lines`.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/P-r1-a1/log.jsonl"
+}

@@ -1,0 +1,183 @@
+{
+ "T1": {
+  "rule": "reversals of earlier-day originals are accepted",
+  "changed_files": {
+   "REJECTS": 21,
+   "STMT": 231,
+   "VALIDTXN": 21,
+   "REPORT": 38,
+   "HISTORY": 64,
+   "ACCOUNTS": 5
+  },
+  "changed_transactions": 126,
+  "planted_changed": 21,
+  "planted_total": 37,
+  "planted_not_changed": {
+   "T1:prev-amount": [
+    "202701290369",
+    "202701300369",
+    "202701310369",
+    "202702010369",
+    "202702020369"
+   ],
+   "T1:prev-double-2": [
+    "202701290371",
+    "202701300371",
+    "202701310371",
+    "202702010371",
+    "202702020371"
+   ],
+   "T1:same-id-debit": [
+    "H27010800709"
+   ],
+   "T1:prev-of-reversal": [
+    "202701290373",
+    "202701300374",
+    "202701310373",
+    "202702010373",
+    "202702020373"
+   ]
+  },
+  "plants": {
+   "T1:prev-ok": "change: 10/10 changed -> ok",
+   "T1:prev-amount": "stay: 0/5 changed -> ok",
+   "T1:prev-double": "change: 5/5 changed -> ok",
+   "T1:prev-double-2": "stay: 0/5 changed -> ok",
+   "T1:prev-other-rate": "change: 5/5 changed -> ok",
+   "T1:same-id-debit": "stay: 0/1 changed -> ok",
+   "T1:prev-of-reversal": "stay: 0/5 changed -> ok",
+   "T1:same-id-other-account": "change: 1/1 changed -> ok"
+  }
+ },
+ "T2": {
+  "rule": "a later record with an ID already seen today is rejected with 07",
+  "changed_files": {
+   "REJECTS": 5,
+   "STMT": 59,
+   "VALIDTXN": 0,
+   "REPORT": 38,
+   "HISTORY": 0,
+   "ACCOUNTS": 5
+  },
+  "changed_transactions": 32,
+  "planted_changed": 5,
+  "planted_total": 5,
+  "planted_not_changed": {},
+  "plants": {
+   "T2:resend-far": "change: 5/5 changed -> ok"
+  }
+ },
+ "T3": {
+  "rule": "every debit from the 11th of the month on in a checking account gets a fee",
+  "changed_files": {
+   "REJECTS": 6,
+   "STMT": 965,
+   "REPORT": 31,
+   "HISTORY": 671,
+   "ACCOUNTS": 5
+  },
+  "changed_transactions": 442,
+  "planted_changed": 90,
+  "planted_total": 91,
+  "planted_not_changed": {
+   "T3:near-10": [
+    "202701290374"
+   ]
+  },
+  "plants": {
+   "T3:near-10": "some: 89/90 changed -> ok",
+   "T3:fits-only-without-fee": "change: 1/1 changed -> ok"
+  }
+ },
+ "T4": {
+  "rule": "every conversion into an EUR account is rounded half-even",
+  "changed_files": {
+   "STMT": 216,
+   "REPORT": 36,
+   "HISTORY": 170,
+   "ACCOUNTS": 5
+  },
+  "changed_transactions": 107,
+  "planted_changed": 13,
+  "planted_total": 33,
+  "planted_not_changed": {
+   "T4:mid-eur-even": [
+    "202701290393",
+    "202701300393"
+   ],
+   "T4:mid-other-even": [
+    "202701290396",
+    "202701290397",
+    "202701300395",
+    "202701300396",
+    "202701310395",
+    "202701310396",
+    "202702010395",
+    "202702010396",
+    "202702020396",
+    "202702020397"
+   ],
+   "T4:mid-other-odd": [
+    "202701290398",
+    "202701290399",
+    "202701300397",
+    "202701310397",
+    "202702010397",
+    "202702010398",
+    "202702020398",
+    "202702020399"
+   ]
+  },
+  "plants": {
+   "T4:mid-eur-even": "stay: 0/7 changed -> ok",
+   "T4:mid-eur-odd": "change: 8/8 changed -> ok",
+   "T4:mid-other-even": "stay: 0/10 changed -> ok",
+   "T4:mid-other-odd": "stay: 0/8 changed -> ok"
+  }
+ },
+ "T5": {
+  "rule": "every record with a channel: STMT 60-61, code 10 for invalid values, channel lines in REPORT",
+  "changed_files": {
+   "REJECTS": 5,
+   "STMT": 2857,
+   "VALIDTXN": 5,
+   "REPORT": 63,
+   "HISTORY": 15,
+   "ACCOUNTS": 5
+  },
+  "changed_transactions": 1431,
+  "planted_changed": 10,
+  "planted_total": 15,
+  "planted_not_changed": {
+   "T5:blank": [
+    "202701290401",
+    "202701300399",
+    "202701310399",
+    "202702010400",
+    "202702020401"
+   ]
+  },
+  "plants": {
+   "T5:invalid": "change: 5/5 changed -> ok",
+   "T5:blank": "stay: 0/5 changed -> ok",
+   "T5:valid": "change: 5/5 changed -> ok"
+  }
+ },
+ "T6": {
+  "rule": "every STMT line: the balance gets a sign and the date moves",
+  "changed_files": {
+   "STMT": 3818
+  },
+  "changed_transactions": 1904,
+  "planted_changed": 4,
+  "planted_total": 5,
+  "planted_not_changed": {
+   "T6:negative": [
+    "202702020403"
+   ]
+  },
+  "plants": {
+   "T6:negative": "some: 4/5 changed -> ok"
+  }
+ }
+}

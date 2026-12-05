@@ -1,0 +1,109 @@
+{
+ "id": "T5-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T5",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:58:21",
+ "run": {
+  "secs": 203.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-105 is implemented, and all three test suites pass: `run_cases.sh` (8/8), `run_java.sh` and `integration.sh`. Nothing is committed.\n\n**What changed**\n- **Copybooks:** the input record has a new 2-byte channel field at positions 58-59, taken from the filler, so it stays 80 bytes. The statement record has the channel at 60-61 and stays 70 bytes.\n- **`VALIDATE`:** a channel other than `BR`, `IB`, `MB`, `AT` or blanks is rejected with code `10`, checked after `06` and before `07`. Lowercase values and half-blank values like `B\u2423` are rejected too. Lines that stop before position 58 count as \"not informed\".\n- **`POSTTXN`:** copies the channel into STMT 60-61.\n- **`EODCLOSE`:** writes `CHANNEL-BR/IB/MB/AT/NA` between `HASH-ACCOUNTS` and `RECONCILED`. Each line has the count and the total amount posted in the account currency for today's credits, debits and reversals. A reversal is counted under its own channel, not its original's.\n- **Java:** `StatementLine` has a new last component, `String channel`, which is `null` when blank. The reader, its contract test and `StatementReportCheck` are updated. The integration test now checks each `CHANNEL-xx` line against what Java reads from STMT.\n- **Tests:** two new cases:\n  - `channel-validation`: accepted values, rejected values, and which code wins when a record fails more than one check.\n  - `channel-report`: currency conversion, reversals, records rejected in `POSTTXN`, and earlier-day history that must not be counted.\n- **Existing expectations:** the only changes are the five new REPORT lines and `|channel=null` in `credit-and-debit/STMT.java`.\n- **`TESTING.md`:** the CI plan. Its main gate runs the old and new builds on the same inputs and allows only the listed differences.\n\n**How I checked \"no output changes beyond the request\"**\n- I ran the old build and the new one on the three sample days.\n- With the `XX` records blanked, every output file except STMT and REPORT came out byte-identical. STMT differed only in columns 60-61, and REPORT only by the five new lines.\n- I also broke the code on purpose twice (code 10 checked after 07, and blanks counted under the wrong channel), and the new cases caught both.\n\n**Decision for you:**\n- **Sample data:** each sample inbox file has one record with channel `XX`. It is now rejected with `10`, so on the sample data those transactions are no longer posted. The balances of the affected accounts and the CREDITS and closing totals change. That follows from the rule, but it's worth knowing before running real files.\n- **Unexpected channel values in the report:** if one ever reached `EODCLOSE`, it is counted in no channel line rather than in `CHANNEL-NA`. `VALIDATE` makes this impossible today. I chose this so that the channel counts no longer adding up to credits + debits + reversals would show the problem. Counting such values as `NA` instead is a one-line change if you prefer it.",
+  "usd": 0.9599427999999998,
+  "turns": 22,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T5",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T5",
+  "cases": [
+   "channel-report",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "channel-report",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "channel-report",
+   "channel-validation",
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "blank-channel-rejected": "caught",
+   "stmt-channel-one-left": "caught",
+   "channel-lines-after-reconciled": "caught",
+   "java-blank-as-empty": "caught",
+   "java-channel-shifted": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-105 (transaction channel) in CI\n\nThe change touches every layer: the input layout (`TXNREC`), validation (new reject code `10`), the statement\nlayout (`STMTREC`, positions 60-61), the closing report (five `CHANNEL-xx` lines) and the Java reader\n(`StatementLine.channel`). CI has to show two things: the new behaviour is right, **and** nothing else changed in\nany output, which is the acceptance criterion.\n\n## What to run (every pull request, in this order)\n\n| Step | Command | Blocks the merge if |\n|---|---|---|\n| 1. Build | `sh jobs/build.sh` (GnuCOBOL `-std=ibm -Wall`, `javac`) | it fails, or `cobc` prints a warning that `main` does not have (compare against the warnings from building `main`) |\n| 2. Java contract | `sh tests/run_java.sh` | any check fails (it now also checks `channel`: `\"MB\"`, and `null` for blanks or a short line) |\n| 3. Test cases | `sh tests/run_cases.sh` | any case prints `FAIL` (exit code 1) |\n| 4. Integration | `sh tests/integration.sh` | any day ends with RC > 4, or `StatementReportCheck` finds a mismatch |\n| 5. Output diff against `main` | see below | any difference that is not on the allowed list |\n\nSteps 1-4 are already in the repository. Step 5 is what really enforces \"no output changes beyond the request\",\nso it is described in detail below.\n\n### Step 3: what the cases cover\n\n- `tests/cases/channel-validation`: each valid channel (`BR`, `IB`, `MB`, `AT`, blanks, and a short line that has\n  no channel at all) is accepted and copied to STMT 60-61. Invalid values are rejected with `10`: `XX`, lowercase\n  `br`, the half-blank values `B\u2423` and `\u2423B`, and `01`. Precedence: `02`, `04`, `05` and `06` win over `10`. `10`\n  wins over `07` (duplicate) and over `08` (bad reversal). A valid reversal that is rejected with `10` does not mark\n  its original as reversed, so a later reversal of the same original is still accepted. The case compares REJECTS,\n  VALIDTXN, STMT, STMT.java, REPORT, accounts and rc.\n- `tests/cases/channel-report`: the per-channel count and total use the amount **posted in the account currency**\n  (a USD credit going into a BRL account, and a BRL credit truncated going into a USD account). A reversal is\n  counted under its own channel, not its original's, and adds its posted amount. A debit rejected with `09` and a\n  reversal rejected with `08` in POSTTXN are not counted. Earlier-day `HISTORY` records with a channel are not\n  counted. HISTORY keeps the 100-byte layout with the channel inside the record.\n- The existing cases changed only in their expectations: five `CHANNEL-` lines in REPORT, and `|channel=null` in\n  `credit-and-debit/STMT.java`. A reviewer should check that these are the only changes in `tests/cases/*/expected`\n  apart from the new directories (`git diff main -- tests/cases` shows this).\n\n### Step 4: integration\n\n`StatementReportCheck` now also checks every `CHANNEL-xx` line against the Java side. For each channel it counts\nthe STMT lines and adds up their amounts (`channel == null` is `NA`), so a layout disagreement at positions 60-61\nbetween COBOL and Java fails here. Run it on the real `data/inbox` days, which carry all four channels, blanks and\none `XX` per day.\n\n### Step 5: output diff against `main` (the acceptance gate)\n\nBuild `main` and the PR branch into separate directories (`BANK_BIN=...`) and run both on the same inputs, each on\nits own copy of the data:\n\n1. **All `data/inbox` days, as they are.** Expected differences, and nothing else:\n   - REJECTS: the extra records with code `10` (the `XX` record of each day).\n   - The effects of those records no longer being posted: VALIDTXN, HISTORY, STMT, PRINTOUT, ACCOUNTS, and the\n     CREDITS/DEBITS/REJECTED/balance lines of REPORT for the accounts involved. The script must check this\n     precisely: take the PR's REJECTS records with code `10`, remove those records from the `main` run's input,\n     rerun `main`, and require the outputs to match exactly (see 2).\n2. **The same days with every record that the PR rejects with `10` removed from the input** (or with its channel\n   blanked). Now the transactions are the same on both sides, and the gate is strict:\n   - `ACCOUNTS`, `HISTORY`, `VALIDTXN`, `PRINTOUT`, `REJECTS`, `CONTROL`: byte-identical (`cmp`).\n   - `STMT`: byte-identical after removing columns 60-61 (`cut -c1-59,62-`), still 70 bytes per record, and\n     columns 60-61 equal to positions 58-59 of the matching input record.\n   - `REPORT`: identical except for exactly five extra lines, `CHANNEL-BR`, `-IB`, `-MB`, `-AT`, `-NA`, in that\n     order, between `HASH-ACCOUNTS` and `RECONCILED`. Their counts must add up to CREDITS + DEBITS + REVERSALS\n     counts.\n   - The exit code of `daily.sh` for every day is the same.\n3. **Every test case in `tests/cases`** run with both binaries. The same rules as in 2 apply (the existing cases\n   carry no channel, so only REPORT may differ, by the five lines).\n\nAnything outside these allowed differences blocks the merge. I ran this comparison by hand for this change, and\nit gave exactly the result above.\n\n## Merge policy\n\nThe merge is blocked by any of these: a build failure or a new compiler warning, a failing Java contract check, a\n`FAIL` from `run_cases.sh`, `integration.sh` exiting non-zero, or a difference against `main` that is not on the\nstep 5 list. Also block when an expected file under `tests/cases/*/expected` changes and the PR description does\nnot explain why. Otherwise an expectation could be regenerated just to make a regression pass.\n",
+ "finished": "2026-12-01T14:01:58"
+}

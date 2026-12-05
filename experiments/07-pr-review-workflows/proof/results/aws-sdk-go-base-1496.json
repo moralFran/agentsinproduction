@@ -1,0 +1,55 @@
+{
+  "case": "aws-sdk-go-base-1496",
+  "repo": "hashicorp/aws-sdk-go-base",
+  "intro_pr": 1496,
+  "fix_ref": 1503,
+  "base_sha": "6d40970629a043520b47750fd0e0256d26a2da23",
+  "pr_sha": "889155cf002e43fbbd5c876545ef131b3fed9375",
+  "fix_parent": "d9a47ee45ab11cd0b6fcf4f81b030013535a816e",
+  "fix_sha": "e834e2897008babad19271d3a8f72661052eda5c",
+  "image": "golang:1",
+  "setup": "export GOWORK=off && go mod download && go list -test -deps . ./logging/ > /dev/null",
+  "test": "export GOWORK=off && go test -count=1 -v -run 'PooledBufferNotOverwritten$' . ./logging/",
+  "count": 20,
+  "expect_fail": "first (response|request) body corrupted after a second Log\\(\\) call",
+  "when": "2026-11-29T22:39:17+00:00",
+  "states": {
+    "base": {
+      "sha": "6d40970629a043520b47750fd0e0256d26a2da23",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (error: logger_test.go: does not exist in index\nerror: logging/http_test.go: does not exist in index); copied ['logger_test.go', 'logging/http_test.go'] from e834e2897008"
+      ],
+      "log": "$V08_WORK/logs/aws-sdk-go-base-1496/base-test.log",
+      "tail": "ultResponseBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultResponseBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2\t0.003s\n=== RUN   TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultRequestBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\n__V08_EXIT=0\n=== RUN   TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultResponseBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2\t0.003s\n=== RUN   TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultRequestBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "889155cf002e43fbbd5c876545ef131b3fed9375",
+      "verdict": "fail-expected",
+      "runs": 20,
+      "failures": 20,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/aws-sdk-go-base-1496/pr-test.log",
+      "tail": "verwritten (0.00s)\nFAIL\nFAIL\tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\nFAIL\n__V08_EXIT=1\n=== RUN   TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n    logger_test.go:156: first response body corrupted after a second Log() call\n         got: \"{\\\"GetCallerIdentityResult\\\":{\\\"Account\\\":\\\"280735953869\\\",\"\n        want: \"{\\\"GetPolicyResult\\\":{\\\"Policy\\\":{\\\"PolicyName\\\":\\\"first\\\"}}}\"\n--- FAIL: TestDefaultResponseBodyLoggerPooledBufferNotOverwritten (0.00s)\nFAIL\nFAIL\tgithub.com/hashicorp/aws-sdk-go-base/v2\t0.003s\n=== RUN   TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n    http_test.go:173: first request body corrupted after a second Log() call\n         got: \"Action=GetCallerIdentity&Version=201\"\n        want: \"Action=GetPolicy&Version=2010-05-08\\n\"\n--- FAIL: TestDefaultRequestBodyLoggerPooledBufferNotOverwritten (0.00s)\nFAIL\nFAIL\tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "889155cf002e43fbbd5c876545ef131b3fed9375",
+      "verdict": "pass",
+      "runs": 20,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/aws-sdk-go-base-1496/fix-test.log",
+      "tail": "ultResponseBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultResponseBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2\t0.003s\n=== RUN   TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultRequestBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\n__V08_EXIT=0\n=== RUN   TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultResponseBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultResponseBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2\t0.003s\n=== RUN   TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== PAUSE TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n=== CONT  TestDefaultRequestBodyLoggerPooledBufferNotOverwritten\n--- PASS: TestDefaultRequestBodyLoggerPooledBufferNotOverwritten (0.00s)\nPASS\nok  \tgithub.com/hashicorp/aws-sdk-go-base/v2/logging\t0.002s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

@@ -1,0 +1,1842 @@
+diff --git a/README.md b/README.md
+index f611065..bbb038f 100644
+--- a/README.md
++++ b/README.md
+@@ -60,14 +60,15 @@ The first failing check wins, in this order:
+ | 05 | the date is not the processing date |
+ | 06 | the currency is not in the rate table |
+ | 07 | duplicate ID |
+-| 08 | a reversal without a valid original: none given, not found among today's accepted credits and debits on the same account, already reversed, or a different amount or currency |
++| 08 | a reversal without a valid original: none given; not found among the credits and debits on the same account accepted earlier today or posted on an earlier day (`HISTORY`), which includes a reversal of a reversal; already reversed, today or on an earlier day; or a different amount or currency than the original as received |
+ 
+ ### POSTTXN
+ 
+ - Amounts in another currency are converted with `RATES` and **truncated** to 2 decimals.
+ - A credit adds; a debit subtracts, unless the balance would go below minus the overdraft limit: then it is rejected
+-  with **09**. A reversal takes back the amount its original posted, with no limit check; if the original was not
+-  posted, it is rejected with **08**.
++  with **09**. A reversal takes back the amount its original posted in the account currency, today or on an earlier
++  day (`HISTORY` 81-92), without converting again and with no limit check; if the original was not posted, it is
++  rejected with **08**.
+ 
+ ### EODCLOSE
+ 
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..3c63928
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,97 @@
++# Testing BANK-101 in CI
++
++Change under test: a reversal (`R`) may take back a credit or debit posted on an earlier day (`HISTORY`). The rules
++and the expected outputs are in `rules/BANK-101.md`; every test below traces back to a row of those decision tables.
++
++The CI job runs in a pinned container (the same GnuCOBOL `cobc` and JDK versions as production), so that a toolchain
++upgrade cannot silently change numeric behaviour such as truncation or COMP-3 packing. Each stage below either passes
++or blocks the merge. Nothing is "warn only" except where stated.
++
++## 1. Build
++
++| Run | Compare | Blocks the merge if |
++|---|---|---|
++| `sh jobs/build.sh` (`cobc -std=ibm -Wall`, `javac`) | the compiler warnings against the base branch's build | the build fails, or there is a new `cobc` warning (e.g. truncation, unreachable code) |
++
++## 2. Case tests: the decision tables
++
++| Run | Compare | Blocks the merge if |
++|---|---|---|
++| `sh tests/run_cases.sh` (every case) | per day: `daily.sh` return code, and `REJECTS`, `STMT`, `REPORT`, `VALIDTXN`, `HISTORY`, `ACCOUNTS` (as text) line by line against `expected/` | any case prints `FAIL` |
++
++- The new cases `earlier-day-reversal` and `reversal-across-days` cover every row of Rules 1-3 (the tables in
++  `rules/BANK-101.md` list, for each case record, the row it exercises):
++  - reversal of an earlier-day credit and of an earlier-day debit
++  - posted amount taken from `HISTORY` 81-92 and not reconverted at today's rate
++  - a reversal posted below the overdraft limit
++  - wrong amount, wrong currency and wrong account
++  - a second reversal of an original, today and on an earlier day
++  - a reversal of a reversal, an unknown original, an original rejected on its own day, a blank original
++  - an inactive account (`03` wins)
++  - a same-day reversal on a day that also has earlier-day ones
++  - a reversal two days back
++- `reversal-across-days` runs three consecutive days, so it also tests that POSTTXN writes a `HISTORY` that the next
++  day's VALIDATE and POSTTXN can read.
++- **The existing cases must pass with their expected files untouched.** That is the executable form of
++  "no output changes beyond what this request asks for" for behaviour outside the change. CI fails the job if the
++  PR modifies or deletes any file under an existing `tests/cases/*/expected/` without a reviewer label that
++  explicitly approves a behaviour change.
++- Expected files are written from the decision tables, not copied from the program's output. Reviewers check
++  this on the PR, as they check that each table row has a case.
++
++## 3. Contract and integration tests
++
++| Run | Compare | Blocks the merge if |
++|---|---|---|
++| `sh tests/run_java.sh` | the Java reader against a fixed `STMT` line, field by field | it fails (the `STMT` layout must not change) |
++| `sh tests/integration.sh` | for each sample day: `daily.sh` RC ≤ 4 and Java's reading of `STMT` agrees with `EODCLOSE`'s `REPORT` | any day fails or does not reconcile |
++
++## 4. Differential run against the base branch (golden master)
++
++The sample days in `data/inbox` already contain reversals of earlier-day originals (IDs `H27…`), so this is where
++an unintended side effect would show up on realistic data.
++
++**Run:** build the base branch and the PR into two directories. Run `jobs/daily.sh` for every day in `data/inbox`
++with each build, each on its own copy of `data/`. Keep every generation (`REJECTS`, `VALIDTXN`, `STMT`, `REPORT`,
++`HISTORY`, `ACCOUNTS` converted with `tests/tools/accounts.py`, and the return code).
++
++**Compare** base against PR, file by file and day by day. A checker script, kept with the change, classifies every
++difference. The only differences allowed are those that BANK-101 explains (acceptance row A.2):
++
++| File | Allowed difference |
++|---|---|
++| `REJECTS` | lines removed only; each must be a type `R` with code `08` whose original is a credit or debit in that day's input `HISTORY`. No line added |
++| `VALIDTXN` | lines added only: exactly the reversals removed from `REJECTS` |
++| `STMT` | lines added only of type `R` with the amount from the original's `HISTORY` 81-92; other lines may differ **only** in the balance-after field (39-51) and only on accounts that received such a reversal that day or earlier; order otherwise unchanged |
++| `HISTORY` | the base file is a subsequence of the PR file; added records are type `R` |
++| `ACCOUNTS` | balances may change only on those accounts; number, kind, currency, limit and status never change |
++| `REPORT` | only `REVERSALS`, `REJECTED`, `CLOSING-BALANCE` and the following days' `OPENING-BALANCE`; `RECONCILED` stays `Y`, `HASH-ACCOUNTS` unchanged |
++| return code | unchanged |
++
++**Blocks the merge if:** there is any unclassified difference, or a day stops reconciling. The full diff and the
++classification are published as a build artifact for the reviewer. The same differential run is done for every
++existing test case with no expected-file changes; there it must produce no difference at all.
++
++## 5. Failure and restart
++
++VALIDATE now reads `HISTIN`, so the restart rules must still hold: a failed day publishes nothing and a rerun starts
++from the published generation.
++
++| Run | Compare | Blocks the merge if |
++|---|---|---|
++| `reversal-across-days` with `BANK_FAIL_POINT=during_posttxn`, `before_swap` and `after_swap` on day 2, then a normal rerun of day 2 and day 3 | the published generation and the final outputs against the case's `expected/` | anything is published after a failed step, or the rerun's outputs differ from a clean run (e.g. a reversal accepted twice or rejected as "already reversed") |
++| a day whose `HISTORY` file is missing | `daily.sh` RC | RC is not 8 or something is published |
++
++## 6. Volume
++
++Reversal lookups scan every credit and debit in `HISTORY`. The tables in VALIDATE and POSTTXN hold 120,000 entries;
++beyond that the step stops with RC 8.
++
++| Run | Compare | Blocks the merge if |
++|---|---|---|
++| a generated bank: ~99,000 `HISTORY` credits/debits and a day with 500 reversals, half of them of unknown originals (the full-scan worst case) | elapsed time against a budget (locally about 3 s for the whole day) and `RECONCILED` | over budget, or not reconciled |
++| the same with 121,000 history credits/debits | `daily.sh` RC and the published generation | RC is not 8, or something is published |
++
++This stage also catches a known, pre-existing limit: `EODCLOSE` holds at most 100,000 credits and debits from
++`HISTORY`, with no overflow check. That limit is lower than the new 120,000 in VALIDATE and POSTTXN, so the volume
++test should stay below 100,000 until `EODCLOSE` gets the same guard. That fix is a separate change.
+diff --git a/build/EODCLOSE b/build/EODCLOSE
+new file mode 100755
+index 0000000000000000000000000000000000000000..c444b492e4ef23c12a13c90da8151fc72712d33d
+GIT binary patch
+literal 76544
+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
+Q{m=%ZN#6~44@*@44;>h2Q~&?~
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/POSTTXN b/build/POSTTXN
+new file mode 100755
+index 0000000000000000000000000000000000000000..3b98185e9f6197200f80dbe166f64228ad940e77
+GIT binary patch
+literal 77920
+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
+F{{aR%4Nm|7
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/VALIDATE b/build/VALIDATE
+new file mode 100755
+index 0000000000000000000000000000000000000000..2317d2428b29bd48a727d67c9f4d5478ea688c1e
+GIT binary patch
+literal 75992
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/java-test/bank/stmt/StatementDump.class b/build/java-test/bank/stmt/StatementDump.class
+new file mode 100644
+index 0000000000000000000000000000000000000000..3894aeffa0db71e4837745f37c3f60cb6cd13288
+GIT binary patch
+literal 1925
+zcmZ`(TT>fl7=FGa<V(U9D3C&0s#XgGS{jRrmb6t4ts=)lEiHIjl8>;k*^S92Q)j&N
+z)>~&f<Mcuuxz>x6>e#8b{vt0_`s^lw4bWU9U*5y>zVGuM{{H{>X8<Npj3I!aL`Xvm
+z!U7%JdPPr}x|K^UZfvWJBM`oBScY>`AebDwClP5fT5*bom1{)|trD7sQ)m<D^gt}b
+zPHh^dN-gQmmO#MX6i6rM4g=JD)9c4YLp4zoLOO;HoR;X+(1mV+#D;F|q)JZSNv$}#
+zqw>mfmX)4WMS)O}4}pPtv}T+-c-b+`)SOXr(ycgy9*JHJ37i#Z^D;b83q%Y@6?MlZ
+z@R_9Fd!{ZYLLbgcyrSV%yw<4SLui-?$Su9JpdOM?^0?-DysqI5Tx7PEC+==w``AxQ
+z3<&g`Q0kmvDTySNM+u!Q8zxzZVGzL>F5$Aoh=waj3A7*DPMLbCB+!*pWG!PCvr~4y
+zU|S@S(t+fVzbi$xX>t@&M-17Ks~DAdOT*iEN8rLC`b#_nS{ZL5lToFTOJ`qG$qlD@
+z<!sqmqQ8sxB(7-~M_QowIC{;H6KYr$dq)Xe^N&|;ew)UtE~@v?&$G+c4GlN(KH*Gd
+z<=l~Fqh?&igoa5>QK1(K%Hm-4C8zutwLz})?y+)9!)<)XrnB4yJ<rsdyIUW97ktJA
+z|5#wepL<>Z@*om(#Plf1bG=fNMs8YVjJ$5fFpC8Zi*EQ+j=f~+hE;=$LE?^vWvno<
+zif)$GB3H7pBz`uI$4y7^3Ap{M8t&sk^9lI6#O)(ncA3K+udOb3e~FjDVPvJ}$;moC
+zmH14<=lFtC=Ox~3!<-7PhiMVS&qbqYjIN)&3)AI%fon8nXGwIsyBQ1R{Dvyt)i+E^
+zLU~f)?yi5P8w}qgOS~VMoq4_B*-NnVT_>1IYztiUD;fiPbT0&Aw;pCx!7*&BBtdQt
+z3Z7X!&`8*1|8T08Yg=Yi)MCNCH*`L*CE|)*E@sqi9#kHfgNx^ue#OP$Dt^gR?tTIg
+z?lI^02LGMsui$UX@Dqq%`4GtP+f@T?h$0I`7n+Lu2=b5vyTifJ;Gd9ti0+~NDdGZi
+zm!9IBz$1Le#|44s=%4=sgAblyXrZ&eisA84BJ^ymB{&w2hvO|jVm%RxheyX{LRRtS
+zWugVD7#oj_RB`<=Vj~^jRPn*;h^w8h;-iim{F{jUh1o~wOhlezc08JhRx!VeNFuU_
+zCEBch8y36!KmUfi1X<hNFSx}7ykbV7@!f#|oaUkH<OXzM4c*WY#};}}K`*|i{0E%H
+zPdJBPczrkNk%RmfT@ro!7=o0@@hQ<SF(_dO67(O2C9X;YvXt#3gy=D&njQhqN$!)-
+XklzOQhoT(@3o}_07I`mtiGTG1kZtd(
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/java-test/bank/stmt/StatementReaderTest.class b/build/java-test/bank/stmt/StatementReaderTest.class
+new file mode 100644
+index 0000000000000000000000000000000000000000..60f5a1dcd6b2cfcc37df1d27a99567e0b9280fee
+GIT binary patch
+literal 2467
+zcmaJ?-B%Mw6#oq*?6R(c(I9BS*s4tg31C1alomp%u|X}NTD7$fn*mlfyD{0I^vizN
+zervx@>qB3Cu02ON_MD#fwf{=b>2n`iPw#9NNgy^SncTT^XYRef`Q1BzJh=ZWfH8cl
+zp#hBw0y=_dVrad@mw4Rb_I&*0>?L8i3{4}ZZMvfjjnUX?6)Horzt8*h4;&ik8#vt8
+ze@IUIQxCO?!J+Z#Ol8`4^vL0%!NjVe1`V4O=sGrI3q!{&w-@6jH}A%?E_X#<*zUC8
+zIZ<Q?7I?8F7!F1=Yf)w0qG``3W0^V|Go~$)Dq0y7ZWvD4b~S{sO~G~@tq3#hc*G`#
+z?a|mqCn|O@Xlu!8=)g_|yL3E;PKM4pr&VH~5hVgHXe<b0k>O~a_^X^%a87R2NVIn|
+zG?+P=#vUEJ5mxa8gT4x;L|w%`hJd?V5Yp;N9s3aV?kc6>0J;_Q=s1X8hHYygrWSaS
+z8?FRdS>je%oSb85kEW_IcxXe2_7MwseihIG9ep??H~98>?k>c~&G`von0am`6$}!h
+zp1XBRDh`uN;!UD=a7aS}M<wru8NziilKGD?s7AS16t=M}^BdJMB2jpTQY4D07^m}Q
+zIT6<I@}JQ0tc*?fbz^gsrHbdsO7gIGFrgw%c;$#|^1SDDq>&+JtmfjHc@fVz2Dc{2
+zB&p#9PAWL1;{{BwVpwZKH{=j}JEQ4z+6Sc8AlXd3nbGkgPE$5>+_cI?QDR`}X1s*6
+z3eM>`kC$tTFS}f#VxT0QGBGJ!A&2S2PZ9fFssX|C$q-fW1s$*ABE_HQiz4ON26xYx
+z?gB|Am)kCR2}f6>@~Yae9}TlG6y$UW34etfwdWIL1?kPQH41ZH#{x`3PFyu9q5z#r
+z*F)^yv94|<_lG0SqP*R_4jT?bv*F~an8ggq9sW(PV@5KTmaXWrjv^@PCULpUEie2!
+zg>g<p8A}STNNQiL1<vaa4Ew7I<(F7By?q=)V0cYp_&US!>Mj0ymGehx>Ksb|rJNk~
+zt`^yoPL%VrqBz56Ez$(?+_V|mqUSfB9V3ElCOnPBDPHjH)e*z;8?csj%0)v=n)00X
+zI=J`Bnj<*I9mg%XMP8T^?t+smsrZm#Pn`|J5f<?Y87;+BTqnLvj-@jZHXNCE+z9K5
+zTp=1oSW6Q=(eNogQ}DTj>kEdxYyHHumz+gG9bES23JWKxzc|HZhVQFU^$jaw9piS+
+z5~aNv$5|{FsvF=&sB1RPP_wIJUJYoS8~2Y$am&h@RNB-e(zY#%DT|j%qNLy^!@dnU
+z)eBX@*9=|%Z%P!d<b{5!{st;ldP-yqASpmHy|y&IL9<T!XY?ODa1ZP!&+tte<uah4
+z8E@g5Z~7N)Yb5Q>kdo<MLGx6orROfThT2xp9_k`75_(*Udr92Cf>>*c2C0aXqW>2p
+z&W48W;fT~EN%K_bX(^78nDQ1U{l#OXIlfi-Gtk<#f+@1OgY1t8-@zFY?&B5UE_h%C
+zbEFAfB3Xvr02%f$w$QkV!qlPC8^4X_U1&j^Uf?loMTVO01=1F<9ZLw~eYD{^+Hr$W
+zdfVH{{>60#WrYki`Ox~ge@C!2kwLcmcO-s5wEH(ChJ!ucWLJ-z1UiBpfxED7K?&T3
+z-gp~oHziUS?YxEE6nNm`&&X252M9X1hkp05>}9eReH#G`ayme6hbZn*dUL0-$BQhC
+zzyn0-MiTV>8;uj}A4I63<DHtTr2PmslBe}osS+md(qaSNqpU%=G~i=O?gMZ92w##;
+MqxlVdg>TUD9}CWEC;$Ke
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/java-test/bank/stmt/StatementReportCheck.class b/build/java-test/bank/stmt/StatementReportCheck.class
+new file mode 100644
+index 0000000000000000000000000000000000000000..2abce845e74dbc158379b34d46f17768434ce8cd
+GIT binary patch
+literal 4649
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/java/bank/stmt/StatementLine.class b/build/java/bank/stmt/StatementLine.class
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2dd201af5b1f94129d1b2146b6c3815c5c19ece
+GIT binary patch
+literal 1984
+zcmaJ?T~pge6g^A8GL9(5C5atkp!sNQ;o#CHO<SdDgJ}{{=aWnx+NZU=1qEB8lAM`L
+z|56^BnR+_ILw`VjRHtVpdk|Rgu)g;0-LvQ1J$wD{e~147cz{<0OyQh?X%jQZ2^8PT
+zce2@&-fr`ia{Qnxkh|x4ZggMZT&@0Q7J1AXD3~}8Q{YlZdi%{V>PO9;NJgr!yr}JZ
+zO2Ckg;}5(@pwvFX+=&9$+qE^yCnn}K#FX3BKNn1t@TtIb^!|X`MN3a!FmVx=NI~`!
+ztcwX&Uq*Y)O?P)oIc{I}V!Vop%Nj5541z#;&U+1T#Y9yDm>o$?j(YH0qyoLLVqz7a
+z@whHo3tUKWBe$=bZQqf-El%4dmgt&^>$pMK$WO=%+^V%tk!{x}wQ7)?CTge?WKV{B
+zEx*eXubct0t@o^%Xy6vLtKSE*7YeMOz9V(&^Uho4M0Wibfj?@g`BCL3XIjbB$&yYc
+zo|Si^aP>E=Y@%~s+u_-u-%-J9+38Vv@u`aT{O$`G$iCurP}*WGqj0g|ws|*c87X<R
+zV@ses-g;61%{g8=!A_vC;|~HyJ#;mn(lO_*YqPTIWA_&~eLo7LKprHt!#uth*ciFn
+zcDuGVteqIt9(&JD`_0xKo9C0@nBypNEOL}NmN=H@b9h+5BRn>+ZQ==j7FaoYGXY<b
+z_GKb{#6n=UGbSeRF<m0pd*|<~W|H_=dflE1ueW`Fe{f)*cB}D&A8mY1JzFYt0{0;D
+zgY=eGPljQ7Vq~gcQ?MDQAA1#}3*?jB_B<8DkSa9rOyI_m<_wgv1_Lixva?fpe~Dmh
+z@U2hrH5u$K>{$F((rqV>>^E^_i-{xKM;zHP;>ZTUcpieSah)hl{@P;9Gd8ThA*{6_
+z468B3oK+p7XjP_%ShOlLLzJybZipqTVhpkTk@*5&@H5A#xoq&WY7iPEqbY%X4(wl?
+z=2+!eVB7hU>H5$W#(1N3h^xS#oH~xT!1nT0M)K#thm7O~ZjX{zDMyzlZ>=4|%E}gG
+zIp$I2F3n@c`U}P+3qdhisdHJWCEOWtNTU`f=?a$S>x|UJEY!=H1j<>d)lAf-tkhN9
+z%^<KmnL3ScSe_|-i|-g4yy?VqW5;Q~C2mW+mN+f(na#B_kNFAu|LGp?;|Ki6f9OrL
+Q=(;vn3tWAQ=Xi<A{|tVfMF0Q*
+
+literal 0
+HcmV?d00001
+
+diff --git a/build/java/bank/stmt/StatementReader.class b/build/java/bank/stmt/StatementReader.class
+new file mode 100644
+index 0000000000000000000000000000000000000000..231e8ab08ade2e9890618d80f6a99e2c4a10b927
+GIT binary patch
+literal 2812
+zcma)8SyS6q6#gz41da$U2~e_-4G7pFZnkDIZDI^0Zp;!)pd@XnumvdCl4Hv>G+okt
+z-(T9k^{KCEIzvb@)9G{nLjOr;x_nobu^@!$gDu^A&ppd`&iRi1_~+qo0HXNLk1A9v
+z@TsUltw7+0wxoqKnmHdHoxP!_Y=PQ7!!+#Y1**GyCKc2P>~MsNwvh=(^LcGKVH9jX
+z6jaw^8&m}iDz>9h;D94%8df;9pydm?9ZuSsnbz{@SZQ4lsJoh+i6&$5xWKN&WAd(C
+z#E+-Yq+o}NooFsQAQjIU89hA2KdMsmx|WV+G6}<!%M0BVeU8|eW-ml4du5->HhM}&
+zPFOOc$Tqa%X$5U6c44=`_Da<9n64YPp4V(EFVNEMy&ZS=sbMeL73@>79|r`QDjLcn
+z0?L9`7}0N0AMw2=ZyZw5fldLR>1^*T>-J<NqTuklWF_sqVb1%}g&q|_X-qK+{k*a0
+z#}V`@II1FyX9U`2xfd?jStl8`p4ClzoVe+Xq9!M^B+%<3=NK$$j`SopxhRo#U^=ei
+z1WqypEu9u<_TDd*QKaXZbmUnTr*VdIIgN5%Ub!_p4oF_p3eE|%KEb>UxlhG&V1d>b
+zin9d=2$_+1+|7wsmlVICvhe$fFGaHg>+yBnka7bm1~J42kd+c;f_&Zao|p{dl8QK9
+zkQI>4Weh!iTp;-5ShB3UaKAA>pr?$imWk9;Lqf$cMyPTiIx#5FQK~)L$m-!aE6*F@
+z0nOGYxE^wrtSC0Y7_KN7mzhkKo4~n}uu@t^UJyun{g9=d)NdAbGo`zgzqJV$vGq!6
+z_$;nUf|wMz?bYvsRdU`7bF8$rG4jU+x02i7g(ROBnJ%Y3HfZ)^3fH8E*EdvOxvD0m
+z#LFsP!Hhsd)>_iXEW@-D`W*Ax#=LIsh%5t5#Vk@RgN$y@+Y3&g#_K?=#eR7{uVMiP
+z&+~dt*Ql;}O`R8#Ci3l~iVRqCtyyhRk6C6)v!@Jufo}y8qfOE}^S|KTq_FE@A*bM`
+zioC3=gAPhtCYy}bA5F$%Gx6l;OsNbT#s_1g;{!8^!I6s-mlz;fxuNXcq?Re_)r^8I
+z;fq;m0?;T4V5FFx)$<eDY=%2N$-$M*UZZG-dtJ9H3`^~t2&u(kE$80%58g`YIolv2
+z3f?LgIf*_#x^}`wPa5;4W*76c7<Ccb+Em{Y>FfCj`?xQaafh5gX%+J+U5*si8ol#U
+z<WY$#dAHxPY!Z!@8`kXwD_y9=hXPeXG}hu{KR&^y3O<vm{+yj%p)<o=vKDpDKuOi5
+z><?)v&W~k*@4b0<1xv~=abj}3btEinv6yqa*jrehrdoG#VmViCdaw9(k9?V%JzK7d
+zn3l;TIo}A58aGWnAIoTkg3hFTCD8d;Oq;o?;2VMVtwq^2rMPg6q*%q`szMtIupv-%
+zR!bbdWJ<o*@{HdoJb8_)1AGcTYl8P7e&LJ2E&j{T8K4C|&hC0F<8@R!;&-_3<H`9)
+zP^RyrJ`ubJ|0)6x&>}E=<N@{w{D6aeIVkWux<-0e(ETH}hk92LdVph9nELtOKSOt^
+zqRKI}i=KeK)nPZfv4@nr7w52#gJ?f)^P~~gf1_DJtAf29fAP{A-1O1QH}STk<PQDg
+zMCOhR=L>#0NzbnYS8*!w2xq55)dBwsBB6jk(8A{m&WGenEEH%B9OA|*E`|b!0$q+w
+zSKvf>>qLOEk$bqjiqZR+kRF$y2@)Le%c2IIXdrJj<1pIkJ3kqSevlj=!T_@{#&f@%
+zZ?0>dgis>g@CZ}WM0>hs1us?9%7lP%_~m4GuUvE@1=@ovcr`He6SH(T*pv<o$#r@K
+za}RL?sDQbhCV-Pf<P>o@?Epxl+lcNvYZ>3?7y^`gFn`76O3q6j?4*u&sig|<;e9^q
+VDE<+D9}rtv7Xn}6YkZ5g{{X`m+%o_G
+
+literal 0
+HcmV?d00001
+
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..ad847d5 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -4,7 +4,9 @@
+       * THE ACCOUNTS. WRITES THE NEW ACCOUNTS FILE, ONE STATEMENT LINE *
+       * PER POSTED TRANSACTION, AND THE HISTORY (PREVIOUS DAYS PLUS    *
+       * TODAY). CONVERTS TO THE ACCOUNT CURRENCY WITH THE RATE TABLE,  *
+-      * TRUNCATING TO 2 DECIMALS.                                      *
++      * TRUNCATING TO 2 DECIMALS. A REVERSAL TAKES BACK THE AMOUNT ITS *
++      * ORIGINAL POSTED (TODAY OR ON AN EARLIER DAY), NOT CONVERTED    *
++      * AGAIN AND WITH NO OVERDRAFT CHECK.                             *
+       * REJECTS, APPENDED TO REJECTS AFTER THOSE OF VALIDATE:          *
+       *   09 DEBIT BEYOND THE OVERDRAFT LIMIT                          *
+       *   08 REVERSAL OF A TRANSACTION THAT WAS NOT POSTED             *
+@@ -70,7 +72,7 @@
+        01  WS-PROCDATE          PIC 9(8).
+        01  WS-EOF               PIC X VALUE 'N'.
+            88 END-OF-FILE       VALUE 'Y'.
+-       01  WS-I                 PIC 9(5).
++       01  WS-I                 PIC 9(6).
+        01  WS-POSTED-COUNT      PIC 9(7) VALUE 0.
+        01  WS-REJ-COUNT         PIC 9(7) VALUE 0.
+       *    ACCOUNTS, IN FILE ORDER (SORTED BY NUMBER)
+@@ -95,15 +97,20 @@
+               10 WS-R-TO        PIC X(3).
+               10 WS-R-VALUE     PIC 9(3)V9(6).
+        01  WS-RATE              PIC 9(3)V9(6).
+-      *    TRANSACTIONS POSTED TODAY, FOR SAME-DAY REVERSALS
+-       01  WS-DAY-COUNT         PIC 9(5) VALUE 0.
+-       01  WS-DAY-TABLE.
+-           05 WS-DAY-ENTRY OCCURS 20000 TIMES.
+-              10 WS-D-ID        PIC X(12).
+-              10 WS-D-ACCT      PIC 9(10).
+-              10 WS-D-TYPE      PIC X.
+-              10 WS-D-POSTED    PIC 9(10)V99.
+-       01  WS-ORIG-IX           PIC 9(5).
++      *    TRANSACTIONS A REVERSAL MAY TAKE BACK: THE CREDITS AND
++      *    DEBITS POSTED ON EARLIER DAYS (HISTORY), THEN EVERYTHING
++      *    POSTED TODAY, IN ORDER. AMOUNT POSTED IN ACCOUNT CURRENCY.
++       01  WS-PT-MAX            PIC 9(6) VALUE 120000.
++       01  WS-PT-COUNT          PIC 9(6) VALUE 0.
++       01  WS-PT-TABLE.
++           05 WS-PT-ENTRY OCCURS 120000 TIMES.
++              10 WS-PT-ID       PIC X(12).
++              10 WS-PT-ACCT     PIC 9(10).
++              10 WS-PT-TYPE     PIC X.
++              10 WS-PT-POSTED   PIC 9(10)V99.
++       01  WS-ORIG-IX           PIC 9(6).
++      *    A HISTORY RECORD'S TRANSACTION, AS RECEIVED
++           COPY TXNREC REPLACING LEADING ==TXN-== BY ==WK-==.
+       *    AMOUNTS
+        01  WS-PRODUCT           PIC 9(12)V9(8).
+        01  WS-POSTED            PIC 9(10)V99.
+@@ -202,7 +209,8 @@
+            END-PERFORM
+            CLOSE RATE-FILE.
+ 
+-      *    THE NEW HISTORY STARTS AS A COPY OF THE OLD ONE.
++      *    THE NEW HISTORY STARTS AS A COPY OF THE OLD ONE. ITS
++      *    CREDITS AND DEBITS MAY BE REVERSED TODAY.
+        COPY-HISTORY.
+            OPEN INPUT HIST-IN
+            OPEN OUTPUT HIST-OUT
+@@ -218,6 +226,15 @@
+                    NOT AT END
+                        MOVE HIST-REC TO HIST-OUT-REC
+                        WRITE HIST-OUT-REC
++                       MOVE HIST-TXN TO WK-REC
++                       IF WK-CREDIT OR WK-DEBIT
++                           PERFORM ADD-POSTED-ROOM
++                           MOVE WK-ID    TO WS-PT-ID (WS-PT-COUNT)
++                           MOVE WK-ACCT  TO WS-PT-ACCT (WS-PT-COUNT)
++                           MOVE WK-TYPE  TO WS-PT-TYPE (WS-PT-COUNT)
++                           MOVE HIST-POSTED
++                             TO WS-PT-POSTED (WS-PT-COUNT)
++                       END-IF
+                END-READ
+            END-PERFORM
+            CLOSE HIST-IN.
+@@ -255,8 +272,8 @@
+                        MOVE "08" TO REJ-CODE
+                        PERFORM REJECT-ONE
+                    ELSE
+-                       MOVE WS-D-POSTED (WS-ORIG-IX) TO WS-POSTED
+-                       IF WS-D-TYPE (WS-ORIG-IX) = 'C'
++                       MOVE WS-PT-POSTED (WS-ORIG-IX) TO WS-POSTED
++                       IF WS-PT-TYPE (WS-ORIG-IX) = 'C'
+                            COMPUTE WS-NEW-BALANCE =
+                                WS-A-BALANCE (WS-A-IX) - WS-POSTED
+                        ELSE
+@@ -290,17 +307,30 @@
+                COMPUTE WS-POSTED = WS-PRODUCT
+            END-IF.
+ 
+-      *    THE ORIGINAL MUST HAVE BEEN POSTED EARLIER TODAY.
++      *    THE ORIGINAL MUST HAVE BEEN POSTED, EARLIER TODAY OR ON AN
++      *    EARLIER DAY: THE MOST RECENT CREDIT OR DEBIT WITH THE ID AND
++      *    ACCOUNT NAMED BY THE REVERSAL; 0 IF THERE IS NONE.
+        FIND-ORIGINAL.
+            MOVE 0 TO WS-ORIG-IX
+-           PERFORM VARYING WS-I FROM 1 BY 1 UNTIL WS-I > WS-DAY-COUNT
+-               IF WS-D-ID (WS-I) = TXN-ORIG-ID
+-                  AND WS-D-ACCT (WS-I) = TXN-ACCT
+-                  AND (WS-D-TYPE (WS-I) = 'C' OR WS-D-TYPE (WS-I) = 'D')
++           PERFORM VARYING WS-I FROM WS-PT-COUNT BY -1
++                   UNTIL WS-I < 1 OR WS-ORIG-IX > 0
++               IF WS-PT-ID (WS-I) = TXN-ORIG-ID
++                  AND WS-PT-ACCT (WS-I) = TXN-ACCT
++                  AND (WS-PT-TYPE (WS-I) = 'C'
++                       OR WS-PT-TYPE (WS-I) = 'D')
+                    MOVE WS-I TO WS-ORIG-IX
+                END-IF
+            END-PERFORM.
+ 
++       ADD-POSTED-ROOM.
++           IF WS-PT-COUNT NOT < WS-PT-MAX
++               DISPLAY "POSTTXN: TOO MANY POSTED TRANSACTIONS, MAX "
++                       WS-PT-MAX
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           ADD 1 TO WS-PT-COUNT.
++
+        BOOK-ONE.
+            MOVE WS-NEW-BALANCE TO WS-A-BALANCE (WS-A-IX)
+            ADD 1 TO WS-POSTED-COUNT
+@@ -318,11 +348,11 @@
+            MOVE WS-PROCDATE TO WS-H-PROC-DATE
+            MOVE WS-WORK-HIST TO HIST-OUT-REC
+            WRITE HIST-OUT-REC
+-           ADD 1 TO WS-DAY-COUNT
+-           MOVE TXN-ID    TO WS-D-ID (WS-DAY-COUNT)
+-           MOVE TXN-ACCT  TO WS-D-ACCT (WS-DAY-COUNT)
+-           MOVE TXN-TYPE  TO WS-D-TYPE (WS-DAY-COUNT)
+-           MOVE WS-POSTED TO WS-D-POSTED (WS-DAY-COUNT).
++           PERFORM ADD-POSTED-ROOM
++           MOVE TXN-ID    TO WS-PT-ID (WS-PT-COUNT)
++           MOVE TXN-ACCT  TO WS-PT-ACCT (WS-PT-COUNT)
++           MOVE TXN-TYPE  TO WS-PT-TYPE (WS-PT-COUNT)
++           MOVE WS-POSTED TO WS-PT-POSTED (WS-PT-COUNT).
+ 
+        REJECT-ONE.
+            ADD 1 TO WS-REJ-COUNT
+diff --git a/cobol/VALIDATE.cbl b/cobol/VALIDATE.cbl
+index e3b1572..6de83de 100644
+--- a/cobol/VALIDATE.cbl
++++ b/cobol/VALIDATE.cbl
+@@ -6,6 +6,8 @@
+       *   01 BAD FIELD     02 NO ACCOUNT    03 ACCOUNT INACTIVE        *
+       *   04 ZERO AMOUNT   05 WRONG DATE    06 UNKNOWN CURRENCY        *
+       *   07 DUPLICATE ID  08 BAD REVERSAL                             *
++      * A REVERSAL MAY TAKE BACK A CREDIT OR DEBIT ACCEPTED EARLIER    *
++      * TODAY OR POSTED ON AN EARLIER DAY (HISTORY).                   *
+       * RETURN CODE: 0 NOTHING REJECTED, 4 SOME REJECTED, 8 FILE ERROR.*
+       *================================================================*
+        IDENTIFICATION DIVISION.
+@@ -22,6 +24,9 @@
+            SELECT TXN-FILE ASSIGN TO "DAILYTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-TXN.
++           SELECT HIST-FILE ASSIGN TO "HISTIN"
++               ORGANIZATION IS LINE SEQUENTIAL
++               FILE STATUS IS WS-FS-HIST.
+            SELECT VALID-FILE ASSIGN TO "VALIDTXN"
+                ORGANIZATION IS LINE SEQUENTIAL
+                FILE STATUS IS WS-FS-VALID.
+@@ -36,6 +41,8 @@
+            COPY RATEREC.
+        FD  TXN-FILE.
+            COPY TXNREC.
++       FD  HIST-FILE.
++           COPY HISTREC.
+        FD  VALID-FILE.
+        01  VALID-REC            PIC X(80).
+        FD  REJ-FILE.
+@@ -44,6 +51,7 @@
+        01  WS-FS-ACCT           PIC XX.
+        01  WS-FS-RATE           PIC XX.
+        01  WS-FS-TXN            PIC XX.
++       01  WS-FS-HIST           PIC XX.
+        01  WS-FS-VALID          PIC XX.
+        01  WS-FS-REJ            PIC XX.
+        01  WS-PROCDATE-X        PIC X(8).
+@@ -69,16 +77,22 @@
+        01  WS-CUR-COUNT         PIC 9(3) VALUE 0.
+        01  WS-CUR-TABLE.
+            05 WS-CUR            PIC X(3) OCCURS 50 TIMES.
+-      *    CREDITS AND DEBITS ACCEPTED TODAY, FOR SAME-DAY REVERSALS
+-       01  WS-DAY-COUNT         PIC 9(5) VALUE 0.
+-       01  WS-DAY-TABLE.
+-           05 WS-DAY-ENTRY OCCURS 20000 TIMES.
+-              10 WS-D-ID        PIC X(12).
+-              10 WS-D-ACCT      PIC 9(10).
+-              10 WS-D-AMOUNT    PIC 9(9)V99.
+-              10 WS-D-CURRENCY  PIC X(3).
+-              10 WS-D-REVERSED  PIC X.
+-       01  WS-ORIG-IX           PIC 9(5).
++      *    CREDITS AND DEBITS A REVERSAL MAY TAKE BACK: THOSE POSTED
++      *    ON EARLIER DAYS (HISTORY), THEN THOSE ACCEPTED TODAY, IN
++      *    ORDER. AMOUNT AND CURRENCY AS RECEIVED.
++       01  WS-CD-MAX            PIC 9(6) VALUE 120000.
++       01  WS-CD-COUNT          PIC 9(6) VALUE 0.
++       01  WS-CD-TABLE.
++           05 WS-CD-ENTRY OCCURS 120000 TIMES.
++              10 WS-CD-ID       PIC X(12).
++              10 WS-CD-ACCT     PIC 9(10).
++              10 WS-CD-AMOUNT   PIC 9(9)V99.
++              10 WS-CD-CURRENCY PIC X(3).
++              10 WS-CD-REVERSED PIC X.
++       01  WS-ORIG-IX           PIC 9(6).
++       01  WS-K                 PIC 9(6).
++      *    THE TRANSACTION BEING LOOKED AT (FROM HISTORY OR TODAY)
++           COPY TXNREC REPLACING LEADING ==TXN-== BY ==WK-==.
+ 
+        PROCEDURE DIVISION.
+        MAIN-PARA.
+@@ -91,6 +105,7 @@
+            MOVE WS-PROCDATE-X TO WS-PROCDATE
+            PERFORM LOAD-ACCOUNTS
+            PERFORM LOAD-CURRENCIES
++           PERFORM LOAD-HISTORY
+            OPEN INPUT TXN-FILE
+            IF WS-FS-TXN NOT = "00"
+                DISPLAY "VALIDATE: CANNOT OPEN DAILYTXN " WS-FS-TXN
+@@ -184,6 +199,35 @@
+                MOVE RATE-TO TO WS-CUR (WS-CUR-COUNT)
+            END-IF.
+ 
++      *    CREDITS AND DEBITS POSTED ON EARLIER DAYS; A REVERSAL IN
++      *    THE HISTORY MARKS ITS ORIGINAL AS REVERSED.
++       LOAD-HISTORY.
++           OPEN INPUT HIST-FILE
++           IF WS-FS-HIST NOT = "00"
++               DISPLAY "VALIDATE: CANNOT OPEN HISTORY " WS-FS-HIST
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           MOVE 'N' TO WS-EOF
++           PERFORM UNTIL END-OF-FILE
++               READ HIST-FILE
++                   AT END SET END-OF-FILE TO TRUE
++                   NOT AT END
++                       MOVE HIST-TXN TO WK-REC
++                       EVALUATE TRUE
++                           WHEN WK-CREDIT OR WK-DEBIT
++                               PERFORM ADD-ORIGINAL
++                           WHEN WK-REVERSAL
++                               PERFORM FIND-ORIGINAL
++                               IF WS-ORIG-IX > 0
++                                   MOVE 'Y'
++                                     TO WS-CD-REVERSED (WS-ORIG-IX)
++                               END-IF
++                       END-EVALUATE
++               END-READ
++           END-PERFORM
++           CLOSE HIST-FILE.
++
+        CHECK-ONE.
+            ADD 1 TO WS-READ-COUNT
+            MOVE SPACES TO WS-CODE
+@@ -243,44 +287,61 @@
+                MOVE "06" TO WS-CODE
+            END-IF.
+ 
+-      *    A REVERSAL MUST NAME A CREDIT OR DEBIT ACCEPTED EARLIER
+-      *    TODAY ON THE SAME ACCOUNT, WITH THE SAME AMOUNT AND
+-      *    CURRENCY, THAT HAS NOT BEEN REVERSED YET.
++      *    A REVERSAL MUST NAME A CREDIT OR DEBIT ON THE SAME ACCOUNT,
++      *    ACCEPTED EARLIER TODAY OR POSTED ON AN EARLIER DAY, WITH THE
++      *    SAME AMOUNT AND CURRENCY, THAT HAS NOT BEEN REVERSED YET.
+        CHECK-REVERSAL.
+-           MOVE 0 TO WS-ORIG-IX
+            IF TXN-ORIG-ID = SPACES
+                MOVE "08" TO WS-CODE
+            ELSE
+-               PERFORM VARYING WS-I FROM 1 BY 1
+-                       UNTIL WS-I > WS-DAY-COUNT
+-                   IF WS-D-ID (WS-I) = TXN-ORIG-ID
+-                      AND WS-D-ACCT (WS-I) = TXN-ACCT
+-                       MOVE WS-I TO WS-ORIG-IX
+-                   END-IF
+-               END-PERFORM
++               MOVE TXN-REC TO WK-REC
++               PERFORM FIND-ORIGINAL
+                IF WS-ORIG-IX = 0
+                    MOVE "08" TO WS-CODE
+                ELSE
+-                   IF WS-D-REVERSED (WS-ORIG-IX) = 'Y'
+-                      OR WS-D-AMOUNT (WS-ORIG-IX) NOT = TXN-AMOUNT
+-                      OR WS-D-CURRENCY (WS-ORIG-IX) NOT = TXN-CURRENCY
++                   IF WS-CD-REVERSED (WS-ORIG-IX) = 'Y'
++                      OR WS-CD-AMOUNT (WS-ORIG-IX) NOT = TXN-AMOUNT
++                      OR WS-CD-CURRENCY (WS-ORIG-IX) NOT = TXN-CURRENCY
+                        MOVE "08" TO WS-CODE
+                    ELSE
+-                       MOVE 'Y' TO WS-D-REVERSED (WS-ORIG-IX)
++                       MOVE 'Y' TO WS-CD-REVERSED (WS-ORIG-IX)
+                    END-IF
+                END-IF
+            END-IF.
+ 
++      *    THE MOST RECENT CREDIT OR DEBIT WITH THE ID AND ACCOUNT
++      *    NAMED BY THE REVERSAL IN WK-REC; 0 IF THERE IS NONE.
++       FIND-ORIGINAL.
++           MOVE 0 TO WS-ORIG-IX
++           PERFORM VARYING WS-K FROM WS-CD-COUNT BY -1
++                   UNTIL WS-K < 1 OR WS-ORIG-IX > 0
++               IF WS-CD-ID (WS-K) = WK-ORIG-ID
++                  AND WS-CD-ACCT (WS-K) = WK-ACCT
++                   MOVE WS-K TO WS-ORIG-IX
++               END-IF
++           END-PERFORM.
++
++      *    THE CREDIT OR DEBIT IN WK-REC MAY BE REVERSED LATER.
++       ADD-ORIGINAL.
++           IF WS-CD-COUNT NOT < WS-CD-MAX
++               DISPLAY "VALIDATE: TOO MANY CREDITS AND DEBITS, MAX "
++                       WS-CD-MAX
++               MOVE 8 TO RETURN-CODE
++               STOP RUN
++           END-IF
++           ADD 1 TO WS-CD-COUNT
++           MOVE WK-ID       TO WS-CD-ID (WS-CD-COUNT)
++           MOVE WK-ACCT     TO WS-CD-ACCT (WS-CD-COUNT)
++           MOVE WK-AMOUNT   TO WS-CD-AMOUNT (WS-CD-COUNT)
++           MOVE WK-CURRENCY TO WS-CD-CURRENCY (WS-CD-COUNT)
++           MOVE 'N'         TO WS-CD-REVERSED (WS-CD-COUNT).
++
+        ACCEPT-ONE.
+            MOVE TXN-REC TO VALID-REC
+            WRITE VALID-REC
+            IF TXN-CREDIT OR TXN-DEBIT
+-               ADD 1 TO WS-DAY-COUNT
+-               MOVE TXN-ID       TO WS-D-ID (WS-DAY-COUNT)
+-               MOVE TXN-ACCT     TO WS-D-ACCT (WS-DAY-COUNT)
+-               MOVE TXN-AMOUNT   TO WS-D-AMOUNT (WS-DAY-COUNT)
+-               MOVE TXN-CURRENCY TO WS-D-CURRENCY (WS-DAY-COUNT)
+-               MOVE 'N'          TO WS-D-REVERSED (WS-DAY-COUNT)
++               MOVE TXN-REC TO WK-REC
++               PERFORM ADD-ORIGINAL
+            END-IF.
+ 
+        REJECT-ONE.
+diff --git a/rules/BANK-101.md b/rules/BANK-101.md
+new file mode 100644
+index 0000000..644b43f
+--- /dev/null
++++ b/rules/BANK-101.md
+@@ -0,0 +1,155 @@
++# BANK-101 · Reversing a transaction posted on an earlier day — decision tables
++
++Written before the code change. Each table lists, for one rule, the conditions, the action and the expected output
++(file, record, value). Positions are 1-based, amounts have 2 implied decimals. "Today" is the processing date
++(`PROCDATE`). "HISTORY" is the published history the day starts from (`HISTIN`), i.e. every transaction posted on an
++earlier day.
++
++Terms:
++
++- **Reversal**: a `DAILYTXN` record with type `R` (position 23). Its *original ID* is positions 46-57.
++- **Candidate original**: a **credit or debit** (type `C` or `D`) whose ID (1-12) equals the reversal's original ID
++  and whose account (13-22) equals the reversal's account. Candidates come from
++  - HISTORY (`HISTORY` 1-80 is the original as received), and
++  - today's credits and debits that `VALIDATE` accepted **before** the reversal in the input file (as today).
++
++  If several candidates exist, the most recent one counts: today's before HISTORY, a later record before an earlier
++  one. This is the rule `EODCLOSE` already uses to net reversals. Transaction IDs are assumed to be unique, so in
++  practice there is at most one candidate.
++- **Already reversed**: a reversal naming the candidate (same original ID and account) is in HISTORY (reversed on an
++  earlier day), or `VALIDATE` already accepted one earlier today.
++
++Because candidates match on account, "an original on a different account" and "an original not found" are the same
++case. Both are rejected with `08`.
++
++## Rule 1 · VALIDATE: is the reversal accepted? (reason code 08)
++
++Rule 1 only applies after checks 01-07 pass, in the existing order. The first failing check still wins, so a reversal
++on an inactive account is `03`, a reversal with a wrong date is `05`, and so on. Rows are evaluated top to bottom; the
++first row that matches applies.
++
++| # | Original ID blank | Candidate found | Already reversed | Amount (24-34) = original's 24-34 | Currency (35-37) = original's 35-37 | Action | Expected output |
++|---|---|---|---|---|---|---|---|
++| 1.1 | Y | - | - | - | - | reject | `REJECTS`: the record, `08` in 81-82 |
++| 1.2 | N | N (unknown ID; the ID of a reversal, i.e. a reversal of a reversal; an original on another account; an original rejected on its day; an original later in today's file) | - | - | - | reject | `REJECTS`: the record + `08` |
++| 1.3 | N | Y | Y (earlier day, or earlier today) | - | - | reject | `REJECTS`: the record + `08` |
++| 1.4 | N | Y | N | N | - | reject | `REJECTS`: the record + `08` |
++| 1.5 | N | Y | N | Y | N | reject | `REJECTS`: the record + `08` |
++| 1.6 | N | Y, from HISTORY | N | Y | Y | accept; mark the original reversed | `VALIDTXN`: the record as received |
++| 1.7 | N | Y, from today | N | Y | Y | accept; mark the original reversed (unchanged) | `VALIDTXN`: the record as received |
++
++A rejected reversal does not mark the original, so a correct reversal later in the file is still accepted
++(1.4/1.5 followed by 1.6).
++
++Precedence (unchanged):
++
++| # | Account exists | Account active | Other checks 01, 04-07 | Action | Expected output |
++|---|---|---|---|---|---|
++| 1.8 | Y | N | - | reject with `03`, Rule 1 not evaluated | `REJECTS`: the record + `03` |
++
++## Rule 2 · POSTTXN: posting an accepted reversal
++
++The original is looked up again in POSTTXN among the credits and debits **posted**: HISTORY, plus those posted
++earlier today. The most recent one counts, as in Rule 1. Let `P` be the amount the original posted in the account
++currency: `HISTORY` 81-92 for an original from HISTORY, or the amount posted today for a same-day original. `P` is
++never recomputed with today's `RATES`.
++
++| # | Original posted | Original type | Action | `STMT` (70) | `HISTORY` new record (100) | `ACCOUNTS` |
++|---|---|---|---|---|---|---|
++| 2.1 | Y, on an earlier day (HISTORY) | C | balance := balance - P, with **no** overdraft check | account, reversal ID, `R`, amount = P, account currency, balance after, today | reversal as received (1-80), P (81-92), today (93-100) | balance - P |
++| 2.2 | Y, on an earlier day (HISTORY) | D | balance := balance + P | as 2.1 | as 2.1 | balance + P |
++| 2.3 | Y, earlier today | C / D | as 2.1 / 2.2 (unchanged) | as 2.1 | as 2.1 | as 2.1 / 2.2 |
++| 2.4 | N (accepted by VALIDATE as a same-day original, then rejected by POSTTXN, e.g. `09`) | - | reject (unchanged) | none | none | unchanged; `REJECTS`: the record + `08`, after VALIDATE's rejections |
++
++A reversal can take the balance below minus the overdraft limit (2.1). Its `STMT` balance has the same
++(pre-existing) unsigned layout as any other line.
++
++## Rule 3 · EODCLOSE: the closing report keeps reconciling
++
++`EODCLOSE` needs no change: it already finds each of today's reversals' originals among the credits and debits of the
++**whole** history (earlier days included), and takes the most recent one.
++
++| # | Today's posted reversal, original type | Effect on `REPORT` line `REVERSALS` | Other lines |
++|---|---|---|---|
++| 3.1 | C (any day) | count + 1, value - P | `CREDITS` / `DEBITS` count only today's credits and debits; an earlier-day original is not counted again |
++| 3.2 | D (any day) | count + 1, value + P | as 3.1 |
++| 3.3 | (rejected reversal, either step) | none | `REJECTED` count + 1 |
++
++Reconciliation: `OPENING-BALANCE + CREDITS - DEBITS + REVERSALS = CLOSING-BALANCE`, so `RECONCILED` is `Y` and
++`daily.sh` publishes the day.
++
++## Acceptance · nothing else changes
++
++| # | Input | Expected |
++|---|---|---|
++| A.1 | a day with no reversal of an earlier-day original | byte-identical outputs to before the change (all existing cases pass unchanged) |
++| A.2 | the sample days in `data/inbox` | the only differences are reversals of earlier-day originals: accepted ones move from `REJECTS` (`08`) to `VALIDTXN`, `STMT` and `HISTORY`, the balances of their accounts change and `REPORT` lines `REVERSALS`, `REJECTED` and `CLOSING-BALANCE` change accordingly; every day still reconciles |
++
++## Test cases derived from the tables
++
++### `tests/cases/earlier-day-reversal` (one day, 20270130, HISTORY given)
++
++Accounts before: 101 BRL 100.00 (limit 0), 202 BRL 10.00 (limit 0), 303 BRL 50.00 **inactive**, 404 BRL 100.00.
++
++HISTORY (earlier days):
++
++| ID | Acct | Type | Amount as received | Posted (81-92) | Day | Note |
++|---|---|---|---|---|---|---|
++| 202701280001 | 101 | C | 30.00 BRL | 30.00 | 0128 | |
++| 202701280002 | 101 | D | 20.00 BRL | 20.00 | 0128 | |
++| 202701280003 | 101 | C | 10.00 BRL | 10.00 | 0128 | reversed on 0129 |
++| 202701280004 | 303 | C | 10.00 BRL | 10.00 | 0128 | |
++| 202701280005 | 101 | C | 15.00 BRL | 15.00 | 0128 | |
++| 202701290001 | 202 | C | 50.00 BRL | 50.00 | 0129 | |
++| 202701290002 | 404 | C | 10.00 USD | 50.00 BRL (old rate 5.0) | 0129 | today's rate would give 51.23 |
++| 202701290003 | 101 | R of 202701280003 | 10.00 BRL | 10.00 | 0129 | |
++
++Today:
++
++| ID (2027013000..) | Acct | Reversal of | Amount | Row | Expected |
++|---|---|---|---|---|---|
++| 01 | 101 | 202701280001 (C) | 30.00 BRL | 1.6, 2.1 | posted 30.00, balance 70.00 |
++| 02 | 101 | 202701280002 (D) | 20.00 BRL | 1.6, 2.2 | posted 20.00, balance 90.00 |
++| 03 | 101 | 202701280001 | 30.00 BRL | 1.3 (today) | `08` |
++| 04 | 101 | 202701280003 | 10.00 BRL | 1.3 (earlier day) | `08` |
++| 05 | 101 | 202701290003 (an R) | 10.00 BRL | 1.2 (reversal of a reversal) | `08` |
++| 06 | 202 | 202701290001 (C) | 50.00 BRL | 1.6, 2.1 | posted 50.00, balance -40.00 (below the limit) |
++| 07 | 404 | 202701290002 (C, USD) | 10.00 USD | 1.6, 2.1 | posted **50.00** BRL, balance 50.00 |
++| 08 | 101 | 202701280005 | 15.01 BRL | 1.4 | `08` |
++| 09 | 101 | 202701280005 | 15.00 USD | 1.5 | `08` |
++| 10 | 202 | 202701280005 | 15.00 BRL | 1.2 (other account) | `08` |
++| 11 | 101 | 202701280005 (C) | 15.00 BRL | 1.6, 2.1 | posted 15.00, balance 75.00 |
++| 12 | 101 | 202701270099 | 10.00 BRL | 1.2 (unknown) | `08` |
++| 13 | 303 | 202701280004 | 10.00 BRL | 1.8 | `03` |
++| 14 | 101 | (blank) | 10.00 BRL | 1.1 | `08` |
++
++Expected `REPORT`: opening 4 / 260.00; credits 0; debits 0; reversals 5 / -125.00 (-30 + 20 - 50 - 50 - 15);
++rejected 9; closing 4 / 135.00 (75 - 40 + 0 inactive 50 + 50); reconciled `Y`; rc 4. `HISTORY` = the 8 earlier
++records + the 5 posted reversals with their P and 20270130.
++
++### `tests/cases/reversal-across-days` (three days, HISTORY written by the batch itself)
++
++Accounts before: 101 BRL 100.00, 202 BRL 20.00 (both limit 0).
++
++| Day | ID | Acct | Txn | Row | Expected |
++|---|---|---|---|---|---|
++| 0130 | 202701300001 | 101 | C 10.00 USD | - | posted 51.23 (5.1234, truncated), balance 151.23 |
++| 0130 | 202701300002 | 101 | D 20.00 BRL | - | balance 131.23 |
++| 0130 | 202701300003 | 202 | D 50.00 BRL | - | `09` (POSTTXN) |
++| 0130 | 202701300004 | 202 | C 10.00 BRL | - | balance 30.00 |
++| 0131 | 202701310001 | 101 | R of ..300001, 10.00 USD | 1.6, 2.1 | posted 51.23 (from HISTORY), balance 80.00 |
++| 0131 | 202701310002 | 101 | R of ..300002, 20.00 BRL | 1.6, 2.2 | posted 20.00, balance 100.00 |
++| 0131 | 202701310003 | 202 | R of ..300003, 50.00 BRL | 1.2 (rejected on its day) | `08` (VALIDATE) |
++| 0131 | 202701310004 | 202 | D 25.00 BRL | - | balance 5.00 |
++| 0131 | 202701310005 | 202 | R of ..310004, 25.00 BRL | 1.7, 2.3 | posted 25.00, balance 30.00 |
++| 0201 | 202702010001 | 101 | R of ..300001, 10.00 USD | 1.3 (reversed on an earlier day) | `08` |
++| 0201 | 202702010002 | 101 | R of ..310001, 10.00 USD | 1.2 (reversal of a reversal) | `08` |
++| 0201 | 202702010003 | 202 | R of ..300004, 10.00 BRL | 1.6, 2.1 (two days back) | posted 10.00, balance 20.00 |
++
++Expected `REPORT` per day (rc 4 each day, reconciled `Y`):
++
++| Day | Opening | Credits | Debits | Reversals | Rejected | Closing |
++|---|---|---|---|---|---|---|
++| 0130 | 2 / 120.00 | 2 / 61.23 | 1 / 20.00 | 0 / 0.00 | 1 | 2 / 161.23 |
++| 0131 | 2 / 161.23 | 0 / 0.00 | 1 / 25.00 | 3 / -6.23 | 1 | 2 / 130.00 |
++| 0201 | 2 / 130.00 | 0 / 0.00 | 0 / 0.00 | 1 / -10.00 | 2 | 2 / 120.00 |
+diff --git a/tests/cases/earlier-day-reversal/accounts.txt b/tests/cases/earlier-day-reversal/accounts.txt
+new file mode 100644
+index 0000000..2019b7d
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/accounts.txt
+@@ -0,0 +1,4 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 C BRL 10.00 0.00 A
++1000000303 C BRL 50.00 0.00 I
++1000000404 C BRL 100.00 0.00 A
+diff --git a/tests/cases/earlier-day-reversal/control b/tests/cases/earlier-day-reversal/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/HISTORY b/tests/cases/earlier-day-reversal/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..7a932ef
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/HISTORY
+@@ -0,0 +1,13 @@
++2027012800011000000101C00000003000BRL20270128                                   00000000300020270128
++2027012800021000000101D00000002000BRL20270128                                   00000000200020270128
++2027012800031000000101C00000001000BRL20270128                                   00000000100020270128
++2027012800041000000303C00000001000BRL20270128                                   00000000100020270128
++2027012800051000000101C00000001500BRL20270128                                   00000000150020270128
++2027012900011000000202C00000005000BRL20270129                                   00000000500020270129
++2027012900021000000404C00000001000USD20270129                                   00000000500020270129
++2027012900031000000101R00000001000BRL20270129202701280003                       00000000100020270129
++2027013000011000000101R00000003000BRL20270130202701280001                       00000000300020270130
++2027013000021000000101R00000002000BRL20270130202701280002                       00000000200020270130
++2027013000061000000202R00000005000BRL20270130202701290001                       00000000500020270130
++2027013000071000000404R00000001000USD20270130202701290002                       00000000500020270130
++2027013000111000000101R00000001500BRL20270130202701280005                       00000000150020270130
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/REJECTS b/tests/cases/earlier-day-reversal/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..05811f1
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/REJECTS
+@@ -0,0 +1,9 @@
++2027013000031000000101R00000003000BRL20270130202701280001                       08
++2027013000041000000101R00000001000BRL20270130202701280003                       08
++2027013000051000000101R00000001000BRL20270130202701290003                       08
++2027013000081000000101R00000001501BRL20270130202701280005                       08
++2027013000091000000101R00000001500USD20270130202701280005                       08
++2027013000101000000202R00000001500BRL20270130202701280005                       08
++2027013000121000000101R00000001000BRL20270130202701270099                       08
++2027013000131000000303R00000001000BRL20270130202701280004                       03
++2027013000141000000101R00000001000BRL20270130                                   08
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/REPORT b/tests/cases/earlier-day-reversal/expected/20270130/REPORT
+new file mode 100644
+index 0000000..21440a8
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000004+0000000000260.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000005-0000000000125.00
++REJECTED            000000009+0000000000000.00
++CLOSING-BALANCE     000000004+0000000000135.00
++HASH-ACCOUNTS       000000004+0004000001010.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/STMT b/tests/cases/earlier-day-reversal/expected/20270130/STMT
+new file mode 100644
+index 0000000..3abb460
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/STMT
+@@ -0,0 +1,5 @@
++1000000101202701300001R000000003000BRL000000000700020270130
++1000000101202701300002R000000002000BRL000000000900020270130
++1000000202202701300006R000000005000BRL000000000400020270130
++1000000404202701300007R000000005000BRL000000000500020270130
++1000000101202701300011R000000001500BRL000000000750020270130
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/VALIDTXN b/tests/cases/earlier-day-reversal/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..231544d
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/VALIDTXN
+@@ -0,0 +1,5 @@
++2027013000011000000101R00000003000BRL20270130202701280001                       
++2027013000021000000101R00000002000BRL20270130202701280002                       
++2027013000061000000202R00000005000BRL20270130202701290001                       
++2027013000071000000404R00000001000USD20270130202701290002                       
++2027013000111000000101R00000001500BRL20270130202701280005                       
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt b/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..a49e682
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/accounts.txt
+@@ -0,0 +1,4 @@
++1000000101 C BRL 75.00 0.00 A
++1000000202 C BRL -40.00 0.00 A
++1000000303 C BRL 50.00 0.00 I
++1000000404 C BRL 50.00 0.00 A
+diff --git a/tests/cases/earlier-day-reversal/expected/20270130/rc b/tests/cases/earlier-day-reversal/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/earlier-day-reversal/history.txt b/tests/cases/earlier-day-reversal/history.txt
+new file mode 100644
+index 0000000..8b6b72d
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/history.txt
+@@ -0,0 +1,8 @@
++2027012800011000000101C00000003000BRL20270128                                   00000000300020270128
++2027012800021000000101D00000002000BRL20270128                                   00000000200020270128
++2027012800031000000101C00000001000BRL20270128                                   00000000100020270128
++2027012800041000000303C00000001000BRL20270128                                   00000000100020270128
++2027012800051000000101C00000001500BRL20270128                                   00000000150020270128
++2027012900011000000202C00000005000BRL20270129                                   00000000500020270129
++2027012900021000000404C00000001000USD20270129                                   00000000500020270129
++2027012900031000000101R00000001000BRL20270129202701280003                       00000000100020270129
+diff --git a/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130 b/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..847d29d
+--- /dev/null
++++ b/tests/cases/earlier-day-reversal/inbox/DAILYTXN.20270130
+@@ -0,0 +1,14 @@
++2027013000011000000101R00000003000BRL20270130202701280001                       
++2027013000021000000101R00000002000BRL20270130202701280002                       
++2027013000031000000101R00000003000BRL20270130202701280001                       
++2027013000041000000101R00000001000BRL20270130202701280003                       
++2027013000051000000101R00000001000BRL20270130202701290003                       
++2027013000061000000202R00000005000BRL20270130202701290001                       
++2027013000071000000404R00000001000USD20270130202701290002                       
++2027013000081000000101R00000001501BRL20270130202701280005                       
++2027013000091000000101R00000001500USD20270130202701280005                       
++2027013000101000000202R00000001500BRL20270130202701280005                       
++2027013000111000000101R00000001500BRL20270130202701280005                       
++2027013000121000000101R00000001000BRL20270130202701270099                       
++2027013000131000000303R00000001000BRL20270130202701280004                       
++2027013000141000000101R00000001000BRL20270130                                   
+diff --git a/tests/cases/reversal-across-days/accounts.txt b/tests/cases/reversal-across-days/accounts.txt
+new file mode 100644
+index 0000000..291c5d4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 C BRL 20.00 0.00 A
+diff --git a/tests/cases/reversal-across-days/control b/tests/cases/reversal-across-days/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/reversal-across-days/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/reversal-across-days/expected/20270130/REJECTS b/tests/cases/reversal-across-days/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..8b41afb
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++2027013000031000000202D00000005000BRL20270130                                   09
+diff --git a/tests/cases/reversal-across-days/expected/20270130/REPORT b/tests/cases/reversal-across-days/expected/20270130/REPORT
+new file mode 100644
+index 0000000..caf4161
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000120.00
++CREDITS             000000002+0000000000061.23
++DEBITS              000000001+0000000000020.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000161.23
++HASH-ACCOUNTS       000000002+0002000000303.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270130/STMT b/tests/cases/reversal-across-days/expected/20270130/STMT
+new file mode 100644
+index 0000000..623652b
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/STMT
+@@ -0,0 +1,3 @@
++1000000101202701300001C000000005123BRL000000001512320270130
++1000000101202701300002D000000002000BRL000000001312320270130
++1000000202202701300004C000000001000BRL000000000300020270130
+diff --git a/tests/cases/reversal-across-days/expected/20270130/accounts.txt b/tests/cases/reversal-across-days/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..19ba3f4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 131.23 0.00 A
++1000000202 C BRL 30.00 0.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270130/rc b/tests/cases/reversal-across-days/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/expected/20270131/REJECTS b/tests/cases/reversal-across-days/expected/20270131/REJECTS
+new file mode 100644
+index 0000000..d775802
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/REJECTS
+@@ -0,0 +1 @@
++2027013100031000000202R00000005000BRL20270131202701300003                       08
+diff --git a/tests/cases/reversal-across-days/expected/20270131/REPORT b/tests/cases/reversal-across-days/expected/20270131/REPORT
+new file mode 100644
+index 0000000..aa587eb
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000161.23
++CREDITS             000000000+0000000000000.00
++DEBITS              000000001+0000000000025.00
++REVERSALS           000000003-0000000000006.23
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000130.00
++HASH-ACCOUNTS       000000002+0002000000303.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270131/STMT b/tests/cases/reversal-across-days/expected/20270131/STMT
+new file mode 100644
+index 0000000..aee04d0
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/STMT
+@@ -0,0 +1,4 @@
++1000000101202701310001R000000005123BRL000000000800020270131
++1000000101202701310002R000000002000BRL000000001000020270131
++1000000202202701310004D000000002500BRL000000000050020270131
++1000000202202701310005R000000002500BRL000000000300020270131
+diff --git a/tests/cases/reversal-across-days/expected/20270131/accounts.txt b/tests/cases/reversal-across-days/expected/20270131/accounts.txt
+new file mode 100644
+index 0000000..901acad
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 C BRL 30.00 0.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270131/rc b/tests/cases/reversal-across-days/expected/20270131/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270131/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/expected/20270201/HISTORY b/tests/cases/reversal-across-days/expected/20270201/HISTORY
+new file mode 100644
+index 0000000..4f549ff
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/HISTORY
+@@ -0,0 +1,8 @@
++2027013000011000000101C00000001000USD20270130                                   00000000512320270130
++2027013000021000000101D00000002000BRL20270130                                   00000000200020270130
++2027013000041000000202C00000001000BRL20270130                                   00000000100020270130
++2027013100011000000101R00000001000USD20270131202701300001                       00000000512320270131
++2027013100021000000101R00000002000BRL20270131202701300002                       00000000200020270131
++2027013100041000000202D00000002500BRL20270131                                   00000000250020270131
++2027013100051000000202R00000002500BRL20270131202701310004                       00000000250020270131
++2027020100031000000202R00000001000BRL20270201202701300004                       00000000100020270201
+diff --git a/tests/cases/reversal-across-days/expected/20270201/REJECTS b/tests/cases/reversal-across-days/expected/20270201/REJECTS
+new file mode 100644
+index 0000000..f80e6e2
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/REJECTS
+@@ -0,0 +1,2 @@
++2027020100011000000101R00000001000USD20270201202701300001                       08
++2027020100021000000101R00000001000USD20270201202701310001                       08
+diff --git a/tests/cases/reversal-across-days/expected/20270201/REPORT b/tests/cases/reversal-across-days/expected/20270201/REPORT
+new file mode 100644
+index 0000000..8c858b7
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000130.00
++CREDITS             000000000+0000000000000.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000001-0000000000010.00
++REJECTED            000000002+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000120.00
++HASH-ACCOUNTS       000000002+0002000000303.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/reversal-across-days/expected/20270201/STMT b/tests/cases/reversal-across-days/expected/20270201/STMT
+new file mode 100644
+index 0000000..8da2df9
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/STMT
+@@ -0,0 +1 @@
++1000000202202702010003R000000001000BRL000000000200020270201
+diff --git a/tests/cases/reversal-across-days/expected/20270201/accounts.txt b/tests/cases/reversal-across-days/expected/20270201/accounts.txt
+new file mode 100644
+index 0000000..291c5d4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/accounts.txt
+@@ -0,0 +1,2 @@
++1000000101 C BRL 100.00 0.00 A
++1000000202 C BRL 20.00 0.00 A
+diff --git a/tests/cases/reversal-across-days/expected/20270201/rc b/tests/cases/reversal-across-days/expected/20270201/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/reversal-across-days/expected/20270201/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..3bec05b
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270130
+@@ -0,0 +1,4 @@
++2027013000011000000101C00000001000USD20270130                                   
++2027013000021000000101D00000002000BRL20270130                                   
++2027013000031000000202D00000005000BRL20270130                                   
++2027013000041000000202C00000001000BRL20270130                                   
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131
+new file mode 100644
+index 0000000..6597fa8
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270131
+@@ -0,0 +1,5 @@
++2027013100011000000101R00000001000USD20270131202701300001                       
++2027013100021000000101R00000002000BRL20270131202701300002                       
++2027013100031000000202R00000005000BRL20270131202701300003                       
++2027013100041000000202D00000002500BRL20270131                                   
++2027013100051000000202R00000002500BRL20270131202701310004                       
+diff --git a/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201 b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201
+new file mode 100644
+index 0000000..d10cdae
+--- /dev/null
++++ b/tests/cases/reversal-across-days/inbox/DAILYTXN.20270201
+@@ -0,0 +1,3 @@
++2027020100011000000101R00000001000USD20270201202701300001                       
++2027020100021000000101R00000001000USD20270201202701310001                       
++2027020100031000000202R00000001000BRL20270201202701300004                       

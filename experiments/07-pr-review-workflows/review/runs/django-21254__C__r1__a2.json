@@ -1,0 +1,28 @@
+{
+ "review": "django-21254/C/r1/a2",
+ "case": "django-21254",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1103,
+ "secs": 30.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 5,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "What this change does: `non_atomic_requests()` marks a view so Django does not wrap it in a database transaction, even when `ATOMIC_REQUESTS` (one transaction per request) is on. Before this change, the decorator wrote the mark onto the original function. Now it returns a new wrapper function that carries the mark and leaves the original alone. One test checks that applying the decorator twice no longer changes the first result.\n\n**Must fix:**\n\n1. **Async views stop working** (`django/db/transaction.py:L345-347`)\n   - **What this is:** The new wrapper is always a plain `def`, even when the view is an `async def` view.\n   - **Problem:** The request handler (`django/core/handlers/base.py:L196` and `L250`) calls `iscoroutinefunction(wrapped_callback)` to decide whether a view is async. A coroutine function is an `async def` function. That check now returns False for any decorated async view. Under ASGI, the handler runs the wrapper in a thread and gets back a coroutine that never runs. Under WSGI, the view returns that same coroutine. Either way, `check_response` raises \"didn't return an HttpResponse object. It returned an unawaited coroutine\". Today, `@non_atomic_requests` on an `async def` view works. After this change, it fails on every request. A second, smaller effect: the \"You cannot use ATOMIC_REQUESTS with async views\" check in `make_view_atomic` (L351) no longer sees that the view is async.\n   - **Fix:** Do what the other view decorators do, for example `django/views/decorators/clickjacking.py:L16-32`. If `iscoroutinefunction(view)`, define `async def wrapper(*args, **kwargs): return await view(*args, **kwargs)`. Otherwise keep the sync wrapper. Then `wraps(view)(wrapper)` and set `_non_atomic_requests`.\n   - **If we skip it:** Every project that marks an async view as non-atomic breaks after upgrading, with an error that is hard to trace back to this change.\n\n**Should fix:**\n\n2. **No test for an async view** (`tests/handlers/tests.py:L147-156`)\n   - **What this is:** The new test only uses a sync view and only checks the attribute. It never sends a request through the handler.\n   - **Problem:** Finding 1 passes the whole test suite. No current test decorates an `async def` view with `non_atomic_requests` (I checked `tests/handlers/views.py`).\n   - **Fix:** Add one async view with `@transaction.non_atomic_requests` to `tests/handlers/views.py` and request it with the async client. Assert that the response is 200. A second check, `iscoroutinefunction(decorated_async_view)`, would also do.\n   - **If we skip it:** The async case can break again without anyone noticing.\n\n3. **Release note mentioned but not in the diff** (PR description vs. diff)\n   - **What this is:** The description says the PR \"includes a release note\", but the diff only changes `transaction.py` and the test.\n   - **Problem:** The decorator now returns a new object instead of the same function. Code that relied on `non_atomic_requests(f) is f`, or that set `_non_atomic_requests` by hand later, behaves differently. Users should be told.\n   - **Fix:** Add a short entry to the release notes of the next version (`docs/releases/`).\n   - **If we skip it:** A behavior change ships without a note.\n\nVerdict: fix 1 and 2 first.\n\nNot checked: I could not run the test suite, so the async failure comes from reading the code, not from running it.",
+ "log": "$V08_WORK/reviews/django-21254/C-r1-a2/log.jsonl"
+}

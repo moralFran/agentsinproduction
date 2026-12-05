@@ -1,0 +1,138 @@
+{
+ "review": "celery-10646/B/r1/a2",
+ "case": "celery-10646",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 2.7398,
+ "secs": 147.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 89,
+ "tool_calls": 97,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 9,
+    "tool_calls": 8,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 14,
+    "tool_calls": 14,
+    "findings": 2
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 8,
+    "tool_calls": 8,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 7,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "Chord with generator header made only of empty chains now never runs its body (on native-join backends)",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "With a generator-built header, _freeze_group_tasks filters empty chains only from the results (_freeze_tasks), while header.tasks is reset to regen(tasks2) from the unfiltered _unroll_tasks. _regen.__bool__ is therefore True, so _chord.run skips body.delay([]) and calls apply_chord, which Redis skips for _regen headers. header.apply_async then sees non-empty tasks, _prepared drops every empty chain, and _apply_tasks publishes nothing and never calls set_chord_size. The body never runs and the result hangs, where the code previously raised IndexError.",
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 11,
+    "limited": false
+   },
+   {
+    "title": "Chord with generator header of only empty chains silently never runs its body (previously raised IndexError)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "For a generator chord header, _freeze_group_tasks filters empty chains only out of the frozen results (_freeze_tasks), but sets header.tasks = regen(tasks2) from the unfiltered stream, so it stays truthy (_regen.__bool__). _chord.run therefore calls apply_chord + header.apply_async instead of body.delay([]). _prepared now skips every empty chain, so _apply_tasks publishes nothing and never calls set_chord_size, and on counter-based backends like Redis the body never runs. Before the PR this raised IndexError. A list header avoids this because _freeze_unroll empties self.tasks.",
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 12,
+    "limited": false
+   },
+   {
+    "title": "Head normalisation drops every step for chains like _chain(group(), chain()), so freeze() raises IndexError and apply_async() returns None",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "For _chain(group(), _chain()), the new head loop removes the leading empty group because len(steps) > 1, then splices the empty chain into nothing, so steps is empty and prepare_steps returns ([], []). freeze() then raises IndexError on results[0] and run() returns None. Before the PR the reverse walk spliced the empty chain first and kept the final empty group (steps empty and prev_task None), returning a GroupResult. _chain's constructor and from_dict let this input occur.",
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Generator-based chord header of only empty chains hangs: header.tasks still truthy but no task is ever published",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "For a generator-backed header (_regen), _freeze_group_tasks filters empty chains only in the results generator (_freeze_tasks(tasks1)) and sets self.tasks = regen(tasks2) with the empty-chain clones still in it. _chord.run's `if header.tasks:` is therefore True via _regen.__bool__, so it calls apply_chord and header.apply_async instead of body.delay([]). _prepared now skips every empty chain, so nothing is published and set_chord_size is never called, and Redis apply_chord does nothing for _regen headers. The body never runs and the result hangs, where it used to raise IndexError.",
+    "stop": "end_turn",
+    "turns": 13,
+    "tool_calls": 16,
+    "limited": false
+   },
+   {
+    "title": "Generator-backed chord header of only empty chains never fires the body (silent hang)",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "With a generator header, _freeze_group_tasks filters empty chains only out of the frozen results (_freeze_tasks) but sets self.tasks = regen(tasks2) from the unfiltered clones. `if header.tasks:` in _chord.run is therefore True (regen.__bool__ sees an empty chain), so it skips the body.delay([]) branch. header.apply_async then publishes nothing because _prepared skips every empty chain, and set_chord_size is never called. Redis apply_chord does nothing for _regen results and incr-based backends rely on header task completions, so the body never runs and res.get() hangs.",
+    "stop": "end_turn",
+    "turns": 10,
+    "tool_calls": 15,
+    "limited": false
+   },
+   {
+    "title": "Empty-chain and empty-group checks copied in five places instead of shared",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The empty-chain check appears three times (1806, 1961, 1996), and the head loop repeats the main loop's empty-group check, from_dict, maybe_unroll_group and chain splicing. The copies have already drifted: the generator path drops empty chains from the results but not from self.tasks, and it numbers group_index before filtering. One detail of the finding is wrong: maybe_unroll_group can still put an unspliced chain at the head, so the loop's first-task chain branch is reachable. That path can still lose partial args, e.g. _chain(group(_chain(group(), add.s(10))), add.s(20))(5), which shows the risk of keeping separate copies.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **A chord whose header comes from a generator and contains only empty chains never runs its body**\n   - **Location:** celery/canvas.py:1918-1929, 1952-1961, 1806-1810, 2326-2342\n   - **Type:** bug\n   - **Trigger:** A generator- or regen-backed chord header made up entirely of empty chains, on a backend that uses native chord joins such as Redis. Examples:\n     - `chord((chain() for _ in range(3)), tsum.s()).apply_async()`\n     - `chord(group(c for c in [chain(), chain()]), body).apply_async()`\n   - **What goes wrong:** The chord body is never executed, so `result.get()` blocks forever or until it times out. Before this PR the same call failed immediately with IndexError; now it hangs without any error.\n   - **Evidence:**\n     - In the `_regen` branch of `_freeze_group_tasks`, the code runs `tasks1, tasks2 = itertools.tee(self._unroll_tasks(self.tasks))`.\n     - Empty chains are filtered out only of the frozen results, inside `_freeze_tasks(tasks1, ...)`.\n     - `self.tasks = regen(tasks2)` is built from the unfiltered stream, so it still holds the empty chains.\n     - `_regen.__bool__` (functional.py:264-273) returns True when any element exists, so `if header.tasks:` in `_chord.run` is True. The `body.delay([])` fallback is skipped and `apply_chord` plus `header.apply_async` run instead.\n     - `RedisBackend.apply_chord` (redis.py:586-596) does nothing for `_regen` headers.\n     - `group.apply_async`'s `if not self.tasks` check is also False.\n     - `_prepared` now skips every empty chain (`elif isinstance(task, _chain) and not task.tasks: continue`). As a result, `_apply_tasks` publishes nothing and never calls `set_chord_size`, and the body is never triggered.\n     - List headers are not affected because `_freeze_unroll` writes the filtered `new_tasks` back into `self.tasks`.\n\n2. **Head normalisation removes every step for chains like `_chain(group(), _chain())`**\n   - **Location:** celery/canvas.py:1193-1213\n   - **Type:** bug\n   - **Trigger:** `_chain(group(), _chain()).apply_async()` or `.freeze()`. The same happens with a deserialised `celery.chain` made of empty groups followed by an empty or nested-empty chain.\n   - **What goes wrong:** `freeze()` raises IndexError and `run()` / `apply_async()` returns None. Before this PR the chain returned an empty GroupResult.\n   - **Evidence:**\n     - The head loop pops the leading empty group because `len(steps) > 1`.\n     - It then pops the empty `_chain` head and splices its tasks in with `steps.extendleft(reversed(head.tasks))`, which adds nothing. `steps` ends up empty.\n     - `prepare_steps` therefore returns `([], [])`.\n     - `freeze()` does `return results[0]`, which raises IndexError on the empty list.\n     - `run()` only acts under `if results_from_prepare:` and has no else branch, so it returns None.\n     - The old reverse walk spliced the empty chain first and kept the final empty group, because `prev_task` was None at that point.\n     - Both `_chain`'s constructor and `from_dict` accept this input, so it can occur in practice.\n\n3. **The empty-chain and empty-group checks are copied in several places instead of shared**\n   - **Location:** celery/canvas.py:1193-1213, 1240-1246, 1806-1810, 1954-1961, 1996-1999\n   - **Type:** maintainability\n   - **Trigger:** Any future change to what counts as an empty or no-op step.\n   - **What goes wrong:** Each copy has to be updated by hand, and the copies have already drifted apart:\n     - The generator path filters empty chains out of the results but not out of `self.tasks`, which causes finding 1.\n     - The generator path also numbers `group_index` before filtering.\n   - **Evidence:**\n     - `isinstance(task, _chain) and not task.tasks` appears at 1806, 1961 and 1996. Each copy has a comment saying it mirrors `_prepared`.\n     - The empty-group check at 1205-1210 repeats the one at 1240-1245.\n     - The head loop repeats work from the main loop: `from_dict` and `maybe_unroll_group` (1195-1204 vs 1234-1239), and chain splicing (1197-1202 vs 1257-1260).\n     - The PR description says it removed the shared `_chain_effectively_empty()` helper.\n     - One part of the original finding was wrong: the main loop's first-task chain branch is still reachable, because `maybe_unroll_group` can put an unspliced chain at the head. That path can still lose partial args, for example `_chain(group(_chain(group(), add.s(10))), add.s(20))(5)`.",
+ "log": "$V08_WORK/reviews/celery-10646/B-r1-a2/log.jsonl"
+}

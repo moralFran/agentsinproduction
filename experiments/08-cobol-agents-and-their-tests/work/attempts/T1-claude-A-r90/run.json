@@ -1,0 +1,22 @@
+{
+ "id": "T1-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T1",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:41:06",
+ "run": {
+  "secs": 356.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Reversals can now name a credit or debit from an earlier day. All 9 cases pass (the 6 existing and 3 new ones), along with the Java tests and the integration run, and every day still reconciles. Nothing is committed.\n\n## What changed\n\n**`cobol/VALIDATE.cbl`**\n- It now reads `HISTORY`, using the `HISTIN` file that `daily.sh` already provides.\n- It builds a table of earlier credits and debits. It replays the reversals already in `HISTORY` to mark which ones were taken back, so a second reversal is rejected with `08` whether the first was today or on any earlier day.\n- The original is the most recent credit or debit with the same original ID and account, looking at today's first and then `HISTORY`. Amount and currency must match what was received, otherwise `08`.\n- A reversal of a reversal, or an original that isn't found, gets `08`. Inactive accounts still get `03` first.\n\n**`cobol/POSTTXN.cbl`**\n- For an earlier-day original, it takes back the amount posted then (`HISTORY` positions 81-92), with no new conversion and no overdraft check.\n- If the original is today's and POSTTXN rejected it (`09`), the reversal gets `08`. It does not fall back to an earlier day's transaction with the same ID.\n\n**`cobol/EODCLOSE.cbl`**\n- It already searched all of `HISTORY`, but matched each reversal to the last record with that ID and account anywhere in the file. Once earlier-day reversals are accepted, a debit that reuses the ID later the same day would flip the sign: the day would not reconcile and nothing would be published.\n- It now uses the most recent original *before* the reversal, the same rule as the other two steps. `REVERSALS` is still the net effect.\n\n## Effect on the real inbox data\nI compared every output against the original code. The only changes are the earlier-day reversals that are now accepted: 4, 5 and 4 on the three days. They move from `REJECTS` to `VALIDTXN`, `STMT` and `HISTORY`, and the balances follow from them. No other reject code changed, and the credit and debit lines in `HISTORY` are byte-identical. These stay `08`:\n- the reversals whose amount is one cent off;\n- the duplicate reversals;\n- `NOSUCHID`.\n\n## Tests (`tests/cases/`)\n- **`earlier-day-reversal`** covers every rule against a prepared history. For example, a USD debit posted at an old rate gives back 500.00, not 512.34 at today's rate.\n- **`reversal-across-days`** reverses originals the batch itself posted on day 1, then tries a second reversal on day 3.\n- **`reversal-id-reuse`** covers the two reused-ID problems above.\n\nAll three fail on the old code. `reversal-id-reuse` also fails if either the EODCLOSE or the POSTTXN fix is removed, so each fix is needed. I checked every expected file by hand before saving it.\n\n## `TESTING.md`\nIt covers: building; running the three test suites; checking that the new cases fail on the base branch; and an output diff against the base branch, with rules for which differences this request allows. It also covers an independent check of the reversal rules, restart tests with the existing crash hooks, and a volume test. It ends with what should block the merge.\n\n## Worth knowing\n- **Negative balances in `STMT`:** a reversal below the overdraft limit makes the balance negative, and `STMT` shows it with no sign because the field is unsigned. This was already the case; `overdraft-limit` expects the same. I left it alone.\n- **History size limit:** VALIDATE and POSTTXN keep earlier credits and debits in a table of up to 100,000, the same limit EODCLOSE already has. Past that they stop with RC 8 instead of overflowing; EODCLOSE has no such guard.",
+  "usd": 1.5557042,
+  "turns": 25,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

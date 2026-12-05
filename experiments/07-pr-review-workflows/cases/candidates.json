@@ -1,0 +1,927 @@
+[
+  {
+    "kind": "bug",
+    "repo": "psf/black",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 5627,
+    "intro_url": "https://github.com/psf/black/pull/5627",
+    "intro_merged_at": "2026-11-14T04:20:35Z",
+    "intro_merge_sha": "b10cbe43b8169e688ab86989ddcc8ad2a53ff2cd",
+    "intro_base_sha": "e6928088181fb55872fa9013383a4834002c20bf",
+    "intro_size": {
+      "additions": 126,
+      "deletions": 33,
+      "files": 7
+    },
+    "fix_ref": 5710,
+    "fix_url": "https://github.com/psf/black/pull/5710",
+    "fix_merged_at": "2026-11-20T05:30:29Z",
+    "link_evidence": "This is a regression from #5627 and does not happen with 26.10.1.",
+    "regression_test": "tests/data/cases/preview_long_dict_values.py (new cases appended), run by tests/test_format.py::test_simple_format[preview_long_dict_values]",
+    "bug_summary": "With --preview, a dict value that needs parentheses under a key with an operator (e.g. {name + \"_range\": (lo, hi)}) loses them and Black fails with 'INTERNAL ERROR ... produced invalid code'.",
+    "bug_type": "crash",
+    "files_overlap": [
+      "CHANGES.md",
+      "src/black/linegen.py",
+      "tests/data/cases/preview_long_dict_values.py"
+    ],
+    "test_setup": "pip install -e '.[d]' && pytest tests/test_format.py -k preview_long_dict_values; pure Python",
+    "difficulty": "easy",
+    "notes": "Preview style only. Fix merge sha 516c66ba10e08d6224eda1c61dbcdd1d17f54121. PR base.sha 8061c684 differs from merge parent (squash). intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "psf/black",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 5610,
+    "intro_url": "https://github.com/psf/black/pull/5610",
+    "intro_merged_at": "2026-10-26T18:36:24Z",
+    "intro_merge_sha": "f80efd49a60af5e202ac49499406cadd5305c154",
+    "intro_base_sha": "917ef58f86302a9fce8d5604f3d9166bd93abf1e",
+    "intro_size": {
+      "additions": 138,
+      "deletions": 2,
+      "files": 3
+    },
+    "fix_ref": 5626,
+    "fix_url": "https://github.com/psf/black/pull/5626",
+    "fix_merged_at": "2026-10-30T00:09:37Z",
+    "link_evidence": "This is a regression from #5610 and isn't in a release yet: 26.10.1 formats these fine.",
+    "regression_test": "tests/data/cases/fmtskip_consecutive_statements.py (new), run by tests/test_format.py::test_simple_format[fmtskip_consecutive_statements]",
+    "bug_summary": "Two consecutive statements that each hide a bracket with '# fmt: skip' are glued onto one line (')bar(b  # fmt: skip') and Black fails with an internal error.",
+    "bug_type": "crash",
+    "files_overlap": [
+      "CHANGES.md",
+      "src/black/linegen.py"
+    ],
+    "test_setup": "pip install -e '.[d]' && pytest tests/test_format.py -k fmtskip_consecutive_statements; pure Python",
+    "difficulty": "easy",
+    "notes": "Fix merge sha 408211f4ae4ec7f119aae8a773ad14bcc6a17cba. Same file (linegen.py) as the other black case, different code path. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "pypa/pipx",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 2229,
+    "intro_url": "https://github.com/pypa/pipx/pull/2229",
+    "intro_merged_at": "2026-10-28T17:53:24Z",
+    "intro_merge_sha": "30c37ff45c6154613f4b6227050803cd05a157ab",
+    "intro_base_sha": "3d2fa7505f81b8a85ac3525bb99487839d794229",
+    "intro_size": {
+      "additions": 123,
+      "deletions": 26,
+      "files": 5
+    },
+    "fix_ref": 2350,
+    "fix_url": "https://github.com/pypa/pipx/pull/2350",
+    "fix_merged_at": "2026-10-29T00:30:52Z",
+    "link_evidence": "The regression came with #2229, which started backing up by rename. [`VenvBackup.remove_venv`](...) recorded the backup directory before renaming into it, so the rollback deleted the live environment and then tried to restore a backup that did not exist.",
+    "regression_test": "tests/test_transaction.py::test_remove_venv_keeps_the_venv_when_the_rename_keeps_failing (+ test_remove_venv_moves_the_venv_once_the_rename_succeeds_on_retry, test_remove_venv_restores_a_venv_moved_just_before_an_interrupt)",
+    "bug_summary": "If moving the old venv to the trash fails during an 'install --force' rebuild, the rollback deletes the live venv and raises FileNotFoundError about a backup that does not exist.",
+    "bug_type": "data-loss",
+    "files_overlap": [
+      "src/pipx/commands/transaction.py",
+      "tests/test_transaction.py"
+    ],
+    "test_setup": "pytest tests/test_transaction.py; pure Python (many other pipx tests need PyPI)",
+    "difficulty": "easy",
+    "notes": "Fix merge sha db82046404e165e34dc4f32183f615a974e36c3d. Link URL in the quote shortened to (...). intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "pypa/cibuildwheel",
+    "license": "BSD-2-Clause",
+    "lang": "python",
+    "intro_pr": 3017,
+    "intro_url": "https://github.com/pypa/cibuildwheel/pull/3017",
+    "intro_merged_at": "2026-10-21T14:55:17Z",
+    "intro_merge_sha": "5891574f2a763988a8d41520576fae65a641ac8c",
+    "intro_base_sha": "8c2dcd2e96041a619f5ff03c9638d7941e2553a4",
+    "intro_size": {
+      "additions": 89,
+      "deletions": 8,
+      "files": 7
+    },
+    "fix_ref": 3023,
+    "fix_url": "https://github.com/pypa/cibuildwheel/pull/3023",
+    "fix_merged_at": "2026-10-27T15:20:26Z",
+    "link_evidence": "This fixes a regression introduced in #3017. We added `PIP_CERT` to the environment if there was one, and then used that inside the virtualenv call on the host.",
+    "regression_test": "unit_test/venv_test.py::test_virtualenv_host_call_ignores_target_env",
+    "bug_summary": "The host-side virtualenv call receives the target build environment (PIP_CERT and user env vars), which can break venv creation on the host Python.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "cibuildwheel/venv.py",
+      "unit_test/venv_test.py"
+    ],
+    "test_setup": "pytest unit_test/venv_test.py; pure Python (integration tests under test/ need Docker: not needed)",
+    "difficulty": "easy",
+    "notes": "Fix merge sha 2956993e36a1612a6e56017619b869e0cb33a90d. Intro PR body is marked as AI-written. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "pypa/virtualenv",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 3417,
+    "intro_url": "https://github.com/pypa/virtualenv/pull/3417",
+    "intro_merged_at": "2026-10-17T10:41:17Z",
+    "intro_merge_sha": "2519941bed33ee0d3ac99277f67913e439e476a9",
+    "intro_base_sha": "70a010204e1adff2536222a00b19a529291b3256",
+    "intro_size": {
+      "additions": 154,
+      "deletions": 2,
+      "files": 4
+    },
+    "fix_ref": 3670,
+    "fix_url": "https://github.com/pypa/virtualenv/pull/3670",
+    "fix_merged_at": "2026-11-20T13:15:47Z",
+    "link_evidence": "The rewrite introduced in [#3417](https://github.com/pypa/virtualenv/pull/3417) preserves interpreter paths in console scripts. [...] The old `split(b\"\\n\", ...)` calls counted line feeds inside that path.",
+    "regression_test": "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py::test_pip_launcher_keeps_line_feed_path_in_header",
+    "bug_summary": "With '--seeder pip' on POSIX, a destination path containing a line feed makes the launcher-header rewrite cut a fixed number of lines, leaving path text in the script's Python body.",
+    "bug_type": "security",
+    "files_overlap": [
+      "src/virtualenv/seed/embed/pip_invoke.py",
+      "tests/unit/seed/embed/test_bootstrap_link_via_app_data.py"
+    ],
+    "test_setup": "pytest tests/unit/seed/embed/test_bootstrap_link_via_app_data.py -k line_feed; POSIX, seeds pip (may need the wheel cache or network)",
+    "difficulty": "medium",
+    "notes": "Link is implicit (no 'regression from'): verify in Docker that the split() rewrite came from #3417's diff. Fix addresses a draft security advisory (GHSA-vmhf-2rcw-c624). Fix merge sha a6d010a0511af384c53e535ead8c3373645dded2. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "tox-dev/tox",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 4281,
+    "intro_url": "https://github.com/tox-dev/tox/pull/4281",
+    "intro_merged_at": "2026-10-29T23:03:09Z",
+    "intro_merge_sha": "e3d25316b27943e662d342008427d68dab3a3348",
+    "intro_base_sha": "332b68037cfe2b16adf06afccb357873e0c480d8",
+    "intro_size": {
+      "additions": 166,
+      "deletions": 71,
+      "files": 9
+    },
+    "fix_ref": 4367,
+    "fix_url": "https://github.com/tox-dev/tox/pull/4367",
+    "fix_merged_at": "2026-11-02T16:33:00Z",
+    "link_evidence": "Issue #4365 (linked by the fix): \"My checks suggest that it is caused by #4281 (line 134 in src/tox/plugin/manager.py) that prevents builtin plugins from being registered.\" Fix PR: \"`--runner virtualenv` fails in tox 4.67.5 because the option lists no valid runners ([#4365](https://github.com/tox-dev/tox/issues/4365)).\"",
+    "regression_test": "tests/plugin/test_plugin.py::test_builtin_runner_cli_choice (+ test_external_runner_cli_choice)",
+    "bug_summary": "'tox run --runner virtualenv' fails because built-in runners are no longer registered during the preliminary CLI parse, so --runner has no valid choices.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "src/tox/plugin/manager.py"
+    ],
+    "test_setup": "pytest tests/plugin/test_plugin.py -k runner_cli_choice; pure Python",
+    "difficulty": "medium",
+    "notes": "Attribution to #4281 comes from the reporter in issue #4365, confirmed by the maintainer's fix and release 4.67.6. Intro diff includes 4 doc files. Fix merge sha 88ee49e7839fa1e6577384e7aa8d035915c40a95. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "celery/celery",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 10756,
+    "intro_url": "https://github.com/celery/celery/pull/10756",
+    "intro_merged_at": "2026-10-03T10:48:35Z",
+    "intro_merge_sha": "0d8514c694848531b4ace60531798ea4d385326d",
+    "intro_base_sha": "e0dfab2d06b5c0b42d2df049f1f1106cc76fba5a",
+    "intro_size": {
+      "additions": 80,
+      "deletions": 2,
+      "files": 3
+    },
+    "fix_ref": 10823,
+    "fix_url": "https://github.com/celery/celery/pull/10823",
+    "fix_merged_at": "2026-10-12T13:26:26Z",
+    "link_evidence": "Fixes a regression introduced by #10756 where `_regen` can bypass `map()` during cached iteration, leaving some group tasks unstamped.",
+    "regression_test": "t/unit/utils/test_functional.py::test_regen::test_map_during_cached_iteration (+ test_iter_survives_source_iter_consuming_cache, test_nested_iter)",
+    "bug_summary": "Calling map() on a _regen while it is being iterated from its cache is bypassed, so some tasks of a group are left unstamped.",
+    "bug_type": "wrong-output",
+    "files_overlap": [
+      "celery/utils/functional.py",
+      "t/unit/utils/test_functional.py"
+    ],
+    "test_setup": "pip install -e . -r requirements/test.txt; pytest t/unit/utils/test_functional.py; no broker needed",
+    "difficulty": "easy",
+    "notes": "License file text: BSD 3-clause (API reports NOASSERTION). Fix merge sha a49e5092aacc7de8cf6fd94a6525bf2cfce49d09. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "celery/celery",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 10646,
+    "intro_url": "https://github.com/celery/celery/pull/10646",
+    "intro_merged_at": "2026-09-17T03:08:52Z",
+    "intro_merge_sha": "ff6e7b972f32f826f2d685000a3f0a07b3dced48",
+    "intro_base_sha": "2a887c115f45f2472547959bc71b89c39bc0234a",
+    "intro_size": {
+      "additions": 427,
+      "deletions": 7,
+      "files": 3
+    },
+    "fix_ref": 10834,
+    "fix_url": "https://github.com/celery/celery/pull/10834",
+    "fix_merged_at": "2026-10-13T12:17:15Z",
+    "link_evidence": "Fixes a regression from #10646, reported in https://github.com/celery/celery/pull/10646#issuecomment-6042441674: [...] Both returned an empty `GroupResult` before #10646.",
+    "regression_test": "t/unit/tasks/test_canvas.py::test_chain::test_chain_empty_group_followed_by_empty_chain (+ test_freeze_empty_group_followed_by_empty_chain, test_apply_async_empty_group_followed_by_empty_chain)",
+    "bug_summary": "A chain made of an empty group followed by an empty chain raises IndexError on freeze/apply_async instead of returning an empty GroupResult.",
+    "bug_type": "crash",
+    "files_overlap": [
+      "celery/canvas.py",
+      "t/unit/tasks/test_canvas.py"
+    ],
+    "test_setup": "pip install -e . -r requirements/test.txt; pytest t/unit/tasks/test_canvas.py -k empty_group_followed_by_empty_chain; no broker",
+    "difficulty": "easy",
+    "notes": "Fix PR lists other inputs that 'fail the same way on the commit before #10646', so use only the three named tests. Fix merge sha 0dc4cff6ee6557588b8a0d40724f51ad95443c98. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "scrapy/w3lib",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 291,
+    "intro_url": "https://github.com/scrapy/w3lib/pull/291",
+    "intro_merged_at": "2026-07-28T08:24:48Z",
+    "intro_merge_sha": "54ee9e68b10f9e16b5dd222df3c271e0fa0a7d31",
+    "intro_base_sha": "ed5bf29a967b8de27e017ab9936b64717c01842b",
+    "intro_size": {
+      "additions": 45,
+      "deletions": 2,
+      "files": 2
+    },
+    "fix_ref": 293,
+    "fix_url": "https://github.com/scrapy/w3lib/pull/293",
+    "fix_merged_at": "2026-08-13T12:03:42Z",
+    "link_evidence": "This fixes a regression from #291: the trailing `(?=[ \\t]*(?:;|$))` lookahead added there drops a valid charset whenever anything follows it.",
+    "regression_test": "tests/test_encoding.py::TestRequestEncoding::test_http_encoding_header (extended; only the comma/CRLF asserts are the regression part)",
+    "bug_summary": "http_content_type_encoding() returns None for valid headers when anything follows the charset (e.g. 'text/html;charset=utf-8, text/html'), so decoding falls back to the body's <meta>.",
+    "bug_type": "wrong-output",
+    "files_overlap": [
+      "tests/test_encoding.py",
+      "w3lib/encoding.py"
+    ],
+    "test_setup": "pytest tests/test_encoding.py; pure Python, no deps",
+    "difficulty": "easy",
+    "notes": "The same fix also fixes a pre-existing quoted-string bug (charset inside another parameter's quoted value); the regression test must be the asserts for 'text/html;charset=utf-8, text/html', 'Content-Type: text/html; charset=utf-8\\r\\n' and 'text/html; charset=\"utf-8\", text/html'. Line breaks in the quote collapsed. Fix merge sha 644314bbfea3f070a54ca5a1332978bd9de74f57. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "django/django",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 22039,
+    "intro_url": "https://github.com/django/django/pull/22039",
+    "intro_merged_at": "2026-10-13T13:20:41Z",
+    "intro_merge_sha": "1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8",
+    "intro_base_sha": "31c3e4cf7544597600141d9be60bd919371114c9",
+    "intro_size": {
+      "additions": 223,
+      "deletions": 41,
+      "files": 5
+    },
+    "fix_ref": 22189,
+    "fix_url": "https://github.com/django/django/pull/22189",
+    "fix_merged_at": "2026-10-26T12:45:32Z",
+    "link_evidence": "Commit message of the fix: \"Regression in 1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8.\" PR body: \"Since 1a9fba7a6c2a0acead19bbb45c25ceb0fdcca7c8, `_comment_end_re` and `_verbatim_end_re` require whitespace after `{%`, so `{%endcomment%}` and `{%endverbatim%}` never close a raw block\"",
+    "regression_test": "tests/template_tests/syntax_tests/test_comment.py::CommentSyntaxTests::test_tags_without_spaces; tests/template_tests/syntax_tests/test_verbatim.py::VerbatimTagTests::test_tags_without_spaces",
+    "bug_summary": "'{%endcomment%}' or '{%endverbatim%}' written without spaces no longer closes the raw block, so the rest of the template is swallowed or a TemplateSyntaxError is raised.",
+    "bug_type": "wrong-output",
+    "files_overlap": [
+      "django/template/base.py",
+      "tests/template_tests/syntax_tests/test_comment.py",
+      "tests/template_tests/syntax_tests/test_verbatim.py"
+    ],
+    "test_setup": "pip install -e .; cd tests && python runtests.py template_tests.syntax_tests.test_comment template_tests.syntax_tests.test_verbatim; SQLite default, pure Python",
+    "difficulty": "easy",
+    "notes": "1a9fba7a6c is the PR's merge commit (Django rebases), so the commit-sha link maps 1:1 to PR #22039 (commits/{sha}/pulls). Fix commit 45fe4636d8d147b87040170a6cee4ab036ed2324. intro_base_sha = first parent of the merge commit (API). | 29/11 (external review): intro_base_sha corrected from de6559094e81 (the PR's own first commit; the PR was merged as 2 commits) to 31c3e4cf7544, the commit before the PR; with it the diff has all of the PR's files (GitHub's file list).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "django/django",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 21254,
+    "intro_url": "https://github.com/django/django/pull/21254",
+    "intro_merged_at": "2026-07-13T09:17:57Z",
+    "intro_merge_sha": "bdbda29c3e126754c3ae04ceb5c5d35d49aae01c",
+    "intro_base_sha": "7112007fcaf7a7db8a4a6bb1d45b51d8fa41d0b7",
+    "intro_size": {
+      "additions": 23,
+      "deletions": 4,
+      "files": 2
+    },
+    "fix_ref": 22064,
+    "fix_url": "https://github.com/django/django/pull/22064",
+    "fix_merged_at": "2026-10-09T07:15:24Z",
+    "link_evidence": "Commit message of the fix: \"Fixed #37382, Refs #29303 -- Made @non_atomic_requests recognize async views. Regression in bdbda29c3e126754c3ae04ceb5c5d35d49aae01c.\"",
+    "regression_test": "tests/handlers/tests.py::TransactionsPerRequestTests::test_no_auto_transaction_async (+ view in tests/handlers/views.py and route in tests/handlers/urls.py)",
+    "bug_summary": "Decorating an async view with @transaction.non_atomic_requests returns a sync wrapper, so Django no longer treats the view as async.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "django/db/transaction.py",
+      "tests/handlers/tests.py"
+    ],
+    "test_setup": "pip install -e .; cd tests && python runtests.py handlers; SQLite default, pure Python",
+    "difficulty": "easy",
+    "notes": "Smallest intro (27 lines). Fix commit 93d7e82b6a67aa56a2d9dababfefb8bda543786e. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "pydantic/pydantic",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 13518,
+    "intro_url": "https://github.com/pydantic/pydantic/pull/13518",
+    "intro_merged_at": "2026-07-29T09:25:43Z",
+    "intro_merge_sha": "d0ffa0951e47fd7349032e4b2ea9a54dc28fd435",
+    "intro_base_sha": "ec80ed3e1b941c1edabe7d9e5a2053a1b0580383",
+    "intro_size": {
+      "additions": 35,
+      "deletions": 6,
+      "files": 1
+    },
+    "fix_ref": 13537,
+    "fix_url": "https://github.com/pydantic/pydantic/pull/13537",
+    "fix_merged_at": "2026-07-29T14:06:52Z",
+    "link_evidence": "#13518 changed `SecretStr.__eq__()` to use `secrets.compare_digest()`, which only supports ASCII when given `str` arguments. Comparing two `SecretStr` instances holding non-ASCII values now raises a `TypeError` [...] N/A, regression from #13518, found while reading that commit.",
+    "regression_test": "tests/test_types.py::test_secretstr_equality (3 asserts added, e.g. SecretStr('café') == SecretStr('café'))",
+    "bug_summary": "Comparing two SecretStr values with non-ASCII text (SecretStr('café') == SecretStr('café')) raises TypeError instead of returning True.",
+    "bug_type": "crash",
+    "files_overlap": [
+      "pydantic/types.py"
+    ],
+    "test_setup": "pytest tests/test_types.py -k secretstr_equality; needs pydantic-core==2.47.0 (PyPI wheel if published, else Rust build of the pydantic-core/ workspace member)",
+    "difficulty": "medium",
+    "notes": "Change is pure Python; the only setup risk is pydantic-core. Intro diff is 1 file. Fix merge sha 35b8d94c1435a3e78fc919cfdb439a1ef85a8d6f. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "prometheus/prometheus",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 19502,
+    "intro_url": "https://github.com/prometheus/prometheus/pull/19502",
+    "intro_merged_at": "2026-08-28T12:50:38Z",
+    "intro_merge_sha": "9606e393dc34f915af7689fe66b7936f981687e8",
+    "intro_base_sha": "9e5466380279441ea2a869cc5e871e338f8e9022",
+    "intro_size": {
+      "additions": 182,
+      "deletions": 86,
+      "files": 6
+    },
+    "fix_ref": 19554,
+    "fix_url": "https://github.com/prometheus/prometheus/pull/19554",
+    "fix_merged_at": "2026-08-31T07:06:28Z",
+    "link_evidence": "Introduced in [#19502](https://redirect.github.com/prometheus/prometheus/pull/19502).",
+    "regression_test": "scrape/scrape_test.go::TestTargetScraperZstdFeatureFlag",
+    "bug_summary": "With the zstd scrape feature flag off, the scraper still accepts zstd-compressed responses, so the feature gate is not enforced.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "docs/feature_flags.md",
+      "scrape/scrape.go",
+      "scrape/scrape_test.go"
+    ],
+    "test_setup": "go test ./scrape -run TestTargetScraperZstdFeatureFlag; large module download, no services",
+    "difficulty": "medium",
+    "notes": "Merge commit (2 parents); base = first parent. Fix merge sha 571f1a59306ce837db4c893b8bc855f0d710319a. Fix title: 'scrape: reject zstd responses when the feature flag is off'. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "caddyserver/caddy",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 8284,
+    "intro_url": "https://github.com/caddyserver/caddy/pull/8284",
+    "intro_merged_at": "2026-10-29T13:22:59Z",
+    "intro_merge_sha": "a28f061462ae394b2b488af2692c76f7fe7e9159",
+    "intro_base_sha": "857d5731f381bf9e4fbae06377503fce1bf25058",
+    "intro_size": {
+      "additions": 353,
+      "deletions": 28,
+      "files": 4
+    },
+    "fix_ref": 8400,
+    "fix_url": "https://github.com/caddyserver/caddy/pull/8400",
+    "fix_merged_at": "2026-11-19T07:04:45Z",
+    "link_evidence": "Fix PR title: \"fix: v2.11.9: clearing a handler read deadline installs read_body as a hard deadline, truncating responses of requests longer than read_body (regression from #8284)\"",
+    "regression_test": "modules/caddyhttp/idletimeout_test.go::TestIdleTimeoutReaderTerminalBodyDropsHardDeadline; modules/caddyhttp/server_test.go::TestServer_ServeHTTP_NoBodyClearsReadDeadline",
+    "bug_summary": "When a handler clears its read deadline, Caddy installs the read_body timeout as a hard connection deadline, truncating responses of requests that run longer than read_body.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "modules/caddyhttp/idletimeout.go",
+      "modules/caddyhttp/idletimeout_test.go",
+      "modules/caddyhttp/server.go",
+      "modules/caddyhttp/server_test.go"
+    ],
+    "test_setup": "go test ./modules/caddyhttp -run 'TestIdleTimeoutReaderTerminalBodyDropsHardDeadline|TestServer_ServeHTTP_NoBodyClearsReadDeadline'",
+    "difficulty": "easy",
+    "notes": "Timing-based test: run with -count to check flakiness. Fix merge sha edcdfa0ed88f7dcc1c53720d25218fde9d63eb1e. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "hashicorp/aws-sdk-go-base",
+    "license": "MPL-2.0",
+    "lang": "go",
+    "intro_pr": 1496,
+    "intro_url": "https://github.com/hashicorp/aws-sdk-go-base/pull/1496",
+    "intro_merged_at": "2026-07-23T16:52:12Z",
+    "intro_merge_sha": "889155cf002e43fbbd5c876545ef131b3fed9375",
+    "intro_base_sha": "6d40970629a043520b47750fd0e0256d26a2da23",
+    "intro_size": {
+      "additions": 360,
+      "deletions": 50,
+      "files": 6
+    },
+    "fix_ref": 1503,
+    "fix_url": "https://github.com/hashicorp/aws-sdk-go-base/pull/1503",
+    "fix_merged_at": "2026-08-18T17:39:14Z",
+    "link_evidence": "Fix PR #1503: \"The PR #1496 introduced a bug where the `bytes.Buffer` was returned to the shared pool too early, allowing other API requests or responses to overwrite the buffer.\" Test PR #1502: \"Introduced in #1496 (`logging/buffer_pool.go`), released in `v2.0.0-beta.74`\"",
+    "regression_test": "From PR #1502 (merged 2026-08-18T18:18:48Z, sha e834e2897008babad19271d3a8f72661052eda5c): logger_test.go::TestDefaultResponseBodyLoggerPooledBufferNotOverwritten; logging/http_test.go::TestDefaultRequestBodyLoggerPooledBufferNotOverwritten",
+    "bug_summary": "The logged request/response body is restored from a pooled buffer that is recycled when Log() returns, so a later request overwrites bytes a pending request still has to send (cross-request body corruption).",
+    "bug_type": "concurrency",
+    "files_overlap": [
+      "logger.go",
+      "logger_test.go",
+      "logging/buffer_pool.go",
+      "logging/http.go",
+      "logging/http_test.go"
+    ],
+    "test_setup": "go test . ./logging -run PooledBufferNotOverwritten; no services",
+    "difficulty": "easy",
+    "notes": "Code fix is #1503 (its test changes are 1-line benchmark edits); the regression tests came in #1502, merged 40 min later. Prove: tests from #1502 fail on #1496 merge, pass on #1503 merge (646abbc5feb34c908e5d0aad9816ecd99defb0b1). Merge commit (2 parents). intro_base_sha = first parent of the merge commit (API).",
+    "proof_repeat": "run every state with repetitions (go test -count=N, N fixed before the proof; record the failure rate): the tests rely on a second sync.Pool Get() reusing the same buffer, which sync.Pool does not guarantee",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "connectrpc/connect-go",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 985,
+    "intro_url": "https://github.com/connectrpc/connect-go/pull/985",
+    "intro_merged_at": "2026-09-23T18:17:55Z",
+    "intro_merge_sha": "7fab2323ba7e5739fc2055aa0210eae19e168d14",
+    "intro_base_sha": "2168d015cc8fbe59e023ec58e3ed99c78c5364c6",
+    "intro_size": {
+      "additions": 54,
+      "deletions": 0,
+      "files": 2
+    },
+    "fix_ref": 1053,
+    "fix_url": "https://github.com/connectrpc/connect-go/pull/1053",
+    "fix_merged_at": "2026-10-30T17:07:29Z",
+    "link_evidence": "This fixes error handling for clients on transport failures. Regression from #985. The mapped `EPIPE`, `ECONNRESET` and HTTP/2 disconnect should be `CodeUnavailabe` for clients to allow for retry.",
+    "regression_test": "connecthttp/client_ext_test.go::TestConnectionReset; connecthttp/duplex_http_call_test.go::TestWriteSenderClientDisconnected",
+    "bug_summary": "Client-side transport failures (EPIPE, ECONNRESET, HTTP/2 disconnect) are mapped to CodeCanceled instead of CodeUnavailable, so clients do not retry.",
+    "bug_type": "error-handling",
+    "files_overlap": [
+      "connecthttp/error.go"
+    ],
+    "test_setup": "go test ./connecthttp -run 'TestConnectionReset|TestWriteSenderClientDisconnected'",
+    "difficulty": "easy",
+    "notes": "Chained with the next case: the fix #1053 is itself the intro of the #1067 regression. Typo 'CodeUnavailabe' is in the original. Fix merge sha 2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a. intro_base_sha = first parent of the merge commit (API).",
+    "proof_test": "TestConnectionReset (connecthttp/client_ext_test.go, added by #1053)",
+    "answer_key_scope": "client-side mapping of transport failures; TestWriteSenderClientDisconnected is not used as proof: #985 changed only connecthttp/error.go and internal/memhttp/listener.go, and writeSender.Send already returned the raw error before it (re-checked 29/11); that test protects the fix's implementation",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "connectrpc/connect-go",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 1053,
+    "intro_url": "https://github.com/connectrpc/connect-go/pull/1053",
+    "intro_merged_at": "2026-10-30T17:07:29Z",
+    "intro_merge_sha": "2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a",
+    "intro_base_sha": "c0dff8a1b39a7003797a8b63443eb99d73f5505b",
+    "intro_size": {
+      "additions": 195,
+      "deletions": 7,
+      "files": 4
+    },
+    "fix_ref": 1067,
+    "fix_url": "https://github.com/connectrpc/connect-go/pull/1067",
+    "fix_merged_at": "2026-11-11T15:10:56Z",
+    "link_evidence": "#1053 moved the disconnect mapping to server writes only and server reads lost it. [...] Regression from #1053.",
+    "regression_test": "connecthttp/connect_ext_test.go::TestClientDisconnectBeforeCancel",
+    "bug_summary": "When the client disconnects while the server is reading the request body, the server no longer maps the failure to CodeCanceled.",
+    "bug_type": "error-handling",
+    "files_overlap": [
+      "connecthttp/duplex_http_call.go"
+    ],
+    "test_setup": "go test ./connecthttp -run TestClientDisconnectBeforeCancel",
+    "difficulty": "easy",
+    "notes": "Race between the request-context cancel and the failing read (net/http): run with -count=20 to check stability. Fix merge sha bdcd0d5fd2bee8031def985ef4a78dc2bf545e4e. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "tailscale/tailscale",
+    "license": "BSD-3-Clause",
+    "lang": "go",
+    "intro_pr": 21359,
+    "intro_url": "https://github.com/tailscale/tailscale/pull/21359",
+    "intro_merged_at": "2026-09-17T21:22:33Z",
+    "intro_merge_sha": "027e249fcf664458a5dae7fa71b418b80750f9c9",
+    "intro_base_sha": "16d19a7e5eeb85f1b0b152f1584771af74a059a5",
+    "intro_size": {
+      "additions": 167,
+      "deletions": 15,
+      "files": 6
+    },
+    "fix_ref": 21524,
+    "fix_url": "https://github.com/tailscale/tailscale/pull/21524",
+    "fix_merged_at": "2026-09-29T15:50:23Z",
+    "link_evidence": "The regression was introduced by 027e249fcf (#21359), merged 2026-09-17.",
+    "regression_test": "net/socks5/socks5_test.go::TestTCPBackendReset; net/socks5/socks5_test.go::TestTCPBackendResetMidResponse",
+    "bug_summary": "The SOCKS5 proxy shuts down the read side after the peer's FIN (fails with ENOTCONN on macOS, and on Linux in TIME_WAIT) and does not close both connections when one direction fails, leaving the other side waiting.",
+    "bug_type": "error-handling",
+    "files_overlap": [
+      "net/socks5/socks5.go",
+      "net/socks5/socks5_test.go"
+    ],
+    "test_setup": "go test ./net/socks5 -run 'TestTCPBackendReset'; large module, no services",
+    "difficulty": "medium",
+    "notes": "OS-dependent: the macOS symptom (ENOTCONN) will not show in a Linux container; the teardown-on-error tests should. Fix merge sha b8dc4061b0451836e8528d9780d58f5f61cb3082. intro_base_sha = first parent of the merge commit (API). | 29/11 (external review): intro_base_sha corrected from 35848427ce65 (the PR's own first commit; the PR was merged as 2 commits) to 16d19a7e5eeb, the commit before the PR; with it the diff has all of the PR's files (GitHub's file list).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "sigstore/sigstore",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 2355,
+    "intro_url": "https://github.com/sigstore/sigstore/pull/2355",
+    "intro_merged_at": "2026-07-31T16:04:50Z",
+    "intro_merge_sha": "ee9fe03b11a63574abdfbee85dd776ad28106e69",
+    "intro_base_sha": "b34fd136256f7275252c9b26fd2d59790a358284",
+    "intro_size": {
+      "additions": 74,
+      "deletions": 59,
+      "files": 3
+    },
+    "fix_ref": 2410,
+    "fix_url": "https://github.com/sigstore/sigstore/pull/2410",
+    "fix_merged_at": "2026-09-06T14:06:09Z",
+    "link_evidence": "Regression introduced by #2355. [...] **Regression:** introduced by #2355 while gating the EC (un)wrapping behind `signatureRequiresECWrapping`. Before #2355 (v1.10.5) it was correct `r||s`; after #2355 (v1.10.9 / current main) it is `r||r`.",
+    "regression_test": "pkg/signature/kms/azure/signer_roundtrip_test.go::TestVerifySignatureRoundTrip; ::TestVerifySignatureECFixedWidthEncoding (new file)",
+    "bug_summary": "Azure KMS ECDSA signatures are re-encoded as r||r instead of r||s, so verifying a valid EC signature fails.",
+    "bug_type": "security",
+    "files_overlap": [
+      "pkg/signature/kms/azure/signer.go"
+    ],
+    "test_setup": "cd pkg/signature/kms/azure && go test -run 'TestVerifySignature' (own go.mod)",
+    "difficulty": "easy",
+    "notes": "Test file is new in the fix, so on the intro head it must be copied in. Fix merge sha 5b3d7394abc3e663928559fc68c72984461180c8. intro_base_sha = first parent of the merge commit (API).",
+    "proof_test": "adapted round-trip check with distinct, full-width r and s (written by us from TestVerifySignatureRoundTrip; recorded as an adaptation)",
+    "answer_key_scope": "the PR's bug is r duplicated in place of s (r||r); the missing zero-padding of r and s (TestVerifySignatureECFixedWidthEncoding) already existed before #2355 (signer.go at b34fd13 appends r.Bytes() and s.Bytes() unpadded, re-checked 29/11): a pre-existing defect, tested separately and not counted as this PR's known bug",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "bug",
+    "repo": "grpc/grpc-go",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 9226,
+    "intro_url": "https://github.com/grpc/grpc-go/pull/9226",
+    "intro_merged_at": "2026-07-22T05:22:43Z",
+    "intro_merge_sha": "081051cebab0e4e0a7dc3fbd35c67770959cdb67",
+    "intro_base_sha": "506edc46b7a4e516fc7c2e07e7f72a72abe000e3",
+    "intro_size": {
+      "additions": 198,
+      "deletions": 45,
+      "files": 4
+    },
+    "fix_ref": 9404,
+    "fix_url": "https://github.com/grpc/grpc-go/pull/9404",
+    "fix_merged_at": "2026-09-10T18:04:38Z",
+    "link_evidence": "The `defaultStreamInterceptor` was introduced in #9226. [...] This ensures that the work of the `defaultStreamInterceptor` stays invisible to the user interceptors.",
+    "regression_test": "stream_test.go: TestDefaultStreamInterceptor (modified: asserts recvMsgCount and closeSendCount == 1; run as -run 'Test/DefaultStreamInterceptor'); test/xds/xds_client_filter_e2e_test.go: TestDefaultStreamInterceptor_InteractionWithXDSFilters (new)",
+    "bug_summary": "Because defaultStreamInterceptor runs before user interceptors, a user stream interceptor sees its extra CloseSend and second RecvMsg calls on non-streaming sides of an RPC.",
+    "bug_type": "wrong-behavior",
+    "files_overlap": [
+      "clientconn.go",
+      "stream.go",
+      "stream_test.go"
+    ],
+    "test_setup": "go test . -run 'Test/DefaultStreamInterceptor'; go test ./test/xds -run 'Test/DefaultStreamInterceptor_InteractionWithXDSFilters' (in-process, no network)",
+    "difficulty": "medium",
+    "notes": "Weakest link of the list: the fix says where the interceptor 'was introduced', not 'regression'; the user-visible effect is extra calls on user interceptors. Fix merge sha 2fbc8839f646417cb39e4e58cfe3d94dec68ac38. intro_base_sha = first parent of the merge commit (API).",
+    "proof_states": {
+      "base": null,
+      "pr": null,
+      "pr_plus_fix": null
+    }
+  },
+  {
+    "kind": "control",
+    "repo": "psf/black",
+    "license": "MIT",
+    "lang": "python",
+    "intro_pr": 5430,
+    "intro_url": "https://github.com/psf/black/pull/5430",
+    "intro_merged_at": "2026-09-24T21:36:43Z",
+    "intro_merge_sha": "5f4516d267e705f73a648a713cf1b25cb0c9d019",
+    "intro_base_sha": "601c629e1107afe11c984e89ac0209307e3d4739",
+    "intro_size": {
+      "additions": 52,
+      "deletions": 0,
+      "files": 3
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: PR timeline, issue/PR search for '#5430' after merge, commit search. Only mention: release PR #5478. One timeline 'referenced' event points to commit 5cf1d342c1, which the repo API cannot resolve (likely a fork).",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "pytest tests/test_format.py; pure Python",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Fix crash on '# fmt: skip' in a decorated function group in stubs (src/black/lines.py + data case)."
+  },
+  {
+    "kind": "control",
+    "repo": "celery/celery",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 10668,
+    "intro_url": "https://github.com/celery/celery/pull/10668",
+    "intro_merged_at": "2026-09-21T09:14:34Z",
+    "intro_merge_sha": "263584bab4ada4202e50d25a7723e2a6283a884e",
+    "intro_base_sha": "beef13ac9996b49ecc4aa9c7363cc0dd20db3da3",
+    "intro_size": {
+      "additions": 373,
+      "deletions": 36,
+      "files": 11
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: PR timeline has no cross-references; no issue/PR or commit mentions '#10668' after merge.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "pytest t/unit/worker t/unit/utils/test_collections.py; no broker (integration/smoke tests in the PR need one)",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Fix revoked tasks running anyway after mingle merged revoke stamps from another host (worker state, mingle, control). Largest control, size close to the celery #10646 case."
+  },
+  {
+    "kind": "control",
+    "repo": "django/django",
+    "license": "BSD-3-Clause",
+    "lang": "python",
+    "intro_pr": 21754,
+    "intro_url": "https://github.com/django/django/pull/21754",
+    "intro_merged_at": "2026-08-31T15:58:00Z",
+    "intro_merge_sha": "fe81969e83d03b61e587a28ddebb92b9fca2b441",
+    "intro_base_sha": "73cc09f14f13fedddc14d6ba5b287cb33c24e4a4",
+    "intro_size": {
+      "additions": 212,
+      "deletions": 14,
+      "files": 6
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: no timeline cross-references; commit search for 'fe81969e83' returns only the commit itself; no commit mentions '37263' after 2026-09-01.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "cd tests && python runtests.py admin_changelist; SQLite",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Fixed #37263 -- changelist __exact search crashes and over-matching (admin options/formfields). This PR is itself the fix of an older regression (Regression in 4cecf3039586); as a control it only matters that nothing points back at it."
+  },
+  {
+    "kind": "control",
+    "repo": "caddyserver/caddy",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 7975,
+    "intro_url": "https://github.com/caddyserver/caddy/pull/7975",
+    "intro_merged_at": "2026-08-31T20:20:04Z",
+    "intro_merge_sha": "62a72977e58c87fad7e7726c18b58f10c653f2d3",
+    "intro_base_sha": "d0e93c23a1ca0e542916392c401a13d6870b8204",
+    "intro_size": {
+      "additions": 61,
+      "deletions": 1,
+      "files": 2
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: only cross-references are release proposal #8091 and a downstream version bump (ZingyAwesome/caddy-docker#16).",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "go test . (root package; new test file listeners_port_span_test.go)",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Fix ParseNetworkAddress port-range span off-by-one (listeners.go + new test)."
+  },
+  {
+    "kind": "control",
+    "repo": "connectrpc/connect-go",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 955,
+    "intro_url": "https://github.com/connectrpc/connect-go/pull/955",
+    "intro_merged_at": "2026-08-13T14:10:57Z",
+    "intro_merge_sha": "eae42d2d4170abc63c213e9091eecf2c6bd70439",
+    "intro_base_sha": "2cfd7899157774f75f964d395c266e48775e93cc",
+    "intro_size": {
+      "additions": 49,
+      "deletions": 2,
+      "files": 2
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: only release PR #972 ('Prepare for v1.21.0', commit 41b7f302f0) and a downstream dependency update mention it.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "go test . (root package; test added in client_ext_test.go)",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Fix off-by-one in WithHTTPGetMaxURLSize URL length check (protocol_connect.go)."
+  },
+  {
+    "kind": "control",
+    "repo": "tailscale/tailscale",
+    "license": "BSD-3-Clause",
+    "lang": "go",
+    "intro_pr": 21331,
+    "intro_url": "https://github.com/tailscale/tailscale/pull/21331",
+    "intro_merged_at": "2026-09-17T16:00:02Z",
+    "intro_merge_sha": "408504af8926f87ac6177cca91f6e6bef1682143",
+    "intro_base_sha": "b16bc957aaaa67a8c5f32349857da38a1026eb92",
+    "intro_size": {
+      "additions": 89,
+      "deletions": 59,
+      "files": 4
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: no timeline cross-references; no issue/PR or commit mentions '#21331' after merge.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "go test ./net/packet",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: net/packet: fix Transport panic from a bad IPv4 IHL (packet.go + fuzz test). Touches fuzz/oss-fuzz.sh as well."
+  },
+  {
+    "kind": "control",
+    "repo": "prometheus/prometheus",
+    "license": "Apache-2.0",
+    "lang": "go",
+    "intro_pr": 19796,
+    "intro_url": "https://github.com/prometheus/prometheus/pull/19796",
+    "intro_merged_at": "2026-09-23T17:13:15Z",
+    "intro_merge_sha": "5f325dd18c88077d00a0e54554b3433696a24664",
+    "intro_base_sha": "2911b66538385236d591b151c83f0f0b9946043e",
+    "intro_size": {
+      "additions": 68,
+      "deletions": 7,
+      "files": 2
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: cross-referenced by open refactor PR #19026 (a rebase note that keeps 'the per-attempt client() snapshot (#19796)') and by grafana/loki#8586 (generic data-race issue). Neither reports a bug in #19796.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "go test -race ./storage/remote",
+    "difficulty": "medium",
+    "notes": "No known bug (not 'bug-free'). Change: storage/remote: fix data race between SetClient and in-flight sends (queue_manager.go). Weakest control: same code is being refactored by #19026."
+  },
+  {
+    "kind": "control",
+    "repo": "pypa/cibuildwheel",
+    "license": "BSD-2-Clause",
+    "lang": "python",
+    "intro_pr": 2953,
+    "intro_url": "https://github.com/pypa/cibuildwheel/pull/2953",
+    "intro_merged_at": "2026-08-02T05:01:14Z",
+    "intro_merge_sha": "b2533d3833f62ee9126449ef8dd569d642a59e82",
+    "intro_base_sha": "f05f72d4c19687f4ee1c53cf5d5e695824f64e10",
+    "intro_size": {
+      "additions": 150,
+      "deletions": 2,
+      "files": 3
+    },
+    "fix_ref": null,
+    "fix_url": null,
+    "fix_merged_at": null,
+    "link_evidence": "Searched 29/11/2026: no timeline cross-references; no issue/PR or commit mentions '#2953' after merge.",
+    "regression_test": null,
+    "bug_summary": null,
+    "bug_type": null,
+    "files_overlap": [],
+    "test_setup": "pytest unit_test/download_test.py; pure Python",
+    "difficulty": "easy",
+    "notes": "No known bug (not 'bug-free'). Change: Survive short network outages when downloading (retry in cibuildwheel/util/file.py + unit test; also edits CI workflow). Touches cibuildwheel/util/file.py, which the bug case #3017 edits later (October)."
+  }
+]

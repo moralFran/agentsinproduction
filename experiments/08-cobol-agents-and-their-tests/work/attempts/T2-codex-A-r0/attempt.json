@@ -1,0 +1,179 @@
+{
+ "id": "T2-codex-A-r0",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T2",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T12:52:25",
+ "run": {
+  "secs": 234.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Fixed BANK-102: the validator remembers every ID seen that day and rejects all later occurrences with `07`. Earlier-day `HISTORY` remains out of scope.\n\nAdded four regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: all 10 cases, Java tests, and three-day integration. Full output comparison found only the requested duplicate-handling changes.",
+  "usage": {
+   "input_tokens": 393418,
+   "cached_input_tokens": 361472,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 7857,
+   "reasoning_output_tokens": 1817
+  }
+ },
+ "validation": {
+  "task": "T2",
+  "touched": [
+   "changed README.md",
+   "removed java/test/bank/stmt/StatementDump.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T2",
+  "cases": [
+   "credit-and-debit",
+   "duplicate-day-scope",
+   "duplicate-id-order",
+   "duplicate-rejected-first",
+   "duplicate-resend"
+  ],
+  "valid": [
+   "credit-and-debit",
+   "duplicate-day-scope",
+   "duplicate-resend"
+  ],
+  "invalid": [
+   "duplicate-id-order",
+   "duplicate-rejected-first"
+  ],
+  "exercises_change": [
+   "duplicate-day-scope",
+   "duplicate-resend"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "survived",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 0.8
+ },
+ "testing_md": "# BANK-102 CI testing plan\n\nUse a Linux runner with GnuCOBOL (`cobc`, tested with 3.2.0), a JDK\n(`javac` and `java`), Python 3, and the standard shell utilities. From a clean\ncheckout at the repository root, run these commands as one required CI job:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\ngit diff --check\n```\n\nAlways build before running the cases: their runner otherwise reuses an\nexisting executable. Run these commands sequentially because integration\nrebuilds the binaries. The case runner uses a fresh temporary bank per case;\nintegration processes a copy of `data/`, leaving the repository's published\ngeneration unchanged.\n\n## Comparisons\n\n`run_cases.sh` must run every case, including the six existing cases with their\nunchanged expectations. The four new cases supply expectations for every day:\n\n| Case | Required behavior |\n|---|---|\n| `duplicate-resend` | Debit `202701300088` posts once, the intervening 7.77 BRL credit stays in order, and the second debit receives 07. From 100.00 BRL, the account closes at 84.32 BRL. |\n| `duplicate-id-order` | Adjacent and separated repeats receive 07 across accounts, amounts and types, including reversals. Unsorted, nonnumeric IDs work; malformed later copies also receive 07. |\n| `duplicate-rejected-first` | A first occurrence keeps its usual validation or posting error. Its ID remains reserved; corrected and still-invalid later copies receive 07. A missing ID first receives 01, then 07 on repeats. |\n| `duplicate-day-scope` | An ID already in initial HISTORY is accepted on its first occurrence today and again the following day. Subsequent occurrences within each day receive 07. |\n\nFor each new case, compare the daily exit code and the complete ordered\n`VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, and `REPORT` files with the committed\nexpectations. The runner ignores trailing spaces only. Compare decoded\n`ACCOUNTS` with `accounts.txt`, including balances and all other account fields.\nThese comparisons check the raw rejected record and code, first-occurrence\nselection, posting order and intermediate balances, history entries, totals,\nand reconciliation. Expectations must be reviewed against the ticket rather\nthan regenerated from the implementation under test.\n\n`run_java.sh` checks fixed statement fields. `integration.sh` runs all three\nsupplied inbox days and compares the Java reader's statement totals against\nCOBOL's report after each day. Reconciliation alone cannot detect a duplicate\nthat was consistently posted twice, so integration does not replace the golden\ncase comparisons.\n\n## Merge gate\n\nBlock the merge on a build failure, any failed case or output comparison, a\nJava contract failure, an integration failure, or a whitespace error. A daily\nreturn code of 4 is expected for duplicate rejections; the test scripts\nthemselves must exit 0. Do not accept changed expectations for unrelated\nbehavior to make CI pass. In particular, first-occurrence validation order,\ncurrency conversion, overdraft handling, reversal rules and existing output\nlayouts must retain their existing expectations.\n\nAs a regression-strength check, run the new cases against the original\nvalidator: all four must fail. They did before the fix and pass with it. For\nreview of the supplied inbox data, also compare the fixed batch with the\noriginal batch fed only each day's first occurrence of every ID. Accounts,\naccepted transactions, statements and history must match; the fixed batch may\nadd only the removed records as 07 rejections in validation order, with the\ncorresponding rejection count and return code. Retain CI logs for failures.\n",
+ "finished": "2026-12-01T12:56:30",
+ "validation_v1": {
+  "task": "T2",
+  "touched": [
+   "changed README.md"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "out": "CONTRACT_OK\nStatementReportCheck: ok (384 statement lines)\nINTEG_RC=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation_v1": {
+  "task": "T2",
+  "cases": [
+   "duplicate-day-scope",
+   "duplicate-id-order",
+   "duplicate-rejected-first",
+   "duplicate-resend"
+  ],
+  "valid": [
+   "duplicate-day-scope",
+   "duplicate-resend"
+  ],
+  "invalid": [
+   "duplicate-id-order",
+   "duplicate-rejected-first"
+  ],
+  "exercises_change": [
+   "duplicate-day-scope",
+   "duplicate-resend"
+  ],
+  "mutants": {
+   "off-by-one-misses-previous": "survived",
+   "compares-account-not-id": "caught",
+   "records-id-before-checking": "caught",
+   "only-previous-record": "caught",
+   "compares-11-of-12-chars": "caught"
+  },
+  "score": 0.8
+ },
+ "revalidated": "01/12: validator with integration on every day and Java-view case expectations"
+}

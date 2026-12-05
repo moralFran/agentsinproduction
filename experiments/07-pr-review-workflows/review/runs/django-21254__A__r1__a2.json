@@ -1,0 +1,28 @@
+{
+ "review": "django-21254/A/r1/a2",
+ "case": "django-21254",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1256,
+ "secs": 39.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 7,
+ "tool_calls": 8,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "1. **Async views decorated with `non_atomic_requests()` stop working** (django/db/transaction.py:345-350). Type: bug.\n   - **Trigger:** any `async def` view (or the result of `as_view()` on an async class-based view) decorated with `@transaction.non_atomic_requests` or `@transaction.non_atomic_requests(using=...)`.\n   - **What goes wrong:** the new wrapper is always a plain `def wrapper(*args, **kwargs): return view(*args, **kwargs)`. For an async view, it returns a coroutine but `inspect.iscoroutinefunction(wrapper)` is now False. The request handlers decide how to run a view from that check:\n     - ASGI path, `_get_response_async`, django/core/handlers/base.py:250-257: the wrapper is treated as a sync view and wrapped in `sync_to_async`. Awaiting it gives back the inner coroutine, not a response. `check_response` (base.py:323-343) then raises `ValueError: ... returned an unawaited coroutine instead`. The coroutine never runs.\n     - WSGI path, base.py:196-199: `async_to_sync` is skipped, so the coroutine comes back and fails in the same way.\n     - `make_view_atomic`, base.py:347-356: the `iscoroutinefunction(view)` guard that raises \"You cannot use ATOMIC_REQUESTS with async views\" is silently skipped. With `ATOMIC_REQUESTS` enabled on a database the view isn't exempted from, the async view now gets wrapped in `transaction.atomic` instead of raising the documented error.\n   - **Evidence:** before this patch the function was returned unchanged, so async detection still worked. Django's own decorator that does the same job handles both cases: `csrf_exempt` (django/views/decorators/csrf.py:56-68) builds an `async def _view_wrapper` when `iscoroutinefunction(view_func)` is true. This patch needs the same split (or `markcoroutinefunction`), plus a test with an async view.\n\n2. **The release note mentioned in the description is not in the diff** (docs/releases). Type: maintainability.\n   - **Trigger:** reviewing the PR as submitted.\n   - **What goes wrong:** the description says it \"includes a release note\", but the diff only touches `django/db/transaction.py` and `tests/handlers/tests.py`. Searching `docs/releases` for `non_atomic_requests` finds nothing. The decorator now returns a new object instead of the same function, which users can notice (for example identity checks, or code that set attributes on the original function after decorating). That change should be documented.\n\n3. **The regression test doesn't check the case the ticket is about** (tests/handlers/tests.py:147-156). Type: maintainability.\n   - **Trigger:** the ticket's scenario: decorating the same function `f` twice with different `using` values, and checking that `f` itself stays untouched.\n   - **What goes wrong:** the test checks that `wrapped_once` isn't changed when it is wrapped again. It never checks that `my_view` has no `_non_atomic_requests` attribute, and it never decorates `my_view` directly twice. It also only covers a sync view, so it would not catch finding 1.\n   - **Evidence:** the test body only asserts on `wrapped_once` and `wrapped_twice`.\n\nWhat I checked besides these:\n- **`functools.wraps` copying `__dict__`:** the wrapper briefly shares the original set object, but the attribute is reassigned to a new set straight away, so the original view is not mutated.\n- **Class-based views:** `as_view()` copying attributes from `dispatch` (generic/base.py:118) still works.\n- **`method_decorator`:** attributes set on the decorated dummy are still copied through.\n- **Handler lookup:** `make_view_atomic` still reads `_non_atomic_requests` from the resolved callback.\n- **Security and performance:** nothing relevant. The only cost is one extra function call per request for decorated views.",
+ "log": "$V08_WORK/reviews/django-21254/A-r1-a2/log.jsonl"
+}

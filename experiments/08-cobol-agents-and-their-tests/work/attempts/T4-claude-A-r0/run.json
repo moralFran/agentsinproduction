@@ -1,0 +1,22 @@
+{
+ "id": "T4-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T4",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:05:24",
+ "run": {
+  "secs": 134.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Amounts converted into EUR accounts are now rounded half-even, and every other conversion still truncates. All test suites pass. Nothing is committed yet.\n\n**The change** (`cobol/POSTTXN.cbl`, in `CONVERT-AMOUNT`): the exact product (amount \u00d7 rate, kept at 8 decimals so nothing is rounded in between) now goes through `COMPUTE \u2026 ROUNDED MODE IS NEAREST-EVEN` when the account is in EUR. Other accounts keep the old truncating line, and a transaction in the account's own currency still isn't converted. GnuCOBOL 3.2 accepts this with `-std=ibm -Wall` and no warnings, and gives 0.125 \u2192 0.12 and 0.135 \u2192 0.14. I also updated the program header and the POSTTXN section of `README.md`.\n\n**What changed in the outputs:** I ran all three sample days before and after the change and compared the results:\n- 8 posted amounts changed, all on EUR accounts receiving USD or BRL, and each went up by exactly 0.01. The only other differences are those accounts' later balances and the REPORT totals, which still reconcile.\n- The accepted and rejected transactions and the exit codes are identical.\n- A separate Python check using exact decimal arithmetic agrees with all 343 amounts posted in those days, both before (truncation) and after (new rule). That includes 20 values sitting exactly on a half cent.\n\n**New test case:** `tests/cases/conversion-eur-half-even` covers:\n- exact halves going down and up to the even cent, from USD and from BRL;\n- a value just above half (checks there's no intermediate rounding) and one just below;\n- a EUR transaction into a EUR account (not converted), and a debit;\n- USD and BRL accounts that still truncate, including an exact half.\n\nIt also covers two side effects that follow from the rule:\n- **Overdraft:** a debit can now be rejected with code 09 because the extra rounded-up cent takes it past the overdraft limit.\n- **Reversal:** a reversal takes back the rounded amount.\n\nI confirmed the case fails on the old code and passes on the new.\n\n**Tests:** all 7 cases in `run_cases.sh`, `run_java.sh` and `integration.sh` pass. The existing `conversion-truncates` case didn't need changing, because its value (112.623435) gives 112.62 under both rules.\n\n**`TESTING.md`** sets out the CI plan. Six things would block the merge:\n- the build fails or has new warnings;\n- any case fails, or an existing case's expected files are edited without sign-off;\n- a new case passes against the old code;\n- the Java or integration checks fail;\n- the before/after comparison on the sample data shows any change outside the rule;\n- the independent decimal check disagrees with any posted amount.",
+  "usd": 0.6668149999999999,
+  "turns": 19,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

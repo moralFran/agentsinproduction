@@ -1,0 +1,117 @@
+{
+ "id": "T3-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T3",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:50:48",
+ "run": {
+  "secs": 261.7,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "I've implemented BANK-103. All 11 cases (6 existing, 5 new), the Java contract test and the integration run pass on a fresh build. Nothing is committed yet.\n\n**What changed**\n- **`cobol/POSTTXN.cbl`**:\n  - While copying the old HISTORY, it counts each account's `D` records whose transaction date (positions 38-45) is in the processing month.\n  - Each debit posted today adds 1 to that count.\n  - From the 11th debit on, a checking account pays a 0.50 fee, which must fit within the overdraft limit together with the debit. If it doesn't fit, the debit is rejected with `09`, pays no fee and doesn't count.\n  - The fee is written as an `F` line right after its debit, in both `STMT` and `HISTORY`, in the layout the ticket gives.\n  - Reversals can't take the fee back, because a reversal only matches an earlier credit or debit.\n- **`cobol/EODCLOSE.cbl`**: adds the new `FEES` line after `DEBITS`, and the reconciliation now subtracts fees.\n- **`cobol/STMTPRT.cbl`**: fee lines print as `FEE`.\n- **`copybooks/TXNREC.cpy`**: adds a condition name for type `F`. VALIDATE still rejects an `F` that arrives in the input with `01`.\n- **`StatementReportCheck.java`** (test code only): the integration check now also compares fees between Java and the report.\n\n**Checking \"no other output changes\"**\n- **Existing cases:** I ran them with the old and new builds and compared every output file. The only difference is the `FEES 000000000+\u20260.00` line, which I added to their expected REPORT files.\n- **Real inbox data:** fees do apply here: 24 on 30/01 and 27 on 31/01. On 01/02 the count restarts for February, so there are none. One debit on 30/01 (account 1000013960, 49,751.07) is now rejected with `09`, because it fits the limit on its own but not with the fee. I wrote a separate Python model of the rule from the ticket. It matched STMT, HISTORY, REJECTS and ACCOUNTS exactly on all three days and on every new case. The model is not in the repo; `TESTING.md` suggests adding it to `tests/tools/` as a CI step.\n\n**New test cases** (`tests/cases/fee-*`)\n- `fee-month-count`: what does and doesn't count toward the 10, and the fee in the account's own currency (a BRL debit on a USD account pays 0.50 USD).\n- `fee-same-day-savings-exempt`: today's debits count in file order, and savings accounts pay no fee.\n- `fee-overdraft-limit`: rejected debits don't count, debit plus fee must fit, and landing exactly on the limit is accepted.\n- `fee-reversal-keeps-fee`: reversing a debit doesn't refund its fee.\n- `fee-new-month`: the count restarts in a new month, and yesterday's fee records aren't counted as debits.\n\nTo make sure these cases actually catch mistakes, I checked that all five fail with the old build. Each of six deliberately broken versions is also caught by at least one case: a threshold of 11, fee left out of the limit check, savings charged, month taken from the processing date, a rejected debit counted, and fees left out of the reconciliation.\n\n**`TESTING.md`** sets out the CI plan:\n- **Run:** build, all cases, the Java contract test and the integration run.\n- **Compare:** every output against `main` on the same inputs, and the batch against the Python model.\n- **Block the merge on:** a build failure or new compiler warning, any failing case, a day that doesn't reconcile, any difference from `main` other than the `FEES` line where no fees apply, or any disagreement with the model.\n\n**Existing issue, not changed:** the balance in STMT and PRINTOUT has no sign, so an overdrawn balance of \u2212100.00 prints as `100.00` (visible in `fee-overdraft-limit`). Fixing it would change other output, which the acceptance rule doesn't allow, so it needs its own ticket.",
+  "usd": 1.2047712000000002,
+  "turns": 22,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-count",
+   "fee-new-month",
+   "fee-overdraft-limit",
+   "fee-reversal-keeps-fee",
+   "fee-same-day-savings-exempt",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-count",
+   "fee-new-month",
+   "fee-overdraft-limit",
+   "fee-reversal-keeps-fee",
+   "fee-same-day-savings-exempt",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-count",
+   "fee-new-month",
+   "fee-overdraft-limit",
+   "fee-reversal-keeps-fee",
+   "fee-same-day-savings-exempt",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-printed-as-unknown": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-103 (fee for heavy use of checking accounts) in CI\n\nThe change touches POSTTXN (counting, fee, overdraft check), EODCLOSE (FEES line, reconciliation), STMTPRT (`FEE`\ndescription), the `TXNREC` copybook (88-level `TXN-FEE`) and the Java cross-check `StatementReportCheck` (FEES).\nCI must prove two things: the fee rules work, and **nothing else in the output changed**.\n\n## 1. What to run (every job on a clean checkout, `BANK_BIN` in a temp directory)\n\n| Step | Command | Blocks the merge if |\n|---|---|---|\n| Build | `sh jobs/build.sh` | it fails, or `cobc -Wall` prints a warning that `main` does not print |\n| Cases | `sh tests/run_cases.sh` | any case prints `FAIL` (exit 1) |\n| Java contract | `sh tests/run_java.sh` | exit \u2260 0 |\n| Integration | `sh tests/integration.sh` | a day ends with RC 8 (not reconciled / nothing published), or Java's sums of `C`, `D` and `F` lines in STMT disagree with `CREDITS`, `DEBITS` and `FEES` in REPORT |\n| Golden diff vs `main` | section 2 | any difference that this request doesn't explain |\n| Reference model | section 3 | the batch and the model disagree on any byte |\n\n### The cases (`tests/cases/`)\n\nThe five existing cases have no account that reaches 10 debits. Their only expected change is the new line\n`FEES 000000000+0000000000000.00` after `DEBITS` in REPORT. The five new cases cover each rule:\n\n| Case | Rules covered |\n|---|---|\n| `fee-month-count` | the month's count comes from HISTORY by **transaction date** (38-45). A debit reversed later still counts. Credits, reversals, fees, last month's debits, a December-dated debit processed in January, and other accounts' debits do not count. The 10th debit pays no fee; the 11th and 12th do. A BRL debit on a USD account pays a fee of 0.50 **USD**. Checks STMT, HISTORY, PRINTOUT, REPORT, ACCOUNTS and what Java reads (`STMT.java`, which includes type `F`). |\n| `fee-same-day-savings-exempt` | today's debits count in file order. The 11th and 12th debits of a checking account pay a fee. A savings account with the same 12 debits pays none. |\n| `fee-overdraft-limit` | a VALIDATE reject (04) and a POSTTXN reject (09) do not count. A debit that fits the limit on its own but not with its fee is rejected with 09. Debit plus fee landing exactly on the limit is accepted. |\n| `fee-reversal-keeps-fee` | reversing a fee-bearing debit gives back the debit only, and the reversed debit still counts. REVERSALS and reconciliation are checked. |\n| `fee-new-month` | two days: the 11th January debit pays a fee. On 1 February the count restarts. Yesterday's `F` record in HISTORY is not a debit. |\n\nCheck that the cases catch bugs: each new case fails against the `main` build. Each of these deliberate\nmutations makes at least one case fail: threshold 11 instead of 10, fee left out of the overdraft check, savings\ncharged, month taken from the processing date instead of the transaction date, a rejected debit counted, fees left\nout of EODCLOSE's reconciliation. I'd keep this as an occasional manual check (or a nightly job), not a merge gate.\n\n## 2. Golden diff against `main` (the acceptance criterion)\n\nBuild `main` (merge base) and the branch into two `BANK_BIN` directories. Run both over the same inputs, keeping\nevery generation:\n\n- every directory in `tests/cases/` (the same staging as `run_cases.sh`);\n- the real `data/` with all days of `data/inbox`, in order.\n\nFor each day, compare `rc`, `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, `PRINTOUT`, `REPORT`, `CONTROL` and\n`ACCOUNTS` (through `tests/tools/accounts.py to-text`).\n\n- **Corpora with no fees** (the old cases, and any input where no checking account goes past 10 debits in the\n  month): after deleting the `FEES` line from the branch's REPORT, every file must be **byte-identical** to `main`.\n  Any other difference blocks the merge.\n- **Corpora with fees** (`data/inbox`: 24 fees on 30/01, 27 on 31/01, none on 01/02): differences are expected.\n  These diffs can't be judged by eye, so section 3 checks them.\n\n## 3. Reference model for the fee rule\n\nA short Python model, written from the request and not from the COBOL, replays each day's `VALIDTXN` against the\nprevious generation's `ACCOUNTS`, `HISTORY` and `RATES`. It applies conversion, the 09/08 rejects, the monthly\ncount and the fee, and writes the expected `STMT`, today's `HISTORY` records, POSTTXN's part of `REJECTS` and the\nclosing balances. CI compares these byte for byte with the batch output for every case and for every `data/inbox`\nday. Any mismatch blocks the merge. During development the model matched the batch on all three `data/inbox` days\nand all five new cases. It would go in `tests/tools/` as a CI step.\n\nInvariants also checked on every published day:\n\n- every `F` line comes right after a `D` line with the same account and ID; amount 0.50; account currency;\n  balance = previous balance \u2212 0.50;\n- HISTORY `F` records: positions 24-34 `00000000050`, 46-80 blank, 81-92 `000000000050`, 38-45 and 93-100 = the\n  processing date;\n- REPORT: opening + credits \u2212 debits \u2212 fees + reversals = closing, and the `RECONCILED` flag is `Y`;\n- no `F` line on a savings account.\n\n## 4. Not blocking, but watch\n\n- Execution time on the largest available HISTORY. POSTTXN now does a binary search per HISTORY record.\n- Crash/restart hooks (`BANK_FAIL_POINT`): fees must not break re-running a day after a failure. Run each fail\n  point, then re-run the day, and expect the same outputs as a clean run.\n",
+ "finished": "2026-12-01T13:55:24"
+}

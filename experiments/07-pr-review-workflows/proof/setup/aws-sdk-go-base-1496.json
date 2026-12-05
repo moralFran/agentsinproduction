@@ -1,0 +1,18 @@
+{
+  "repo": "hashicorp/aws-sdk-go-base",
+  "intro_pr": 1496,
+  "lang": "go",
+  "image": "golang:1",
+  "setup": "export GOWORK=off && go mod download && go list -test -deps . ./logging/ > /dev/null",
+  "test": "export GOWORK=off && go test -count=1 -v -run 'PooledBufferNotOverwritten$' . ./logging/",
+  "test_paths": [
+    "logger_test.go",
+    "logging/http_test.go"
+  ],
+  "fix_sha": "e834e2897008babad19271d3a8f72661052eda5c",
+  "fix_parent": "d9a47ee45ab11cd0b6fcf4f81b030013535a816e",
+  "expect_fail": "first (response|request) body corrupted after a second Log\\(\\) call",
+  "count": 20,
+  "env_adaptation": "GOWORK=off in setup and test: the repo has a go.work (root + tools + v2/awsv1shim), and in workspace mode Go refuses the harness's GOFLAGS=-mod=mod; packages . and ./logging are in the root module, so the root go.mod/go.sum alone build them",
+  "notes": "The code fix is #1503 (merge 646abbc, first parent d9a47ee); its own test changes are two 1-line benchmark edits. The regression tests (TestDefaultResponseBodyLoggerPooledBufferNotOverwritten in logger_test.go, TestDefaultRequestBodyLoggerPooledBufferNotOverwritten in logging/http_test.go) came in #1502, merged 40 min later on top of #1503 (merge e834e28, first parent 646abbc). git diff 646abbc e834e28 touches only those two test files (+105 lines, no code), so the pin fix_parent=d9a47ee, fix_sha=e834e28 makes the fix diff = #1503's code + #1503's benchmark edits + #1502's tests, and the tests transplanted into base and pr come from the same range. Both test files were created by #1496, so at base the patch cannot apply and prove.py copies them whole from e834e28 (they only use defaultResponseBodyLogger/defaultRequestBodyLogger, which exist at base). The tests rely on a second sync.Pool Get() returning the buffer the first Log() put back, which Go does not guarantee: 20 repetitions per state (N fixed before the run), failure rate recorded."
+}

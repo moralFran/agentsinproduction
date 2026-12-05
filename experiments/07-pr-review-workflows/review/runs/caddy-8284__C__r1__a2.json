@@ -1,0 +1,28 @@
+{
+ "review": "caddy-8284/C/r1/a2",
+ "case": "caddy-8284",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.3493,
+ "secs": 73.8,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 9,
+ "tool_calls": 9,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "What this change does: The server wraps each request body in a reader that resets a \"read deadline\" (the time after which a read from the client fails) before every read. Until now, that reset wiped out any deadline a handler had set with `http.ResponseController(w).SetReadDeadline()`. This PR has the server send those handler calls to the idle reader. The reader keeps the handler's deadline as an upper limit, so each reset uses whichever deadline comes first. Load assumed: Caddy as a public server with many clients at once. The one extra allocation per request is fine at that load.\n\n**Must fix:**\n\n1. **The fix is missing when the `timeouts` handler is the one that adds the idle reader** (`modules/caddyhttp/timeouts/timeouts.go:L103-124`)\n   - **What this is:** An admin can turn off the server-wide `read_idle_timeout` (a negative value) and set `read_body` per route with the `timeouts` handler instead. In that case the handler creates its own `IdleTimeoutReader`.\n   - **Problem:** Only `server.go` adds the new `readDeadlineWriter` (the small wrapper that forwards handler deadlines to the reader). In the `timeouts` path, a handler's `SetReadDeadline` still goes straight to the connection. The next read then replaces it with the route's idle deadline, which is exactly the bug this PR fixes. Example: FrankenPHP behind `timeouts { read_body 5m }` with the server-wide timeout off. Its `request_body_timeout` is ignored, and stalled uploads hold PHP threads for 5 minutes.\n   - **Fix:** In `timeouts.go`, right after `r.Body = idleReader` (inside the `else` branch), add the same wrap: `w = caddyhttp.NewReadDeadlineWriter(w, idleReader)`. This needs a small exported constructor, because `readDeadlineWriter` is unexported. `server.go` can use the same constructor. Add one test in `timeouts_test.go` like `TestServer_ServeHTTP_HandlerReadDeadline`.\n   - **If we skip it:** The fix works or doesn't depending on where the admin configured the timeout, and nothing tells them which.\n\n**Should fix:**\n\n2. **A handler can't push back or remove its own deadline while a read is in progress** (`modules/caddyhttp/idletimeout.go:L183-186`)\n   - **What this is:** If a read is in progress when `SetReadDeadline` is called, the code keeps `r.installed`, the deadline already on the connection. The goal is that the handler can't remove the idle deadline.\n   - **Problem:** `r.installed` may be the handler's own earlier deadline, not the idle one. Example: the handler sets a deadline 5 seconds out, and a read starts, so `installed` is now+5s. At 3 seconds a watchdog goroutine moves the deadline to now+10s, or clears it. `installed` is earlier than the new value, so it stays. The read fails at 5 seconds even though the handler asked for 13 seconds and the idle limit is a minute. On a plain connection, the new deadline would take effect right away.\n   - **Fix:** In `setDeadlineLocked`, save the idle deadline before capping it, in a field such as `r.idleDeadline`. When a read is in progress, `SetReadDeadline` should install the earlier of `r.idleDeadline` and `ceilingLocked()` instead of reusing `r.installed`. Add one case to `TestIdleTimeoutReaderHandlerDeadlineDuringRead`: set an early handler deadline, start a read, set a later one, and expect the later one.\n   - **If we skip it:** A handler that extends its read deadline from another goroutine has the request cut off early. This is rare, since FrankenPHP sets deadlines from the reading goroutine, but it is hard to debug.\n\nI also checked the rest of the logic and found no other problems. The `HandlerDone` reordering still arms the HTTP/1 drain deadline. A deadline already in the past (used to cancel a read) still stops the read. Every place in this PR that calls `Ctrl` uses the response controller built from the original writer (the one before the new wrapper), so a deadline call can't come back into the reader in a loop. `IdleTimeoutWriter`'s `Unwrap` chain still reaches the new wrapper.\n\nVerdict: fix 1 and 2 first.\n\nNot checked: I couldn't run the tests. I also didn't check FrankenPHP's actual call pattern beyond the PR description.",
+ "log": "$V08_WORK/reviews/caddy-8284/C-r1-a2/log.jsonl"
+}

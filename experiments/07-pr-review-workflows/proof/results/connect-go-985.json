@@ -1,0 +1,55 @@
+{
+  "case": "connect-go-985",
+  "repo": "connectrpc/connect-go",
+  "intro_pr": 985,
+  "fix_ref": 1053,
+  "base_sha": "2168d015cc8fbe59e023ec58e3ed99c78c5364c6",
+  "pr_sha": "7fab2323ba7e5739fc2055aa0210eae19e168d14",
+  "fix_parent": "c0dff8a1b39a7003797a8b63443eb99d73f5505b",
+  "fix_sha": "2a83a57ccb21c0d3b5d0644f4793c22e3343ab7a",
+  "image": "golang:1",
+  "setup": null,
+  "test": "go test -count=1 -run '^TestConnectionReset$/.*/.*/(close|do|read)$' ./connecthttp/",
+  "count": 3,
+  "expect_fail": "CodeUnavailable|unavailable|canceled",
+  "when": "2026-11-29T22:31:29+00:00",
+  "states": {
+    "base": {
+      "sha": "2168d015cc8fbe59e023ec58e3ed99c78c5364c6",
+      "verdict": "pass",
+      "runs": 3,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-985/base-test.log",
+      "tail": "ok  \tconnectrpc.com/connect/v2/connecthttp\t0.007s\n__V08_EXIT=0\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.010s\n__V08_EXIT=0\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.009s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "7fab2323ba7e5739fc2055aa0210eae19e168d14",
+      "verdict": "fail-expected",
+      "runs": 3,
+      "failures": 3,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-985/pr-test.log",
+      "tail": "ion:\tassert.NotEqual\n                got:\tcanceled\n                want:\tcanceled\n                \n    --- FAIL: TestConnectionReset/grpc/EPIPE (0.00s)\n        --- FAIL: TestConnectionReset/grpc/EPIPE/do (0.00s)\n            client_ext_test.go:410: \n                assertion:\tassert.Equal\n                got:\tcanceled\n                want:\tunavailable\n                \n            client_ext_test.go:416: \n                assertion:\tassert.Equal\n                got:\tcanceled\n                want:\tunavailable\n                \n        --- FAIL: TestConnectionReset/grpc/EPIPE/close (0.01s)\n            client_ext_test.go:446: \n                assertion:\tassert.NotEqual\n                got:\tcanceled\n                want:\tcanceled\n                \n        --- FAIL: TestConnectionReset/grpc/EPIPE/read (0.01s)\n            client_ext_test.go:424: \n                assertion:\tassert.NotEqual\n                got:\tcanceled\n                want:\tcanceled\n                \n            client_ext_test.go:430: \n                assertion:\tassert.NotEqual\n                got:\tcanceled\n                want:\tcanceled\n                \nFAIL\nFAIL\tconnectrpc.com/connect/v2/connecthttp\t0.012s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "7fab2323ba7e5739fc2055aa0210eae19e168d14",
+      "verdict": "pass",
+      "runs": 3,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/connect-go-985/fix-test.log",
+      "tail": "ok  \tconnectrpc.com/connect/v2/connecthttp\t0.010s\n__V08_EXIT=0\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.007s\n__V08_EXIT=0\nok  \tconnectrpc.com/connect/v2/connecthttp\t0.008s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

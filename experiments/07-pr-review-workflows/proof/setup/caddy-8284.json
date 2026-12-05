@@ -1,0 +1,14 @@
+{
+  "repo": "caddyserver/caddy",
+  "intro_pr": 8284,
+  "lang": "go",
+  "image": "golang:1",
+  "test": "go test -count=1 -v -run '^TestServer_ServeHTTP_NoBodyClearsReadDeadline$' ./modules/caddyhttp/",
+  "test_paths": [
+    "modules/caddyhttp/server_test.go"
+  ],
+  "expect_fail": "Received unexpected error:\\s+context canceled[\\s\\S]*?the bodyless request context should survive its cleared deadline",
+  "count": 20,
+  "proof_scope": "TestServer_ServeHTTP_NoBodyClearsReadDeadline only (end-to-end through Server.ServeHTTP, which exists at base). The fix's other test, TestIdleTimeoutReaderTerminalBodyDropsHardDeadline, calls IdleTimeoutReader.SetReadDeadline, a method #8284 added (absent from modules/caddyhttp/idletimeout.go at base 857d573, checked with git show on 29/11): its file cannot compile at base and would break the whole package there, so only server_test.go is transplanted into base and pr; the fix state carries the whole fix diff (both test files) and runs the same test",
+  "notes": "timing-dependent (100 ms read_body/read deadlines, 300 ms handler wait): 20 repetitions per state. At base the fix's server_test.go hunk conflicts (its context is TestServer_ServeHTTP_HandlerReadDeadline, which #8284 added), so prove.py copies modules/caddyhttp/server_test.go whole from the fix commit edcdfa0; it compiles at base and only the target test runs."
+}

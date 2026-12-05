@@ -1,0 +1,68 @@
+{
+ "review": "black-ctl-5430/B/r1",
+ "case": "black-ctl-5430",
+ "condition": "B",
+ "rep": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 0.747,
+ "secs": 86.5,
+ "stop": "end_turn",
+ "turns": 1,
+ "tool_calls": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "stop": "end_turn",
+    "turns": 5,
+    "tool_calls": 4,
+    "findings": 1
+   },
+   {
+    "stop": "end_turn",
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 0
+   },
+   {
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "findings": 0
+   },
+   {
+    "stop": "end_turn",
+    "turns": 6,
+    "tool_calls": 6,
+    "findings": 1
+   }
+  ],
+  "verified": [
+   {
+    "title": "`# fmt: skip` on one overload changes blank lines before other, unskipped lines of the group",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "Since _get_funcdef_name returns None for the skipped funcdef, _decorated_node_starts_group finds no same-name neighbour, so the first (unskipped) g overload is not seen as a group start. The tracked state was reset to None at the undecorated `def f(x): ...`, so the line-1255 branch that would keep the blank line is skipped, and because previous_line.is_def the code reaches `newlines = 0`. Without the skip comment it would get 1. The test's expected output shows the blank line deleted."
+   },
+   {
+    "title": "Test fixture locks in a side effect: `# fmt: skip` on the last overload removes the blank line before the group's first decorator",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "Following the code: after the unrelated `def f(x): ...`, `_pyi_previous_decorated_func` is reset to None. For g's first decorator, `_is_start_of_decorated_group` is False because `_get_funcdef_name` now returns None for the skipped `async def g`, so `_decorated_node_has_func_named` fails. That makes the decorator fall through to `newlines = 0` instead of `newlines = 1`. The fixture's expected output (lines 32-33) shows the input's blank line (line 9) removed, so `# fmt: skip` on one line changes the blank lines before an unskipped line, and the test records this without explanation."
+   }
+  ]
+ },
+ "report": "1. **`# fmt: skip` on one overload deletes the blank line before the group's unskipped first decorator, and the new test locks this in**\n   - **Location:** `src/black/lines.py:609-610` (effect through `lines.py:788-804` and `1255-1297`); `tests/data/cases/pyi_overload_groups_fmt_skip.py:8-13, 32-35`\n   - **Type:** bug\n   - **Trigger:** Running with `--pyi --preview` on this input:\n     - `def f(x): ...`\n     - a blank line\n     - `@overload` / `async def g(x: int) -> int: ...`\n     - `@overload` / `async def g(x: str) -> str: ...  # fmt: skip`\n   - **What goes wrong:**\n     - The blank line before the first `@overload` of `g` is removed, even though that overload is not skipped.\n     - Without the skip comment, the preview style recognises the group and keeps the blank line. So `# fmt: skip` on one line changes the formatting of other lines.\n     - The new fixture records the deletion as expected output without explaining it. A later fix that keeps the blank line would therefore look like a regression.\n   - **Evidence:**\n     - With this PR, `_get_funcdef_name` returns `None` for the skipped funcdef, via `if len(funcdef.children) < 2 or funcdef.children[1].type != token.NAME: return None`.\n     - Because of that, `_decorated_node_starts_group` / `_decorated_node_has_func_named(adjacent, 'g')` finds no neighbour with the same name, so `_is_start_of_decorated_group` is False for `g`'s first decorator.\n     - `_pyi_previous_decorated_func` was reset to `None` at the undecorated `def f(x): ...`, so the line-1255 branch that would keep the blank line is skipped.\n     - Since `previous_line.is_def`, `_maybe_empty_lines_for_class_or_def` falls through to `else: newlines = 0` (line 1296-1297) instead of `newlines = 1` (line 1269).\n     - The fixture input has a blank line at line 9; the expected output at lines 32-33 has none.",
+ "log": "$V08_WORK/reviews/black-ctl-5430/B-r1/log.jsonl"
+}

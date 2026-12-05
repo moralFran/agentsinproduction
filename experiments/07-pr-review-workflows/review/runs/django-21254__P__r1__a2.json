@@ -1,0 +1,28 @@
+{
+ "review": "django-21254/P/r1/a2",
+ "case": "django-21254",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1032,
+ "secs": 28.7,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 7,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I recommend requesting changes. Returning a new wrapper is the right approach, but the new wrapper is always a plain synchronous function, so async views stop working when they're decorated. The release note the description mentions is also missing.\n\n## Blocking: async views break\n\n`_non_atomic_requests()` now always returns a plain `def wrapper(...)`, so `iscoroutinefunction()` returns `False` for any async view decorated with `non_atomic_requests`. In `django/core/handlers/base.py`, both the sync and async request paths decide how to call the view from `iscoroutinefunction(wrapped_callback)`:\n\n- **ASGI** (`_get_response_async`): the view is treated as sync and wrapped in `sync_to_async`. That call returns a coroutine object that never gets awaited, and `check_response()` raises *\"didn't return an HttpResponse object. It returned an unawaited coroutine instead.\"*\n- **WSGI** (`_get_response`): `async_to_sync` is skipped, so the same error is raised.\n\nThis is a real use case. `make_view_atomic()` raises *\"You cannot use ATOMIC_REQUESTS with async views\"* unless the view opts out of every atomic alias. Decorating an async view with `non_atomic_requests` is how users avoid that error, and this PR would break exactly those views.\n\nThe fix is to follow the pattern the other view decorators already use (`csrf_exempt` in `django/views/decorators/csrf.py`, and also `cache.py`, `clickjacking.py`, `common.py`):\n\n```python\ndef _non_atomic_requests(view, using):\n    try:\n        databases = view._non_atomic_requests | {using}\n    except AttributeError:\n        databases = {using}\n\n    if iscoroutinefunction(view):\n        async def wrapper(*args, **kwargs):\n            return await view(*args, **kwargs)\n    else:\n        def wrapper(*args, **kwargs):\n            return view(*args, **kwargs)\n\n    wrapper = wraps(view)(wrapper)\n    wrapper._non_atomic_requests = databases\n    return wrapper\n```\n\nUse `inspect.iscoroutinefunction`, which is what the handler uses. Keep setting `_non_atomic_requests` *after* `wraps()`, as the PR already does. `wraps()` copies the wrapped function's `__dict__`, so setting the attribute first would let the inner view's old set overwrite the new one.\n\n## Missing release note\n\nThe description says a release note is included, but the diff doesn't touch `docs/releases/`, and nothing there mentions #29303. Add a short entry to the in-development release notes. This changes visible behaviour: the decorator now returns a different object than it received, and code that relied on the old in-place mutation may notice.\n\n## Tests\n\n- The test never checks the thing the title promises, that the original view is left alone. Add `self.assertFalse(hasattr(my_view, \"_non_atomic_requests\"))`, and check that `wrapped_once._non_atomic_requests` hasn't changed after the second decoration (the existing `{\"default\"}` assertion partly covers this).\n- Add a regression test for async views: assert that `iscoroutinefunction(transaction.non_atomic_requests(async_view))` is true. Better, add an end-to-end test with `AsyncRequestFactory`/`async_client` and `ATOMIC_REQUESTS=True` on all aliases, so the async path through `make_view_atomic` is exercised.\n- Nothing in the test uses the database, so it doesn't need to live in `TransactionsPerRequestTests` (a `TransactionTestCase`). A `SimpleTestCase` would do. It would also fit better next to the other transaction decorator tests, e.g. in `tests/transactions/`.\n- Optionally, check that `__name__` and `__wrapped__` are kept, to pin down the `wraps` behaviour.\n\n## Minor\n\n- The bare `@non_atomic_requests` form goes through the same helper, so it's covered by the fix. A one-line check in the test would still be cheap.",
+ "log": "$V08_WORK/reviews/django-21254/P-r1-a2/log.jsonl"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "T6-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T6",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T14:01:58",
+ "run": {
+  "secs": 228.2,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "I fixed BANK-106: a negative balance now keeps its sign in the statement file, in the Java reader and on the printed statement. All the tests pass (build, Java test, 7 cases, the 3-day integration run), but the final run had to happen in a clean copy under `/tmp`, because building inside `/work/repo` currently fails (see the end). Nothing is committed.\n\n**The change**\n- **`copybooks/STMTREC.cpy`**: the balance is now a signed field with its `+`/`-` in position 39, followed by 13 digits in 40\u201352. The date moved to 53\u201360 and the filler to 61\u201370; the record is still 70 bytes. `POSTTXN` needed no code change because it already worked with a signed balance.\n- **`cobol/STMTPRT.cbl`**: reads the new layout and prints `-` in column 62 when the balance is negative, blank otherwise. Nothing else on the line moves.\n- **`StatementReader.java`**: returns a negative `BigDecimal` when the sign is `-`. It throws an error if position 39 is not `+` or `-`, instead of quietly returning a wrong value.\n\n**Checking that nothing else changed:** I ran the three real days before and after the change and compared every output file. Only 8 records changed (2 on 30/01, 6 on 01/02), all negative balances, and only by the new sign character and the `-` in column 62. Every other output file is identical. Transaction `202701300122` now prints `499.75-`, and Java reads `-499.75`. On all three days, the last balance Java reads for each account matches that account's closing balance.\n\n**Tests**\n- **New case `tests/cases/negative-balance`:** covers a balance going negative, exactly 0.00 (printed as `+`, never as -0.00), -0.01, reversals on both sides of zero, an account that starts the day negative, and -999,999,999.99 to check the print columns at full width. On the old code it fails on the statement file, the printout and the Java output, and passes on the outputs this change shouldn't touch.\n- **`StatementReaderTest`:** now also checks the exact record from the ticket, a zero balance, and that a balance with no sign is rejected.\n- **Existing cases:** I updated the five expected statement files for the new layout. Each one only gained the sign character. One thing to know: `overdraft-limit` was expecting -450.00 and -500.00 to be written as positive, so the old test was locking in this bug.\n\n**`TESTING.md`** covers what CI should run, how to compare every output file against the main branch, what may differ, and what blocks the merge. It also suggests a permanent check that the last statement balance matches the account balance. The existing Java-vs-report check only compares transaction amounts, which are always positive, so it could never have caught this bug.\n\n**Before you release:** the new reader rejects statement files written in the old layout, and the old reader would misread new ones. The COBOL programs and the Java reader must be deployed together, and any older statement files that are still read need converting.\n\n**Building inside `/work/repo` fails right now.** I briefly stashed my changes to test the old code. On this case-insensitive macOS mount, that left a broken cached entry for `copybooks/STMTREC.CPY`, which isn't a real file. The compiler looks up the copybook under that name and stops with \"No such file or directory\". Your repository is fine: the real `STMTREC.cpy` has the correct content and `git status` is clean apart from my changes. Restarting the container, or remounting the folder, should clear it. Don't delete `STMTREC.CPY` from inside the container: on a case-insensitive disk that could delete the real `STMTREC.cpy`.",
+  "usd": 1.1285066000000001,
+  "turns": 33,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

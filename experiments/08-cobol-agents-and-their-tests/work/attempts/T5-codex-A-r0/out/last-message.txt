@@ -1,0 +1,5 @@
+Implemented BANK-105 across COBOL and Java, including channel validation, statement fields, and report totals.
+
+Added regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+Validation passed: build, all eight cases, Java tests, and three-day integration. Legacy batch outputs match the original executables byte-for-byte after excluding the five new report lines.

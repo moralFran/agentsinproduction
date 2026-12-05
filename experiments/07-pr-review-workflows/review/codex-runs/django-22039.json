@@ -1,0 +1,13 @@
+{
+ "case": "django-22039",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 205.9,
+ "report": "The patch breaks previously valid whitespace-free raw-block delimiters and introduces different verbatim behavior between debug and non-debug modes. Both regressions were confirmed through isolated comparisons against the merge base.\n\nFull review comments:\n\n- [P2] Detect raw opening tags without leading whitespace \u2014 $V08_WORK/codex/django-22039/repo/django/template/base.py:408-410\n  When a template uses `{%verbatim%}` and contains no spaced raw opener, this regex misses it and selects the ordinary splitter, which no longer preserves verbatim contents. For example, `{%verbatim%}{% clienttag %}{% endverbatim %}` previously rendered literal text but now raises `TemplateSyntaxError` with debugging disabled, while still working with debugging enabled. Allow zero whitespace after `{%` so both lexer paths preserve these valid blocks.\n\n- [P2] Accept whitespace-free closing tags for raw blocks \u2014 $V08_WORK/codex/django-22039/repo/django/template/base.py:411-416\n  The new closing patterns require whitespace after `{%`, although Django previously accepted `{%endcomment%}` and `{%endverbatim%}`. Consequently, valid templates such as `{% comment %}hidden{%endcomment%}visible` and `{% verbatim %}text{%endverbatim%}` now consume their closing tags as text and raise an unclosed-tag `TemplateSyntaxError` in both lexer modes. Make that whitespace optional in both closing patterns.",
+ "raw_report_chars": 1445,
+ "log": "$V08_WORK/codex/django-22039/stderr.log"
+}

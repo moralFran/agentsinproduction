@@ -1,0 +1,21 @@
+{
+  "repo": "grpc/grpc-go",
+  "intro_pr": 9226,
+  "lang": "go",
+  "image": "golang:1",
+  "setup": "go mod download && go list -test -deps . > /dev/null",
+  "test": "go test -count=1 -v -run 'Test/DefaultStreamInterceptor$' .",
+  "test_paths": [
+    "stream_test.go"
+  ],
+  "adapt": {
+    "fix": [
+      "git reset -q --hard HEAD && git clean -fdq",
+      "git diff d2c52f09240164947994c73e544b697a878cee3c 2fbc8839f646417cb39e4e58cfe3d94dec68ac38 -- clientconn.go stream.go stream_test.go | git apply --3way --whitespace=nowarn"
+    ]
+  },
+  "expect_fail": "RecvMsg was called 2 times on user interceptor stream, want 1 time|CloseSend called 2 times on user interceptor stream, want 1 times",
+  "count": 3,
+  "proof_scope": "stream_test.go::TestDefaultStreamInterceptor as modified by the fix #9404 (asserts that a user stream interceptor sees RecvMsg once on a client-streaming RPC and CloseSend once on a server-streaming RPC). The fix's other test, test/xds/xds_client_filter_e2e_test.go::TestDefaultStreamInterceptor_InteractionWithXDSFilters (new file), was not run: it asserts that xDS filters, which sit after defaultStreamInterceptor, DO see the extra RecvMsg/CloseSend (unary wantRecvMsg 2 = response + trailers), i.e. the behaviour #9226 wanted and #9404 keeps, not the regression; it also depends on helpers in test/xds/xds_server_filter_state_retention_test.go that were reworked after the PR (115 changed lines between the PR merge and the fix's parent). Decided from reading the code on 29/11, not from a run.",
+  "notes": "Weakest PR->fix link of the list: the fix says where defaultStreamInterceptor 'was introduced' (#9226), not 'regression'; the user-visible effect is extra CloseSend/RecvMsg calls seen by user stream interceptors. TestDefaultStreamInterceptor was added by #9226 itself, so at base the fix's test patch cannot apply and prove.py copies stream_test.go whole from the fix commit (the PR's additions there are the interceptorStream type and this test, public API only, package grpc_test). At base the test is meaningful: it only counts calls on a user interceptor's ClientStream, and before #9226 the extra trailer read and CloseSend happened inside the stream implementation, out of the interceptors' sight. 3 repetitions (in-process server). FIX-STATE ADAPTATION (29/11): the fix diff's hunk for test/xds/xds_server_filter_state_retention_test.go does not apply on the PR tree (that file was reworked between the PR merge and the fix's parent), and prove.py's fallback then copies all five files of the fix diff whole from 2fbc883, including clientconn.go and stream.go from seven weeks later, which do not build on the PR tree (undefined: disconnectErrorLabel; unknown field Authority in resolver.RPCInfo; first run on 29/11). The adapt step resets the fix tree to the PR merge and applies #9404's diff limited to clientconn.go, stream.go and stream_test.go, which applies cleanly: the whole code fix is applied; the fix's two test/xds files are left out (not run, see proof_scope)."
+}

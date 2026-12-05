@@ -1,0 +1,99 @@
+{
+ "id": "T1-codex-C-r0",
+ "agent": "codex",
+ "cond": "C",
+ "task": "T1",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:12:51",
+ "run": {
+  "secs": 349.5,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-101 in the requested order: [decision tables](/work/repo/rules/BANK-101.md), test cases, then code.\n\nHistorical reversals use the original posted amount, enforce the rejection rules, and preserve reconciliation. Added the [CI testing plan](/work/repo/TESTING.md).\n\nVerified: clean build, all nine case suites, Java tests, and integration tests pass. Existing test expectations remain unchanged.",
+  "usage": {
+   "input_tokens": 437993,
+   "cached_input_tokens": 410752,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 12332,
+   "reasoning_output_tokens": 2602
+  }
+ },
+ "validation": {
+  "task": "T1",
+  "touched": [
+   "changed README.md"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T1",
+  "cases": [
+   "bank101-history-posting",
+   "bank101-history-rejections",
+   "bank101-lifecycle"
+  ],
+  "valid": [
+   "bank101-history-posting",
+   "bank101-history-rejections",
+   "bank101-lifecycle"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "bank101-history-posting",
+   "bank101-history-rejections",
+   "bank101-lifecycle"
+  ],
+  "mutants": {
+   "skip-history-lookup": "caught",
+   "no-already-reversed-check": "caught",
+   "no-amount-check": "caught",
+   "history-direction-inverted": "caught",
+   "reversal-posts-received-amount": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-101 CI testing\n\nRun on a Linux worker with GnuCOBOL (`cobc`), a JDK supporting Java records\n(17 or later), Python 3, and the standard shell/coreutils tools. From the repository\nroot, build into a fresh directory so `run_cases.sh` cannot reuse stale binaries:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\n`run_cases.sh` runs every fixture, including the three cases derived from\n[the decision tables](rules/BANK-101.md). For a focused development run use\n`sh tests/run_cases.sh tests/cases/bank101-*` after rebuilding.\n\nFor every new fixture day, compare the batch exit code, the complete ordered\nVALIDTXN, REJECTS, STMT, HISTORY and REPORT records, and all decoded ACCOUNTS\nfields against the checked-in expectations. The runner ignores trailing spaces\non text records, preserving its existing comparison contract. Empty expected\nfiles assert that no records were emitted. Expected amounts and balances come\nfrom the decision tables; do not regenerate expectations from actual batch output.\n\n- `bank101-history-posting` checks historical credits and debits using stored\n  converted amounts, while an ordinary credit uses today's different rate. It\n  checks a reversal crossing the overdraft floor and a nonzero signed net\n  REVERSALS total. It preserves the existing unsigned STMT balance representation;\n  the decoded account and signed report totals verify the actual balances.\n- `bank101-history-rejections` checks account/received amount/received currency\n  mismatches, missing and blank originals, prior and same-day duplicate reversals,\n  reversals of reversals, and inactive-account precedence. A valid reversal after\n  failed attempts proves that failures do not consume the original.\n- `bank101-lifecycle` runs three successive published generations. It posts both\n  original types, reverses them the next day, and rejects repeats on a third day.\n  It also covers both same-day reversal types, their duplicates, an original that\n  appears later in input, and an original rejected at posting. This verifies that\n  HISTORY written by the batch can be consumed by later batches, including the\n  order of validation and posting rejections.\n\nEvery expected REPORT checks the full record set, including REVERSALS count and\nnet value, REJECTED count, opening/closing balances, account hash and RECONCILED Y.\nComplete HISTORY comparisons verify that old rows remain unchanged, new reversal\nrows preserve the received transaction and stored posted amount, and rejected\ntransactions never enter history. Existing fixtures must remain unchanged and\npass to protect unrelated behavior. `run_java.sh` checks the statement layout\ncontract; `integration.sh` runs the sample multi-day batch on a temporary data\ncopy and compares Java's statement totals with COBOL's closing report.\n\nBlock merging on any build failure, test-script failure, unexpected batch return\ncode, output difference, or reconciliation failure. Expected daily return code 4\nis a successful rejection scenario, not a failed CI job; the case runner checks\nit explicitly. Require review of decision-table/fixture changes, and reject\nunexplained changes to existing expectations or output formats. The three new\ncases were run before implementation and failed on the missing historical\nreversal behavior; all must pass with the change.\n",
+ "finished": "2026-12-01T13:18:52"
+}

@@ -1,0 +1,16 @@
+{
+  "repo": "prometheus/prometheus",
+  "intro_pr": 19502,
+  "lang": "go",
+  "image": "golang:1",
+  "setup": "export GOWORK=off && go mod download && go list -test -deps ./scrape/ > /dev/null",
+  "test": "export GOWORK=off && go test -count=1 -v -run '^TestTargetScraperZstdFeatureFlag$' ./scrape/",
+  "test_paths": [
+    "scrape/scrape_test.go"
+  ],
+  "expect_fail": "Error:\\s+An error is expected but got nil\\.\\s+Test:\\s+TestTargetScraperZstdFeatureFlag/disabled_rejects_the_response",
+  "count": 1,
+  "base_na": "zstd scraping did not exist before #19502: at the base commit 9e54663 scrape/scrape.go has no targetScraper.enableZstd field and no \"zstd\" case in readResponse (checked with git show on 29/11), so the fix's test (which sets enableZstd) cannot compile there",
+  "env_adaptation": "GOWORK=off in setup and test: the repo has a go.work (root + compliance, documentation/examples/remote_storage, internal/tools, web/ui/.../promql/tools), and in workspace mode Go refuses the harness's GOFLAGS=-mod=mod; ./scrape is in the root module, so the root go.mod/go.sum alone build it",
+  "notes": "fix test from #19554 (scrape/scrape_test.go::TestTargetScraperZstdFeatureFlag); the expected failure is the 'disabled rejects the response' subtest (no error, the raw zstd frame is passed on), while 'enabled decompresses the body' should pass at the PR"
+}

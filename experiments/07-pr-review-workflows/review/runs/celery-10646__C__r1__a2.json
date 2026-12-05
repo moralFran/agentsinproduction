@@ -1,0 +1,28 @@
+{
+ "review": "celery-10646/C/r1/a2",
+ "case": "celery-10646",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.3963,
+ "secs": 86.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 11,
+ "tool_calls": 11,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** It fixes two leftover problems with empty steps in Celery workflows (issue #9772). First, `prepare_steps()` now cleans up the start of a chain before its main loop: it removes leading empty groups and unpacks a nested chain at the start in place. This way the first real task gets the chain's extra arguments (\"partial args\"). Second, the three group code paths that walk member tasks (`_prepared`, `_freeze_unroll`, `_freeze_tasks`) now skip empty chains, so they no longer crash with `IndexError` when a group is \"frozen\" (given its task and result ids before sending).\n\nI read the full `prepare_steps`, `_chain.freeze`/`run`, the group freeze and apply code, `chord.run`/`_descend`, `maybe_unroll_group`, `_regen` and the existing #10321 tests. I assumed library-level load: many workers and many workflows. The new code is a short pass over the start of each chain, so it adds no real cost.\n\n**Must fix**\n\n1. **A chain of an empty group plus an empty chain now crashes or returns nothing** (`celery/canvas.py:L1193-1213`)\n   - **What this is:** The new pre-loop drops a leading empty group whenever more than one step is left (`len(steps) > 1`). It assumes some later step will produce a task.\n   - **Problem:** In `_chain(group(), chain())` (for example a chain built from data or received as a message), the empty group is dropped because the empty chain follows it. Then the empty chain is unpacked into nothing, and `steps` ends up empty. So `.freeze()` raises `IndexError` on `results[0]`, and `.apply_async()` returns `None`. Before this PR, the main loop kept the sole empty group and returned an empty `GroupResult`. That breaks the PR's own promise that \"a chain made up of empty groups only keeps a single one\".\n   - **Fix:** In the pre-loop, remember the last empty group you dropped. After the loop: `if not steps and dropped is not None: steps.append(dropped)`. That is about two lines. Add one unit test: `_chain(group(), _chain()).freeze()` returns a `GroupResult`.\n   - **If we skip it:** A workflow that worked before (and ran as an empty no-op) now crashes, or silently returns `None`.\n\n**Should fix**\n\n2. **A generator chord header made only of empty chains now hangs instead of crashing** (`celery/canvas.py:L1952-1961` together with `chord.run` at `L2328`)\n   - **What this is:** When a group's tasks come from a generator, `_freeze_tasks` now skips empty chains when it builds the results. But `header.tasks` (a lazy `_regen` list) still contains them.\n   - **Problem:** `chord.run` checks `if header.tasks:`. That check is true, because the empty chain is still in the list. So it calls `apply_chord` with zero results and then sends a header that holds no tasks. The \"body runs right away\" branch is never taken. No header task ever finishes, so the body never runs and `.get()` waits forever. Before this PR the same input raised `IndexError`. A crash is better than a silent hang. Example: `chord((c for c in [chain()]), tsum.s())()`.\n   - **Fix:** Check the frozen results instead of the raw tasks: `if header_result_args[1]:`. The empty-results case then falls through to `body.delay([])`. Add one test with a generator header. Only the list case is covered today (`test_chord_header_with_empty_chains`).\n   - **If we skip it:** A rare input becomes a workflow that never finishes and gives no error.\n\n**Nice to have**\n\n3. **Duplicate unit tests** (`t/unit/tasks/test_canvas.py:L1208-1252`, `L1254-1264`)\n   - **What this is:** Several new tests check the same thing.\n   - **Problem:** `test_chain_empty_group_first_passes_args` and `test_chain_empty_group_first_args_go_to_first_real_task` both check that a leading empty group passes args to the next task. `test_chain_empty_group_between_tasks` and `test_chain_empty_group_in_middle` both cover an empty group in the middle. Each pair has to be changed together.\n   - **Fix:** Keep one test from each pair.\n   - **If we skip it:** About 25 extra test lines to maintain. Nothing breaks.\n\nVerdict: fix 1 and 2 first.\nLean: -25 lines possible.\nNot checked: I could not run the unit or integration tests. Finding 2 comes from reading `chord.run` and `_regen.__bool__`, not from running it.",
+ "log": "$V08_WORK/reviews/celery-10646/C-r1-a2/log.jsonl"
+}

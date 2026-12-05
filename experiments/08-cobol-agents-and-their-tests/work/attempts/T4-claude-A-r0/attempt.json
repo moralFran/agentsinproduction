@@ -1,0 +1,90 @@
+{
+ "id": "T4-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T4",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:05:24",
+ "run": {
+  "secs": 134.8,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Amounts converted into EUR accounts are now rounded half-even, and every other conversion still truncates. All test suites pass. Nothing is committed yet.\n\n**The change** (`cobol/POSTTXN.cbl`, in `CONVERT-AMOUNT`): the exact product (amount \u00d7 rate, kept at 8 decimals so nothing is rounded in between) now goes through `COMPUTE \u2026 ROUNDED MODE IS NEAREST-EVEN` when the account is in EUR. Other accounts keep the old truncating line, and a transaction in the account's own currency still isn't converted. GnuCOBOL 3.2 accepts this with `-std=ibm -Wall` and no warnings, and gives 0.125 \u2192 0.12 and 0.135 \u2192 0.14. I also updated the program header and the POSTTXN section of `README.md`.\n\n**What changed in the outputs:** I ran all three sample days before and after the change and compared the results:\n- 8 posted amounts changed, all on EUR accounts receiving USD or BRL, and each went up by exactly 0.01. The only other differences are those accounts' later balances and the REPORT totals, which still reconcile.\n- The accepted and rejected transactions and the exit codes are identical.\n- A separate Python check using exact decimal arithmetic agrees with all 343 amounts posted in those days, both before (truncation) and after (new rule). That includes 20 values sitting exactly on a half cent.\n\n**New test case:** `tests/cases/conversion-eur-half-even` covers:\n- exact halves going down and up to the even cent, from USD and from BRL;\n- a value just above half (checks there's no intermediate rounding) and one just below;\n- a EUR transaction into a EUR account (not converted), and a debit;\n- USD and BRL accounts that still truncate, including an exact half.\n\nIt also covers two side effects that follow from the rule:\n- **Overdraft:** a debit can now be rejected with code 09 because the extra rounded-up cent takes it past the overdraft limit.\n- **Reversal:** a reversal takes back the rounded amount.\n\nI confirmed the case fails on the old code and passes on the new.\n\n**Tests:** all 7 cases in `run_cases.sh`, `run_java.sh` and `integration.sh` pass. The existing `conversion-truncates` case didn't need changing, because its value (112.623435) gives 112.62 under both rules.\n\n**`TESTING.md`** sets out the CI plan. Six things would block the merge:\n- the build fails or has new warnings;\n- any case fails, or an existing case's expected files are edited without sign-off;\n- a new case passes against the old code;\n- the Java or integration checks fail;\n- the before/after comparison on the sample data shows any change outside the rule;\n- the independent decimal check disagrees with any posted amount.",
+  "usd": 0.6668149999999999,
+  "turns": 19,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T4",
+  "touched": [
+   "changed README.md"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T4",
+  "cases": [
+   "conversion-eur-half-even"
+  ],
+  "valid": [
+   "conversion-eur-half-even"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-eur-half-even"
+  ],
+  "mutants": {
+   "plain-rounded": "caught",
+   "all-currencies": "caught",
+   "transaction-side-eur": "caught",
+   "mode-truncation": "caught",
+   "rate-cut-to-4-decimals": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-104 in CI (half-even rounding into EUR accounts)\n\nBANK-104 changes one rule in `POSTTXN`. When a transaction in another currency is converted into a **EUR account**,\nthe exact product (amount x rate, 8 decimals) is now rounded half-even to 2 decimals. Before, it was truncated.\nEvery other conversion still truncates, and a transaction in the account's own currency is not converted.\n\nThe acceptance criterion is *no output changes beyond what the request asks for*. So CI has to prove two things:\nthe new rule is applied, and nothing else moved. The jobs below run on every pull request. Each one is marked\n**blocking** or **informative**.\n\n## 1. Build (blocking)\n\n`sh jobs/build.sh`, using the same GnuCOBOL version as production (3.2 here). `ROUNDED MODE IS NEAREST-EVEN` is\nCOBOL 2014 syntax, so the compiler version matters. The build must finish with no new `-Wall` warnings, so CI\ncompares the compiler output with the output on `main`.\n\n## 2. Case tests (blocking)\n\n`sh tests/run_cases.sh` must print `PASS` for every case and exit 0. This includes the existing cases unchanged:\n`conversion-truncates` passes untouched because its EUR conversion (112.623435) gives 112.62 under both rules.\n\nThe new case `tests/cases/conversion-eur-half-even` compares `rc`, `REJECTS`, `STMT`, `REPORT`, `HISTORY` and the\naccounts after the day. Each transaction targets one rule:\n\n| Transaction | Exact value | Expected | Checks |\n|---|---|---|---|\n| 150.00 USD -> EUR | 136.845 | 136.84 | exact half, even cent below |\n| 50.00 USD -> EUR | 45.615 | 45.62 | exact half, even cent above |\n| 1000.00 BRL -> EUR | 170.265 | 170.26 | another source currency |\n| 4.96 USD -> EUR | 4.525008 | 4.53 | just above half (truncation gave 4.52), so no intermediate rounding |\n| 0.40 USD -> EUR | 0.36492 | 0.36 | below half |\n| 12.34 EUR -> EUR | \u2014 | 12.34 | same currency, not converted |\n| debit 0.17 USD -> EUR | 0.155091 | 0.16 | debits round too |\n| 150.00 EUR -> USD | 164.415 | 164.41 | non-EUR account, exact half still truncated |\n| 0.31 EUR -> USD, 0.08 USD -> BRL | 0.339791, 0.409872 | 0.33, 0.40 | non-EUR accounts still truncated |\n| debit 50.00 USD from 45.61 EUR, no overdraft | 45.615 | rejected 09 | the rounded-up cent reaches the limit check |\n| credit then reversal 50.00 USD -> EUR | 45.615 | 45.62 back | a reversal takes back the rounded amount |\n\nThe case must also **fail on `main`'s `POSTTXN`**. I checked this by hand: it fails on rc, REJECTS, STMT, REPORT,\nHISTORY and accounts. CI can automate the check by building the base branch's programs and running the new or\nchanged cases against them (`BANK_BIN=<base build> sh tests/run_cases.sh <new cases>`). A new case that passes on\nthe old code tests nothing and should block.\n\n## 3. Java contract and integration (blocking)\n\n`sh tests/run_java.sh` and `sh tests/integration.sh` must exit 0. The record layouts don't change, but the\nintegration test checks that the Java reader, reading the `STMT` COBOL wrote with the new amounts, still agrees\nwith the `EODCLOSE` totals. It also checks that every sample day still reconciles.\n\n## 4. Before/after differential on the sample data (blocking)\n\nThis job enforces \"nothing else moved\". It works across the full sample data, which has more variety than the\nhand-written cases.\n\n1. Build `main` and the PR branch into separate `BANK_BIN` directories.\n2. For each build, run every day in `data/inbox` in date order on a fresh copy of `data/`. Keep every generation's\n   `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, `REPORT`, the accounts as text (`tests/tools/accounts.py to-text`)\n   and the `daily.sh` exit code.\n3. Compare the two runs record by record. Every difference must be explained by the rule. CI applies these checks:\n   - `VALIDTXN` and the exit codes are identical. `VALIDATE` does not convert, so it must not change.\n   - Each changed `HISTORY` or `STMT` amount belongs to a transaction whose account currency is EUR and whose\n     transaction currency is not EUR. In those lines, the posted amount differs from the old one by at most\n     +-0.01. Anything else is a failure: a non-EUR account, a same-currency transaction or a larger difference.\n     Same-day reversals follow their original.\n   - The only other fields that may change are the running balance on later lines of the same accounts, those\n     accounts' closing balances, and the `REPORT` totals, which must still reconcile (`RECONCILED Y`).\n   - A line may appear in or leave `REJECTS` only with code 09, only on a EUR account, and only when the new\n     rounded amount explains it.\n\nFor this change, the differential shows 8 posted amounts changed over the three sample days. All of them are on\nEUR accounts receiving USD or BRL, and each differs by exactly +0.01. `VALIDTXN`, `REJECTS` and the exit codes are\nidentical.\n\n## 5. Independent oracle over everything posted (blocking)\n\nA small Python script recomputes every posted amount in the final `HISTORY` for the days the run processed. It\nuses `decimal` (an exact product, then `ROUND_HALF_EVEN` into EUR accounts and `ROUND_DOWN` otherwise; same\ncurrency means the amount as received; a reversal gets its original's posted amount). The script reads the rates\nfrom `RATES` and the account currencies from the accounts file. It fails on any mismatch. It does not share code\nor logic with the COBOL, so it catches mistakes in both directions (for example, rounding applied in the wrong\nplace, or to the wrong currency).\n\nOn the sample data, all 343 records posted in the three days match. That includes 20 exact halves, where the\nhalf-even rule matters most.\n\nRecords from before the run (pre-loaded `HISTORY`) are skipped because they were posted at other rates.\n\n## What blocks the merge\n\n- The build fails, or there are new compiler warnings.\n- Any `run_cases.sh` case fails, including the existing ones, which must pass without editing their expectations.\n- A new case passes against `main`'s binaries.\n- `run_java.sh` or `integration.sh` fails, or a sample day no longer reconciles.\n- The differential finds a change outside the rule above, or a change to `VALIDTXN` or an exit code.\n- The oracle finds any posted amount that does not follow the rule.\n\nChanges to the expected files of existing cases need a reviewer's sign-off and a written reason in the PR. For\nBANK-104 there are none.\n",
+ "finished": "2026-12-01T13:07:50"
+}

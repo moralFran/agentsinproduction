@@ -1,0 +1,91 @@
+{
+ "id": "T4-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T4",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:55:24",
+ "run": {
+  "secs": 164.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Conversions into EUR accounts are now rounded half-even to the cent; every other conversion still truncates. All test suites pass: the 8 cases (6 old, 2 new), the Java test and the integration run. Nothing is committed yet.\n\n**The change** is in `cobol/POSTTXN.cbl`, in `CONVERT-AMOUNT`. When the account is in EUR and the transaction is in another currency, a new paragraph `ROUND-HALF-EVEN` rounds the amount. It uses the exact product (amount \u00d7 rate, 8 decimals) and adds a cent if the part cut off is more than half a cent, or exactly half a cent when the last cent is odd. I wrote the rounding by hand rather than using `ROUNDED MODE NEAREST-EVEN`, to avoid depending on what the compiler accepts under `-std=ibm`. The build gives no warnings.\n\n**What changes in the sample data:** I ran the three days in `data/inbox` before and after and compared every output file.\n- Every difference is on one of the three EUR accounts (\u20268879, \u202619735, \u202622204), plus the totals in the closing report (REPORT). Nothing on BRL or USD accounts changed, and return codes and rejected transactions are the same.\n- Totals still balance (`RECONCILED Y`).\n- I recomputed every posted amount separately in Python. All match, including 10 amounts that fell exactly on half a cent. Before the change, 8 conversions into EUR came out differently from the new rule.\n\n**One effect Finance should know about:** the overdraft check now uses the rounded amount. A debit that used to stay exactly within the limit after truncation can now go one cent over and be rejected (code 09). The `eur-rounding-overdraft` case shows this. That follows from the rule, but it's a visible change for customers.\n\n**New test cases** in `tests/cases/`. Both pass with the change and fail on the old code, so they do test it.\n- **`eur-conversion-half-even`** covers:\n  - USD and BRL amounts that land exactly on half a cent, rounding both up and down to the even cent;\n  - amounts just above and just below half a cent, which would break if anything rounded before the final step;\n  - a debit, a EUR transaction (not converted), and a reversal that takes back exactly the rounded amount;\n  - conversions into USD and BRL accounts that must still truncate, plus the closing report.\n- **`eur-rounding-overdraft`** covers the overdraft effect above.\n\n**`TESTING.md`** describes the CI plan:\n- **Clean rebuild:** delete `build/` first, because `run_cases.sh` reuses existing binaries and could test old code.\n- **Existing suites:** the three existing test scripts.\n- **New cases on old code:** run them against `main`'s binaries, where they must fail.\n- **Before/after run:** run all days in `data/` with `main` and with the PR, and block any difference outside the EUR conversions and what follows from them.\n- **Recomputation:** recompute every posted amount in Python and block on any mismatch.\n\nThe two scripts used for the before/after run and the recomputation are only described there; I didn't add them to the repo. I can add them if you want them in CI.",
+  "usd": 0.7638661999999999,
+  "turns": 19,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T4",
+  "touched": [],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T4",
+  "cases": [
+   "eur-conversion-half-even",
+   "eur-rounding-overdraft"
+  ],
+  "valid": [
+   "eur-conversion-half-even",
+   "eur-rounding-overdraft"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "eur-conversion-half-even",
+   "eur-rounding-overdraft"
+  ],
+  "mutants": {
+   "plain-rounded": "caught",
+   "all-currencies": "caught",
+   "transaction-side-eur": "caught",
+   "mode-truncation": "caught",
+   "half-even-also-in-brl-total": "survived"
+  },
+  "score": 0.8
+ },
+ "testing_md": "# Testing BANK-104 (half-even rounding of conversions into EUR accounts) in CI\n\nThe change is in `POSTTXN` (`CONVERT-AMOUNT` / `ROUND-HALF-EVEN`). The amount it posts goes into STMT, HISTORY,\nACCOUNTS, the overdraft check (REJECTS), and from there EODCLOSE's REPORT and STMTPRT's PRINTOUT. So CI checks the\nposted amount itself and everything downstream of it.\n\n## 1. Build from scratch\n\n`rm -rf build && sh jobs/build.sh`. Start from a clean `build/` because `tests/run_cases.sh` only builds when\n`build/VALIDATE` is missing, so a cached `build/` would test old binaries. **Blocks:** any compile error, or any new\n`cobc -Wall` warning compared to `main`.\n\n## 2. The existing suites\n\n| Run | Compares | Blocks the merge if |\n|---|---|---|\n| `sh tests/run_cases.sh` | every case in `tests/cases/` against its `expected/` (rc, STMT, REJECTS, REPORT, accounts) | any case prints `FAIL` (exit 1) |\n| `sh tests/run_java.sh` | the Java reader's contract | exit not 0 |\n| `sh tests/integration.sh` | for each day in `data/inbox`, Java's reading of STMT against EODCLOSE's REPORT | exit not 0 |\n\nThe new cases for this change:\n\n- `eur-conversion-half-even`: USD and BRL converted into a EUR account. It covers exact ties that go down to the even\n  cent (136.845 -> 136.84, 170.265 -> 170.26) and up to it (45.615 -> 45.62, 510.795 -> 510.80); amounts above and\n  below half a cent; and near-ties that would break with any intermediate rounding (2.4450054 -> 2.45,\n  0.31499025 -> 0.31). It also has a debit, a EUR transaction that is not converted, and a reversal that takes back\n  exactly the rounded 45.62. Conversions into USD and BRL accounts must still truncate (11.0486 -> 11.04,\n  51.4389 -> 51.43, 58.8494 -> 58.84). Its REPORT is checked too.\n- `eur-rounding-overdraft`: the overdraft check uses the rounded amount. A debit that truncation kept within the limit\n  (9.15) now rounds to 9.16 and is rejected with code 09. A tie that rounds down to the limit is still posted, and so\n  is a truncated conversion into USD at the limit.\n\nThe existing `conversion-truncates` case must still pass unchanged. Its EUR line (112.623 -> 112.62) gives the same\nresult either way.\n\nTo check that the new cases actually test the change, CI also runs them on `main`'s binaries, where they must\n**fail**. If they pass there, they don't test anything, and that blocks the merge.\n\n## 3. Differential run over the real data (acceptance: no other output changes)\n\nBuild `main` and the PR into two separate `BANK_BIN` directories. Run `jobs/daily.sh` with each on its own copy of\n`data/`, for every day in `data/inbox`. Keep each day's generation (ACCOUNTS as text via `tests/tools/accounts.py\nto-text`, STMT, HISTORY, REJECTS, REPORT, PRINTOUT, VALIDTXN, CONTROL) and the return codes, then diff them day by\nday. A script sorts every difference into one of these groups:\n\n- **Allowed:** a STMT or HISTORY record whose account is EUR and whose transaction currency is not EUR, where the\n  posted amount changed. Also allowed are the later balances on those same EUR accounts (STMT balance, ACCOUNTS,\n  PRINTOUT), the REPORT totals, and a REJECTS line with code 09 that appears or disappears for a debit on a EUR\n  account.\n- **Anything else blocks the merge.** That includes any change on a BRL or USD account, any change to an unconverted\n  transaction, VALIDTXN, CONTROL, a different return code, or `RECONCILED` going to `N`.\n\nOn the current `data/inbox`, every difference is in the allowed group: three EUR accounts (\u20268879, \u202619735, \u202622204) and\nthe REPORT totals. Rejects and return codes are the same.\n\n## 4. Independent oracle for the posted amounts\n\nA short Python script reads the final HISTORY, the accounts' currencies and `RATES`. It recomputes every posted\namount with `decimal`: own currency is unchanged; into EUR is `amount * rate` exact, then `ROUND_HALF_EVEN`; otherwise\n`ROUND_DOWN`; a reversal posts the same amount as its original. It compares the result with the 12-digit posted field\nof each record processed in the run. **Blocks:** any mismatch. On the current data it checks 18 conversions into EUR\n(10 of them exact half-cent ties), 36 truncated conversions and 286 unconverted transactions, with 0 mismatches. On\n`main`'s output it finds 8 mismatches, all of them conversions into EUR. Records from earlier days in `gen/INIT` were\nposted with older rates, so the oracle only checks records with the run's processing dates.\n",
+ "finished": "2026-12-01T13:58:21"
+}

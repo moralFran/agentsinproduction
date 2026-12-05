@@ -1,0 +1,128 @@
+{
+ "review": "tailscale-ctl-21331/B/r1/a2",
+ "case": "tailscale-ctl-21331",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.4517,
+ "secs": 70.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 40,
+ "tool_calls": 39,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 6,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 11,
+    "tool_calls": 12,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 5,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "oss-fuzz.sh still builds removed FuzzParsedPayload target, breaking OSS-Fuzz build",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "FuzzParsedPayload was removed from net/packet/fuzz_test.go (it was merged into FuzzParsedDecode), but fuzz/oss-fuzz.sh:127 still calls build_fuzzer for it; only the FuzzDecode6Fragment line was removed. compile_native_go_fuzzer_v2 can't compile a wrapper for a missing function, and under set -euxo pipefail with build_fuzzers called unguarded, the OSS-Fuzz build aborts at that line.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "oss-fuzz.sh still builds removed FuzzParsedPayload target, breaking the OSS-Fuzz build",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The PR deletes FuzzParsedPayload, merging it into FuzzParsedDecode; a repo-wide search finds no definition, only the reference left at fuzz/oss-fuzz.sh:127. The PR removed the FuzzDecode6Fragment line but not this one. build_fuzzer passes the name to compile_native_go_fuzzer_v2, which fails on a missing function, and with `set -euxo pipefail` the script aborts there, so the fuzzers after it, including FuzzDecode4 and FuzzDecode6, are never built.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "oss-fuzz.sh still builds removed FuzzParsedPayload target, aborting the whole OSS-Fuzz build",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "The PR deletes FuzzParsedPayload, but fuzz/oss-fuzz.sh:127 still calls build_fuzzer with it. Because the script runs under set -euxo pipefail, the failed compile exits the script, so every later fuzzer is never built and the OSS-Fuzz build breaks.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "oss-fuzz.sh still builds the removed FuzzParsedPayload target, breaking the OSS-Fuzz build",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "fuzz/oss-fuzz.sh:127 still calls build_fuzzer with FuzzParsedPayload, but the PR merged that function into FuzzParsedDecode and no func FuzzParsedPayload is left in the repo. compile_native_go_fuzzer_v2 fails on the missing function, and set -euxo pipefail stops the script, so all later fuzzers go unbuilt. The PR removed only the FuzzDecode6Fragment build line.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Rejected IPv4 decode leaves an old subofs on reused Parsed; the comment and regression test overstate the fix",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "Decode never resets subofs and decode4 returns early on rejection without assigning it, so a pooled Parsed (tstun parsedPacketPool, reused without reset) keeps a stale subofs (e.g. 60) after a rejected 40-byte packet. The new comment is false in that case, the Transport bounds check is what actually prevents the panic, and the regression test only covers a fresh Parsed.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **oss-fuzz.sh still builds the removed FuzzParsedPayload target, which breaks the whole OSS-Fuzz build** (fuzz/oss-fuzz.sh:127)\n   - **Type:** bug\n   - **Trigger:** OSS-Fuzz runs fuzz/oss-fuzz.sh after this PR. The PR merged FuzzParsedPayload into FuzzParsedDecode, so the function no longer exists.\n   - **What goes wrong:**\n     - `build_fuzzer` passes FuzzParsedPayload to `compile_native_go_fuzzer_v2`, which fails because the function is missing.\n     - The script runs under `set -euxo pipefail` and calls `build_fuzzers` unguarded, so the build aborts at that line.\n     - Every fuzzer after it is never built. That includes packet_decode4 (the new regression harness), packet_decode6, and the portmapper, stun, tka, key, util and wgengine fuzzers.\n   - **Evidence:**\n     - Line 127 still reads `build_fuzzer tailscale.com/net/packet FuzzParsedPayload packet_parsed_payload`.\n     - A repo-wide search finds no `func FuzzParsedPayload`; net/packet/fuzz_test.go now has only FuzzParsedDecode, FuzzDecode4, FuzzDecode6 and similar.\n     - The diff removed only the analogous FuzzDecode6Fragment build line.\n     - `build_fuzzer` calls `compile_native_go_fuzzer_v2 \"$path\" \"$function\" \"$name\"` at line 100.\n     - Line 14 is `set -euxo pipefail`.\n\n2. **A rejected IPv4 decode leaves a stale subofs on a reused Parsed, so the new comment and regression test overstate the fix** (net/packet/packet.go:152-160 and 484-487; net/packet/packet_test.go:198-201)\n   - **Type:** maintainability\n   - **Trigger:** A pooled Parsed first decodes a valid IPv4 packet with IHL=15, which sets subofs to 60. It then decodes a 40-byte IPv4 packet with IHL=15 and total length 40, which decode4 rejects at `subofs > q.length`.\n   - **What goes wrong:**\n     - `q.subofs` stays at 60, which is past `len(b)=40`.\n     - The new comment says \"a rejected packet can't leave it pointing past the end of the buffer\", which is false in this case.\n     - The so-called \"defensive\" bounds check in Transport is what actually prevents the panic.\n     - The regression test uses a fresh Parsed and expects subofs 0, so it doesn't cover the reuse case.\n   - **Evidence:**\n     - Decode (lines 104-124) sets `q.b` and CaptureMeta but never resets subofs or dataofs.\n     - decode4 assigns `q.subofs = subofs` only after the check, and returns early on rejection.\n     - Parsed is reused through `sync.Pool` without reset at net/tstun/wrap.go:80, 906, 1048, 1258, 1370 (parsedPacketPool) and at feature/tap/tap_linux.go:204, 227.",
+ "log": "$V08_WORK/reviews/tailscale-ctl-21331/B-r1-a2/log.jsonl"
+}

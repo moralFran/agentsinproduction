@@ -1,0 +1,25 @@
+{
+ "id": "T2-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T2",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:45:36",
+ "run": {
+  "secs": 276.6,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Fixed BANK-102: the validator tracks every ID seen that day and rejects all later occurrences with `07`, regardless of position. HISTORY is not consulted.\n\nAdded four regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nValidation passed: clean build, all 10 cases, Java contract tests, and three-day integration.",
+  "usage": {
+   "input_tokens": 553593,
+   "cached_input_tokens": 524160,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 8309,
+   "reasoning_output_tokens": 2536
+  }
+ }
+}

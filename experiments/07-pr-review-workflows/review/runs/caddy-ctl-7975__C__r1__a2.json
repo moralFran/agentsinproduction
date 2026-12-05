@@ -1,0 +1,28 @@
+{
+ "review": "caddy-ctl-7975/C/r1/a2",
+ "case": "caddy-ctl-7975",
+ "condition": "C",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0761,
+ "secs": 20.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 5,
+ "tool_calls": 6,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**What this change does:** Caddy reads addresses like `tcp/:8000-8010`, where the port range includes both end ports. The old check counted one port too few, so `0-65535` (65536 ports) got past the 65535-port limit. The fix adds the missing `+1`, and a new test file checks both edges of the limit.\n\nThe fix is correct. Both numbers are parsed as 16-bit values, and the code rejects `end < start` before this line, so `(end-start)+1` cannot wrap around or overflow. It now counts ports the same way `PortRangeSize()` does (`listeners.go:L251-256`). So `1-65535` still passes, and `0-65535` now fails with \"port range exceeds 65535 ports\".\n\n**Should fix**\n\n1. **The new test file repeats a test that already exists** (`listeners_port_span_test.go:L1-60`)\n   - **What this is:** A new 60-line file with its own test loop for two inputs.\n   - **Problem:** `listeners_test.go:L236-360` already has `TestParseNetworkAddress`, a table of address inputs that checks for errors and for the parsed result. It even has a nearby case, `localhost:1-999999999999`. Two kinds of parser test now live in two places.\n   - **Fix:** Delete the new file. Add two rows to the existing table:\n     - `{input: \"localhost:0-65535\", defaultNetwork: \"tcp\", expectErr: true}`\n     - `{input: \"localhost:1-65535\", defaultNetwork: \"tcp\", expectAddr: NetworkAddress{Network: \"tcp\", Host: \"localhost\", StartPort: 1, EndPort: 65535}}`\n\n     The second row also checks the parsed ports, which the new test does not.\n   - **If we skip it:** Readers have to look in two files to learn what the parser accepts, and the extra loop must be kept up to date separately.\n\nVerdict: Ship. Doing 1 is optional but cheap.\nLean: -45 lines possible.\nNot checked: whether any real config uses `0-65535`. Such a config will now fail to load instead of starting, so the release notes should mention it.",
+ "log": "$V08_WORK/reviews/caddy-ctl-7975/C-r1-a2/log.jsonl"
+}

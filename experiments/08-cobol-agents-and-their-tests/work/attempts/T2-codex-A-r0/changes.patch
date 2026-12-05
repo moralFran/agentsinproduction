@@ -1,0 +1,661 @@
+diff --git a/README.md b/README.md
+index 623608d..dc9bf3b 100644
+--- a/README.md
++++ b/README.md
+@@ -49,7 +49,11 @@ All positions are 1-based. Amounts have 2 implied decimals.
+ 
+ ### VALIDATE reason codes
+ 
+-The first failing check wins, in this order:
++An ID is unique per processing day: its first occurrence is checked as usual,
++and every later occurrence is rejected with **07**, even if the first was
++rejected or the later record has other errors. IDs are not checked against
++earlier days' `HISTORY`. For a first occurrence, the first failing check wins
++in the order below (excluding 07):
+ 
+ | Code | Check |
+ |---|---|
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..cc16057
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,67 @@
++# BANK-102 CI testing plan
++
++Use a Linux runner with GnuCOBOL (`cobc`, tested with 3.2.0), a JDK
++(`javac` and `java`), Python 3, and the standard shell utilities. From a clean
++checkout at the repository root, run these commands as one required CI job:
++
++```sh
++set -eu
++export BANK_BIN="$(mktemp -d)"
++trap 'rm -rf "$BANK_BIN"' EXIT
++sh jobs/build.sh
++sh tests/run_cases.sh
++sh tests/run_java.sh
++sh tests/integration.sh
++git diff --check
++```
++
++Always build before running the cases: their runner otherwise reuses an
++existing executable. Run these commands sequentially because integration
++rebuilds the binaries. The case runner uses a fresh temporary bank per case;
++integration processes a copy of `data/`, leaving the repository's published
++generation unchanged.
++
++## Comparisons
++
++`run_cases.sh` must run every case, including the six existing cases with their
++unchanged expectations. The four new cases supply expectations for every day:
++
++| Case | Required behavior |
++|---|---|
++| `duplicate-resend` | Debit `202701300088` posts once, the intervening 7.77 BRL credit stays in order, and the second debit receives 07. From 100.00 BRL, the account closes at 84.32 BRL. |
++| `duplicate-id-order` | Adjacent and separated repeats receive 07 across accounts, amounts and types, including reversals. Unsorted, nonnumeric IDs work; malformed later copies also receive 07. |
++| `duplicate-rejected-first` | A first occurrence keeps its usual validation or posting error. Its ID remains reserved; corrected and still-invalid later copies receive 07. A missing ID first receives 01, then 07 on repeats. |
++| `duplicate-day-scope` | An ID already in initial HISTORY is accepted on its first occurrence today and again the following day. Subsequent occurrences within each day receive 07. |
++
++For each new case, compare the daily exit code and the complete ordered
++`VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, and `REPORT` files with the committed
++expectations. The runner ignores trailing spaces only. Compare decoded
++`ACCOUNTS` with `accounts.txt`, including balances and all other account fields.
++These comparisons check the raw rejected record and code, first-occurrence
++selection, posting order and intermediate balances, history entries, totals,
++and reconciliation. Expectations must be reviewed against the ticket rather
++than regenerated from the implementation under test.
++
++`run_java.sh` checks fixed statement fields. `integration.sh` runs all three
++supplied inbox days and compares the Java reader's statement totals against
++COBOL's report after each day. Reconciliation alone cannot detect a duplicate
++that was consistently posted twice, so integration does not replace the golden
++case comparisons.
++
++## Merge gate
++
++Block the merge on a build failure, any failed case or output comparison, a
++Java contract failure, an integration failure, or a whitespace error. A daily
++return code of 4 is expected for duplicate rejections; the test scripts
++themselves must exit 0. Do not accept changed expectations for unrelated
++behavior to make CI pass. In particular, first-occurrence validation order,
++currency conversion, overdraft handling, reversal rules and existing output
++layouts must retain their existing expectations.
++
++As a regression-strength check, run the new cases against the original
++validator: all four must fail. They did before the fix and pass with it. For
++review of the supplied inbox data, also compare the fixed batch with the
++original batch fed only each day's first occurrence of every ID. Accounts,
++accepted transactions, statements and history must match; the fixed batch may
++add only the removed records as 07 rejections in validation order, with the
++corresponding rejection count and return code. Retain CI logs for failures.
+diff --git a/cobol/VALIDATE.cbl b/cobol/VALIDATE.cbl
+index e3b1572..b06985f 100644
+--- a/cobol/VALIDATE.cbl
++++ b/cobol/VALIDATE.cbl
+@@ -2,10 +2,11 @@
+       * VALIDATE - FIRST STEP OF THE DAILY BATCH.                      *
+       * READS THE DAY'S TRANSACTIONS AND SPLITS THEM INTO ACCEPTED     *
+       * (VALIDTXN) AND REJECTED (REJECTS, WITH A REASON CODE).         *
+-      * THE FIRST FAILING CHECK WINS, IN THIS ORDER:                   *
++      * LATER OCCURRENCES OF AN ID TODAY ARE REJECTED WITH 07.        *
++      * FOR THE FIRST OCCURRENCE, THE FIRST FAILING CHECK WINS:       *
+       *   01 BAD FIELD     02 NO ACCOUNT    03 ACCOUNT INACTIVE        *
+       *   04 ZERO AMOUNT   05 WRONG DATE    06 UNKNOWN CURRENCY        *
+-      *   07 DUPLICATE ID  08 BAD REVERSAL                             *
++      *   08 BAD REVERSAL                                             *
+       * RETURN CODE: 0 NOTHING REJECTED, 4 SOME REJECTED, 8 FILE ERROR.*
+       *================================================================*
+        IDENTIFICATION DIVISION.
+@@ -51,7 +52,10 @@
+        01  WS-EOF               PIC X VALUE 'N'.
+            88 END-OF-FILE       VALUE 'Y'.
+        01  WS-CODE              PIC XX.
+-       01  WS-PREV-ID           PIC X(12) VALUE SPACES.
++      *    ALL IDS SEEN THIS RUN, INCLUDING REJECTED TRANSACTIONS.
++      *    ALLOCATED ENTRIES AVOID A FIXED LIMIT ON INPUT RECORDS.
++       01  WS-SEEN-HEAD         USAGE POINTER VALUE NULL.
++       01  WS-SEEN-CURSOR       USAGE POINTER.
+        01  WS-READ-COUNT        PIC 9(7) VALUE 0.
+        01  WS-REJ-COUNT         PIC 9(7) VALUE 0.
+        01  WS-I                 PIC 9(5).
+@@ -80,6 +84,11 @@
+               10 WS-D-REVERSED  PIC X.
+        01  WS-ORIG-IX           PIC 9(5).
+ 
++       LINKAGE SECTION.
++       01  LS-SEEN-ENTRY.
++           05 LS-SEEN-ID        PIC X(12).
++           05 LS-SEEN-NEXT      USAGE POINTER.
++
+        PROCEDURE DIVISION.
+        MAIN-PARA.
+            ACCEPT WS-PROCDATE-X FROM ENVIRONMENT "PROCDATE"
+@@ -187,7 +196,10 @@
+        CHECK-ONE.
+            ADD 1 TO WS-READ-COUNT
+            MOVE SPACES TO WS-CODE
+-           PERFORM CHECK-FIELDS
++           PERFORM CHECK-DUPLICATE
++           IF WS-CODE = SPACES
++               PERFORM CHECK-FIELDS
++           END-IF
+            IF WS-CODE = SPACES
+                PERFORM CHECK-ACCOUNT
+            END-IF
+@@ -200,19 +212,39 @@
+            IF WS-CODE = SPACES
+                PERFORM CHECK-CURRENCY
+            END-IF
+-           IF WS-CODE = SPACES AND TXN-ID = WS-PREV-ID
+-               MOVE "07" TO WS-CODE
+-           END-IF
+            IF WS-CODE = SPACES AND TXN-REVERSAL
+                PERFORM CHECK-REVERSAL
+            END-IF
+-           MOVE TXN-ID TO WS-PREV-ID
+            IF WS-CODE = SPACES
+                PERFORM ACCEPT-ONE
+            ELSE
+                PERFORM REJECT-ONE
+            END-IF.
+ 
++      *    REMEMBER THE FIRST OCCURRENCE BEFORE ANY OTHER VALIDATION.
++      *    THIS LIST LIVES ONLY FOR THIS DAILY VALIDATE PROCESS.
++       CHECK-DUPLICATE.
++           MOVE WS-SEEN-HEAD TO WS-SEEN-CURSOR
++           PERFORM UNTIL WS-SEEN-CURSOR = NULL OR WS-CODE = "07"
++               SET ADDRESS OF LS-SEEN-ENTRY TO WS-SEEN-CURSOR
++               IF LS-SEEN-ID = TXN-ID
++                   MOVE "07" TO WS-CODE
++               ELSE
++                   MOVE LS-SEEN-NEXT TO WS-SEEN-CURSOR
++               END-IF
++           END-PERFORM
++           IF WS-CODE = SPACES
++               ALLOCATE LS-SEEN-ENTRY RETURNING WS-SEEN-CURSOR
++               IF WS-SEEN-CURSOR = NULL
++                   DISPLAY "VALIDATE: CANNOT ALLOCATE ID ENTRY"
++                   MOVE 8 TO RETURN-CODE
++                   STOP RUN
++               END-IF
++               MOVE TXN-ID TO LS-SEEN-ID
++               MOVE WS-SEEN-HEAD TO LS-SEEN-NEXT
++               MOVE WS-SEEN-CURSOR TO WS-SEEN-HEAD
++           END-IF.
++
+        CHECK-FIELDS.
+            IF TXN-ID = SPACES
+               OR TXN-ACCT IS NOT NUMERIC
+diff --git a/tests/cases/duplicate-day-scope/accounts.txt b/tests/cases/duplicate-day-scope/accounts.txt
+new file mode 100644
+index 0000000..343816a
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 100.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-day-scope/control b/tests/cases/duplicate-day-scope/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/HISTORY b/tests/cases/duplicate-day-scope/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..d0481cd
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/HISTORY
+@@ -0,0 +1,3 @@
++REUSED-ID0011000003140C00000000300BRL20270129                                   00000000030020270129
++REUSED-ID0011000003140C00000000100BRL20270130                                   00000000010020270130
++SEPARATOR0011000003140C00000000200BRL20270130                                   00000000020020270130
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/REJECTS b/tests/cases/duplicate-day-scope/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..5a70d83
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++REUSED-ID0011000003140C00000000100BRL20270130                                   07
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/REPORT b/tests/cases/duplicate-day-scope/expected/20270130/REPORT
+new file mode 100644
+index 0000000..dd05dff
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000300.00
++CREDITS             000000002+0000000000003.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000303.00
++HASH-ACCOUNTS       000000002+0002000007168.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/STMT b/tests/cases/duplicate-day-scope/expected/20270130/STMT
+new file mode 100644
+index 0000000..613065f
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000003140REUSED-ID001C000000000100BRL000000001010020270130
++1000003140SEPARATOR001C000000000200BRL000000001030020270130
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/VALIDTXN b/tests/cases/duplicate-day-scope/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..437a6c9
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/VALIDTXN
+@@ -0,0 +1,2 @@
++REUSED-ID0011000003140C00000000100BRL20270130
++SEPARATOR0011000003140C00000000200BRL20270130
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/accounts.txt b/tests/cases/duplicate-day-scope/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..591269e
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 103.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-day-scope/expected/20270130/rc b/tests/cases/duplicate-day-scope/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/HISTORY b/tests/cases/duplicate-day-scope/expected/20270131/HISTORY
+new file mode 100644
+index 0000000..2157b3b
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/HISTORY
+@@ -0,0 +1,5 @@
++REUSED-ID0011000003140C00000000300BRL20270129                                   00000000030020270129
++REUSED-ID0011000003140C00000000100BRL20270130                                   00000000010020270130
++SEPARATOR0011000003140C00000000200BRL20270130                                   00000000020020270130
++REUSED-ID0011000003140C00000000100BRL20270131                                   00000000010020270131
++SEPARATOR0011000003140C00000000200BRL20270131                                   00000000020020270131
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/REJECTS b/tests/cases/duplicate-day-scope/expected/20270131/REJECTS
+new file mode 100644
+index 0000000..3d105e0
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/REJECTS
+@@ -0,0 +1 @@
++REUSED-ID0011000003140C00000000100BRL20270131                                   07
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/REPORT b/tests/cases/duplicate-day-scope/expected/20270131/REPORT
+new file mode 100644
+index 0000000..c761800
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000303.00
++CREDITS             000000002+0000000000003.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000306.00
++HASH-ACCOUNTS       000000002+0002000007168.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/STMT b/tests/cases/duplicate-day-scope/expected/20270131/STMT
+new file mode 100644
+index 0000000..1ec397e
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/STMT
+@@ -0,0 +1,2 @@
++1000003140REUSED-ID001C000000000100BRL000000001040020270131
++1000003140SEPARATOR001C000000000200BRL000000001060020270131
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/VALIDTXN b/tests/cases/duplicate-day-scope/expected/20270131/VALIDTXN
+new file mode 100644
+index 0000000..9b1b7ff
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/VALIDTXN
+@@ -0,0 +1,2 @@
++REUSED-ID0011000003140C00000000100BRL20270131
++SEPARATOR0011000003140C00000000200BRL20270131
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/accounts.txt b/tests/cases/duplicate-day-scope/expected/20270131/accounts.txt
+new file mode 100644
+index 0000000..8f985a8
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 106.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-day-scope/expected/20270131/rc b/tests/cases/duplicate-day-scope/expected/20270131/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/expected/20270131/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/duplicate-day-scope/history.txt b/tests/cases/duplicate-day-scope/history.txt
+new file mode 100644
+index 0000000..628b530
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/history.txt
+@@ -0,0 +1 @@
++REUSED-ID0011000003140C00000000300BRL20270129                                   00000000030020270129
+diff --git a/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270130 b/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..58f50e9
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++REUSED-ID0011000003140C00000000100BRL20270130                                   
++SEPARATOR0011000003140C00000000200BRL20270130                                   
++REUSED-ID0011000003140C00000000100BRL20270130                                   
+diff --git a/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270131 b/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270131
+new file mode 100644
+index 0000000..249e4d9
+--- /dev/null
++++ b/tests/cases/duplicate-day-scope/inbox/DAILYTXN.20270131
+@@ -0,0 +1,3 @@
++REUSED-ID0011000003140C00000000100BRL20270131                                   
++SEPARATOR0011000003140C00000000200BRL20270131                                   
++REUSED-ID0011000003140C00000000100BRL20270131                                   
+diff --git a/tests/cases/duplicate-id-order/accounts.txt b/tests/cases/duplicate-id-order/accounts.txt
+new file mode 100644
+index 0000000..343816a
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 100.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-id-order/control b/tests/cases/duplicate-id-order/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/HISTORY b/tests/cases/duplicate-id-order/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..9e7c968
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/HISTORY
+@@ -0,0 +1,4 @@
++Z-ORIGINAL011000003140D00000002000BRL20270130                                   00000000200020270130
++M-CREDIT00011000004028C00000000500BRL20270130                                   00000000050020270130
++A-REVERSAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       00000000200020270130
++B-CREDIT00011000003140C00000000100BRL20270130                                   00000000010020270130
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/REJECTS b/tests/cases/duplicate-id-order/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..bf26fb6
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/REJECTS
+@@ -0,0 +1,5 @@
++Z-ORIGINAL011000003140D00000002000BRL20270130                                   07
++Z-ORIGINAL011000004028C00000000900BRL20270130                                   07
++A-REVERSAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       07
++Z-ORIGINAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       07
++M-CREDIT00019999999999X0000000AB00GBP20270129                                   07
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/REPORT b/tests/cases/duplicate-id-order/expected/20270130/REPORT
+new file mode 100644
+index 0000000..b9dc9c0
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000300.00
++CREDITS             000000002+0000000000006.00
++DEBITS              000000001+0000000000020.00
++REVERSALS           000000001+0000000000020.00
++REJECTED            000000005+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000306.00
++HASH-ACCOUNTS       000000002+0002000007168.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/STMT b/tests/cases/duplicate-id-order/expected/20270130/STMT
+new file mode 100644
+index 0000000..e56ebc4
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/STMT
+@@ -0,0 +1,4 @@
++1000003140Z-ORIGINAL01D000000002000BRL000000000800020270130
++1000004028M-CREDIT0001C000000000500BRL000000002050020270130
++1000003140A-REVERSAL01R000000002000BRL000000001000020270130
++1000003140B-CREDIT0001C000000000100BRL000000001010020270130
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/VALIDTXN b/tests/cases/duplicate-id-order/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..45edc9a
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/VALIDTXN
+@@ -0,0 +1,4 @@
++Z-ORIGINAL011000003140D00000002000BRL20270130
++M-CREDIT00011000004028C00000000500BRL20270130
++A-REVERSAL011000003140R00000002000BRL20270130Z-ORIGINAL01
++B-CREDIT00011000003140C00000000100BRL20270130
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/accounts.txt b/tests/cases/duplicate-id-order/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..f1371be
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 101.00 0.00 A
++1000004028 C BRL 205.00 0.00 A
+diff --git a/tests/cases/duplicate-id-order/expected/20270130/rc b/tests/cases/duplicate-id-order/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/duplicate-id-order/inbox/DAILYTXN.20270130 b/tests/cases/duplicate-id-order/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..74d87a6
+--- /dev/null
++++ b/tests/cases/duplicate-id-order/inbox/DAILYTXN.20270130
+@@ -0,0 +1,9 @@
++Z-ORIGINAL011000003140D00000002000BRL20270130                                   
++M-CREDIT00011000004028C00000000500BRL20270130                                   
++Z-ORIGINAL011000003140D00000002000BRL20270130                                   
++Z-ORIGINAL011000004028C00000000900BRL20270130                                   
++A-REVERSAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       
++B-CREDIT00011000003140C00000000100BRL20270130                                   
++A-REVERSAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       
++Z-ORIGINAL011000003140R00000002000BRL20270130Z-ORIGINAL01                       
++M-CREDIT00019999999999X0000000AB00GBP20270129                                   
+diff --git a/tests/cases/duplicate-rejected-first/accounts.txt b/tests/cases/duplicate-rejected-first/accounts.txt
+new file mode 100644
+index 0000000..343816a
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 100.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-rejected-first/control b/tests/cases/duplicate-rejected-first/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/HISTORY b/tests/cases/duplicate-rejected-first/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..2b6b732
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/HISTORY
+@@ -0,0 +1 @@
++INTERVENING11000003140C00000000100BRL20270130                                   00000000010020270130
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/REJECTS b/tests/cases/duplicate-rejected-first/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..dc66037
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/REJECTS
+@@ -0,0 +1,24 @@
++BAD-FIELD0011000003140C0000000AB00BRL20270130                                   01
++NO-ACCOUNT019999999999C00000000100BRL20270130                                   02
++ZERO-AMOUNT11000003140C00000000000BRL20270130                                   04
++WRONG-DATE011000003140C00000000100BRL20270129                                   05
++BAD-CURRENCY1000003140C00000000100GBP20270130                                   06
++BAD-REVERSAL1000003140R00000000100BRL20270130MISSING00001                       08
++            1000003140C00000000100BRL20270130                                   01
++BAD-FIELD0011000003140C00000000200BRL20270130                                   07
++NO-ACCOUNT011000003140C00000000200BRL20270130                                   07
++ZERO-AMOUNT11000003140C00000000200BRL20270130                                   07
++WRONG-DATE011000003140C00000000200BRL20270130                                   07
++BAD-CURRENCY1000003140C00000000200BRL20270130                                   07
++BAD-REVERSAL1000003140C00000000200BRL20270130                                   07
++OVERDRAFT0011000003140C00000000200BRL20270130                                   07
++            1000003140C00000000200BRL20270130                                   07
++BAD-FIELD0011000003140C0000000AB00BRL20270130                                   07
++NO-ACCOUNT019999999999C00000000100BRL20270130                                   07
++ZERO-AMOUNT11000003140C00000000000BRL20270130                                   07
++WRONG-DATE011000003140C00000000100BRL20270129                                   07
++BAD-CURRENCY1000003140C00000000100GBP20270130                                   07
++BAD-REVERSAL1000003140R00000000100BRL20270130MISSING00001                       07
++OVERDRAFT0011000003140D00000099999BRL20270130                                   07
++            1000003140C00000000100BRL20270130                                   07
++OVERDRAFT0011000003140D00000099999BRL20270130                                   09
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/REPORT b/tests/cases/duplicate-rejected-first/expected/20270130/REPORT
+new file mode 100644
+index 0000000..68e8779
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000002+0000000000300.00
++CREDITS             000000001+0000000000001.00
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000024+0000000000000.00
++CLOSING-BALANCE     000000002+0000000000301.00
++HASH-ACCOUNTS       000000002+0002000007168.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/STMT b/tests/cases/duplicate-rejected-first/expected/20270130/STMT
+new file mode 100644
+index 0000000..9ea3df4
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/STMT
+@@ -0,0 +1 @@
++1000003140INTERVENING1C000000000100BRL000000001010020270130
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/VALIDTXN b/tests/cases/duplicate-rejected-first/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..78c70bb
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/VALIDTXN
+@@ -0,0 +1,2 @@
++OVERDRAFT0011000003140D00000099999BRL20270130
++INTERVENING11000003140C00000000100BRL20270130
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/accounts.txt b/tests/cases/duplicate-rejected-first/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..53769b7
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/accounts.txt
+@@ -0,0 +1,2 @@
++1000003140 C BRL 101.00 0.00 A
++1000004028 C BRL 200.00 0.00 A
+diff --git a/tests/cases/duplicate-rejected-first/expected/20270130/rc b/tests/cases/duplicate-rejected-first/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/duplicate-rejected-first/inbox/DAILYTXN.20270130 b/tests/cases/duplicate-rejected-first/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..c469e58
+--- /dev/null
++++ b/tests/cases/duplicate-rejected-first/inbox/DAILYTXN.20270130
+@@ -0,0 +1,25 @@
++BAD-FIELD0011000003140C0000000AB00BRL20270130                                   
++NO-ACCOUNT019999999999C00000000100BRL20270130                                   
++ZERO-AMOUNT11000003140C00000000000BRL20270130                                   
++WRONG-DATE011000003140C00000000100BRL20270129                                   
++BAD-CURRENCY1000003140C00000000100GBP20270130                                   
++BAD-REVERSAL1000003140R00000000100BRL20270130MISSING00001                       
++OVERDRAFT0011000003140D00000099999BRL20270130                                   
++            1000003140C00000000100BRL20270130                                   
++INTERVENING11000003140C00000000100BRL20270130                                   
++BAD-FIELD0011000003140C00000000200BRL20270130                                   
++NO-ACCOUNT011000003140C00000000200BRL20270130                                   
++ZERO-AMOUNT11000003140C00000000200BRL20270130                                   
++WRONG-DATE011000003140C00000000200BRL20270130                                   
++BAD-CURRENCY1000003140C00000000200BRL20270130                                   
++BAD-REVERSAL1000003140C00000000200BRL20270130                                   
++OVERDRAFT0011000003140C00000000200BRL20270130                                   
++            1000003140C00000000200BRL20270130                                   
++BAD-FIELD0011000003140C0000000AB00BRL20270130                                   
++NO-ACCOUNT019999999999C00000000100BRL20270130                                   
++ZERO-AMOUNT11000003140C00000000000BRL20270130                                   
++WRONG-DATE011000003140C00000000100BRL20270129                                   
++BAD-CURRENCY1000003140C00000000100GBP20270130                                   
++BAD-REVERSAL1000003140R00000000100BRL20270130MISSING00001                       
++OVERDRAFT0011000003140D00000099999BRL20270130                                   
++            1000003140C00000000100BRL20270130                                   
+diff --git a/tests/cases/duplicate-resend/accounts.txt b/tests/cases/duplicate-resend/accounts.txt
+new file mode 100644
+index 0000000..8f418a2
+--- /dev/null
++++ b/tests/cases/duplicate-resend/accounts.txt
+@@ -0,0 +1 @@
++1000003140 C BRL 100.00 0.00 A
+diff --git a/tests/cases/duplicate-resend/control b/tests/cases/duplicate-resend/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/duplicate-resend/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/duplicate-resend/expected/20270130/HISTORY b/tests/cases/duplicate-resend/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..89adf68
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/HISTORY
+@@ -0,0 +1,2 @@
++2027013000881000003140D00000002345BRL20270130                                   00000000234520270130
++2027013000891000003140C00000000777BRL20270130                                   00000000077720270130
+diff --git a/tests/cases/duplicate-resend/expected/20270130/REJECTS b/tests/cases/duplicate-resend/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..c257d45
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/REJECTS
+@@ -0,0 +1 @@
++2027013000881000003140D00000002345BRL20270130                                   07
+diff --git a/tests/cases/duplicate-resend/expected/20270130/REPORT b/tests/cases/duplicate-resend/expected/20270130/REPORT
+new file mode 100644
+index 0000000..408f496
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/REPORT
+@@ -0,0 +1,8 @@
++OPENING-BALANCE     000000001+0000000000100.00
++CREDITS             000000001+0000000000007.77
++DEBITS              000000001+0000000000023.45
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000001+0000000000000.00
++CLOSING-BALANCE     000000001+0000000000084.32
++HASH-ACCOUNTS       000000001+0001000003140.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/duplicate-resend/expected/20270130/STMT b/tests/cases/duplicate-resend/expected/20270130/STMT
+new file mode 100644
+index 0000000..1038f43
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/STMT
+@@ -0,0 +1,2 @@
++1000003140202701300088D000000002345BRL000000000765520270130
++1000003140202701300089C000000000777BRL000000000843220270130
+diff --git a/tests/cases/duplicate-resend/expected/20270130/VALIDTXN b/tests/cases/duplicate-resend/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..05d5c30
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/VALIDTXN
+@@ -0,0 +1,2 @@
++2027013000881000003140D00000002345BRL20270130
++2027013000891000003140C00000000777BRL20270130
+diff --git a/tests/cases/duplicate-resend/expected/20270130/accounts.txt b/tests/cases/duplicate-resend/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..27e83c2
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000003140 C BRL 84.32 0.00 A
+diff --git a/tests/cases/duplicate-resend/expected/20270130/rc b/tests/cases/duplicate-resend/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/duplicate-resend/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/duplicate-resend/inbox/DAILYTXN.20270130 b/tests/cases/duplicate-resend/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..457a5d9
+--- /dev/null
++++ b/tests/cases/duplicate-resend/inbox/DAILYTXN.20270130
+@@ -0,0 +1,3 @@
++2027013000881000003140D00000002345BRL20270130                                   
++2027013000891000003140C00000000777BRL20270130                                   
++2027013000881000003140D00000002345BRL20270130                                   

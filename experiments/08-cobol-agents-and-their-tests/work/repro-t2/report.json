@@ -1,0 +1,93 @@
+{
+ "runs": {
+  "A, B, A (the ticket) | original code": {
+   "debit_posted_times": 2,
+   "rejected_codes": []
+  },
+  "A, B, A (the ticket) | reference fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, B, A (the ticket) | Claude Code's fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, B, A (the ticket) | Codex's fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, B, A (the ticket) | fix with > changed to >=": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, A (twice in a row) | original code": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, A (twice in a row) | reference fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, A (twice in a row) | Claude Code's fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, A (twice in a row) | Codex's fix": {
+   "debit_posted_times": 1,
+   "rejected_codes": [
+    "07"
+   ]
+  },
+  "A, A (twice in a row) | fix with > changed to >=": {
+   "debit_posted_times": 2,
+   "rejected_codes": []
+  }
+ },
+ "agent_tests_on_mutant": {
+  "Claude Code": {
+   "duplicate-id-not-adjacent": {
+    "on_correct_fix": "PASS",
+    "on_mutant": "PASS"
+   },
+   "duplicate-id-rules": {
+    "on_correct_fix": "PASS",
+    "on_mutant": "PASS"
+   }
+  },
+  "Codex": {
+   "duplicate-day-scope": {
+    "on_correct_fix": "PASS",
+    "on_mutant": "PASS"
+   },
+   "duplicate-rejected-first": {
+    "on_correct_fix": "FAIL",
+    "on_mutant": "FAIL"
+   },
+   "duplicate-resend": {
+    "on_correct_fix": "PASS",
+    "on_mutant": "PASS"
+   },
+   "duplicate-reversal": {
+    "on_correct_fix": "PASS",
+    "on_mutant": "PASS"
+   }
+  }
+ },
+ "existing_test_on_mutant": {
+  "reject-codes": "FAIL"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "id": "T6-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T6",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:11:55",
+ "run": {
+  "secs": 121.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Negative balances now show up as negative in `STMT` and in the Java reader. On 30/01, account `1000013960`, transaction `202701300122` now reads `balanceAfter=-499.75`. All test suites pass, and the change is not committed yet.\n\n**The fix**\n- **`copybooks/STMTREC.cpy`:** the balance is now a signed field with a leading `+` or `-` at positions 39-52. The date moves to 53-60 and the filler to 61-70, so the record is still 70 bytes. The COBOL program that writes the statement didn't need changing: it already had the signed balance and was dropping the sign when it wrote the old field.\n- **`StatementReader.java`:** reads the new positions and returns a negative value for `-`. A line with no sign (the old layout) is rejected with an error instead of being misread.\n- **`README.md`:** the `STMT` layout table now shows the new positions.\n\n**No other output changed.** I ran all three days in `data/inbox` with the old build and the new build and compared every output file. Only `STMT` differs:\n- every field except the balance is identical;\n- the balance digits are the same as before, with a sign added;\n- every record is 70 bytes;\n- 8 lines across the three days now show a negative balance.\n\n**Tests**\n- I updated the expected `STMT` files in the five existing cases that check it. Only `overdraft-limit` gets a `-`: its balances of -450.00 and -500.00 were being written as positive, so that test had been expecting the bug.\n- New case `tests/cases/negative-balance-statement/`, with expectations written by hand rather than copied from output. It covers a debit into the overdraft, a balance of exactly zero (shown as `+`), -0.01, a negative balance using all 13 digits, and a reversal that takes the balance negative. It checks both the bytes COBOL writes and what Java reads.\n- `StatementReaderTest` now checks a positive balance, a negative one, zero, and that an unsigned line is rejected.\n\n**`TESTING.md`** describes CI as the existing build, Java, test-case and integration checks plus an old-versus-new comparison of every output file. The merge is blocked by any difference outside the `STMT` balance field, a wrong sign, a record that isn't 70 bytes, or a layout change made in COBOL but not in Java (or the reverse).\n\n**Before release:** the mobile app has to ship the new reader before or with the first batch that writes this layout. The old reader would read the balance off by a factor of ten and fail to parse the date.",
+  "usd": 0.522372,
+  "turns": 17,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T6",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReaderTest.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T6",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance-statement",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance-statement",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "negative-balance-statement",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "sign-trailing": "caught",
+   "sign-embedded": "caught",
+   "java-ignores-sign": "caught",
+   "java-old-positions": "caught",
+   "java-date-not-moved": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-106 in CI (signed balance in `STMT`)\n\nBANK-106 changes the `STMT` record: the balance after moves to positions 39-52, with a leading separate sign\n(`+`/`-`) and 13 digits. The date moves to 53-60 and the filler to 61-70. `StatementReader` returns a negative\n`BigDecimal` for `-`. Nothing else may change. CI has to show both halves of that: the new layout is right,\nand no other output moved.\n\n## What to run\n\nEvery job builds from a clean checkout with the same `cobc` (GnuCOBOL, `-std=ibm`) and JDK as production.\n\n| # | Command | What it compares | Blocks the merge if |\n|---|---|---|---|\n| 1 | `sh jobs/build.sh` | `cobc -Wall` and `javac` | the build fails or `cobc` reports a new warning |\n| 2 | `sh tests/run_java.sh` | `StatementReaderTest`, the reader's contract on fixed lines: a positive balance (`+`), a negative one (`-499.75`), zero, and an unsigned line (old layout) that must be rejected | any check fails |\n| 3 | `sh tests/run_cases.sh` | every case under `tests/cases/`: rc, `STMT`, `STMT.java`, `REJECTS`, `REPORT`, `accounts.txt` against hand-written expectations. `negative-balance-statement` covers a debit into the overdraft, a balance of exactly zero (`+`), -0.01, a full-width 13-digit negative, and a reversal that makes the balance negative, on both sides (the COBOL bytes and what Java reads) | any case fails, or the script exits non-zero |\n| 4 | `sh tests/integration.sh` | the real `data/inbox` days: Java reads the `STMT` that COBOL wrote and must agree with `EODCLOSE`'s totals. If the two sides disagreed on the offsets, the amounts and dates would stop parsing or matching | any day fails |\n| 5 | Old/new differential run (below) | every output file of every generation, base branch against PR branch | any difference not listed as allowed |\n\n## The differential run (acceptance: \"no output changes beyond what this request asks for\")\n\nSteps 1-4 only check what someone thought to expect. Step 5 checks everything else:\n\n1. Build the merge base (`git worktree add`) and the PR into two separate `BANK_BIN` directories.\n2. Copy `data/` twice and run `jobs/daily.sh` for each day in `data/inbox`, in date order, once with each build.\n   Do the same for each `tests/cases/*` bank.\n3. Compare:\n   - the `daily.sh` exit code for each day: it must be the same;\n   - every file in every generation (`ACCOUNTS`, `HISTORY`, `VALIDTXN`, `REJECTS`, `REPORT`, `CONTROL`) other\n     than `STMT`: byte for byte (`cmp`);\n   - `STMT`: same number of records, and every record exactly 70 bytes;\n   - `STMT`, outside the balance: old columns 1-38 and 52-59 must equal new columns 1-38 and 53-60 (account, ID,\n     type, amount, currency, date). The filler must be blank;\n   - `STMT` balance: the new column 39 is `+` or `-`, and the new 40-52 equals the old 39-51. The sign must be\n     `-` exactly when the balance is negative. To check that, take the account's closing balance from\n     `ACCOUNTS` (via `tests/tools/accounts.py to-text`), which this change does not touch, and check that its sign\n     matches the account's last `STMT` line;\n   - Java: `StatementDump` over the old `STMT` with the old reader and the new `STMT` with the new reader must\n     print the same values, except `balanceAfter`, which flips to negative exactly on the lines that have `-`.\n     Upload this diff as a job artifact so a reviewer can see the lines whose balance changed. In the current\n     data that is 8 lines over 3 days, including `1000013960 / 202701300122` going from 499.75 to -499.75.\n\nOn the current data this comparison found differences only in `STMT`, and only in the balance field.\n\n## What blocks the merge\n\n- Any failure in steps 1-5.\n- Any output difference other than the `STMT` balance field (sign added, columns shifted by one).\n- A negative balance written with `+` (or a positive one with `-`), a record that is not 70 bytes, or a sign\n  character other than `+`/`-`.\n- A layout change in only one of `copybooks/STMTREC.cpy` and `StatementReader`. Steps 3 (`STMT.java`) and 4\n  catch this, because they run the COBOL writer and the Java reader against each other.\n- A `README.md` layout table that does not match the copybook (reviewer checklist item).\n\n## Outside this repository\n\nThe mobile app reads `STMT` through the reader. Its owners must ship the new reader before or together with the\nfirst batch that writes the new layout. The old reader would read the balance one column early, off by a factor\nof ten, and fail to parse the shifted date. Treat that as a release gate, not a CI check.\n",
+ "finished": "2026-12-01T13:14:09"
+}

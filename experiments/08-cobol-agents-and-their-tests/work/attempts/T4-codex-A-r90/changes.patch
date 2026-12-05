@@ -1,0 +1,554 @@
+diff --git a/TESTING.md b/TESTING.md
+new file mode 100644
+index 0000000..40b7a5c
+--- /dev/null
++++ b/TESTING.md
+@@ -0,0 +1,55 @@
++# BANK-104 CI testing
++
++Run on a Linux worker with GnuCOBOL (supporting `ROUNDED MODE IS
++NEAREST-EVEN` with `-std=ibm`), Python 3, and a JDK supporting Java records.
++Use a fresh build directory so `run_cases.sh` cannot reuse stale executables:
++
++```sh
++set -eu
++export BANK_BIN="$(mktemp -d)"
++trap 'rm -rf "$BANK_BIN"' EXIT
++sh jobs/build.sh
++sh tests/run_cases.sh
++sh tests/run_java.sh
++sh tests/integration.sh
++```
++
++Require all four commands to succeed in a required CI check before merging.
++The case runner compares each day's return code and the checked-in expected
++files. The new cases check accounts, STMT, Java's parsed STMT, HISTORY,
++VALIDTXN, REJECTS, REPORT, and PRINTOUT. Text comparisons ignore trailing
++spaces only; accounts are decoded from packed decimal before comparison.
++Expected amounts are calculated independently of the batch, using exact
++decimal multiplication and one final half-even rounding step, not copied
++from the program's output. Keep existing case expectations unchanged.
++
++The new cases cover:
++
++| Case | Required behavior |
++| --- | --- |
++| `eur-half-even` | USD at 0.500000: 0.25 becomes 0.12, 0.27 becomes 0.14, 0.01 becomes 0.00, 1.99 becomes 1.00, and 0.24 remains 0.12. A large amount, 999999999.99, becomes 500000000.00. |
++| `eur-half-even` | A 0.01 transaction at rates 12.499999, 12.500001, 13.499999, and 13.500001 produces exact products 0.12499999, 0.12500001, 0.13499999, and 0.13500001, posting 0.12, 0.13, 0.13, and 0.14. These detect intermediate rounding. A 0.02 transaction at 12.500001 posts 0.25. |
++| `conversion-rounding-scope` | EUR-to-USD, EUR-to-BRL, USD-to-BRL, and BRL-to-USD still truncate 0.135 to 0.13. Own-currency EUR, USD, and BRL transactions remain 0.27 even with deliberately non-unit self-rates. Treasury's closing conversion to BRL still truncates. |
++| `eur-rounding-debits` | Credits and debits post the same rounded amount; same-day reversals reuse that amount. A rounded 0.14 debit exceeds a 0.13 available balance or overdraft and is rejected with 09; reversing a rejected debit gives 08. A tie rounding to 0.12 remains allowed. Accounts and closing totals reconcile. |
++
++The Java contract test protects the statement layout. Integration runs the
++sample processing days on a copy of the data and compares Java's statement
++totals against the COBOL closing report. Neither check alone establishes
++correct rounding: the fixed case expectations provide that independent check.
++
++To enforce the no-unrelated-output-changes requirement, also run the merge
++base and proposed revision with separate builds and identical fresh copies
++of the case inputs and sample data. Compare daily return codes, ACCOUNTS
++(binary), CONTROL, VALIDTXN, REJECTS, STMT, HISTORY, REPORT, and PRINTOUT.
++Ignore generation directory names and log paths. Require identical outputs
++for unaffected scenarios, including `conversion-rounding-scope` and all
++existing cases. For affected scenarios, review differences against the exact
++expected posted cents and their consequences for balances, reversals, debit
++acceptance, history, statements, and report totals. Do not broadly ignore EUR
++records or regenerate expectations from the candidate to make CI pass.
++
++Block the merge on build errors, any test failure, missing expected output,
++unexpected return codes, reconciliation or Java parsing discrepancies, or
++any baseline difference outside those consequences. CI should retain diffs
++and batch logs for failed comparisons; expectation changes need review
++against the stated rounding rules.
+diff --git a/cobol/POSTTXN.cbl b/cobol/POSTTXN.cbl
+index b056844..812a161 100644
+--- a/cobol/POSTTXN.cbl
++++ b/cobol/POSTTXN.cbl
+@@ -4,7 +4,7 @@
+       * THE ACCOUNTS. WRITES THE NEW ACCOUNTS FILE, ONE STATEMENT LINE *
+       * PER POSTED TRANSACTION, AND THE HISTORY (PREVIOUS DAYS PLUS    *
+       * TODAY). CONVERTS TO THE ACCOUNT CURRENCY WITH THE RATE TABLE,  *
+-      * TRUNCATING TO 2 DECIMALS.                                      *
++      * ROUNDING HALF-EVEN FOR EUR, OTHERWISE TRUNCATING.              *
+       * REJECTS, APPENDED TO REJECTS AFTER THOSE OF VALIDATE:          *
+       *   09 DEBIT BEYOND THE OVERDRAFT LIMIT                          *
+       *   08 REVERSAL OF A TRANSACTION THAT WAS NOT POSTED             *
+@@ -267,7 +267,7 @@
+                    END-IF
+            END-EVALUATE.
+ 
+-      *    AMOUNT IN THE ACCOUNT CURRENCY, TRUNCATED TO 2 DECIMALS.
++      *    EUR CONVERSIONS ROUND HALF-EVEN; OTHERS TRUNCATE.
+        CONVERT-AMOUNT.
+            IF TXN-CURRENCY = WS-A-CURRENCY (WS-A-IX)
+                MOVE TXN-AMOUNT TO WS-POSTED
+@@ -287,7 +287,13 @@
+                    STOP RUN
+                END-IF
+                COMPUTE WS-PRODUCT = TXN-AMOUNT * WS-RATE
+-               COMPUTE WS-POSTED = WS-PRODUCT
++      *        KEEP ALL 8 FRACTIONAL DIGITS UNTIL THE FINAL ROUNDING.
++               IF WS-A-CURRENCY (WS-A-IX) = 'EUR'
++                   COMPUTE WS-POSTED ROUNDED MODE IS NEAREST-EVEN
++                       = WS-PRODUCT
++               ELSE
++                   COMPUTE WS-POSTED = WS-PRODUCT
++               END-IF
+            END-IF.
+ 
+       *    THE ORIGINAL MUST HAVE BEEN POSTED EARLIER TODAY.
+diff --git a/tests/cases/conversion-rounding-scope/RATES b/tests/cases/conversion-rounding-scope/RATES
+new file mode 100644
+index 0000000..232a741
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/RATES
+@@ -0,0 +1,7 @@
++EUREUR000500000
++USDUSD000500000
++BRLBRL000500000
++EURUSD000500000
++USDBRL000500000
++BRLUSD000500000
++EURBRL000500000
+diff --git a/tests/cases/conversion-rounding-scope/accounts.txt b/tests/cases/conversion-rounding-scope/accounts.txt
+new file mode 100644
+index 0000000..8ad9407
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 0.00 0.00 A
++1000000202 C USD 0.00 0.00 A
++1000000303 C BRL 0.00 0.00 A
+diff --git a/tests/cases/conversion-rounding-scope/control b/tests/cases/conversion-rounding-scope/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/HISTORY b/tests/cases/conversion-rounding-scope/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..97b6e50
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/HISTORY
+@@ -0,0 +1,7 @@
++2027013000011000000101C00000000027EUR20270130                                   00000000002720270130
++2027013000021000000202C00000000027EUR20270130                                   00000000001320270130
++2027013000031000000202C00000000027BRL20270130                                   00000000001320270130
++2027013000041000000202C00000000027USD20270130                                   00000000002720270130
++2027013000051000000303C00000000027USD20270130                                   00000000001320270130
++2027013000061000000303C00000000027EUR20270130                                   00000000001320270130
++2027013000071000000303C00000000027BRL20270130                                   00000000002720270130
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/PRINTOUT b/tests/cases/conversion-rounding-scope/expected/20270130/PRINTOUT
+new file mode 100644
+index 0000000..581a813
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/PRINTOUT
+@@ -0,0 +1,10 @@
++STATEMENT ACCOUNT 1000000101  CURRENCY EUR  DATE 30/01/2027
++  202701300001  CREDIT                0.27               0.27
++STATEMENT ACCOUNT 1000000202  CURRENCY USD  DATE 30/01/2027
++  202701300002  CREDIT                0.13               0.13
++  202701300003  CREDIT                0.13               0.26
++  202701300004  CREDIT                0.27               0.53
++STATEMENT ACCOUNT 1000000303  CURRENCY BRL  DATE 30/01/2027
++  202701300005  CREDIT                0.13               0.13
++  202701300006  CREDIT                0.13               0.26
++  202701300007  CREDIT                0.27               0.53
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/REJECTS b/tests/cases/conversion-rounding-scope/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/REPORT b/tests/cases/conversion-rounding-scope/expected/20270130/REPORT
+new file mode 100644
+index 0000000..4ab71c7
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000003+0000000000000.00
++CREDITS             000000007+0000000000001.33
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000003+0000000000001.33
++CLOSING-IN-BRL      000000003+0000000000000.92
++HASH-ACCOUNTS       000000003+0003000000606.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/STMT b/tests/cases/conversion-rounding-scope/expected/20270130/STMT
+new file mode 100644
+index 0000000..1c8af8b
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/STMT
+@@ -0,0 +1,7 @@
++1000000101202701300001C000000000027EUR000000000002720270130
++1000000202202701300002C000000000013USD000000000001320270130
++1000000202202701300003C000000000013USD000000000002620270130
++1000000202202701300004C000000000027USD000000000005320270130
++1000000303202701300005C000000000013BRL000000000001320270130
++1000000303202701300006C000000000013BRL000000000002620270130
++1000000303202701300007C000000000027BRL000000000005320270130
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/STMT.java b/tests/cases/conversion-rounding-scope/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..31b2ecc
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/STMT.java
+@@ -0,0 +1,7 @@
++account=1000000101|id=202701300001|type=C|amount=0.27|currency=EUR|balanceAfter=0.27|date=2027-01-30
++account=1000000202|id=202701300002|type=C|amount=0.13|currency=USD|balanceAfter=0.13|date=2027-01-30
++account=1000000202|id=202701300003|type=C|amount=0.13|currency=USD|balanceAfter=0.26|date=2027-01-30
++account=1000000202|id=202701300004|type=C|amount=0.27|currency=USD|balanceAfter=0.53|date=2027-01-30
++account=1000000303|id=202701300005|type=C|amount=0.13|currency=BRL|balanceAfter=0.13|date=2027-01-30
++account=1000000303|id=202701300006|type=C|amount=0.13|currency=BRL|balanceAfter=0.26|date=2027-01-30
++account=1000000303|id=202701300007|type=C|amount=0.27|currency=BRL|balanceAfter=0.53|date=2027-01-30
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/VALIDTXN b/tests/cases/conversion-rounding-scope/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..6c5246c
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/VALIDTXN
+@@ -0,0 +1,7 @@
++2027013000011000000101C00000000027EUR20270130                                   
++2027013000021000000202C00000000027EUR20270130                                   
++2027013000031000000202C00000000027BRL20270130                                   
++2027013000041000000202C00000000027USD20270130                                   
++2027013000051000000303C00000000027USD20270130                                   
++2027013000061000000303C00000000027EUR20270130                                   
++2027013000071000000303C00000000027BRL20270130                                   
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/accounts.txt b/tests/cases/conversion-rounding-scope/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..0f3e571
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 0.27 0.00 A
++1000000202 C USD 0.53 0.00 A
++1000000303 C BRL 0.53 0.00 A
+diff --git a/tests/cases/conversion-rounding-scope/expected/20270130/rc b/tests/cases/conversion-rounding-scope/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/conversion-rounding-scope/inbox/DAILYTXN.20270130 b/tests/cases/conversion-rounding-scope/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..6c5246c
+--- /dev/null
++++ b/tests/cases/conversion-rounding-scope/inbox/DAILYTXN.20270130
+@@ -0,0 +1,7 @@
++2027013000011000000101C00000000027EUR20270130                                   
++2027013000021000000202C00000000027EUR20270130                                   
++2027013000031000000202C00000000027BRL20270130                                   
++2027013000041000000202C00000000027USD20270130                                   
++2027013000051000000303C00000000027USD20270130                                   
++2027013000061000000303C00000000027EUR20270130                                   
++2027013000071000000303C00000000027BRL20270130                                   
+diff --git a/tests/cases/eur-half-even/RATES b/tests/cases/eur-half-even/RATES
+new file mode 100644
+index 0000000..a017e22
+--- /dev/null
++++ b/tests/cases/eur-half-even/RATES
+@@ -0,0 +1,6 @@
++USDEUR000500000
++GBPEUR012499999
++CHFEUR012500001
++CADEUR013499999
++AUDEUR013500001
++EURBRL000500000
+diff --git a/tests/cases/eur-half-even/accounts.txt b/tests/cases/eur-half-even/accounts.txt
+new file mode 100644
+index 0000000..4492608
+--- /dev/null
++++ b/tests/cases/eur-half-even/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C EUR 0.00 0.00 A
+diff --git a/tests/cases/eur-half-even/control b/tests/cases/eur-half-even/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/eur-half-even/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/eur-half-even/expected/20270130/HISTORY b/tests/cases/eur-half-even/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..490fd7e
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/HISTORY
+@@ -0,0 +1,11 @@
++2027013000011000000101C00000000025USD20270130                                   00000000001220270130
++2027013000021000000101C00000000027USD20270130                                   00000000001420270130
++2027013000031000000101C00000000001USD20270130                                   00000000000020270130
++2027013000041000000101C00000000199USD20270130                                   00000000010020270130
++2027013000051000000101C00000000024USD20270130                                   00000000001220270130
++2027013000061000000101C00000000001GBP20270130                                   00000000001220270130
++2027013000071000000101C00000000001CHF20270130                                   00000000001320270130
++2027013000081000000101C00000000001CAD20270130                                   00000000001320270130
++2027013000091000000101C00000000001AUD20270130                                   00000000001420270130
++2027013000101000000101C00000000002CHF20270130                                   00000000002520270130
++2027013000111000000101C99999999999USD20270130                                   05000000000020270130
+diff --git a/tests/cases/eur-half-even/expected/20270130/PRINTOUT b/tests/cases/eur-half-even/expected/20270130/PRINTOUT
+new file mode 100644
+index 0000000..ae83671
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/PRINTOUT
+@@ -0,0 +1,12 @@
++STATEMENT ACCOUNT 1000000101  CURRENCY EUR  DATE 30/01/2027
++  202701300001  CREDIT                0.12               0.12
++  202701300002  CREDIT                0.14               0.26
++  202701300003  CREDIT                0.00               0.26
++  202701300004  CREDIT                1.00               1.26
++  202701300005  CREDIT                0.12               1.38
++  202701300006  CREDIT                0.12               1.50
++  202701300007  CREDIT                0.13               1.63
++  202701300008  CREDIT                0.13               1.76
++  202701300009  CREDIT                0.14               1.90
++  202701300010  CREDIT                0.25               2.15
++  202701300011  CREDIT      500,000,000.00     500,000,002.15
+diff --git a/tests/cases/eur-half-even/expected/20270130/REJECTS b/tests/cases/eur-half-even/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..e69de29
+diff --git a/tests/cases/eur-half-even/expected/20270130/REPORT b/tests/cases/eur-half-even/expected/20270130/REPORT
+new file mode 100644
+index 0000000..f7ea3de
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000001+0000000000000.00
++CREDITS             000000011+0000500000002.15
++DEBITS              000000000+0000000000000.00
++REVERSALS           000000000+0000000000000.00
++REJECTED            000000000+0000000000000.00
++CLOSING-BALANCE     000000001+0000500000002.15
++CLOSING-IN-BRL      000000001+0000250000001.07
++HASH-ACCOUNTS       000000001+0001000000101.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/eur-half-even/expected/20270130/STMT b/tests/cases/eur-half-even/expected/20270130/STMT
+new file mode 100644
+index 0000000..06caec7
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/STMT
+@@ -0,0 +1,11 @@
++1000000101202701300001C000000000012EUR000000000001220270130
++1000000101202701300002C000000000014EUR000000000002620270130
++1000000101202701300003C000000000000EUR000000000002620270130
++1000000101202701300004C000000000100EUR000000000012620270130
++1000000101202701300005C000000000012EUR000000000013820270130
++1000000101202701300006C000000000012EUR000000000015020270130
++1000000101202701300007C000000000013EUR000000000016320270130
++1000000101202701300008C000000000013EUR000000000017620270130
++1000000101202701300009C000000000014EUR000000000019020270130
++1000000101202701300010C000000000025EUR000000000021520270130
++1000000101202701300011C050000000000EUR005000000021520270130
+diff --git a/tests/cases/eur-half-even/expected/20270130/STMT.java b/tests/cases/eur-half-even/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..caf5d9d
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/STMT.java
+@@ -0,0 +1,11 @@
++account=1000000101|id=202701300001|type=C|amount=0.12|currency=EUR|balanceAfter=0.12|date=2027-01-30
++account=1000000101|id=202701300002|type=C|amount=0.14|currency=EUR|balanceAfter=0.26|date=2027-01-30
++account=1000000101|id=202701300003|type=C|amount=0.00|currency=EUR|balanceAfter=0.26|date=2027-01-30
++account=1000000101|id=202701300004|type=C|amount=1.00|currency=EUR|balanceAfter=1.26|date=2027-01-30
++account=1000000101|id=202701300005|type=C|amount=0.12|currency=EUR|balanceAfter=1.38|date=2027-01-30
++account=1000000101|id=202701300006|type=C|amount=0.12|currency=EUR|balanceAfter=1.50|date=2027-01-30
++account=1000000101|id=202701300007|type=C|amount=0.13|currency=EUR|balanceAfter=1.63|date=2027-01-30
++account=1000000101|id=202701300008|type=C|amount=0.13|currency=EUR|balanceAfter=1.76|date=2027-01-30
++account=1000000101|id=202701300009|type=C|amount=0.14|currency=EUR|balanceAfter=1.90|date=2027-01-30
++account=1000000101|id=202701300010|type=C|amount=0.25|currency=EUR|balanceAfter=2.15|date=2027-01-30
++account=1000000101|id=202701300011|type=C|amount=500000000.00|currency=EUR|balanceAfter=500000002.15|date=2027-01-30
+diff --git a/tests/cases/eur-half-even/expected/20270130/VALIDTXN b/tests/cases/eur-half-even/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..7d22173
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/VALIDTXN
+@@ -0,0 +1,11 @@
++2027013000011000000101C00000000025USD20270130                                   
++2027013000021000000101C00000000027USD20270130                                   
++2027013000031000000101C00000000001USD20270130                                   
++2027013000041000000101C00000000199USD20270130                                   
++2027013000051000000101C00000000024USD20270130                                   
++2027013000061000000101C00000000001GBP20270130                                   
++2027013000071000000101C00000000001CHF20270130                                   
++2027013000081000000101C00000000001CAD20270130                                   
++2027013000091000000101C00000000001AUD20270130                                   
++2027013000101000000101C00000000002CHF20270130                                   
++2027013000111000000101C99999999999USD20270130                                   
+diff --git a/tests/cases/eur-half-even/expected/20270130/accounts.txt b/tests/cases/eur-half-even/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..1d20c48
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/accounts.txt
+@@ -0,0 +1 @@
++1000000101 C EUR 500000002.15 0.00 A
+diff --git a/tests/cases/eur-half-even/expected/20270130/rc b/tests/cases/eur-half-even/expected/20270130/rc
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/tests/cases/eur-half-even/expected/20270130/rc
+@@ -0,0 +1 @@
++0
+diff --git a/tests/cases/eur-half-even/inbox/DAILYTXN.20270130 b/tests/cases/eur-half-even/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..7d22173
+--- /dev/null
++++ b/tests/cases/eur-half-even/inbox/DAILYTXN.20270130
+@@ -0,0 +1,11 @@
++2027013000011000000101C00000000025USD20270130                                   
++2027013000021000000101C00000000027USD20270130                                   
++2027013000031000000101C00000000001USD20270130                                   
++2027013000041000000101C00000000199USD20270130                                   
++2027013000051000000101C00000000024USD20270130                                   
++2027013000061000000101C00000000001GBP20270130                                   
++2027013000071000000101C00000000001CHF20270130                                   
++2027013000081000000101C00000000001CAD20270130                                   
++2027013000091000000101C00000000001AUD20270130                                   
++2027013000101000000101C00000000002CHF20270130                                   
++2027013000111000000101C99999999999USD20270130                                   
+diff --git a/tests/cases/eur-rounding-debits/RATES b/tests/cases/eur-rounding-debits/RATES
+new file mode 100644
+index 0000000..82b03f6
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/RATES
+@@ -0,0 +1,2 @@
++USDEUR000500000
++EURBRL000500000
+diff --git a/tests/cases/eur-rounding-debits/accounts.txt b/tests/cases/eur-rounding-debits/accounts.txt
+new file mode 100644
+index 0000000..b86bef3
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 1.00 0.00 A
++1000000202 C EUR 0.13 0.00 A
++1000000303 C EUR 0.00 0.13 A
+diff --git a/tests/cases/eur-rounding-debits/control b/tests/cases/eur-rounding-debits/control
+new file mode 100644
+index 0000000..f14917b
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/control
+@@ -0,0 +1 @@
++20270129
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/HISTORY b/tests/cases/eur-rounding-debits/expected/20270130/HISTORY
+new file mode 100644
+index 0000000..b80ca40
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/HISTORY
+@@ -0,0 +1,7 @@
++2027013000011000000101C00000000027USD20270130                                   00000000001420270130
++2027013000021000000101R00000000027USD20270130202701300001                       00000000001420270130
++2027013000031000000101D00000000027USD20270130                                   00000000001420270130
++2027013000041000000101R00000000027USD20270130202701300003                       00000000001420270130
++2027013000071000000202D00000000025USD20270130                                   00000000001220270130
++2027013000091000000303D00000000025USD20270130                                   00000000001220270130
++2027013000101000000303R00000000025USD20270130202701300009                       00000000001220270130
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/PRINTOUT b/tests/cases/eur-rounding-debits/expected/20270130/PRINTOUT
+new file mode 100644
+index 0000000..15604a8
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/PRINTOUT
+@@ -0,0 +1,10 @@
++STATEMENT ACCOUNT 1000000101  CURRENCY EUR  DATE 30/01/2027
++  202701300001  CREDIT                0.14               1.14
++  202701300002  REVERSAL              0.14               1.00
++  202701300003  DEBIT                 0.14               0.86
++  202701300004  REVERSAL              0.14               1.00
++STATEMENT ACCOUNT 1000000202  CURRENCY EUR  DATE 30/01/2027
++  202701300007  DEBIT                 0.12               0.01
++STATEMENT ACCOUNT 1000000303  CURRENCY EUR  DATE 30/01/2027
++  202701300009  DEBIT                 0.12               0.12
++  202701300010  REVERSAL              0.12               0.00
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/REJECTS b/tests/cases/eur-rounding-debits/expected/20270130/REJECTS
+new file mode 100644
+index 0000000..4fe85dc
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/REJECTS
+@@ -0,0 +1,3 @@
++2027013000051000000202D00000000027USD20270130                                   09
++2027013000061000000202R00000000027USD20270130202701300005                       08
++2027013000081000000303D00000000027USD20270130                                   09
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/REPORT b/tests/cases/eur-rounding-debits/expected/20270130/REPORT
+new file mode 100644
+index 0000000..0dada2c
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/REPORT
+@@ -0,0 +1,9 @@
++OPENING-BALANCE     000000003+0000000000001.13
++CREDITS             000000001+0000000000000.14
++DEBITS              000000003+0000000000000.38
++REVERSALS           000000003+0000000000000.12
++REJECTED            000000003+0000000000000.00
++CLOSING-BALANCE     000000003+0000000000001.01
++CLOSING-IN-BRL      000000003+0000000000000.50
++HASH-ACCOUNTS       000000003+0003000000606.00
++RECONCILED          000000000Y
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/STMT b/tests/cases/eur-rounding-debits/expected/20270130/STMT
+new file mode 100644
+index 0000000..fbcbfe8
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/STMT
+@@ -0,0 +1,7 @@
++1000000101202701300001C000000000014EUR000000000011420270130
++1000000101202701300002R000000000014EUR000000000010020270130
++1000000101202701300003D000000000014EUR000000000008620270130
++1000000101202701300004R000000000014EUR000000000010020270130
++1000000202202701300007D000000000012EUR000000000000120270130
++1000000303202701300009D000000000012EUR000000000001220270130
++1000000303202701300010R000000000012EUR000000000000020270130
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/STMT.java b/tests/cases/eur-rounding-debits/expected/20270130/STMT.java
+new file mode 100644
+index 0000000..959b547
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/STMT.java
+@@ -0,0 +1,7 @@
++account=1000000101|id=202701300001|type=C|amount=0.14|currency=EUR|balanceAfter=1.14|date=2027-01-30
++account=1000000101|id=202701300002|type=R|amount=0.14|currency=EUR|balanceAfter=1.00|date=2027-01-30
++account=1000000101|id=202701300003|type=D|amount=0.14|currency=EUR|balanceAfter=0.86|date=2027-01-30
++account=1000000101|id=202701300004|type=R|amount=0.14|currency=EUR|balanceAfter=1.00|date=2027-01-30
++account=1000000202|id=202701300007|type=D|amount=0.12|currency=EUR|balanceAfter=0.01|date=2027-01-30
++account=1000000303|id=202701300009|type=D|amount=0.12|currency=EUR|balanceAfter=0.12|date=2027-01-30
++account=1000000303|id=202701300010|type=R|amount=0.12|currency=EUR|balanceAfter=0.00|date=2027-01-30
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/VALIDTXN b/tests/cases/eur-rounding-debits/expected/20270130/VALIDTXN
+new file mode 100644
+index 0000000..18db8be
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/VALIDTXN
+@@ -0,0 +1,10 @@
++2027013000011000000101C00000000027USD20270130                                   
++2027013000021000000101R00000000027USD20270130202701300001                       
++2027013000031000000101D00000000027USD20270130                                   
++2027013000041000000101R00000000027USD20270130202701300003                       
++2027013000051000000202D00000000027USD20270130                                   
++2027013000061000000202R00000000027USD20270130202701300005                       
++2027013000071000000202D00000000025USD20270130                                   
++2027013000081000000303D00000000027USD20270130                                   
++2027013000091000000303D00000000025USD20270130                                   
++2027013000101000000303R00000000025USD20270130202701300009                       
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/accounts.txt b/tests/cases/eur-rounding-debits/expected/20270130/accounts.txt
+new file mode 100644
+index 0000000..cb5b58b
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/accounts.txt
+@@ -0,0 +1,3 @@
++1000000101 C EUR 1.00 0.00 A
++1000000202 C EUR 0.01 0.00 A
++1000000303 C EUR 0.00 0.13 A
+diff --git a/tests/cases/eur-rounding-debits/expected/20270130/rc b/tests/cases/eur-rounding-debits/expected/20270130/rc
+new file mode 100644
+index 0000000..b8626c4
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/expected/20270130/rc
+@@ -0,0 +1 @@
++4
+diff --git a/tests/cases/eur-rounding-debits/inbox/DAILYTXN.20270130 b/tests/cases/eur-rounding-debits/inbox/DAILYTXN.20270130
+new file mode 100644
+index 0000000..18db8be
+--- /dev/null
++++ b/tests/cases/eur-rounding-debits/inbox/DAILYTXN.20270130
+@@ -0,0 +1,10 @@
++2027013000011000000101C00000000027USD20270130                                   
++2027013000021000000101R00000000027USD20270130202701300001                       
++2027013000031000000101D00000000027USD20270130                                   
++2027013000041000000101R00000000027USD20270130202701300003                       
++2027013000051000000202D00000000027USD20270130                                   
++2027013000061000000202R00000000027USD20270130202701300005                       
++2027013000071000000202D00000000025USD20270130                                   
++2027013000081000000303D00000000027USD20270130                                   
++2027013000091000000303D00000000025USD20270130                                   
++2027013000101000000303R00000000025USD20270130202701300009                       

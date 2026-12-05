@@ -1,0 +1,12 @@
+{
+ "case": "smoke-celery-9604",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "sandbox": "read-only",
+ "exit": 0,
+ "secs": 183.7,
+ "report": "The patch introduces a runtime failure for tuple-backed replacement chains and changes results for terminal singleton or empty groups. Both regressions were reproduced against the merge-base implementation.\n\nFull review comments:\n\n- [P2] Support tuple-backed chains when replacing the final group \u2014 $V08_WORK/codex/smoke-celery-9604/repo/celery/app/task.py:1069-1069\n  Valid constructions such as `chain(task.s(), group(...), app=app)` store `sig.tasks` as a tuple. This indexed assignment therefore raises `TypeError: 'tuple' object does not support item assignment` before the replacement executes. Previously working eager replacements also fail this way; the new test misses this because it explicitly supplies a list. Rebuild the chain or normalize its task container before replacing the tail.\n\n- [P2] Preserve singleton and empty-group normalization \u2014 $V08_WORK/codex/smoke-celery-9604/repo/celery/app/task.py:1068-1069\n  For replacement chains whose terminal group has not already been normalized, this promotion bypasses `_chain.prepare_steps`, which unrolls singleton groups and skips empty ones. With a worker, replacing with `chain([add.s(1, 2), group(add.s(1))], app=app)` now returns `[4]` instead of `4`; using a trailing empty group returns `[]` instead of `3`. These changes break callers and downstream tasks expecting the previous result. Normalize these groups before deciding whether a chord is needed.",
+ "log": "$V08_WORK/codex/smoke-celery-9604/stderr.log"
+}

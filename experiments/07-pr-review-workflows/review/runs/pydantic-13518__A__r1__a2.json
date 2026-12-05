@@ -1,0 +1,28 @@
+{
+ "review": "pydantic-13518/A/r1/a2",
+ "case": "pydantic-13518",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0772,
+ "secs": 21.5,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 4,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found one bug: comparing two `SecretStr` values that contain non-ASCII characters now raises an error. There are also two smaller maintainability points.\n\n1. **`SecretStr.__eq__` raises `TypeError` for non-ASCII secrets (pydantic/types.py:1887-1891)**\n   - **Type:** bug\n   - **Trigger:** comparing two `SecretStr` values where either secret has a non-ASCII character. Example: `SecretStr('p\u00e4ssw\u00f6rd') == SecretStr('p\u00e4ssw\u00f6rd')`, or comparing models with `==` when they have a `SecretStr` field holding a value like `'\u65e5\u672c'`.\n   - **What goes wrong:** `secrets.compare_digest` (`hmac.compare_digest`) only accepts `str` arguments if both are ASCII-only. Otherwise it raises `TypeError: comparing strings with non-ASCII characters is not supported`. So `==` throws instead of returning `True` or `False`. This is a regression: before this PR, `_SecretBase.__eq__` (lines 1560-1561) used plain `==`, which handles any Unicode. Anything that compares these values implicitly breaks too, including `BaseModel.__eq__`, set and dict lookups when hashes collide, and `in` checks on lists. Passwords and tokens with non-ASCII characters are realistic input.\n   - **Evidence:** line 1891 is `return secrets.compare_digest(self.get_secret_value(), other.get_secret_value())` and passes the raw `str` values. `SecretStr` is `_SecretField[str]` and accepts any string. The fix is to encode first, e.g. `secrets.compare_digest(self.get_secret_value().encode(), other.get_secret_value().encode())`. The `SecretBytes` version (line 1935) is fine because it compares bytes.\n   - **Tests:** the PR adds none. A search for non-ASCII `SecretStr(...)` literals in the repo found nothing, so current tests would not catch this. The PR's own checklist also leaves \"Unit tests for the changes exist\" unticked.\n\n2. **The same `__eq__`/`__hash__` code is copied into two classes (pydantic/types.py:1884-1891 and 1928-1935)**\n   - **Type:** maintainability\n   - **Trigger:** any future change to how secrets are compared, such as the encoding fix in finding 1.\n   - **What goes wrong:** `SecretStr` and `SecretBytes` each get an identical `__hash__` and `__eq__`. The `__hash__` override is only needed because defining `__eq__` in a class sets its `__hash__` to `None`. Its body is the same as `_SecretBase.__hash__` (lines 1563-1564). Because the copies are separate, the `str` fix could be made in one place and missed in the other.\n   - **Evidence:** the two added blocks are character-for-character the same. A cleaner option is to define one `__eq__` and `__hash__` on `_SecretField` (line 1763), the shared base of both classes, and normalise `str` to bytes there.\n\n3. **Wrong description of `Secret` equality in the new docstring (pydantic/types.py:1688-1691)**\n   - **Type:** maintainability (documentation)\n   - **Trigger:** a reader of the `Secret` docs.\n   - **What goes wrong:** the docstring says \"For the `SecretStr` and `SecretBytes` implementations, constant-time comparison is achieved\". But `SecretStr` and `SecretBytes` subclass `_SecretField`, not `Secret`, so they are not \"implementations\" of `Secret`. The sentence suggests the generic `Secret` shares this behaviour, when it still uses plain `==` from `_SecretBase`. The page also promises constant-time comparison for all `SecretStr` values, which finding 1 shows is false for non-ASCII strings.\n   - **Evidence:** lines 1818 and 1897 define the classes as `class SecretStr(_SecretField[str])` and `class SecretBytes(_SecretField[bytes])`. `Secret` (line 1583) subclasses `_SecretBase` directly and does not override `__eq__`.\n\nI found no performance or concurrency problems: `compare_digest` costs O(n), the same as the old `==`.",
+ "log": "$V08_WORK/reviews/pydantic-13518/A-r1-a2/log.jsonl"
+}

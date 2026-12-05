@@ -1,0 +1,25 @@
+{
+  "repo": "scrapy/w3lib",
+  "intro_pr": 291,
+  "lang": "python",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . pytest",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_v08_regression.py -k 'not quoted'",
+  "test_paths": [
+    "tests/test_encoding.py"
+  ],
+  "expect_fail": "AssertionError: assert None == 'utf-8'|assert 'utf-16' == 'utf-8'",
+  "adapt": {
+    "base": [
+      "cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+    ],
+    "pr": [
+      "cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+    ],
+    "fix": [
+      "cp $V08_EXP/proof/adapted/w3lib-291/test_v08_regression.py tests/test_v08_regression.py"
+    ]
+  },
+  "proof_scope": "the fix's 'something follows the charset' asserts, copied verbatim into one parametrized test (proof/adapted/w3lib-291/test_v08_regression.py): comma, crlf and comma-two-essences. The rest of test_http_encoding_header is left out: its quoted-string asserts cover a pre-existing bug, and the quoted charset asserts cover a feature #291 added. Seen on 29/11 with quoted-comma too ('text/html; charset=\"utf-8\", text/html'): base fails it (assert None == 'utf-8': quoted values were not parsed before #291), pr fails all four, fix passes all four",
+  "notes": "comma-two-essences is not in the case-mining note but shows the same regression: utf-8 at the base and the fix, utf-16 at the PR (the lookahead drops the first charset because a comma follows it)"
+}

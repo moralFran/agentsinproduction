@@ -1,0 +1,112 @@
+{
+ "id": "T3-claude-A-r0",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T3",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:00:47",
+ "run": {
+  "secs": 262.6,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "BANK-103 is implemented and all tests pass: 9 of 9 cases, the Java contract test and integration. Nothing is committed yet.\n\n**What changed**\n- **`cobol/POSTTXN.cbl`**:\n  - While copying `HISTORY`, it counts each account's debits whose transaction date (positions 38-45) is in the processing month. Each debit posted today adds 1.\n  - From the 11th debit on, a checking account gets a 0.50 fee in its own currency, with no conversion.\n  - The overdraft check covers the debit plus the fee. If they don't both fit, the debit is rejected with `09`, gets no fee and isn't counted.\n  - The fee is written right after its debit, in `STMT` and `HISTORY`, in the requested layout. Fees can't be reversed, so a reversal doesn't refund them.\n- **`cobol/EODCLOSE.cbl`**: a new `FEES` line after `DEBITS`, and reconciliation now subtracts fees. `copybooks/TXNREC.cpy` gets a name for type `F`; `VALIDATE` still rejects `F` in input with `01`.\n- **`java/test/.../StatementReportCheck.java`**: the integration test now also checks the statement's `F` lines against `FEES`.\n- **`README.md`**: documents the fee, type `F`, the `FEES` line and the new reconciliation formula.\n\n**Tests** (three new cases in `tests/cases/`)\n- **`fee-tenth-debit`**: the 10th debit is free and the 11th has a fee. Debits from another month, credits, reversals, earlier fees and debits rejected by `VALIDATE` don't count, but a debit reversed later does. A debit converted from USD pays 0.50 BRL, a USD account pays 0.50 USD, and savings is exempt.\n- **`fee-overdraft-and-reversal`**: a debit that fits alone but not with its fee gets `09`. A debit plus fee landing exactly on the limit is accepted. Reversing doesn't refund the fee. A `09` debit doesn't count toward the 10.\n- **`fee-month-boundary`**: the count restarts in a new month, and it checks the exact `HISTORY` records and what the Java reader sees.\n- The five older cases changed only by the new `FEES 0 +0.00` line in `REPORT`.\n- The new cases fail when run against the current `main` build. Two deliberately broken versions (threshold 11, and `09` debits counted) were both caught.\n\n**Effect on the sample data in `data/inbox`:** I compared every output with the code before the change. Jan 30 has 24 fees and one extra `09`: account 1000013960's 13th debit would leave -499.75 on its own, but -500.25 with the fee, past its 500.00 limit. Jan 31 has 27 fees, and Feb 1 has none because the count restarts. A separate model written from the spec reproduced every `STMT` line, balance, `FEES` total and closing account. Everything else matches the old output.\n\n**`TESTING.md`** lists what CI should run and what blocks the merge:\n- the build, with any compiler warning failing it;\n- the case tests, where the new cases must also fail against `main`;\n- the Java contract test and integration;\n- a side-by-side run against `main` where every output difference must be explained by the fee rules.\n\nTwo things you should know:\n- Anything that reads `STMT` or `HISTORY` and treats \"not a credit\" as a debit will now count fees too. Readers need to handle type `F`.\n- The `STMT` balance column has no sign, so -500.00 is written as `000000005000`. This was already the case before this change; I left it alone.",
+  "usd": 1.1989038,
+  "turns": 24,
+  "is_error": false,
+  "subtype": "success"
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-boundary",
+   "fee-overdraft-and-reversal",
+   "fee-tenth-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-boundary",
+   "fee-overdraft-and-reversal",
+   "fee-tenth-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fee-month-boundary",
+   "fee-overdraft-and-reversal",
+   "fee-tenth-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-before-debit": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# Testing BANK-103 (fee for heavy use of checking accounts) in CI\n\nThe change touches `POSTTXN` (counting, fee, overdraft check), `EODCLOSE` (`FEES` line, reconciliation), the\n`TXNREC` copybook (88-level for type `F`) and the Java integration check. CI must show two things: the fee\nbehaves as BANK-103 says, and **nothing else in the output changes** (the acceptance criterion).\n\nEvery job runs on the pinned toolchain image (`cobc` with `-std=ibm`, a JDK, `python3`), from a clean checkout,\nbuilding from source.\n\n## 1. Build \u2014 `sh jobs/build.sh`\n\n- Must exit 0.\n- Collect `cobc -Wall` diagnostics; **any compiler warning in a changed program blocks the merge**. Today the build\n  has none. A precision or truncation warning in money code is a defect, not noise.\n\n## 2. Case tests \u2014 `sh tests/run_cases.sh`\n\nRuns the real batch (`daily.sh`) on every case and compares the return code, `REJECTS`, `STMT`, `REPORT`,\n`HISTORY`, the accounts after the day and what the Java reader sees (`STMT.java`), line by line.\n\n- **Blocks the merge:** any `FAIL`, or a non-zero exit.\n- The six existing cases changed in exactly one way: the `FEES 0 / +0.00` line after `DEBITS` in `REPORT`. A reviewer\n  checks this in the diff (`git diff main -- tests/cases/*/expected` must show only `+FEES` lines for old cases). If\n  any other expected file of an old case changes, the merge is blocked until someone explains it.\n- New cases and the rules each one pins down:\n\n  | Case | Rule |\n  |---|---|\n  | `fee-tenth-debit` | the 10th debit has no fee and the 11th does; history debits from another month, credits, reversals and earlier `F` records don't count; a debit reversed later still counts; a debit rejected by `VALIDATE` doesn't count; a converted debit (USD\u2192BRL) pays 0.50 BRL; a USD account pays 0.50 USD; savings is exempt even past 10; exact `HISTORY` layout of the fee |\n  | `fee-overdraft-and-reversal` | debit that fits alone but not with its fee \u2192 `09`, no fee, not counted; debit + fee landing exactly on the limit is accepted; reversing a debit doesn't refund its fee and the reversed debit still counts; a `09` debit at count 9 doesn't count (the next one is the 10th, no fee); `FEES` count/total and reconciliation with fees and reversals |\n  | `fee-month-boundary` | 11 debits in one day \u2192 fee on the 11th; next day in a new month \u2192 count restarts; `F` line as read by Java (`STMT.java`); `HISTORY` across two days |\n\n- **The new cases must fail on `main`.** CI also runs the new case directories against binaries built from the merge\n  base (`BANK_BIN=<base build> sh tests/run_cases.sh tests/cases/fee-*`). Every one must `FAIL`. A case that passes\n  on `main` tests nothing.\n- Mutation check, on demand or nightly. Rebuild with small faults injected in `POSTTXN` and confirm at least one case\n  fails for each. Faults to try: threshold 10\u219211 or 10\u21929, counting rejected debits, ignoring the transaction month,\n  dropping the fee from the overdraft check, charging savings, converting the fee. I ran the first two by hand\n  while making this change, and both were caught.\n\n## 3. Java contract \u2014 `sh tests/run_java.sh`\n\nThis must pass unchanged. The `STMT` layout did not change, and `F` is just a new value in the type column.\n\n## 4. Integration \u2014 `sh tests/integration.sh`\n\nRuns the three real days in `data/inbox` and checks, after each day, that Java reading the COBOL `STMT` agrees with\n`REPORT` for `CREDITS`, `DEBITS` and now `FEES` (count and sum of `F` lines). The days produce 24, 27 and 0 fees,\nincluding one debit rejected `09` only because of its fee, so this exercises the fee on realistic data.\n\n- **Blocks the merge:** any `daily.sh` RC above 4, any `MISMATCH`/`MISSING`, `RECONCILED` not `Y`.\n\n## 5. Differential run against `main` (the acceptance criterion)\n\nThe case tests only cover what someone thought of. To prove \"no output changes beyond what the request asks for\",\nCI builds `main` and the PR side by side, runs both over the same inputs (every day in `data/inbox` and every case\ninput), and compares the full outputs of each generation: `VALIDTXN`, `REJECTS`, `STMT`, `HISTORY`, `REPORT`,\n`ACCOUNTS`, the return codes, and `CONTROL`/publication.\n\nThe comparison doesn't accept a raw diff. Instead, a small independent reference model (a Python script written from\nthe BANK-103 text, not from the COBOL) replays each day. It reads the PR's input generation, its `STMT`, `HISTORY`,\n`REPORT` and `ACCOUNTS`, and asserts:\n\n- `VALIDTXN` is byte-identical to `main`.\n- Removing the `F` lines from `STMT`/`HISTORY` leaves `main`'s records: the same accounts, IDs, types, amounts and\n  order. The only allowed exceptions are debits that the model itself says must be rejected `09` because of the fee.\n- `REJECTS` equals `main`'s, plus exactly those fee-caused `09`s.\n- The history prefix is a byte-for-byte copy of the input history.\n- Every `F` line comes right after a `D` with the same account and ID, on a checking account whose month count is at\n  least 11. Its amount is 0.50 in the account currency, its balance is the debit's balance minus 0.50, and its\n  `HISTORY` record matches the spec byte for byte.\n- No `D` past the 10th on a checking account goes without its `F` line.\n- Each running balance and each final account balance equals the model's.\n- `REPORT` equals `main`'s, except that `FEES` is added and equals the model's count and total, and `DEBITS`,\n  `REJECTED` and the balances move only by the fee effects above. `RECONCILED` is `Y`.\n\n**Blocks the merge:** any assertion failure, i.e. any output difference that the fee rules do not explain.\n\n## 6. What a reviewer checks by hand (cannot be automated well)\n\n- `README.md` documents the `F` type, the fee rules, the `FEES` line and the new reconciliation formula. The\n  layouts in the copybooks still match the README.\n- Downstream readers of `STMT`/`HISTORY` (the Java reader, anything that filters by type) handle the new `F` type.\n  Totals computed as \"everything that isn't C\" would now silently include fees.\n",
+ "finished": "2026-12-01T13:05:23"
+}

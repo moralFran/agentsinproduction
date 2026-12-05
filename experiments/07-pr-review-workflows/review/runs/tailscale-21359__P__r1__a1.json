@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-21359/P/r1/a1",
+ "case": "tailscale-21359",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1158,
+ "secs": 35.6,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 3,
+ "tool_calls": 3,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found two real bugs (one drops errors, one can hang connections) and a test that doesn't actually exercise half-close propagation. Details below, most important first.\n\n## Bugs\n\n**1. Errors are dropped in both copy goroutines (`net/socks5/socks5.go`).**\n```go\nif srvIsHalfCloser {\n    err = errors.Join(srvHalfCloser.CloseRead())   // drops prior err\n}\n...\nif srvIsHalfCloser {\n    err = errors.Join(srvHalfCloser.CloseWrite())  // drops prior err\n}\n```\n`err` is missing as the first argument in both places. So when `srv` is a half-closer, which is the usual case, the `io.Copy` error and the client `CloseWrite`/`CloseRead` error are thrown away. Each line should be `err = errors.Join(err, srvHalfCloser.CloseRead())` (or `CloseWrite()`).\n\n**2. Waiting for both directions can hang connections forever.**\nBefore this change, `handleTCP` returned as soon as either direction finished, and the deferred `srv.Close()` plus the caller closing `clientConn` tore everything down. Now it waits for both goroutines. That only works if each side's `CloseRead`/`CloseWrite` actually makes the other `io.Copy` return. That assumption doesn't hold here:\n- `Server.Dialer` is user-supplied and `Server.Serve` takes any `net.Listener`, so `srv` and `clientConn` can be any `net.Conn`. The \"As of \u2026\" comments only describe the call sites inside this repo.\n- Worse, `sysConn` and `connWithOneByte` now *always* satisfy `nettype.HalfCloser`, but fall back to `return nil` no-ops when the wrapped conn doesn't support it. The type assertion in `handleTCP` therefore succeeds even when half-close does nothing. This contradicts the new `HalfCloser` doc comment, which says to check for a failed cast and handle it.\n- Example: the backend sends FIN, the client conn is a no-op half-closer, and the client stays idle. The client\u2192backend `io.Copy` blocks forever, and the goroutine, FDs and backend conn leak.\n\nSuggestions:\n- Keep the wait-for-both behaviour only when *both* sides really support half-close. Otherwise fall back to returning on the first error.\n- Have the wrappers return an error such as `errors.ErrUnsupported` instead of `nil`, or not implement the interface unconditionally.\n- Consider adding an idle timeout for the half-closed state as a safety net.\n\n**3. `connWithOneByte.readClosed` (`net/proxymux/mux.go`)**\n- If `CloseRead` and `Read` are ever called from different goroutines, this is a data race on a plain `bool`. In socks5 they happen to run on the same goroutine, but `connWithOneByte` is a general wrapper.\n- It returns `net.ErrClosed`, while `*net.TCPConn` returns `io.EOF` after `CloseRead`, so the wrapper behaves differently from the conn it wraps. Any `io.Copy` reading after this would report an error instead of a clean EOF.\n- Simplest fix: drop the field and just delegate, since the underlying conn already behaves correctly after `CloseRead`. The only special case is the not-yet-read buffered byte, which is harmless.\n\n## Test\n\n- **It doesn't test half-close propagation.** The backend does a single `Read` and then writes straight back, without waiting for EOF. It can pass against the old code too, because the backend's reply can win the race against the proxy's teardown. Have the backend call `io.ReadAll(c)`, which only returns once the client's FIN has been passed through, then check the payload and write the response. Do the same on the client side, so the test also confirms the backend's FIN reaches the client as EOF.\n- If `Accept` fails, `c` is nil and `c.(*net.TCPConn)` panics. Add a `return` after the `t.Errorf`.\n- `t.Errorf` from the backend goroutine can fire after the test has returned. Wait for the goroutine (a done channel or WaitGroup) before the test ends.\n- Listen on `127.0.0.1:0` instead of `:0`, so the test doesn't bind every interface and trigger firewall prompts on macOS.\n- Consider a test that goes through `proxymux.SplitSOCKSAndHTTP`, since the `connWithOneByte` changes aren't covered at all.\n\n## Nits\n\n- The \"As of 2026-09-16\" comments look like a typo in the date. Also, those comments rot quickly; it would be better for the code to handle the cases they describe (see bug 2).\n- Moving `tcpCloser` to `nettype.HalfCloser` in netstack looks good.",
+ "log": "$V08_WORK/reviews/tailscale-21359/P-r1-a1/log.jsonl"
+}

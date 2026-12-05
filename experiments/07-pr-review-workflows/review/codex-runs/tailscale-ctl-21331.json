@@ -1,0 +1,13 @@
+{
+ "case": "tailscale-ctl-21331",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 61.6,
+ "report": "A stale registration references a deleted fuzz target, breaking the OSS-Fuzz build. Go tests could not be run because Go is unavailable in this environment.\n\nReview comment:\n\n- [P1] Remove the obsolete FuzzParsedPayload build target \u2014 $V08_WORK/codex/tailscale-ctl-21331/repo/net/packet/fuzz_test.go:104-105\n  This consolidation removes `FuzzParsedPayload`, but `fuzz/oss-fuzz.sh:127` still passes that function to `build_fuzzer`. The OSS-Fuzz build will fail when compiling the nonexistent target, and `set -e` prevents all subsequent targets from being built. Remove the stale registration alongside the function.",
+ "raw_report_chars": 646,
+ "log": "$V08_WORK/codex/tailscale-ctl-21331/stderr.log"
+}

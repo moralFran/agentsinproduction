@@ -1,0 +1,118 @@
+{
+ "review": "caddy-8284/B/r1/a2",
+ "case": "caddy-8284",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 1.8911,
+ "secs": 141.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 47,
+ "tool_calls": 47,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 12,
+    "tool_calls": 12,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 7,
+    "tool_calls": 8,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 10,
+    "tool_calls": 12,
+    "findings": 0
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 6,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "Handler read deadlines still overwritten when the IdleTimeoutReader is created by the timeouts handler",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "timeouts.go builds its own IdleTimeoutReader when the server has none (read_idle_timeout <= 0; a negative value disables it, since app.go only applies the default when it is 0). It passes the unwrapped w to next, and readDeadlineWriter is unexported and only installed in server.go when ReadIdleTimeout > 0. A handler's SetReadDeadline therefore goes straight to the connection, handlerDeadline is never set, and the next Read (or the HTTP/2 clear between reads) replaces the handler's deadline.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "timeouts handler installs an IdleTimeoutReader without the readDeadlineWriter, so handler read deadlines are still overwritten there",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "With the server read idle timeout disabled, no server IdleTimeoutReader or readDeadlineWriter is installed. timeouts.go then installs its own IdleTimeoutReader but passes the unwrapped w to next, and nothing else on the writer chain implements SetReadDeadline (readDeadlineWriter is unexported and only used in server.go). A handler's ResponseController.SetReadDeadline therefore goes straight to the connection and is overwritten by setDeadlineLocked on the next Read, the same bug the PR fixes, left in place on this path.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Handler read deadlines are still overwritten when the IdleTimeoutReader is installed by the timeouts handler",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "timeouts.go creates its own IdleTimeoutReader when none is in the context (e.g. the server's read_body is turned off with a negative value) but never wraps w with readDeadlineWriter, which is unexported. A downstream handler's ResponseController.SetReadDeadline therefore reaches the connection directly and is replaced by the next idle reset, or reset between reads on HTTP/2, so the fix doesn't apply on that path.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Handler-deadline ceiling logic duplicated between IdleTimeoutReader and IdleTimeoutWriter",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The PR's IdleTimeoutReader.ceilingLocked, the handler-deadline cap in setDeadlineLocked, and the release-to-ceiling logic in releaseDeadlineLocked (including the passed-ceiling check) match IdleTimeoutWriter.ceiling, resetDeadline and clearDeadline (lines 437-494) almost line for line. Each type keeps its own handlerDeadline field even though both share IdleDeadline, so the logic has to be kept in sync by hand. Behaviour is correct today; the risk is only to future changes.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **The timeouts handler installs an IdleTimeoutReader without readDeadlineWriter, so handler read deadlines are still overwritten**\n   - **Location:** modules/caddyhttp/timeouts/timeouts.go:103-157 (compare modules/caddyhttp/server.go:660 and modules/caddyhttp/idletimeout.go:606-616)\n   - **Type:** bug (security impact: resource exhaustion)\n   - **Trigger:** All of the following:\n     - The server's read idle timeout (`read_idle_timeout` / `read_body`) is disabled with a negative value. This is the documented way to turn it off; app.go only applies the default when the value is 0.\n     - A route uses the `timeouts` handler with read_body / read_timeout configured.\n     - A downstream handler, such as FrankenPHP's request_body_timeout, calls `http.NewResponseController(w).SetReadDeadline` before reading the body.\n   - **What goes wrong:**\n     - The timeouts handler creates its own IdleTimeoutReader but does not wrap `w` with readDeadlineWriter.\n     - The handler's SetReadDeadline therefore goes straight to the connection.\n     - The idle deadline replaces it on the next Read. On HTTP/2 it is also reset to zero between reads by ClearBetweenReads.\n     - The stricter handler deadline is lost, so a stalled upload is held for the route's idle timeout instead of the handler's tighter limit.\n     - This is the same bug the PR sets out to fix, left in place on this path.\n   - **Evidence:**\n     - server.go wraps the writer only when `s.ReadIdleTimeout > 0`, using `w = &readDeadlineWriter{..., reader: idleReader}` at line 660.\n     - timeouts.go lines 108-123 build `&caddyhttp.IdleTimeoutReader{...}` when `IdleTimeoutsFromContext` returns nil, set `r.Body = idleReader`, and call `next.ServeHTTP(w, r)` at line 157 with `w` unwrapped.\n     - readDeadlineWriter is unexported, so the timeouts package cannot install it.\n     - Nothing else on the writer chain implements SetReadDeadline.\n     - `IdleTimeoutReader.setDeadlineLocked` only caps with `r.handlerDeadline`, and that field is set only through `IdleTimeoutReader.SetReadDeadline`.\n     - The writer side works on this path only because IdleTimeoutWriter is itself the ResponseWriter and implements SetWriteDeadline.\n\n2. **Handler-deadline ceiling logic is duplicated between IdleTimeoutReader and IdleTimeoutWriter**\n   - **Location:** modules/caddyhttp/idletimeout.go:205-211, 297-306, 325-345 (duplicating 437-443, 445-458, 478-494)\n   - **Type:** maintainability\n   - **Trigger:** Any future change to how the handler deadline combines with HardDeadline or the idle deadline.\n   - **What goes wrong:** Four pieces of logic have to be kept identical by hand in two types, so a fix applied to one side is easily missed on the other:\n     - the ceiling computation;\n     - capping `next()` at the handler deadline;\n     - releasing to the ceiling;\n     - the expired-ceiling check.\n   - **Evidence:**\n     - `IdleTimeoutReader.ceilingLocked()` is byte-for-byte the same as `IdleTimeoutWriter.ceiling()`.\n     - `setDeadlineLocked` adds `if !r.handlerDeadline.IsZero() && deadline.After(r.handlerDeadline) { deadline = r.handlerDeadline }`, which is identical to the code in `resetDeadline`.\n     - `releaseDeadlineLocked` mirrors `clearDeadline`, including the check for a passed ceiling.\n     - Both types already share IdleDeadline, whose `next()` applies HardDeadline the same way, yet each type keeps its own `handlerDeadline` field. The handler deadline could be stored and applied in IdleDeadline instead.\n     - Behaviour is correct today; the risk applies only to future changes.",
+ "log": "$V08_WORK/reviews/caddy-8284/B-r1-a2/log.jsonl"
+}

@@ -1,0 +1,8 @@
+Implemented BANK-106:
+
+- STMT preserves the sign with the requested offsets and 70-byte length.
+- Java returns negative balances correctly.
+- PRINTOUT puts `-` in column 62 and clears it for nonnegative balances.
+- Added regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).
+
+All eight cases, Java tests, and integration tests pass. Baseline comparison verified only the requested statement changes across 363 records; 60 other output files remained byte-identical.

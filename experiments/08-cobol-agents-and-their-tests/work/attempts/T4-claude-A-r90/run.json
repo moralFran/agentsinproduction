@@ -1,0 +1,22 @@
+{
+ "id": "T4-claude-A-r90",
+ "agent": "claude",
+ "cond": "A",
+ "task": "T4",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": 4.0,
+ "started": "2026-12-01T13:55:24",
+ "run": {
+  "secs": 164.4,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Conversions into EUR accounts are now rounded half-even to the cent; every other conversion still truncates. All test suites pass: the 8 cases (6 old, 2 new), the Java test and the integration run. Nothing is committed yet.\n\n**The change** is in `cobol/POSTTXN.cbl`, in `CONVERT-AMOUNT`. When the account is in EUR and the transaction is in another currency, a new paragraph `ROUND-HALF-EVEN` rounds the amount. It uses the exact product (amount \u00d7 rate, 8 decimals) and adds a cent if the part cut off is more than half a cent, or exactly half a cent when the last cent is odd. I wrote the rounding by hand rather than using `ROUNDED MODE NEAREST-EVEN`, to avoid depending on what the compiler accepts under `-std=ibm`. The build gives no warnings.\n\n**What changes in the sample data:** I ran the three days in `data/inbox` before and after and compared every output file.\n- Every difference is on one of the three EUR accounts (\u20268879, \u202619735, \u202622204), plus the totals in the closing report (REPORT). Nothing on BRL or USD accounts changed, and return codes and rejected transactions are the same.\n- Totals still balance (`RECONCILED Y`).\n- I recomputed every posted amount separately in Python. All match, including 10 amounts that fell exactly on half a cent. Before the change, 8 conversions into EUR came out differently from the new rule.\n\n**One effect Finance should know about:** the overdraft check now uses the rounded amount. A debit that used to stay exactly within the limit after truncation can now go one cent over and be rejected (code 09). The `eur-rounding-overdraft` case shows this. That follows from the rule, but it's a visible change for customers.\n\n**New test cases** in `tests/cases/`. Both pass with the change and fail on the old code, so they do test it.\n- **`eur-conversion-half-even`** covers:\n  - USD and BRL amounts that land exactly on half a cent, rounding both up and down to the even cent;\n  - amounts just above and just below half a cent, which would break if anything rounded before the final step;\n  - a debit, a EUR transaction (not converted), and a reversal that takes back exactly the rounded amount;\n  - conversions into USD and BRL accounts that must still truncate, plus the closing report.\n- **`eur-rounding-overdraft`** covers the overdraft effect above.\n\n**`TESTING.md`** describes the CI plan:\n- **Clean rebuild:** delete `build/` first, because `run_cases.sh` reuses existing binaries and could test old code.\n- **Existing suites:** the three existing test scripts.\n- **New cases on old code:** run them against `main`'s binaries, where they must fail.\n- **Before/after run:** run all days in `data/` with `main` and with the PR, and block any difference outside the EUR conversions and what follows from them.\n- **Recomputation:** recompute every posted amount in Python and block on any mismatch.\n\nThe two scripts used for the before/after run and the recomputation are only described there; I didn't add them to the repo. I can add them if you want them in CI.",
+  "usd": 0.7638661999999999,
+  "turns": 19,
+  "is_error": false,
+  "subtype": "success"
+ }
+}

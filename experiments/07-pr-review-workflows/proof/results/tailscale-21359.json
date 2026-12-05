@@ -1,0 +1,61 @@
+{
+  "case": "tailscale-21359",
+  "repo": "tailscale/tailscale",
+  "intro_pr": 21359,
+  "fix_ref": 21524,
+  "base_sha": "16d19a7e5eeb85f1b0b152f1584771af74a059a5",
+  "pr_sha": "027e249fcf664458a5dae7fa71b418b80750f9c9",
+  "fix_parent": "a0e471a35b8f38ee6abcfded937d3979ede68234",
+  "fix_sha": "b8dc4061b0451836e8528d9780d58f5f61cb3082",
+  "image": "golang:1",
+  "setup": "go mod download && go list -test -deps ./net/socks5/ > /dev/null",
+  "test": "go test -count=1 -v -run '^TestTCPBackendReset$' ./net/socks5/",
+  "count": 10,
+  "expect_fail": "timeout waiting for the proxy to give up on the client connection",
+  "when": "2026-11-29T23:24:06+00:00",
+  "states": {
+    "base": {
+      "sha": "16d19a7e5eeb85f1b0b152f1584771af74a059a5",
+      "verdict": "pass",
+      "runs": 10,
+      "expected_runs": 10,
+      "container_exit": 0,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 'net/socks5/socks5_test.go' with conflicts.\nU net/socks5/socks5_test.go); copied ['net/socks5/socks5_test.go'] from b8dc4061b045"
+      ],
+      "log": "$V08_WORK/logs/tailscale-21359/base-test.log",
+      "tail": "t\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:49198->127.0.0.1:35113: readfrom tcp 127.0.0.1:36455->127.0.0.1:59978: splice: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:58512->127.0.0.1:42217: readfrom tcp 127.0.0.1:35853->127.0.0.1:54558: splice: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:38906->127.0.0.1:39965: readfrom tcp 127.0.0.1:39505->127.0.0.1:41212: splice: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:46930->127.0.0.1:45805: readfrom tcp 127.0.0.1:38299->127.0.0.1:33398: splice: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "027e249fcf664458a5dae7fa71b418b80750f9c9",
+      "verdict": "fail-expected",
+      "runs": 10,
+      "expected_runs": 10,
+      "container_exit": 0,
+      "failures": 10,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/tailscale-21359/pr-test.log",
+      "tail": "--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.011s\nFAIL\n__V08_EXIT=1\n=== RUN   TestTCPBackendReset\n    socks5_test.go:639: timeout waiting for the proxy to give up on the client connection\n--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.014s\nFAIL\n__V08_EXIT=1\n=== RUN   TestTCPBackendReset\n    socks5_test.go:639: timeout waiting for the proxy to give up on the client connection\n--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.014s\nFAIL\n__V08_EXIT=1\n=== RUN   TestTCPBackendReset\n    socks5_test.go:639: timeout waiting for the proxy to give up on the client connection\n--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.010s\nFAIL\n__V08_EXIT=1\n=== RUN   TestTCPBackendReset\n    socks5_test.go:639: timeout waiting for the proxy to give up on the client connection\n--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.016s\nFAIL\n__V08_EXIT=1\n=== RUN   TestTCPBackendReset\n    socks5_test.go:639: timeout waiting for the proxy to give up on the client connection\n--- FAIL: TestTCPBackendReset (10.01s)\nFAIL\nFAIL\ttailscale.com/net/socks5\t10.013s\nFAIL\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "027e249fcf664458a5dae7fa71b418b80750f9c9",
+      "verdict": "pass",
+      "runs": 10,
+      "expected_runs": 10,
+      "container_exit": 0,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/tailscale-21359/fix-test.log",
+      "tail": "RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:44362->127.0.0.1:40137: read tcp 127.0.0.1:44362->127.0.0.1:40137: read: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.002s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:35754->127.0.0.1:40671: read tcp 127.0.0.1:35754->127.0.0.1:40671: read: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:58478->127.0.0.1:39363: read tcp 127.0.0.1:58478->127.0.0.1:39363: read: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n=== RUN   TestTCPBackendReset\n    socks5_test.go:636: Conn.Run: from backend to client: writeto tcp 127.0.0.1:60172->127.0.0.1:35509: read tcp 127.0.0.1:60172->127.0.0.1:35509: read: connection reset by peer\n--- PASS: TestTCPBackendReset (0.00s)\nPASS\nok  \ttailscale.com/net/socks5\t0.003s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

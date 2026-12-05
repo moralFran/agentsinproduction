@@ -1,0 +1,13 @@
+{
+ "case": "celery-10646",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 213.3,
+ "report": "The patch introduces a result-loss regression for empty-group/empty-chain combinations and leaves generator-backed empty chord headers hanging. Focused source-level checks confirmed both paths; full tests were unavailable because runtime dependencies are missing.\n\nFull review comments:\n\n- [P2] Filter empty chains out of the retained generator too \u2014 $V08_WORK/codex/celery-10646/repo/celery/canvas.py:1960-1961\n  For a generator-backed header containing only empty chains, such as `chord((chain() for _ in range(2)), body.s())`, this filters the results but leaves the empty chains in the generator retained by `_freeze_group_tasks`. Consequently, `_chord.run` sees a nonempty header and skips `body.delay([])`, while `_prepared` publishes no tasks. With Redis, the body therefore remains pending indefinitely. Filter the retained tasks as well so this behaves like the equivalent list-backed header.\n\n- [P2] Preserve an empty group when subsequent chains contribute no tasks \u2014 $V08_WORK/codex/celery-10646/repo/celery/canvas.py:1205-1211\n  When every subsequent step is an empty chain, `len(steps) > 1` does not guarantee that another step will survive normalization. For example, `chain(group(), chain(), app=app)` previously returned an empty `GroupResult`; now the group is discarded and the empty chain is spliced away, causing `.freeze()` to raise `IndexError` and `.apply_async()` to return `None`. Preserve the final empty group when the remaining steps contribute no tasks.",
+ "raw_report_chars": 1544,
+ "log": "$V08_WORK/codex/celery-10646/stderr.log"
+}

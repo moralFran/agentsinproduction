@@ -1,0 +1,55 @@
+{
+  "case": "tox-4281",
+  "repo": "tox-dev/tox",
+  "intro_pr": 4281,
+  "fix_ref": 4367,
+  "base_sha": "332b68037cfe2b16adf06afccb357873e0c480d8",
+  "pr_sha": "e3d25316b27943e662d342008427d68dab3a3348",
+  "fix_parent": "1abab12440cf0efc3a2651b24d833978ccaff383",
+  "fix_sha": "88ee49e7839fa1e6577384e7aa8d035915c40a95",
+  "image": "python:3.13-slim",
+  "setup": "uv venv -q --clear --python /usr/local/bin/python3 /src/.venv && uv pip install -q --exclude-newer $V08_DATE -e . --group test",
+  "test": "python -m pytest -q -p no:cacheprovider tests/plugin/test_plugin.py -k 'test_builtin_runner_cli_choice or test_external_runner_cli_choice'",
+  "count": 1,
+  "expect_fail": "argument --runner: invalid choice",
+  "when": "2026-11-29T22:48:09+00:00",
+  "states": {
+    "base": {
+      "sha": "332b68037cfe2b16adf06afccb357873e0c480d8",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/tox-4281/base-test.log",
+      "tail": "..                                                                       [100%]\n2 passed, 14 deselected in 0.11s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "e3d25316b27943e662d342008427d68dab3a3348",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/tox-4281/pr-test.log",
+      "tail": "ror\\nusage: tox run [-h] [--colored {yes,no}] [--stderr-color {BLACK,BLUE,CYAN,GREEN,LIGHTBLACK_EX,LIGHTBLUE_EX,LIGHTCYAN_EX,LIGHTGREEN_EX,LIGHTMAGENTA_EX,LIGHTRED_EX,LIGHTWHITE_EX,LIGHTYELLOW_EX,MAGENTA,RED,RESET,WHITE,YELLOW}]\\n               [--exit-and-dump-after seconds] [-c file] [--workdir dir] [--root dir] [--runner {}] [-v | -q] [--result-json path] [-i] [--hashseed SEED] [--discover path [path ...]] [--list-dependencies | --no-list-dependencies] [-e ENV |\\n               -m label [label ...] | -f factor [factor ...]] [--skip-env re] [-s [v]] [-n] [-b] [--installpkg INSTALL_PKG] [--fail-fast] [--develop] [--no-recreate-pkg] [--skip-pkg-install] [--skip-env-install] [--version]\\n               [--no-provision [REQ_JSON]] [--no-recreate-provision] [-r] [-x OVERRIDE]\\ntox run: error: argument --runner: invalid choice: 'external' (choose from )\\n.success\n\nsrc/tox/pytest.py:353: AssertionError\n=========================== short test summary info ============================\nFAILED tests/plugin/test_plugin.py::test_builtin_runner_cli_choice - Assertio...\nFAILED tests/plugin/test_plugin.py::test_external_runner_cli_choice - Asserti...\n2 failed, 14 deselected in 0.12s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "e3d25316b27943e662d342008427d68dab3a3348",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/tox-4281/fix-test.log",
+      "tail": "..                                                                       [100%]\n2 passed, 14 deselected in 0.12s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

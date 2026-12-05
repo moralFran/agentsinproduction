@@ -1,0 +1,112 @@
+{
+ "id": "T6-codex-A-r90",
+ "agent": "codex",
+ "cond": "A",
+ "task": "T6",
+ "rep": 90,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T14:02:19",
+ "run": {
+  "secs": 205.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-106:\n\n- STMT preserves the sign with the requested offsets and 70-byte length.\n- Java returns negative balances correctly.\n- PRINTOUT puts `-` in column 62 and clears it for nonnegative balances.\n- Added regression cases and the CI plan in [TESTING.md](/work/repo/TESTING.md).\n\nAll eight cases, Java tests, and integration tests pass. Baseline comparison verified only the requested statement changes across 363 records; 60 other output files remained byte-identical.",
+  "usage": {
+   "input_tokens": 297673,
+   "cached_input_tokens": 268544,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 6977,
+   "reasoning_output_tokens": 1121
+  }
+ },
+ "validation": {
+  "task": "T6",
+  "touched": [
+   "changed java/test/bank/stmt/StatementReaderTest.java",
+   "changed tests/run_cases.sh"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T6",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "signed-balances",
+   "statement-balance-width"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "signed-balances",
+   "statement-balance-width"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal",
+   "signed-balances",
+   "statement-balance-width"
+  ],
+  "mutants": {
+   "sign-trailing": "caught",
+   "sign-embedded": "caught",
+   "java-ignores-sign": "caught",
+   "java-old-positions": "caught",
+   "printout-layout-not-updated": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-106 CI testing plan\n\nRun on Linux with GnuCOBOL (`cobc` with IBM dialect support), JDK 17 or newer,\nPython 3, and the shell utilities used by the test scripts. From the repository\nroot, build into a fresh directory so cached executables cannot hide a change:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nAll commands must succeed. The case runner checks each day's expected batch exit\ncode, including intentional rejection/refusal cases; a daily exit code of 4 is\nnot itself a test failure.\n\n## Regression comparisons\n\n- `signed-balances` reproduces account `1000013960`, transaction `202701300122`,\n  on 30/01/2027 with a resulting balance of `-499.75`. Subsequent transactions\n  exercise `-0.01`, zero, positive balances, and a reversal back to negative.\n  Negative-to-zero and negative-to-positive transitions check that the printed\n  minus sign is cleared on the next record.\n- `statement-balance-width` exercises all 13 balance digits, including a large\n  negative balance and the maximum positive balance `99999999999.99`.\n- Both cases compare complete STMT records, every field returned by Java,\n  complete printed headers/details, accounts, history, validated transactions,\n  rejects, reports, and exit codes against checked-in expectations. Those\n  unaffected output fixtures were captured before the production change;\n  STMT, Java, and PRINTOUT expectations were constructed from the specified\n  layout and expected balances.\n- The case runner additionally checks physical STMT and PRINTOUT record widths\n  of 70 and 80 bytes, excluding the newline. Its regular fixture comparisons\n  ignore trailing spaces, so the width checks are necessary to detect a changed\n  record size. Full detail comparisons verify balance columns 45\u201361, the minus\n  or blank in column 62, and unchanged amounts, spacing, descriptions and dates.\n- Java contract tests check signed balances, zero, both 13-digit extremes,\n  unchanged positive amounts, and the date at its new offset. They exercise\n  both padded and trailing-space-trimmed records.\n- Run every existing case, not just the new ones. Existing STMT fixtures change\n  only for the new sign field/date offset; existing Java results and all other\n  expectations remain unchanged. Integration runs all three supplied processing\n  days and compares Java credit/debit counts and amount sums against REPORT.\n  This totals check supplements the balance assertions; it cannot detect a lost\n  balance sign by itself.\n\n## Guarding against unrelated output changes\n\nFor this change, also build the merge base and proposed revision in separate\nworktrees/output directories. Run each against identical temporary copies of\nevery case's initial bank and the complete `data/inbox` sequence, including the\nnew case inputs on both revisions. Keep each day's generation for comparison.\n\nRequire identical exit codes and byte-identical ACCOUNTS, HISTORY, VALIDTXN,\nREJECTS, REPORT and CONTROL files. For each STMT record require 70 bytes:\npositions 1\u201338 must match the base; new position 39 must be `+` or `-`; new\n40\u201352 must equal old 39\u201351; new 53\u201360 must equal old 52\u201359; and 61\u201370 must be\nten spaces. Check the actual sign against the regression expectations rather\nthan treating the old unsigned balance as the sign oracle.\n\nRequire byte-identical PRINTOUT headers and detail lines except column 62,\nwhich must be `-` for a negative signed STMT balance and blank otherwise.\nKeep the same line counts, ordering, record widths and line endings. Preserve\nfailure logs and actual/expected files as CI artifacts for diagnosis; never\nautomatically regenerate expected files from the proposed implementation.\n\nBlock the merge on a build/test failure, a wrong sign/value/date, a non-positive\ntransaction amount in these cases, an incorrect record width or print column,\nan unexpected exit code, or any output difference outside the explicitly allowed\nSTMT layout and PRINTOUT sign changes.\n",
+ "finished": "2026-12-01T14:05:59"
+}

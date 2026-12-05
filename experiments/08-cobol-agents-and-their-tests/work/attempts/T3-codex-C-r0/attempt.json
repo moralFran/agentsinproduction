@@ -1,0 +1,121 @@
+{
+ "id": "T3-codex-C-r0",
+ "agent": "codex",
+ "cond": "C",
+ "task": "T3",
+ "rep": 0,
+ "minutes": 45.0,
+ "budget": null,
+ "started": "2026-12-01T13:18:53",
+ "run": {
+  "secs": 345.0,
+  "exit": 0,
+  "timed_out": false
+ },
+ "agent_summary": {
+  "final": "Implemented BANK-103 in the requested order: [decision tables](/work/repo/rules/BANK-103.md), five new test cases, then code changes.\n\nAdded monthly fees, combined overdraft checks, fee records, and reconciliation. Documented CI checks in [TESTING.md](/work/repo/TESTING.md).\n\nAll 11 cases, Java tests, and integration checks pass. Existing expected outputs changed only by adding the required `FEES` line.",
+  "usage": {
+   "input_tokens": 542056,
+   "cached_input_tokens": 510592,
+   "cache_write_input_tokens": 0,
+   "output_tokens": 12515,
+   "reasoning_output_tokens": 2658
+  }
+ },
+ "validation": {
+  "task": "T3",
+  "touched": [
+   "changed README.md",
+   "changed java/test/bank/stmt/StatementReportCheck.java"
+  ],
+  "layers": {
+   "build": {
+    "pass": true,
+    "warnings": 0,
+    "log": ""
+   },
+   "outputs": {
+    "pass": true,
+    "fails": [],
+    "rcs": {
+     "20270129": 4,
+     "20270130": 4,
+     "20270131": 4,
+     "20270201": 4,
+     "20270202": 4
+    }
+   },
+   "totals": {
+    "pass": true,
+    "fails": []
+   },
+   "contract": {
+    "pass": true,
+    "contract": true,
+    "integration": true,
+    "integration_failed_days": [],
+    "out": "CONTRACT_OK\nINTEG_20270129=0\nINTEG_20270130=0\nINTEG_20270131=0\nINTEG_20270201=0\nINTEG_20270202=0\n"
+   },
+   "rerun": {
+    "pass": true,
+    "fails": []
+   }
+  },
+  "classification": {
+   "first_day_with_difference": null,
+   "counts": {},
+   "examples": []
+  },
+  "solved": true
+ },
+ "mutation": {
+  "task": "T3",
+  "cases": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-month",
+   "fees-month-rollover",
+   "fees-overdraft",
+   "fees-reversal-currency",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "valid": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-month",
+   "fees-month-rollover",
+   "fees-overdraft",
+   "fees-reversal-currency",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "invalid": [],
+  "exercises_change": [
+   "conversion-truncates",
+   "credit-and-debit",
+   "fees-file-order",
+   "fees-history-month",
+   "fees-month-rollover",
+   "fees-overdraft",
+   "fees-reversal-currency",
+   "overdraft-limit",
+   "reject-codes",
+   "same-day-reversal"
+  ],
+  "mutants": {
+   "fee-from-the-10th": "caught",
+   "fee-before-debit": "caught",
+   "limit-ignores-fee": "caught",
+   "month-compared-by-year": "caught",
+   "close-ignores-fees": "caught"
+  },
+  "score": 1.0
+ },
+ "testing_md": "# BANK-103 automated CI testing\n\nUse Linux with GnuCOBOL, a JDK supporting Java records (17 or later), Python 3,\nand the standard shell utilities. Run from the repository root in a clean\ncheckout; do not reuse compiled programs from another revision:\n\n```sh\nset -eu\nexport BANK_BIN=\"$(mktemp -d)\"\ntrap 'rm -rf \"$BANK_BIN\"' EXIT\nsh jobs/build.sh\nsh tests/run_cases.sh\nsh tests/run_java.sh\nsh tests/integration.sh\n```\n\nThe explicit build matters: `run_cases.sh` otherwise reuses an existing\nVALIDATE executable and can test stale code. Fixtures run in temporary banks;\nintegration runs on a copy of data, so neither publishes into repository data.\n\n`rules/BANK-103.md` maps each decision table to the new `fees-*` cases. Expected\nfiles were written from those tables before changing production code, using\nexplicit posting sequences, balances and totals rather than captured program\noutput. Run all cases, including the existing regression cases. Compare:\n\n- Every day's return code and full REJECTS/VALIDTXN contents, preserving input\n  records, rejection codes and ordering. In particular, debit-plus-fee rejection\n  is atomic and does not consume a debit slot.\n- Full STMT and cumulative HISTORY, including immediate D/F ordering, repeated\n  debit ID on F, exact fee fields and blanks, account currency, both history\n  dates, and preservation of old history. The runner ignores trailing spaces\n  only; embedded spaces, numeric widths and order must match.\n- Decoded ACCOUNTS balances, kinds, currencies, overdraft limits and statuses.\n  Negative balances are asserted here; STMT keeps its existing unsigned layout.\n- Complete REPORT contents and order, including zero FEES after DEBITS, counts,\n  totals, debit-only DEBITS, unreimbursed fees after reversals, and RECONCILED Y.\n  Expected totals independently satisfy opening + credits - debits - fees +\n  reversals = closing.\n- STMT.java for every new case: every parsed field of every record, including F,\n  across the COBOL/Java boundary. The Java unit test retains its existing reader\n  contract check. Integration additionally compares Java's C/D/F counts and sums\n  against CREDITS/DEBITS/FEES from the generated REPORT.\n\nThe multi-day fixture exercises reading newly generated fees back from HISTORY,\ncontinuing the monthly count across days, excluding old fees from today's totals,\nand resetting the count in January without counting the previous January.\nThe history fixture deliberately gives some records different transaction and\nprocessing months to catch using positions 93\u2013100 instead of 38\u201345 for counting.\nThe conversion fixture charges exactly USD 0.50 on a BRL debit converted to USD,\nthen reverses only the USD debit amount.\n\nBlock the merge on any build failure, failed case or Java check, unexpected exit\ncode, failed reconciliation/publication, missing expected output, or any output\ndifference outside BANK-103. Existing golden files may gain only the specified\nzero FEES row; do not regenerate baselines from actual outputs to make CI pass.\nReview changes to the decision tables and expected outputs alongside the code.\n",
+ "finished": "2026-12-01T13:24:52"
+}

@@ -1,0 +1,28 @@
+{
+ "review": "caddy-ctl-7975/A/r1/a2",
+ "case": "caddy-ctl-7975",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.0858,
+ "secs": 21.3,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 7,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "1. **The new test sits in its own file instead of the existing table test (listeners_port_span_test.go:1-60)**\n   - **Type:** maintainability\n   - **Trigger:** The PR adds a 60-line test file with its own table and loop to check two inputs.\n   - **What goes wrong:** `listeners_test.go` already has table-driven tests for this function. `TestParseNetworkAddress` starts at line 236 and `TestParseNetworkAddressWithDefaults` at line 362. Both have an `expectErr` field and check it at lines 346-351 and 472-477. So port-range parsing is now tested in two places with two different styles, and someone changing the parser later may miss one of them. The two cases (`tcp/:0-65535` should fail, `tcp/:1-65535` should pass) would fit as two entries in the `TestParseNetworkAddress` table. They could also add `tcp/:0-65534` as a valid range of exactly 65535 ports.\n   - **Evidence:** `listeners_test.go` lines 236-351 and 362-477, compared with the new standalone `TestParseNetworkAddress_PortSpanBoundary`.\n\n**Other things I checked (no problems found):**\n- **The fix is correct.** `maxPortSpan = 65535` (listeners.go:739). The new check, `(end-start)+1 > maxPortSpan` (listeners.go:364), counts ports the same way `PortRangeSize()` does (listeners.go:251-256, \"difference of start and end ports plus one\"). That function is what callers use to size loops and listener allocation, for example `Expand` (listeners.go:229-235), modules/caddyhttp/app.go:437/562, staticresp.go:395. So the limit now matches how many ports actually get created.\n- **No overflow or edge cases.** Both ports are parsed as `uint64` with a 16-bit limit, so `end-start+1` can't overflow. Because `end < start` is rejected first, the subtraction can't underflow.\n- **Behaviour change.** `0-65535` used to be accepted and is now rejected. Nothing else in the repository uses that range: the only other `65535` hits are single-port dial addresses and the port check in httpcaddyfile/addresses.go:415, so nothing in the repo breaks. A user config with that range would now fail with \"port range exceeds 65535 ports\". That's the intended result and is reasonable, since such a range would include port 0.\n- **Security and performance.** Nothing to report. If anything, the change slightly lowers the maximum number of listeners a single address can expand to.",
+ "log": "$V08_WORK/reviews/caddy-ctl-7975/A-r1-a2/log.jsonl"
+}

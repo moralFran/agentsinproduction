@@ -1,0 +1,138 @@
+{
+ "review": "pydantic-13518/B/r1/a2",
+ "case": "pydantic-13518",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 0.5647,
+ "secs": 40.4,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 27,
+ "tool_calls": 24,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 2,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 2,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "SecretStr.__eq__ raises TypeError for secrets containing non-ASCII characters",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "SecretStr.__eq__ passes raw str values to secrets.compare_digest, which raises TypeError for non-ASCII str. SecretStr accepts any unicode through str_schema or the constructor, so SecretStr('p\u00e4ssw\u00f6rd') == SecretStr('p\u00e4ssw\u00f6rd') now raises where the old ==-based _SecretBase.__eq__ returned True.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "SecretStr.__eq__ raises TypeError for non-ASCII secret values (secrets.compare_digest only accepts ASCII str)",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "SecretStr.__eq__ now passes the two str values straight to secrets.compare_digest. CPython raises TypeError for str arguments with non-ASCII characters. Before this PR, _SecretBase.__eq__ used plain ==, which works for any string. So equality between SecretStr values with non-ASCII text (and model equality or set/dict lookups that reach __eq__) now raises instead of returning a bool. SecretBytes is fine; encoding the strings to UTF-8 before comparing fixes it.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "SecretStr equality raises TypeError for non-ASCII secret values",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "SecretStr.__eq__ now passes str values to secrets.compare_digest, which raises TypeError for non-ASCII str arguments. The previous _SecretBase.__eq__ used == and handled them fine. So comparing SecretStr values (or models containing them) with non-ASCII secrets now raises.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "SecretStr equality raises TypeError for non-ASCII secret values",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "SecretStr.__eq__ passes raw str values to secrets.compare_digest. That function raises TypeError when a str argument contains non-ASCII characters, and SecretStr accepts any str. So comparing equal non-ASCII secrets raises instead of returning True, where the old _SecretBase.__eq__ used == and returned True.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "Identical __eq__/__hash__ duplicated in SecretStr and SecretBytes instead of _SecretField",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "SecretStr and SecretBytes each add the same __hash__/__eq__ (secrets.compare_digest), although both subclass _SecretField, which only they use, and _SecretBase already has the same __hash__. The __hash__ copies exist only to undo Python setting __hash__ to None when __eq__ is defined. Any change, such as handling the TypeError compare_digest raises on non-ASCII str, must be made twice.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "No tests added for new constant-time equality",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The diff only touches pydantic/types.py; no tests are added for the new __eq__/__hash__. The new SecretStr.__eq__ passes the raw str values to secrets.compare_digest, which raises TypeError for non-ASCII strings, so comparing SecretStr('p\u00e4ssword') with itself now raises instead of returning True. Nothing in the repo tests this, so the bug goes unnoticed, exactly as the finding says.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **SecretStr equality raises TypeError for non-ASCII secret values** (pydantic/types.py:1887-1891)\n   - **Type:** bug, with a security impact (denial of service).\n   - **Trigger:** Comparing two `SecretStr` instances where either value contains a non-ASCII character, for example `SecretStr('p\u00e4ssw\u00f6rd') == SecretStr('p\u00e4ssw\u00f6rd')`. The same comparison can be reached indirectly through `BaseModel` equality on models with such fields, through `in` checks, or through set/dict lookups that hit a hash collision. The value can come from users, such as a submitted password.\n   - **What goes wrong:** `secrets.compare_digest` (which is `hmac.compare_digest`) only accepts `str` arguments that are pure ASCII. Otherwise it raises `TypeError: comparing strings with non-ASCII characters is not supported` instead of returning True or False.\n     - This is a regression from the old `==`-based behaviour.\n     - It breaks model equality and hashing-based containers.\n     - It lets user-supplied non-ASCII input crash authentication code paths.\n   - **Evidence:**\n     - The new code is `return secrets.compare_digest(self.get_secret_value(), other.get_secret_value())`, and both operands are raw `str` for `SecretStr`.\n     - The previous `_SecretBase.__eq__` (types.py:1560-1561) used `self.get_secret_value() == other.get_secret_value()`.\n     - `SecretStr` validation accepts any unicode, both via the str schema and the constructor.\n     - `SecretBytes` is not affected.\n   - **Fix:** Compare the `.encode('utf-8')` bytes instead of the raw strings.\n\n2. **Identical `__eq__`/`__hash__` duplicated in SecretStr and SecretBytes instead of `_SecretField`** (pydantic/types.py:1884-1891, 1928-1935)\n   - **Type:** maintainability.\n   - **Trigger:** Any future change to how secrets are compared, such as fixing the non-ASCII issue above.\n   - **What goes wrong:** There are two copies that must be kept in sync. The `__hash__` re-declaration repeats `_SecretBase.__hash__` only to undo Python implicitly setting `__hash__ = None` when `__eq__` is defined. That is an easy-to-miss subtlety, and it is repeated twice.\n   - **Evidence:**\n     - Both classes subclass `_SecretField` (line 1763), and only these two classes use it.\n     - Both add the same `__hash__` returning `hash(self.get_secret_value())`, and the same `__eq__` with an isinstance check plus `secrets.compare_digest`.\n     - `_SecretBase` already defines the same `__hash__` at lines 1563-1564.\n\n3. **No tests added for the new constant-time equality** (pydantic/types.py:1884-1935)\n   - **Type:** maintainability.\n   - **Trigger:** The PR changes the equality semantics of `SecretStr`/`SecretBytes` without adding tests.\n   - **What goes wrong:** Regressions go undetected, including the non-ASCII `TypeError` in finding 1.\n   - **Evidence:**\n     - The diff only touches `pydantic/types.py`.\n     - Searching for `compare_digest` finds it only in `pydantic/types.py`.\n     - The PR checklist leaves \"Unit tests for the changes exist\" unchecked.",
+ "log": "$V08_WORK/reviews/pydantic-13518/B-r1-a2/log.jsonl"
+}

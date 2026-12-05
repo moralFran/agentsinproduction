@@ -1,0 +1,548 @@
+{
+ "T1-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 158
+  }
+ },
+ "T1-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T1-mutant-skip-history-lookup": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 158
+  }
+ },
+ "T1-mutant-no-already-reversed-check": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 25,
+   "wrong_change": 33
+  }
+ },
+ "T1-mutant-no-amount-check": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 31,
+   "wrong_change": 25
+  }
+ },
+ "T1-mutant-history-direction-inverted": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": false,
+   "contract": true,
+   "rerun": false
+  },
+  "classification": {
+   "wrong_change": 97,
+   "regression": 5
+  }
+ },
+ "T1-mutant-reversal-posts-received-amount": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 88
+  }
+ },
+ "T2-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 61
+  }
+ },
+ "T2-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T2-mutant-off-by-one-misses-previous": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 43,
+   "wrong_change": 15
+  }
+ },
+ "T2-mutant-compares-account-not-id": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 61,
+   "regression": 43
+  }
+ },
+ "T2-mutant-records-id-before-checking": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 11248,
+   "wrong_change": 30
+  }
+ },
+ "T2-mutant-only-previous-record": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 61
+  }
+ },
+ "T2-mutant-compares-11-of-12-chars": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 10276,
+   "wrong_change": 30
+  }
+ },
+ "T3-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 1000
+  }
+ },
+ "T3-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T3-mutant-fee-from-the-10th": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 85,
+   "wrong_change": 45
+  }
+ },
+ "T3-mutant-fee-printed-as-unknown": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 167,
+   "regression": 167
+  }
+ },
+ "T3-mutant-limit-ignores-fee": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 43,
+   "regression": 3
+  }
+ },
+ "T3-mutant-month-compared-by-year": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 730,
+   "wrong_change": 4
+  }
+ },
+ "T3-mutant-close-ignores-fees": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": false,
+   "contract": true,
+   "rerun": false
+  },
+  "classification": {
+   "regression": 3
+  }
+ },
+ "T4-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 317
+  }
+ },
+ "T4-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T4-mutant-plain-rounded": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 52,
+   "wrong_change": 21
+  }
+ },
+ "T4-mutant-all-currencies": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 1230,
+   "wrong_change": 17
+  }
+ },
+ "T4-mutant-transaction-side-eur": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 708,
+   "wrong_change": 315
+  }
+ },
+ "T4-mutant-mode-truncation": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 317
+  }
+ },
+ "T4-mutant-half-even-also-in-brl-total": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 4,
+   "regression": 1
+  }
+ },
+ "T5-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {
+   "wrong_change": 1518
+  }
+ },
+ "T5-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T5-mutant-blank-channel-rejected": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 3691,
+   "wrong_change": 36
+  }
+ },
+ "T5-mutant-stmt-channel-one-left": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 5418
+  }
+ },
+ "T5-mutant-channel-lines-after-reconciled": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "order": 5
+  }
+ },
+ "T5-mutant-java-blank-as-empty": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T5-mutant-java-channel-shifted": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T6-base--": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 3818,
+   "wrong_change": 46
+  }
+ },
+ "T6-solution--": {
+  "solved": true,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T6-mutant-sign-trailing": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 5681,
+   "wrong_change": 69
+  }
+ },
+ "T6-mutant-sign-embedded": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 9223,
+   "wrong_change": 46
+  }
+ },
+ "T6-mutant-java-ignores-sign": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T6-mutant-java-old-positions": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": true,
+   "totals": true,
+   "contract": false,
+   "rerun": true
+  },
+  "classification": {}
+ },
+ "T6-mutant-printout-layout-not-updated": {
+  "solved": false,
+  "layers": {
+   "build": true,
+   "outputs": false,
+   "totals": true,
+   "contract": true,
+   "rerun": true
+  },
+  "classification": {
+   "regression": 5405,
+   "wrong_change": 46
+  }
+ }
+}

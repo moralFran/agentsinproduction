@@ -1,0 +1,55 @@
+{
+  "case": "black-5610",
+  "repo": "psf/black",
+  "intro_pr": 5610,
+  "fix_ref": 5626,
+  "base_sha": "917ef58f86302a9fce8d5604f3d9166bd93abf1e",
+  "pr_sha": "f80efd49a60af5e202ac49499406cadd5305c154",
+  "fix_parent": "d16946630ead57eebf0db464c0cf2a58e4df7101",
+  "fix_sha": "408211f4ae4ec7f119aae8a773ad14bcc6a17cba",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e '.[d]' --group tests 'pytest<9'",
+  "test": "python -m pytest -q -p no:cacheprovider tests/test_format.py -k fmtskip_consecutive_statements",
+  "count": 1,
+  "expect_fail": "INTERNAL ERROR|cannot parse|produced invalid code",
+  "when": "2026-11-29T22:32:15+00:00",
+  "states": {
+    "base": {
+      "sha": "917ef58f86302a9fce8d5604f3d9166bd93abf1e",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5610/base-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 299 deselected in 0.20s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "f80efd49a60af5e202ac49499406cadd5305c154",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5610/pr-test.log",
+      "tail": " it, so a hidden\nE           # statement right after it must still start on a new line.\nE           \nE           foo(a  # fmt: skip\nE           )bar(b  # fmt: skip\nE           )\nE           \nE           x = [1  # fmt: skip\nE           ]y = [2  # fmt: skip\nE           ]\nE           \nE           x = (  # fmt: skip\nE               a\nE           )with (  # fmt: skip\nE               b\nE           ):\nE               x = 1\nE           \nE           if foo(a  # fmt: skip\nE           ):\nE               passif (  # fmt: skip\nE               a\nE           ):\nE               pass\nE           \nE           foo(a  # fmt: skip\nE           )class A(  # fmt: skip\nE               b\nE           ): pass\nE           \nE           foo(a  # fmt: skip\nE           )@dec(b  # fmt: skip\nE           )\nE           def f(): pass\nE           \nE           \nE           def f():\nE               foo(a  # fmt: skip\nE               )    return (b  # fmt: skip\nE               )\n\nsrc/black/parsing.py:140: InvalidInput\n=========================== short test summary info ============================\nFAILED tests/test_format.py::test_simple_format[fmtskip_consecutive_statements]\n1 failed, 300 deselected in 0.20s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "f80efd49a60af5e202ac49499406cadd5305c154",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/black-5610/fix-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 300 deselected in 0.20s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

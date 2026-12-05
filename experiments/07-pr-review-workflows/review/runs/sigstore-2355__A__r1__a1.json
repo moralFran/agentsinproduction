@@ -1,0 +1,28 @@
+{
+ "review": "sigstore-2355/A/r1/a1",
+ "case": "sigstore-2355",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.1197,
+ "secs": 23.8,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 3,
+ "tool_calls": 4,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found two definite bugs and three smaller problems. The first bug makes EC signature verification fail every time.\n\n1. **EC verification sends `r||r` instead of `r||s` \u2014 pkg/signature/kms/azure/signer.go:184-189**\n   - **Type:** bug (regression)\n   - **Trigger:** calling `VerifySignature` with any EC key (P-256/384/521). That covers every key `CreateKey` makes, since it always creates EC keys (client.go:260).\n   - **What goes wrong:** the code reads `rBytes := r.Bytes()` and then `sBytes := r.Bytes()`. It builds `r||r` and sends that to Azure `Verify`. Valid signatures are therefore rejected with \"failed vault verification\". Before this PR the code appended `s.Bytes()`, so EC verification worked. This breaks the existing main path while adding RSA.\n   - **Evidence:** lines 184-185 in the head version of signer.go.\n   - **Fix:** use `sBytes := s.Bytes()`.\n\n2. **The rewritten EC path still drops leading zeros from `r` and `s` \u2014 signer.go:184-189**\n   - **Type:** bug (it was already there; this PR rewrote the block without fixing it)\n   - **Trigger:** an ECDSA signature where `r` or `s` has a leading zero byte. For P-256 this happens in about 1 of 128 signatures.\n   - **What goes wrong:** `big.Int.Bytes()` returns the shortest form. The resulting `r||s` is shorter than the fixed 2\u00d7coordinate length Azure expects for ES256/384/512, so those valid signatures fail to verify now and then. Signing does the opposite and splits on `l/2` (lines 110-113), which shows the raw format has a fixed length.\n   - **Fix:** since this block is being rewritten anyway, pad each value to the curve byte length with `r.FillBytes(make([]byte, n))`.\n\n3. **New RS* algorithms are advertised but `CreateKey` can't create RSA keys \u2014 signer.go:40-47, 202-204; client.go:248-264**\n   - **Type:** bug / contract mismatch\n   - **Trigger:** a caller picks `RS256`/`RS384`/`RS512` from `SupportedAlgorithms()` and passes it to `CreateKey`.\n   - **What goes wrong:** `CreateKey(ctx, _ string)` ignores the algorithm, and `createKey` always uses `Kty: azkeys.KeyTypeEC` (with an unused `KeySize: 2048`). The caller asks for RSA and silently gets an EC P-256 key. Other providers use the algorithm argument (`localkms` checks `slices.Contains(i.SupportedAlgorithms(), algorithm)`).\n   - **Fix:** either have `CreateKey` honour the algorithm, or don't list RS* as creatable.\n\n4. **Exported constants removed (breaking API change) \u2014 signer.go:39-44 (old)**\n   - **Type:** maintainability / compatibility\n   - **Trigger:** any outside code that uses `azure.AlgorithmES256`, `AlgorithmES384` or `AlgorithmES512`.\n   - **What goes wrong:** `pkg/signature/kms/azure` is a public library package, and deleting these exported constants breaks compilation for downstream users. Nothing in this repo uses them anymore (search found none), so only external users are hit. The release note doesn't mention it. Keeping them, maybe as aliases of the `azkeys` values, avoids the break.\n\n5. **No test coverage for the new branching**\n   - **Type:** maintainability\n   - **Trigger:** n/a. This is about the change itself.\n   - **What goes wrong:** the only test change is fixing the call signature in `integration_test.go`. Nothing tests the EC and RSA branches of `SignMessage` and `VerifySignature`. A round-trip sign/verify test against a fake client would have caught finding 1.\n\n**What I checked and found fine:** the RSA size mapping (256/384/512 bytes \u2192 RS256/384/512). Passing the raw RSA PKCS#1 v1.5 signature through unchanged is also correct, and `CryptoSigner`/`sign`/`verify` callers are updated consistently.",
+ "log": "$V08_WORK/reviews/sigstore-2355/A-r1-a1/log.jsonl"
+}

@@ -1,0 +1,28 @@
+{
+ "review": "tailscale-21359/A/r1/a1",
+ "case": "tailscale-21359",
+ "condition": "A",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.2014,
+ "secs": 51.1,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 6,
+ "tool_calls": 7,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "I found one confirmed bug, one hang risk for some custom dialers, and some smaller maintainability and test issues.\n\n1. **Errors are lost when the backend connection is half-closed \u2014 `net/socks5/socks5.go:283-285` and `296-298`**\n   - **Type:** bug\n   - **Trigger:** Any TCP CONNECT where the dialed connection can be half-closed. That covers every dialer in the repo: `net.TCPConn`, `gonet.TCPConn` and `sysConn`.\n   - **What goes wrong:** Both goroutines do `err = errors.Join(srvHalfCloser.CloseRead())` and `err = errors.Join(srvHalfCloser.CloseWrite())`. These calls drop the `err` argument, so each one replaces `err` instead of adding to it. That throws away the `io.Copy` error (\"from backend to client: \u2026\" / \"from client to backend: \u2026\") and the client `CloseWrite`/`CloseRead` error. Because the backend is almost always closable this way, copy errors such as resets are effectively never returned to `Serve`. So `s.logf(\"client connection failed: %v\", err)` (lines 137-140) never logs them.\n   - **Evidence:** The lines just above use the correct form, `err = errors.Join(err, clientHalfCloser.CloseWrite())`. Fix: `err = errors.Join(err, srvHalfCloser.CloseRead())` and `err = errors.Join(err, srvHalfCloser.CloseWrite())`.\n\n2. **Unconditional wait for both directions can hang forever when one side can't be half-closed \u2014 `net/socks5/socks5.go:247-251` and `301-306`**\n   - **Type:** bug (concurrency/resource leak)\n   - **Trigger:** `Server.Dialer` is a public, caller-supplied function (lines 100-102). Suppose it returns a `net.Conn` without `CloseRead`/`CloseWrite`, for example a TLS or other wrapped conn. Then the client sends its request and closes its write side, or disconnects.\n   - **What goes wrong:**\n     - The client-to-backend `io.Copy` ends, but `srvIsHalfCloser` is false, so the backend never sees EOF.\n     - A request/response backend that waits for EOF then never answers or closes. The backend-to-client copy blocks forever, and `handleTCP` now waits for both results.\n     - The same thing happens in the other direction if the client conn isn't half-closable.\n     - Before this PR, `return <-errc` returned after the first direction ended. The deferred `srv.Close()` and `Serve`'s `defer c.Close()` then tore both sides down. Now the goroutines, both sockets and the dialed backend leak.\n   - **Evidence:** The comments at 243-250 accept that the type check may fail (\"As of \u2026\"). But the code waits `for range 2` regardless. Suggested fix: wait for both directions only when both sides are half-closers; otherwise keep the old return-on-first behaviour.\n\n3. **`connWithOneByte.CloseRead` makes `Read` return a different error than a real TCP socket \u2014 `net/proxymux/mux.go:137-139`, `154-160`**\n   - **Type:** maintainability (minor contract inconsistency)\n   - **Trigger:** `Read` is called after `CloseRead`.\n   - **What goes wrong:** The wrapper returns `net.ErrClosed`. A real `*net.TCPConn` with its read side shut down returns `io.EOF`. Any caller that relies on the `HalfCloser` contract sees a different result depending on whether proxymux wrapped the conn.\n   - **Also:** `readClosed` is a plain bool with no synchronization. That is fine for the socks5 use, where `CloseRead` runs in the same goroutine that reads. It is unsafe if a future caller calls `CloseRead` from another goroutine.\n\n4. **The test doesn't cover the new code paths or full shutdown, and its backend goroutine is fragile \u2014 `net/socks5/socks5_test.go:488-562`**\n   - **Type:** maintainability (testing)\n   - **Gaps in coverage:**\n     - It runs only plain `net.TCPConn` on both sides. It never exercises the new `connWithOneByte` or `sysConn` forwarding methods.\n     - It never checks that the client gets EOF after the backend finishes. That means the backend-to-client half-close is unverified, as is `handleTCP` returning.\n     - It never checks the error `handleTCP` returns, which would have caught finding 1.\n   - **Fragile backend goroutine:**\n     - On `Accept` failure it calls `t.Errorf` and then `c.Close()` / `c.(*net.TCPConn)` on a nil `c`, which panics.\n     - The test doesn't wait for this goroutine, so a late `t.Errorf` can run after the test finishes and panic.\n\n5. **Suspicious date in the new comments \u2014 `net/socks5/socks5.go:243` and `248`**\n   - **Type:** maintainability (minor)\n   - **What goes wrong:** Both comments say \"As of 2026-09-16\". This was copied from the netstack pattern (\"As of 2025-07-03\") and looks like a typo for the actual date of the claim. It's worth checking so the note doesn't mislead later readers.",
+ "log": "$V08_WORK/reviews/tailscale-21359/A-r1-a1/log.jsonl"
+}

@@ -1,0 +1,13 @@
+{
+ "case": "django-21254",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 66.3,
+ "report": "The patch avoids mutating the original view but breaks request handling for decorated async functions by hiding their coroutine status.\n\nReview comment:\n\n- [P1] Preserve coroutine detection for async views \u2014 $V08_WORK/codex/django-21254/repo/django/db/transaction.py:345-347\n  When `non_atomic_requests` decorates an `async def` view, this synchronous wrapper makes `iscoroutinefunction()` return false; `wraps()` alone does not preserve coroutine detection. Both request handlers therefore treat the view as synchronous, receive an unawaited coroutine, and raise a `ValueError` instead of serving the response. This breaks previously working async views, including those using this decorator to opt out of `ATOMIC_REQUESTS`. Use an async-aware wrapper or preserve the coroutine marker, and add async request regression coverage.",
+ "raw_report_chars": 860,
+ "log": "$V08_WORK/codex/django-21254/stderr.log"
+}

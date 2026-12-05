@@ -1,0 +1,13 @@
+{
+ "case": "tailscale-21359",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 159.0,
+ "report": "The patch can leak connections through an existing upstream SOCKS configuration and silently discards forwarding errors. Tests could not run because the installed Go 1.23.6 cannot parse the repository's go.mod.\n\nFull review comments:\n\n- [P2] Preserve cleanup when the backend cannot be half-closed \u2014 $V08_WORK/codex/tailscale-21359/repo/net/socks5/socks5.go:301-305\n  When `ALL_PROXY` selects SOCKS5 and `UserDial` uses `SystemDial`, `netns` calls the proxy's `DialContext`, which returns a `*socks.Conn` without half-close methods. Its enclosing `sysConn` satisfies `HalfCloser`, but its half-close calls silently do nothing. After the local client disconnects, an upstream waiting for EOF therefore remains open, and the second copy loop can block indefinitely. This wait prevents the deferred cleanup and leaks connections and goroutines. Detect unsupported half-closes and retain a full-close fallback.\n\n- [P2] Retain accumulated errors when closing the backend \u2014 $V08_WORK/codex/tailscale-21359/repo/net/socks5/socks5.go:283-285\n  For half-closable backends, this assignment discards both the `io.Copy` error and any client half-close error already accumulated. If the backend shutdown succeeds, those failures become `nil`, preventing `Server.Serve` from logging them. Include the existing `err` in this `errors.Join` call and in the symmetric `srvHalfCloser.CloseWrite()` branch.",
+ "raw_report_chars": 1447,
+ "log": "$V08_WORK/codex/tailscale-21359/stderr.log"
+}

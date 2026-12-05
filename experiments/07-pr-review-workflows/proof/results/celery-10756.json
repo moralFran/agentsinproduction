@@ -1,0 +1,55 @@
+{
+  "case": "celery-10756",
+  "repo": "celery/celery",
+  "intro_pr": 10756,
+  "fix_ref": 10823,
+  "base_sha": "e0dfab2d06b5c0b42d2df049f1f1106cc76fba5a",
+  "pr_sha": "0d8514c694848531b4ace60531798ea4d385326d",
+  "fix_parent": "a7bbf62a1b33568f6b20796aae479de8722478b6",
+  "fix_sha": "a49e5092aacc7de8cf6fd94a6525bf2cfce49d09",
+  "image": "python:3.12-slim",
+  "setup": "uv pip install -q --exclude-newer $V08_DATE -e . -r requirements/test.txt",
+  "test": "python -m pytest -q -p no:cacheprovider t/unit/utils/test_functional.py -k test_map_during_cached_iteration",
+  "count": 1,
+  "expect_fail": "assert \\[10, 11, \\d+, \\d+\\] == \\[10, 11, 12, 13\\]",
+  "when": "2026-11-29T22:50:39+00:00",
+  "states": {
+    "base": {
+      "sha": "e0dfab2d06b5c0b42d2df049f1f1106cc76fba5a",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix tests: patch did not apply (Applied patch to 't/unit/utils/test_functional.py' with conflicts.\nU t/unit/utils/test_functional.py); copied ['t/unit/utils/test_functional.py'] from a49e5092aacc"
+      ],
+      "log": "$V08_WORK/logs/celery-10756/base-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 74 deselected in 0.04s\n__V08_EXIT=0\n"
+    },
+    "pr": {
+      "sha": "0d8514c694848531b4ace60531798ea4d385326d",
+      "verdict": "fail-expected",
+      "runs": 1,
+      "failures": 1,
+      "expected_reason_seen": true,
+      "adaptations": [
+        "fix tests: patch applied"
+      ],
+      "log": "$V08_WORK/logs/celery-10756/pr-test.log",
+      "tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_regen.test_map_during_cached_iteration __________________\n\nself = <t.unit.utils.test_functional.test_regen object at 0xffffaa79a0f0>\n\n    def test_map_during_cached_iteration(self):\n        g = regen(i for i in range(4))\n        if g:  # Primes the cache.\n            for value in g:\n                if value == 0:\n                    g.map(lambda x: x + 10)\n>       assert list(g) == [10, 11, 12, 13]\nE       assert [10, 11, 2, 3] == [10, 11, 12, 13]\nE         \nE         At index 2 diff: 2 != 12\nE         Use -v to get more diff\n\nt/unit/utils/test_functional.py:302: AssertionError\n=========================== short test summary info ============================\nFAILED t/unit/utils/test_functional.py::test_regen::test_map_during_cached_iteration\n1 failed, 73 deselected in 0.05s\n__V08_EXIT=1\n"
+    },
+    "fix": {
+      "sha": "0d8514c694848531b4ace60531798ea4d385326d",
+      "verdict": "pass",
+      "runs": 1,
+      "failures": 0,
+      "expected_reason_seen": false,
+      "adaptations": [
+        "fix diff (docs and changelog left out): patch applied"
+      ],
+      "log": "$V08_WORK/logs/celery-10756/fix-test.log",
+      "tail": ".                                                                        [100%]\n1 passed, 73 deselected in 0.04s\n__V08_EXIT=0\n"
+    }
+  },
+  "proven": true
+}

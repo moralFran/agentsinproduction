@@ -1,0 +1,138 @@
+{
+ "review": "w3lib-291/B/r1/a2",
+ "case": "w3lib-291",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 0.8692,
+ "secs": 56.9,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 30,
+ "tool_calls": 28,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 6,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 1
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 5,
+    "findings": 3
+   }
+  ],
+  "verified": [
+   {
+    "title": "Stricter header regex stops detecting charsets in common lenient or malformed Content-Type values (CRLF, commas, missing ';', extended names)",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The new regex requires either the start of the value or ';' before 'charset=' and only spaces/tabs then ';' or the end after the value. Trailing \\r, commas, a missing ';' or ':' after the value all make the match fail, where the old unanchored pattern matched. html_to_unicode then skips the header charset and falls back to body detection or the default encoding, so pages can be silently mis-decoded.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Stricter Content-Type charset regex drops previously-detected encodings (CRLF, comma, missing ';'), causing silent mis-decoding",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The new regex requires a start of string or ';' before charset= and ';' or end of string after the value. Without MULTILINE, '$' does not match before '\\r', and ',' or ':' after the value fail the lookahead. So inputs the old `charset=([\\w-]+)` search matched (CRLF-terminated, comma-separated, missing ';') now return None. html_to_unicode then falls back to the meta tag, auto-detection or utf8 and decodes with 'replace', silently producing replacement characters.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Strict end/start anchors make previously-detected header charsets return None, causing wrong decoding in html_to_unicode",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "The new regex requires the start of the string or ';' before 'charset=' and only spaces/tabs then ';' or end-of-string after the value. Headers the old regex accepted, like 'text/html charset=windows-1251', 'charset=windows-1251, text/html', a trailing '\\r\\n' or trailing text, now return None. html_to_unicode then falls back to the meta tag, auto-detection or utf8, so such pages are decoded with the wrong encoding and bad bytes become U+FFFD.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "New boundary checks reject header values that used to parse (CRLF, commas, missing ';', trailing text)",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The new anchors (?:^|;[ \\t]*) and (?=[ \\t]*(?:;|$)) make the regex fail on inputs the old unanchored `charset=([\\w-]+)` accepted. '$' (no MULTILINE) can't match before '\\r\\n'; ',' and '(' fail the end check; a missing ';' fails the start check. http_content_type_encoding then returns None, and html_to_unicode (line 297) falls back to the body declaration, auto-detection or the default encoding, a real behavior regression for those inputs.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 4,
+    "limited": false
+   },
+   {
+    "title": "Charset value split across two numbered groups joined with `or`",
+    "area": "maintainability",
+    "verdict": "refuted",
+    "reason": "The regex has exactly two capturing groups, one on each side of an alternation, and each needs at least one character. Exactly one is set and non-empty on every match, so `group(1) or group(2)` always returns the right value. The described failure needs a future edit that adds or reorders groups, which this code doesn't do. The file already joins alternative groups with `or` at lines 103-105, so this is at most a style suggestion (use a named group), not a real defect.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "About 20 cases packed into one test function instead of a parametrized test",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "test_http_encoding_header really does run ~22 assertions in a row in one function (tests/test_encoding.py:58-100), so the first failure stops the remaining cases from running, and parametrize is used elsewhere in the repo. This is a minor maintainability point: pytest's assertion rewriting still shows which line and input failed, and the PR follows the file's existing style.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **Stricter charset regex no longer detects charsets in lenient or malformed Content-Type values** (w3lib/encoding.py:20-25)\n   - **Type:** bug\n   - **Trigger:** Content-Type values that the old regex accepted, for example:\n     - `\"text/html; charset=utf-8\\r\\n\"` (trailing CRLF)\n     - `\"text/html; charset=utf-8, text/html\"` (comma-joined repeated headers)\n     - `\"text/html charset=windows-1251\"` (missing `;`)\n     - `\"text/html; charset=ISO_8859-1:1987\"` (extended names)\n     - `\"text/html; charset=utf-8 (comment)\"` or other trailing text\n   - **What goes wrong:**\n     - `http_content_type_encoding` now returns `None` where it used to return the charset.\n     - `html_to_unicode` (lines 297-307) then skips the header charset. It falls back to the `<meta>` declaration, then auto-detection, then the default `utf8`.\n     - `to_unicode` decodes with `errors='replace'` (line 223), so the page is silently mis-decoded. Non-ASCII text becomes mojibake or U+FFFD with no error, e.g. a cp1251 page whose header ends in CRLF gets decoded as utf8.\n     - This contradicts the PR's claim that existing unquoted values keep working, and no test covers these inputs.\n   - **Evidence:**\n     - The old pattern `r\"charset=([\\w-]+)\"` was searched anywhere in the value, with no start or end boundary.\n     - The new pattern `r\"(?:^|;[ \\t]*)charset=\" + r'(?:\"([\\w-]+)\"|([\\w-]+))' + r\"(?=[ \\t]*(?:;|$))\"` requires the start of the string or a `;` before `charset=`. After the value it allows only spaces/tabs followed by `;` or end of string.\n     - Without MULTILINE, `$` does not match before `\\r`.\n     - `,`, `:` and `(` after the value fail the lookahead.\n     - A missing `;` fails the start anchor.\n\n2. **About 20 cases packed into one test function instead of a parametrized test** (tests/test_encoding.py:58-100)\n   - **Type:** maintainability\n   - **Trigger:** Any one of the asserts failing.\n   - **What goes wrong:** The cases after the failing assert don't run, and it is harder to see which input broke. Adding new cases, such as the lenient inputs from finding 1, is awkward.\n   - **Evidence:**\n     - `test_http_encoding_header` runs about 22 positive and negative assertions in a row.\n     - `pytest.mark.parametrize` is already used in the repo (tests/test_url.py:462, tests/test_html.py:226).\n     - This is minor: pytest's assertion rewriting still shows the failing line, and the PR follows the file's existing style.",
+ "log": "$V08_WORK/reviews/w3lib-291/B-r1-a2/log.jsonl"
+}

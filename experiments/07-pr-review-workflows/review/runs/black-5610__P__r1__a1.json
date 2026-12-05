@@ -1,0 +1,28 @@
+{
+ "review": "black-5610/P/r1/a1",
+ "case": "black-5610",
+ "condition": "P",
+ "rep": 1,
+ "attempt": 1,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": null,
+ "usd": 0.4553,
+ "secs": 120.2,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 13,
+ "tool_calls": 18,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {},
+ "report": "**Verdict:** I'd ask for changes before merging. The approach looks reasonable and the tests cover the crashing top-level cases. The main problems are a misleading changelog entry and a guard that doesn't work in one of the two places it's used. I couldn't run anything, so the points below come from reading the code.\n\n**1. The changelog entry describes the wrong fix**\n- #5610 is appended to the existing entry: \"Fix crash when a compound statement header with `# fmt: skip` contains a bracket that has its own `# fmt: skip`\u2026\".\n- This PR fixes something broader: two `# fmt: skip` brackets in one statement, in assignments, `return`, binary operators and so on.\n- It also fixes a case where the output still parsed but meant something else (`w = (...) + (...)` turning into a separate `+(b)` statement). That's arguably worse than a crash, and users should be able to find it.\n- Please give this its own entry under \"Stable style\".\n\n**2. The `\"\\n\" not in leaf.prefix` check doesn't work in `_force_standalone_comment_split`**\n- In `visit_STANDALONE_COMMENT` the check sees the original prefix, so it really tells you whether the second hidden part started on a new line.\n- By the time `_force_standalone_comment_split` runs, that information is gone:\n  - Inside brackets, `Line.append_comment` sets the prefix of every `STANDALONE_COMMENT` to `\"\"` (lines.py:406-411).\n  - At statement level, `EmptyLineTracker` clears the first leaf's prefix (lines.py:1044).\n- So in the fallback split, the check always passes. Two adjacent hidden parts, each ending in code, get joined on one line even if they were on separate lines in the source.\n- Example: inside real brackets, `(  # fmt: skip` \u2026 `)` followed on the next line by `+ (  # fmt: skip` \u2026 `)`, if every transformer fails and the fallback runs.\n- The result is still valid code. But this changes stable-style output for input that didn't crash before, which goes beyond a pure crash fix.\n- Suggested fix: decide this once in the visitor. For example, record the decision on the leaf, or only apply the new rule when `current_line` isn't inside brackets.\n- Either way, please add a test where the second hidden part starts on its own line inside real brackets, and check that it stays separate.\n\n**3. The helper's name and docstring disagree**\n- `_is_hidden_by_fmt_skip` says it matches code hidden by \"`# fmt: skip` or `# fmt: off`\", which contradicts its name and the PR description.\n- `# fmt: off` blocks are only excluded by `not leaf.value.startswith(\"#\")` in the caller, and only for `leaf`, not for `last`.\n- Either rename the helper (something like `_is_fmt_pass_hidden_code`) or move the `# fmt: off` exclusion into it. Also state whether a `# fmt: off` region ending in code is meant to be allowed as `last`.\n\n**4. The `visit_test` change relies on how the tree is laid out**\n- It assumes that a `STANDALONE_COMMENT` at `node.children[0]` whose first hidden leaf is `if`/`else` must have hidden this node's own keyword.\n- That holds because `_handle_regular_fmt_block` inserts the comment at `first_idx` in `first.parent`, but nothing tests that assumption directly.\n- Please add a case where the hidden `if` part is inside real brackets, e.g. `foo(a if (  # fmt: skip` \u2026 `) else (  # fmt: skip` \u2026 `))`. The `not any_open_brackets()` guard should leave that path unchanged, and a test would lock that in.\n\n**5. Smaller points**\n- Restoring `leaf.prefix = original_prefix` after `visit_default` overwrites whatever `generate_comments` and `whitespace()` just set. That's safe today: a prefix with no `\\n` can't hold a comment, and a backslash continuation contains `\\n`, so it's excluded. A one-line comment saying so would help the next reader.\n- Missing test cases:\n  - `--line-ranges`, to confirm the `line_ranges_selected is None` exclusion.\n  - A `# fmt: off` region next to a `# fmt: skip` bracket.\n  - Odd spacing between the two parts, e.g. `)  else  (  # fmt: skip`, to show the original spacing really is kept.\n- The checklist ticks \"under `--preview`\", but the change isn't gated. That's fine for a crash fix under the stability policy, but please untick it or explain why, especially given point 2.",
+ "log": "$V08_WORK/reviews/black-5610/P-r1-a1/log.jsonl"
+}

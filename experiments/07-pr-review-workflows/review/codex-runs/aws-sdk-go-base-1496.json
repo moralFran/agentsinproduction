@@ -1,0 +1,13 @@
+{
+ "case": "aws-sdk-go-base-1496",
+ "condition": "codex",
+ "model": "gpt-6-astra",
+ "model_reasoning_effort": "xhigh",
+ "codex_version": "codex-cli 0.172.0",
+ "isolation": "CODEX_HOME=WORK/codex-home, profile v08 (reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
+ "exit": 0,
+ "secs": 126.3,
+ "report": "The changes can corrupt concurrent request/response bodies, reject valid large payloads, and leak partially consumed response streams. Tests could not run because the available Go version is 1.23.6 while the workspace requires 1.25.0.\n\nFull review comments:\n\n- [P1] Retain pooled buffers until restored bodies are consumed \u2014 $V08_WORK/codex/aws-sdk-go-base-1496/repo/logger.go:223-224\n  With concurrent debug-logged calls, the restored body's `bytes.Reader` still references `original.Bytes()` when this defer returns the buffer to the shared pool. Another request or response can overwrite that storage before the transport or deserializer reads it, corrupting payloads and introducing data races. The request logger has the same lifetime bug. Copy the replayed bytes or defer returning the buffer until its reader is finished.\n\n- [P1] Handle long body lines without failing SDK calls \u2014 $V08_WORK/codex/aws-sdk-go-base-1496/repo/logging/http.go:320-322\n  For a compact JSON/XML body containing a line over 64 KiB, the new default scanners return `bufio.ErrTooLong` before producing a token. The truncation check therefore never runs, and `HandleDeserialize` propagates the logging error, failing otherwise valid AWS requests or responses whenever debug logging is enabled. The previous `textproto.Reader` accepted these payloads. Use bounded reading that can truncate long lines without treating their size as an error, and cover newline-free payloads in tests.\n\n- [P2] Forward Close to the partially consumed response body \u2014 $V08_WORK/codex/aws-sdk-go-base-1496/repo/logger.go:238-238\n  When logging truncates a large response and downstream consumption stops before EOF, such as on a decoding error or early closure of a streamed result, the original HTTP body still contains unread data. Wrapping it in `io.NopCloser` makes subsequent `resp.Body.Close()` calls ineffective, leaving the live stream and connection unreleased. Unlike the previous fully buffered path, this partial-reading implementation needs a wrapper that forwards `Close` to the original body.",
+ "raw_report_chars": 2156,
+ "log": "$V08_WORK/codex/aws-sdk-go-base-1496/stderr.log"
+}

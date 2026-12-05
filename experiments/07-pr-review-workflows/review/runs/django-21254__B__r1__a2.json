@@ -1,0 +1,138 @@
+{
+ "review": "django-21254/B/r1/a2",
+ "case": "django-21254",
+ "condition": "B",
+ "rep": 1,
+ "attempt": 2,
+ "model": "claude-opus-5-5",
+ "cap_usd": 6.0,
+ "limits": {
+  "max_tokens": 16000,
+  "max_turns": 40,
+  "max_tool_calls": 60
+ },
+ "vlimits": {
+  "max_tokens": 8000,
+  "max_turns": 15,
+  "max_tool_calls": 20
+ },
+ "usd": 0.7498,
+ "secs": 54.8,
+ "stop": "end_turn",
+ "complete": true,
+ "limited": false,
+ "turns": 33,
+ "tool_calls": 30,
+ "skipped_tool_calls": 0,
+ "held_usd": 0,
+ "error": null,
+ "extra": {
+  "specialists": [
+   {
+    "area": "correctness",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 3,
+    "tool_calls": 3,
+    "findings": 1
+   },
+   {
+    "area": "security",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 4,
+    "tool_calls": 4,
+    "findings": 1
+   },
+   {
+    "area": "performance",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 5,
+    "tool_calls": 5,
+    "findings": 2
+   },
+   {
+    "area": "maintainability",
+    "stop": "end_turn",
+    "complete": true,
+    "parsed": true,
+    "limited": false,
+    "turns": 6,
+    "tool_calls": 6,
+    "findings": 2
+   }
+  ],
+  "verified": [
+   {
+    "title": "non_atomic_requests() now wraps async views in a sync wrapper, breaking them",
+    "area": "correctness",
+    "verdict": "confirmed",
+    "reason": "The new wrapper is always a plain sync function with no coroutine branch, so iscoroutinefunction() returns False for a decorated `async def` view. In base.py, make_view_atomic skips the async check because _non_atomic_requests is set (lines 348-356). The handler then wraps the view in sync_to_async (250-253), the call returns an unawaited coroutine, and check_response raises ValueError (338-343). Before the patch the original async view was returned unchanged. Async CBVs may still work because the coroutine marker in __dict__ is copied by wraps, but plain async def views break.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "non_atomic_requests() wrapper turns async views into sync functions, breaking them",
+    "area": "security",
+    "verdict": "confirmed",
+    "reason": "The new wrapper is a plain `def`, and functools.wraps doesn't copy the async flag, so inspect.iscoroutinefunction(wrapper) is False for async views. The sync handler (base.py:196) then calls it without async_to_sync and the async handler (base.py:250) wraps it with sync_to_async; either way the response is an unawaited coroutine and check_response raises ValueError. The ATOMIC_REQUESTS guard for async views in make_view_atomic (base.py:351) is also skipped. Before the PR the original async function was returned unchanged.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "non_atomic_requests() wrapper is always synchronous, breaking async views",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "The new _non_atomic_requests always returns a sync `def wrapper` built with functools.wraps, which does not keep the coroutine flag of an `async def` view, so iscoroutinefunction(wrapper) is False. In base.py, the async path wraps it in sync_to_async (line 250) and the sync path skips async_to_sync (line 196). Either way the wrapper returns an un-awaited coroutine and check_response raises ValueError, and the ATOMIC_REQUESTS async guard at line 351 is bypassed. Before the PR the original async function was returned and worked.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 1,
+    "limited": false
+   },
+   {
+    "title": "Release note claimed in PR description is missing",
+    "area": "performance",
+    "verdict": "confirmed",
+    "reason": "The diff changes only django/db/transaction.py and tests/handlers/tests.py, and a search of docs/releases for '29303|non_atomic' finds nothing. So the release note the PR description promises is missing, even though the decorator now returns a new wrapper instead of the original view, which users can notice. The 'performance' area label is wrong, but the main claim holds.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   },
+   {
+    "title": "non_atomic_requests() wrapper is always sync, breaking async views",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The new wrapper is always a plain sync def, so inspect.iscoroutinefunction is False for async views. Under ASGI the handler wraps it in sync_to_async and gets back an unawaited coroutine. Under WSGI async_to_sync is never applied. In both cases check_response raises ValueError. Before the PR the original async view was returned unchanged and worked. The make_view_atomic guard against async views is also skipped.",
+    "stop": "end_turn",
+    "turns": 3,
+    "tool_calls": 3,
+    "limited": false
+   },
+   {
+    "title": "Promised release note for the behaviour change is missing",
+    "area": "maintainability",
+    "verdict": "confirmed",
+    "reason": "The diff changes only django/db/transaction.py and tests/handlers/tests.py. No release note exists in docs/ despite the PR description saying one was added. non_atomic_requests() now returns a new wrapper instead of the original view, and this behaviour change is not documented.",
+    "stop": "end_turn",
+    "turns": 2,
+    "tool_calls": 2,
+    "limited": false
+   }
+  ],
+  "incomplete_reasons": []
+ },
+ "report": "1. **non_atomic_requests() always returns a sync wrapper, which breaks async views** (django/db/transaction.py:339-350)\n   - **Type:** bug\n   - **Trigger:** Decorating an `async def` view with `@transaction.non_atomic_requests` (with or without `using=...`) and serving it through ASGI or WSGI. A common reason to do this is to opt an async view out of ATOMIC_REQUESTS.\n   - **What goes wrong:**\n     - The returned wrapper is a plain `def`. `functools.wraps` does not carry over the coroutine flag, so `iscoroutinefunction(wrapper)` is False and the handler treats the view as synchronous.\n     - Under ASGI, the handler wraps the view in `sync_to_async(thread_sensitive=True)`. Under WSGI, it skips `async_to_sync`.\n     - In both cases, calling the view only creates a coroutine that is never awaited. `check_response` then raises `ValueError('... returned an unawaited coroutine instead')`, so every request to the view fails.\n     - The guard in `make_view_atomic` that raises \"You cannot use ATOMIC_REQUESTS with async views\" no longer fires. As a result, `transaction.atomic` can end up wrapping a function that only creates a coroutine.\n     - Before the PR, the original async view was returned unchanged and worked. Async CBVs may still work, because `wraps` copies the coroutine marker stored in `__dict__`, but plain `async def` views break.\n   - **Evidence:**\n     - The new code is `@wraps(view) def wrapper(*args, **kwargs): return view(*args, **kwargs)`, with no `iscoroutinefunction` branch.\n     - django/core/handlers/base.py:\n       - Line 196: `if iscoroutinefunction(wrapped_callback): wrapped_callback = async_to_sync(...)`\n       - Lines 250-257: `if not iscoroutinefunction(wrapped_callback): wrapped_callback = sync_to_async(...)`\n       - Lines 338-343: raise on coroutine responses.\n       - Lines 348-356: the async check is skipped when `_non_atomic_requests` is set, and line 351 has `if iscoroutinefunction(view): raise RuntimeError`.\n     - Other view decorators build an async wrapper for coroutine views: views/decorators/csrf.py:56, cache.py:41-67 and common.py:14.\n\n2. **Release note promised in the PR description is missing** (docs/releases/; change in django/db/transaction.py:339-350)\n   - **Type:** maintainability\n   - **Trigger:** Merging the PR as it is.\n   - **What goes wrong:** `non_atomic_requests()` now returns a new wrapper object instead of the original view. Users can notice this, for example through identity checks, but the change is not documented, even though the PR description says a release note is included.\n   - **Evidence:**\n     - The diff only changes django/db/transaction.py and tests/handlers/tests.py.\n     - Searching docs/releases for `29303|non_atomic` finds nothing.\n     - The only related documentation is the existing text in docs/topics/db/transactions.txt:74-91.",
+ "log": "$V08_WORK/reviews/django-21254/B-r1-a2/log.jsonl"
+}
