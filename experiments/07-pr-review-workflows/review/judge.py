@@ -30,9 +30,10 @@ PATHS = re.compile(r"(?:" + re.escape(str(WORK)) + r"|\$V08_WORK)/(?:codex/[^/\s
 
 
 def final_summary(case, cond):
-    att = sorted((paths.RUNS).glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
-    good = [p for p in att if json.load(open(p)).get("stop") not in ("infra_error", "account_refused")]
-    return json.load(open((good or att)[-1])) if att else None
+    """The attempt that stands for the review, by the collector's rule (paths.review_state; public copy, 05/12: it was
+    the last attempt of any kind when none was good), or None while the review is still pending."""
+    state, summary = paths.review_state(case, cond)
+    return summary if state != "pending" else None
 
 
 VOTES = ("claims.json", "detect.json", "noise-sample.json", "noise.json", "noise-audit.json")   # cached by blind id

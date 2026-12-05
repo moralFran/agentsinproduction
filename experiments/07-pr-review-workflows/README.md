@@ -143,9 +143,9 @@ archive. Before this was in place, moving only `ledger.json` aside left the arch
 judge votes in place: `collect.py` printed COLLECTION DONE with zero new reviews, and the new ledger had no judging
 reserve.
 
-**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 24 checks,
-printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and the two reviews of the
-public copy (05/12, checks 8a-8g), then prints `ALL OK`. All pass on the public copy. It needs the
+**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 25 checks,
+printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and the three reviews of the
+public copy (05/12, checks 8a-8h), then prints `ALL OK`. All pass on the public copy. It needs the
 `smoke-celery-9604` snapshot (`python3 review/snap.py smoke-celery-9604`) and `anthropic` installed.
 
 ## Edits for the public copy
@@ -204,3 +204,12 @@ archived attempts are identical, byte for byte, to `review/judge/key.json` and `
 - **The archived ledger is read-only** (`review/llm.py`). `--reconcile` without `V08_RUN_DIR` changed
   `review/ledger.json` (it settled the 8 held calls, US$ 3.56). Any write to the archived ledger now raises; `--status`,
   `spent()` and `held()` only read.
+
+Third review of the public copy (05/12/2026), same terms (check 8h; on the archived run the same 72 attempts are picked,
+and `analyze.py`, `counts.py` and `blind` give the same files and output):
+- **One attempt rule for the collector and the judge** (`review/paths.py`, `review_state`, used by `collect.py`,
+  `judge.py`, `analyze.py` and `counts.py`). The judge took the last attempt of any kind when none was good, so a first
+  infrastructure failure, or an account refusal (which the protocol excludes), could be judged while the collector
+  still counted the review as missing. Now, for both: an account refusal is not an attempt; a first infrastructure
+  failure is pending (the collector redoes it, the judge refuses to start); after a second one, that failure is the
+  result.

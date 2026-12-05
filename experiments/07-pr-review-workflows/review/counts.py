@@ -17,8 +17,7 @@ def attempts(case, cond):
     """Every attempt summary of one review, and the one that counts (the same rule as judge.final_summary)."""
     att = sorted(paths.RUNS.glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
     js = [json.load(open(p)) for p in att]
-    good = [j for j in js if j["stop"] not in ("infra_error", "account_refused")]
-    return (good or js)[-1], js
+    return paths.review_state(case, cond)[1], js     # public copy (05/12): the shared rule (same pick on this run)
 
 
 print("== the 72 reviews of the sample (18 changes x 4 methods; the attempt that counts)")

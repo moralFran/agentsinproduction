@@ -358,4 +358,40 @@ assert r.returncode != 0 and "read-only" in r.stderr and (arch / "ledger.json").
 r = subprocess.run([sys.executable, "llm.py", "--status"], cwd=arch, capture_output=True, text=True, env=env)
 assert r.returncode == 0 and '"unreconciled": 8' in r.stdout and (arch / "ledger.json").read_bytes() == before, (r.stdout, r.stderr[-200:])
 print("8g ok: --reconcile on the archived ledger is refused and changes nothing; --status reads it (8 held calls)")
+
+# --- third external review of the public copy (05/12) -----------------------------------------------------------
+# 8h · the collector and the judge use the same attempt rule: a first infrastructure failure and an account refusal
+#      are pending for both; a second infrastructure failure is the result for both
+r9 = pathlib.Path(tempfile.mkdtemp()) / "run"
+assert py(["llm.py", "--init", "--cap", "60", "--judge-reserve", "6"], r9).returncode == 0
+(r9 / "runs").mkdir(); (r9 / "codex-runs").mkdir()
+def put(case, cond, n, stop, report="r"):
+    (r9 / "runs" / f"{case}__{cond}__r1__a{n}.started").write_text("t")
+    (r9 / "runs" / f"{case}__{cond}__r1__a{n}.json").write_text(json.dumps(
+        {"review": f"{case}/{cond}/r1/a{n}", "attempt": n, "complete": stop == "end_turn", "stop": stop, "report": report}))
+for case in cases8:
+    for cond in "PABC":
+        if (case, cond) not in (("grpc-go-9226", "C"), ("django-22039", "C")):
+            put(case, cond, 1, "end_turn", f"review of {case} by {cond}")
+    (r9 / "codex-runs" / f"{case}.json").write_text(json.dumps({"exit": 0, "report": f"codex review of {case}"}))
+put("grpc-go-9226", "C", 1, "infra_error", "")
+put("django-22039", "C", 1, "account_refused", "")
+collect_failing = ("import runpy, subprocess, sys, types; "
+                   "subprocess.run = lambda *a, **k: types.SimpleNamespace(returncode=1, stdout='', stderr='boom'); "
+                   "sys.argv = ['collect.py']; runpy.run_path('collect.py', run_name='__main__')")
+r = py(["-c", collect_failing], r9)
+assert r.returncode == 1 and "INCOMPLETE: 2 of 72" in r.stdout, (r.returncode, r.stdout[-300:])
+r = py(["judge.py", "--stage", "blind"], r9)
+assert r.returncode != 0 and "2 of 90 reviews missing" in r.stderr and "grpc-go-9226/C" in r.stderr and "django-22039/C" in r.stderr, r.stderr[-300:]
+put("grpc-go-9226", "C", 2, "infra_error", "")                    # second infrastructure failure: the result
+put("django-22039", "C", 2, "end_turn", "review of django-22039 by C")
+r = py(["-c", collect_failing], r9)
+assert r.returncode == 4 and "1 of 72 reviews are two infrastructure failures" in r.stdout and "grpc-go-9226/C" in r.stdout, (r.returncode, r.stdout[-300:])
+r = py(["judge.py", "--stage", "blind"], r9)
+k9 = json.load(open(r9 / "judge" / "key.json"))
+pick = {(v["case"], v["condition"]): v for v in k9.values()}
+assert r.returncode == 0 and len(k9) == 90 and pick[("grpc-go-9226", "C")]["attempt"] == 2 \
+    and pick[("django-22039", "C")]["attempt"] == 2 and pick[("django-22039", "C")]["stop"] == "end_turn", (r.stderr[-300:], len(k9))
+print("8h ok: first infra failure and account refusal -> INCOMPLETE 2 of 72 and blind refuses both; "
+      "after a 2nd failure and a real attempt -> collector exit 4, blind judges attempt 2 of each")
 print("ALL OK")

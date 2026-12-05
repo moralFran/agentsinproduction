@@ -12,7 +12,8 @@ came back?" Reproduces, with no model call:
 Prints a readable report and writes work/repro-t2/report.json.
 Public copy (05/12/2026, external review of repro_old_tests.py, same fix here): work/repro-t2/report.json and raw/ are
 the published reference and are never overwritten. A rerun writes report.rerun.json and raw-rerun/, only after every
-result is complete (an interrupted rerun writes neither), and says whether the report matches the reference.
+result is complete, and says whether the report matches the reference. Nothing is written until every run and check
+has finished; an interruption during that final write can still leave part of raw-rerun/ without report.rerun.json.
 """
 import json, pathlib, shutil, subprocess, sys, tempfile
 from decimal import Decimal as D

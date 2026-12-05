@@ -72,10 +72,7 @@ def final_run(case, m):
     if m == "codex":
         c = json.load(open(paths.CODEX_RUNS / f"{case}.json"))
         return {"usd": None, "secs": c["secs"]}
-    att = sorted(paths.RUNS.glob(f"{case}__{m}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
-    good = [json.load(open(p)) for p in att]
-    good = [g for g in good if g.get("stop") not in ("infra_error", "account_refused")]
-    return good[-1]
+    return paths.review_state(case, m)[1]            # public copy (05/12): the shared rule (same pick on this run)
 
 
 cost = {}

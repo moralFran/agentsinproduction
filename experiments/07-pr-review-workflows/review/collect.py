@@ -23,13 +23,9 @@ def ledger():
 def done(cid, cond):
     """Each attempt has its own summary (runs/<case>__<cond>__r1__a<N>.json), id and folder. Done = an attempt that is
     not an infrastructure failure, or two infrastructure failures (the second stays as the result). Budget or limit
-    stops are results, never redone."""
-    runs = paths.RUNS
-    results = {p.name.split(".")[0]: json.load(open(p)) for p in runs.glob(f"{cid}__{cond}__r1__a*.json")}
-    # the account refusing the request (usage limit, no credit) is not an attempt of the review (29/11)
-    started = [p for p in runs.glob(f"{cid}__{cond}__r1__a*.started")
-               if results.get(p.name.split(".")[0], {}).get("stop") != "account_refused"]
-    return any(x.get("stop") not in ("infra_error", "account_refused") for x in results.values()) or len(started) >= 2
+    stops are results, never redone. An account refusal (29/11) is not an attempt.
+    Public copy (05/12): the rule now lives in paths.review_state, shared with judge.py; it is unchanged."""
+    return paths.review_state(cid, cond)[0] != "pending"
 
 
 blocks = []
@@ -56,17 +52,9 @@ for cid in S["order"]:
     print(f"block {cid}: ${blocks[-1]:.3f}, total ${ledger()['spent']:.2f}", flush=True)
 # public copy (05/12/2026, second external review): COLLECTION DONE only when every review of the sample has a result.
 # Before, a pass where every run.py failed still ended with COLLECTION DONE and exit 0, with zero reviews.
-def final(cid, cond):
-    """The summary that stands for this review (the last good attempt, else the last attempt), or None."""
-    att = sorted(paths.RUNS.glob(f"{cid}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
-    res = [json.load(open(p)) for p in att]
-    good = [r for r in res if r.get("stop") not in ("infra_error", "account_refused")]
-    return (good or res or [None])[-1]
-
-
 expected = [(cid, c) for cid in S["order"] for c in S["condition_order"][cid]]
 pending = [f"{cid}/{c}" for cid, c in expected if not done(cid, c)]
-infra = [f"{cid}/{c}" for cid, c in expected if done(cid, c) and (final(cid, c) or {}).get("stop") in (None, "infra_error")]
+infra = [f"{cid}/{c}" for cid, c in expected if paths.review_state(cid, c)[0] == "infra"]
 if pending:
     print(f"INCOMPLETE: {len(pending)} of {len(expected)} reviews have no result yet ({', '.join(pending[:6])}"
           f"{' ...' if len(pending) > 6 else ''}); run collect.py again (an infrastructure failure is redone once)", flush=True)
