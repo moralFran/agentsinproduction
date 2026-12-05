@@ -7,6 +7,7 @@ import agent, conditions, llm                           # noqa: E402
 
 tmp = pathlib.Path(tempfile.mkdtemp())
 llm.LEDGER, llm.CALLS = tmp / "ledger.json", tmp / "calls.jsonl"
+llm.init_ledger(60.0, 0.0)      # public copy (05/12): a ledger is only created explicitly now
 
 
 class Blk:
@@ -146,6 +147,8 @@ print("6b ok: a review call into the judging reserve is refused; a judge call is
 import run as runmod
 work = pathlib.Path(tempfile.mkdtemp()); (work / "runs").mkdir()
 runmod.HERE, runmod.WORK = work, work
+import paths                                                     # public copy (05/12): outputs go to the run's directory
+paths.OUT, paths.RUNS, paths.LEDGER = work, work / "runs", llm.LEDGER
 d = json.load(open(llm.LEDGER)); d.update(spent=0.0); json.dump(d, open(llm.LEDGER, "w"))
 costs = iter([0.75, 0.20])
 def cond_fake(c):
@@ -228,4 +231,77 @@ script(http(429), http(429), ok())
 assert llm.judge_call("t/7d", "judge:test", "p" * 100, max_out=1000) == {"claims": []} and held()[0] == n0 and held()[2] == 0
 print("7d ok: 429, 429, success -> nothing new held, no pending left")
 urllib.request.urlopen = orig
+
+# --- external review of the public copy (05/12) -----------------------------------------------------------------
+import os                                                                          # noqa: E402
+REVIEW = pathlib.Path(__file__).resolve().parent
+# 8a · no ledger, no call: a missing ledger is an error, never a default without the judging reserve
+real = llm.LEDGER
+llm.LEDGER = tmp / "missing" / "ledger.json"
+llm._client = fake_client(lambda: msg([{"type": "text", "text": "ok"}], "end_turn"))
+try:
+    llm.call("t/8a", 10, "x", max_tokens=10, messages=[{"role": "user", "content": "hi"}]); raise SystemExit("8a: should raise")
+except RuntimeError as e:
+    assert "--init" in str(e) and not llm.LEDGER.exists()
+llm.LEDGER = real
+print("8a ok: a missing ledger refuses the call and creates nothing")
+# 8b · a new collection needs a clean directory and an explicit cap and reserve; review/ itself is the archived run
+def py(args, run_dir=None):
+    env = {k: v for k, v in os.environ.items() if k != "V08_RUN_DIR"}
+    if run_dir:
+        env["V08_RUN_DIR"] = str(run_dir)
+    return subprocess.run([sys.executable, *args], capture_output=True, text=True, cwd=REVIEW, env=env)
+r = py(["collect.py"])
+assert r.returncode != 0 and "archived run" in r.stderr and "COLLECTION DONE" not in r.stdout, (r.stdout[-200:], r.stderr[-200:])
+new = pathlib.Path(tempfile.mkdtemp()) / "run1"
+r = py(["collect.py"], new)
+assert r.returncode != 0 and "no ledger" in r.stderr and "COLLECTION DONE" not in r.stdout, r.stderr[-200:]
+assert py(["llm.py", "--init", "--cap", "60"], new).returncode != 0 and not (new / "ledger.json").exists()
+r = py(["llm.py", "--init", "--cap", "60", "--judge-reserve", "6"], new)
+L = json.load(open(new / "ledger.json"))
+assert r.returncode == 0 and (L["total_cap"], L["judge_reserve"], L["spent"]) == (60.0, 6.0, 0.0), (r.stderr[-200:], L)
+assert py(["llm.py", "--init", "--cap", "60", "--judge-reserve", "6"], new).returncode != 0          # never twice
+assert py(["llm.py", "--init", "--cap", "60", "--judge-reserve", "6"]).returncode != 0                # never in review/
+for script in (["judge.py", "--stage", "blind"], ["audit_inconclusive.py"], ["codex_review.py", "--sample"]):
+    r = py(script)
+    assert r.returncode != 0 and "archived run" in r.stderr, (script, r.stderr[-200:])
+print("8b ok: collect/judge/audit/codex refuse the archived run; --init needs both values, a clean directory, once")
+# 8c · the SDK never retries inside one reservation: a 500 is one send and stays held; a 401 is one send, released
+sends = []
+def handler(req):
+    sends.append(req.url.path)
+    code = 500 if len(sends) == 1 else 401
+    return httpx.Response(code, json={"type": "error", "error": {"type": "api_error", "message": "test"}})
+RealAnthropic, real_sub = anthropic.Anthropic, llm.subprocess
+anthropic.Anthropic = lambda **kw: RealAnthropic(**kw, http_client=httpx.Client(transport=httpx.MockTransport(handler)))
+llm.subprocess = types.SimpleNamespace(run=lambda *a, **k: types.SimpleNamespace(stdout="test-key\n"))
+llm._client = None
+d = json.load(open(llm.LEDGER)); d.update(spent=0.0, total_cap=60.0, judge_reserve=0.0, unreconciled={}, pending={}); json.dump(d, open(llm.LEDGER, "w"))
+for want in (anthropic.InternalServerError, anthropic.AuthenticationError):
+    try:
+        llm.call("t/8c", 10, "x", max_tokens=100, messages=[{"role": "user", "content": "hi"}]); raise SystemExit("8c: should raise")
+    except want:
+        pass
+assert llm.client().max_retries == 0 and len(sends) == 2, (llm.client().max_retries, sends)
+d = json.load(open(llm.LEDGER))
+assert len(d["unreconciled"]) == 1 and not d["pending"] and d["reviews"]["t/8c"]["calls"] == 2, d
+anthropic.Anthropic, llm.subprocess, llm._client = RealAnthropic, real_sub, None
+print("8c ok: 500 then 401 -> two calls, two sends; the 500 stays held, the 401 is released")
+# 8d · the judge and the audit only read files inside the PR's copy (symlinks resolved)
+import judge, audit_inconclusive, tools                                            # noqa: E402
+w = pathlib.Path(tempfile.mkdtemp())
+tree = w / "snapshots" / "t-case" / "tree"; (tree / "pkg").mkdir(parents=True)
+(tree / "pkg" / "a.py").write_text("x = 1\n")
+(w / "outside.py").write_text("SECRET = 1\n")
+(tree / "pkg" / "evil.py").symlink_to(w / "outside.py")
+(tree.parent / "pr.diff").write_text("diff --git a/pkg/a.py b/pkg/a.py\ndiff --git a/pkg/evil.py b/pkg/evil.py\n")
+judge.WORK = audit_inconclusive.WORK = w
+assert tools.inside(tree, "pkg/a.py") and not any(tools.inside(tree, x) for x in ("pkg/evil.py", "../outside.py", str(w / "outside.py")))
+assert "x = 1" in judge.excerpt("t-case", "pkg/a.py:1")
+for loc in ("pkg/evil.py:1", "../outside.py:1", str(w / "outside.py") + ":1"):
+    assert judge.excerpt("t-case", loc) == "(no readable file at the cited location)", loc
+for loc in ("pkg/evil.py:1", "evil.py", "../outside.py", ""):
+    diff, code, how, files = audit_inconclusive.context("t-case", loc)
+    assert "SECRET" not in code and "pkg/evil.py" not in files, (loc, files)
+print("8d ok: excerpt() and the audit's context() refuse '..', absolute paths and a symlink out of the copy")
 print("ALL OK")

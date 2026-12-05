@@ -9,7 +9,8 @@ from judge import excerpt, known_defect, numbered      # noqa: E402
 from snap import WORK                                  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-J = HERE / "judge"
+import paths  # public copy (05/12): reads the run's directory: review/ (the archived run) unless V08_RUN_DIR is set
+J = paths.JUDGE
 SEED = 20261201
 REP, DET, NOI, CL = (json.load(open(J / f)) for f in ("reports.json", "detect.json", "noise.json", "claims.json"))
 rng = random.Random(SEED)

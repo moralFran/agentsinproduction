@@ -16,9 +16,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from judge import NOISE, ask                     # noqa: E402
 from llm import BudgetExceeded                   # noqa: E402
 from snap import WORK                            # noqa: E402
+from tools import inside                         # noqa: E402
+import paths                                     # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-J = HERE / "judge"
+J = paths.JUDGE  # public copy (05/12): was HERE / "judge"
 FILE_CAP, TOTAL_CAP = 120_000, 300_000
 
 
@@ -27,11 +29,11 @@ def changed_files(diff):
 
 
 def resolve(tree, token, changed):
-    p = tree / token
-    if p.is_file():
+    if inside(tree, token):                          # public copy (05/12): every read must stay inside the PR's copy
         return token
-    cands = [c for c in changed if c.endswith("/" + token) or c == token] or \
-            [str(q.relative_to(tree)) for q in tree.rglob(pathlib.Path(token).name) if str(q).endswith(token)]
+    cands = [c for c in changed if (c.endswith("/" + token) or c == token) and inside(tree, c)] or \
+            [str(q.relative_to(tree)) for q in tree.rglob(pathlib.Path(token).name)
+             if str(q).endswith(token) and inside(tree, q.relative_to(tree))]
     return cands[0] if len(cands) == 1 else (cands[0] if cands and cands[0] in changed else None)
 
 
@@ -47,10 +49,10 @@ def context(case, location):
             files.append(r)
     how = "cited"
     if not files:
-        files, how = [c for c in changed if (tree / c).is_file()], "changed"
+        files, how = [c for c in changed if inside(tree, c)], "changed"
     out, total = [], 0
     for f in files:
-        txt = (tree / f).read_text(errors="replace")
+        txt = inside(tree, f).read_text(errors="replace")
         body = "\n".join(f"{i:>6}  {ln}" for i, ln in enumerate(txt.splitlines(), 1))[:FILE_CAP]
         if total + len(body) > TOTAL_CAP:
             out.append(f"=== {f} (left out: context cap reached)"); continue
@@ -82,4 +84,5 @@ def main():
 
 
 if __name__ == "__main__":
+    paths.require_new_run()  # public copy (05/12): never writes into the archived run
     main()

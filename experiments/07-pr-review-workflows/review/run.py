@@ -12,6 +12,7 @@ from conditions import CONDITIONS, material          # noqa: E402
 from llm import MODEL, held, spent                          # noqa: E402
 from snap import WORK, all_cases, build               # noqa: E402
 from tools import Tools                               # noqa: E402
+import paths                                          # noqa: E402  # public copy (05/12): outputs go to the run's directory
 
 HERE = pathlib.Path(__file__).resolve().parent
 LIMITS = {"max_tokens": 16000, "max_turns": 40, "max_tool_calls": 60}       # main agents and specialists
@@ -23,7 +24,7 @@ def claim_attempt(case, cond, rep):
     interrupted before writing its summary keeps its number, id, folder and cost. The claim is a marker file
     runs/<case>__<cond>__r<rep>__a<N>.started created with O_EXCL (atomic); numbers already used by a marker, a summary
     or a review folder on the SSD are skipped."""
-    runs = HERE / "runs"; runs.mkdir(exist_ok=True)
+    runs = paths.RUNS; runs.mkdir(parents=True, exist_ok=True)  # public copy (05/12): was HERE / "runs"
     used = {int(p.name.split("__a")[-1].split(".")[0]) for p in runs.glob(f"{case}__{cond}__r{rep}__a*")}
     used |= {int(p.name.rsplit("-a", 1)[1]) for p in (WORK / "reviews" / case).glob(f"{cond}-r{rep}-a*") if p.name.rsplit("-a", 1)[1].isdigit()}
     n = max(used or {0}) + 1
@@ -50,6 +51,7 @@ def main():
                           "search": tools.run("search", {"pattern": "def |func ", "glob": "*.py"})[0][:300],
                           "escape": tools.run("read_file", {"path": "../../../etc/hosts"})}, indent=1))
         return
+    paths.require_new_run()  # public copy (05/12): a review never writes into the archived run
     # external review of 29/11: a redo must not reuse the id (costs mixed, budget shared) or the folder (log overwritten)
     attempt = claim_attempt(a.case, a.cond, a.rep)
     rid = f"{a.case}/{a.cond}/r{a.rep}/a{attempt}"
@@ -61,7 +63,7 @@ def main():
     t0 = time.time()
     try:
         res = CONDITIONS[a.cond](ctx)
-    except Exception as e:                            # API failure after the SDK's retries: an infrastructure failure
+    except Exception as e:                            # API failure (public copy: no SDK retries since 05/12): an infrastructure failure
         refused = any(m in str(e) for m in ("specified API usage limits", "credit balance is too low"))
         res = {"text": "", "stop": "account_refused" if refused else "infra_error", "complete": False, "limited": False,
                "turns": 0, "tool_calls": 0, "skipped_tool_calls": 0, "error": repr(e)[:500]}
@@ -74,8 +76,8 @@ def main():
             "held_usd": round(held(rid), 4), "error": res["error"], "extra": extra, "report": res["text"],
             "log": str(out_dir / "log.jsonl")}
     (out_dir / "report.md").write_text(res["text"] + "\n")
-    (HERE / "runs").mkdir(exist_ok=True)
-    (HERE / "runs" / f"{a.case}__{a.cond}__r{a.rep}__a{attempt}.json").write_text(json.dumps(summ, indent=1))
+    paths.RUNS.mkdir(parents=True, exist_ok=True)
+    (paths.RUNS / f"{a.case}__{a.cond}__r{a.rep}__a{attempt}.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps({k: summ[k] for k in ("review", "usd", "secs", "stop", "complete", "limited", "turns", "tool_calls", "error")}))
 
 

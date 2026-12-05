@@ -170,6 +170,14 @@ def record_cost(aid, summary, budget):
         f.write(json.dumps(entry) + "\n")
 
 
+def check_network():
+    """Public copy (05/12/2026, external review): the agents' network must exist and be internal (no route out except
+    through the proxy). Create it once with `docker network create --internal aip-v09-internal`."""
+    r = sh(["docker", "network", "inspect", NET, "--format", "{{.Internal}}"])
+    if r.returncode or r.stdout.strip() != "true":
+        sys.exit(f"docker network {NET} is missing or not internal: run `docker network create --internal {NET}` first")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--agent", choices=["claude", "codex"], required=True)
@@ -180,6 +188,8 @@ def main():
     ap.add_argument("--budget", type=float, default=3.0)
     ap.add_argument("--fake", action="store_true")
     a = ap.parse_args()
+    if not a.fake:
+        check_network()                                # public copy (05/12): before anything of the attempt is created
     aid = f"{a.task}-{a.agent}-{a.cond}-r{a.rep}"
     base = (WORK / ("rehearsals" if a.fake else "attempts") / aid).resolve()      # rehearsals never count
     if (base / "attempt.json").exists():

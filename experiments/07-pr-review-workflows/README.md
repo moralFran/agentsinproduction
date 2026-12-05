@@ -37,12 +37,12 @@ Not here:
   reports, the proof's log tails and the counts are in the JSON files here.
 - **The video's script and production files.**
 
-Working notes written during the run are in Portuguese and kept as written:
-- `cases/candidates.md`;
-- `proof/summary*.md`;
-- `review/smoke.md`;
-- `review/judge/results.md`, `vote-check.md` and `vote-audit.md`;
-- `review/repro/README.md`.
+The working notes written by hand during the run were in Portuguese and are translated into English for this copy
+(05/12/2026): `cases/candidates.md`, `proof/summary*.md`, `review/smoke.md`, `review/judge/vote-audit.md` and
+`review/repro/README.md`. One count was corrected in the translation: `proof/summary-python.md` said "11 of 11" above
+its own 12-row table. Two files stay in Portuguese because scripts generate them: `review/judge/results.md`
+(`analyze.py`) and `review/judge/vote-check.md` (`vote_sample.py`); translating them would mean changing the scripts'
+text, and rerunning the scripts here rewrites both byte for byte.
 
 `criteria.md` and `results.md` carry everything in English, with each number's source file.
 
@@ -114,6 +114,8 @@ python3 review/analyze.py     # unblinds the votes, applies the frozen reading r
 python3 review/counts.py      # attempts, tool calls, Codex runs, judging totals, spend by stage
 ```
 Both only read files of this folder. Rerunning `analyze.py` here rewrites `review/judge/results.*` byte for byte.
+`review/` holds the archived run; these two commands read it by default. With `V08_RUN_DIR` set, they read that run
+instead.
 
 ## Running it
 Needs: Python 3.15 with `anthropic==2.14.0` (`requirements.txt`), git, `gh` (read-only GitHub API), ripgrep and Docker.
@@ -126,17 +128,24 @@ export V08_EXP="$PWD" V08_WORK="$PWD/work"         # the proof settings use $V08
 python3 proof/prove.py django-22039                # three-state proof of one case, in Docker
 python3 review/snap.py --all                       # the review snapshots, from GitHub
 python3 review/run.py django-22039 P 1 --dry       # builds the snapshot and exercises the tools, no model call
+export V08_RUN_DIR="$PWD/runs/2026-12-new"         # a NEW, clean directory for this collection's outputs
+python3 review/llm.py --init --cap 60 --judge-reserve 6   # its ledger, with the cap and the judging reserve explicit
 python3 review/run.py django-22039 P 1 --cap 6     # one review
 python3 review/collect.py                          # the frozen sample, one block of four methods per case
 python3 review/codex_review.py --sample            # block 2
 AIP_PROJECT=<your-gcp-project> python3 review/judge.py --stage all
 ```
-`review/ledger.json` already holds this run (US$ 50.39 booked of the US$ 60 cap). Move it aside before a run of your
-own, or the caps will refuse the calls.
+`review/` holds the archived run (`runs/`, `codex-runs/`, `judge/`, `ledger.json` with US$ 50.39 booked of the US$ 60
+cap). Every script that writes results (`run.py` without `--dry`, `collect.py`, `codex_review.py`, `judge.py`,
+`audit_inconclusive.py`) refuses to run there, and refuses a `V08_RUN_DIR` whose ledger was not created with
+`llm.py --init`. `--init` refuses a directory that already has results. So a new collection never mixes with the
+archive. Before this was in place, moving only `ledger.json` aside left the archived attempts, Codex results and cached
+judge votes in place: `collect.py` printed COLLECTION DONE with zero new reviews, and the new ledger had no judging
+reserve.
 
-**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 17 checks,
-printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12, then prints `ALL OK`. All pass
-on the public copy. It needs the
+**Offline tests** (no model call; temporary ledger and folders): `python3 review/test_harness.py`. It runs 21 checks,
+printed as `ok` lines, for the problems found by the external reviews of 29/11 and 01/12 and of the public copy
+(05/12, checks 8a-8d), then prints `ALL OK`. All pass on the public copy. It needs the
 `smoke-celery-9604` snapshot (`python3 review/snap.py smoke-celery-9604`) and `anthropic` installed.
 
 ## Edits for the public copy
@@ -163,3 +172,20 @@ Code is as it ran except for these lines, each marked `public copy` where it is:
 - **Added:** this README, `criteria.md`, `results.md`, `requirements.txt`, `.gitignore` and `review/counts.py`
   (read-only counts for `results.md`).
 - **Left out:** the virtualenv, `__pycache__` and the ledger's lock file.
+- **Translated:** the hand-written working notes (see "What is and is not in this folder").
+
+**Behaviour changes for future runs** (05/12/2026, after an external review of this public copy; the archived run was
+made before them, and rerunning `analyze.py`, `vote_sample.py` and `counts.py` on it gives the same files and numbers;
+offline checks 8a-8d in `review/test_harness.py`):
+- **Reads inside the PR's copy only.** `review/judge.py` (`excerpt`) and `review/audit_inconclusive.py` (`resolve`,
+  `context`) read files named by the reviewer's claims, and what they read goes into the judge's prompt. They now go
+  through `tools.inside()`, the same rule as the reviewer's own tools: the path is resolved after following symlinks
+  and must stay inside the snapshot; otherwise nothing is read. In this collection, all 187 noise votes and the 61 file
+  references of the audit resolved inside their copies (checked by the reviewer of the public copy).
+- **One reservation per send.** `review/llm.py` builds the Anthropic client with `max_retries=0` (it was 4). With the
+  SDK's own retries, one reservation could cover two sends: a 500 followed by a 401 on the retry released the whole
+  reservation, and the first send's unknown cost was lost. A failed review is still redone once by `collect.py`.
+- **A clean directory per collection.** New `review/paths.py`: outputs go to `V08_RUN_DIR`; `review/` is the archive.
+  `llm.py --init --cap --judge-reserve` is the only way to create a ledger, and a missing ledger is an error (it used to
+  be created on the fly with no judging reserve). `collect.py` takes the reserve from the ledger; its fallback of
+  US$ 3 is gone.

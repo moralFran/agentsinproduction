@@ -130,16 +130,18 @@ def one(cid, c):
             "(reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
             "exit": r.returncode, "secs": round(time.time() - t0, 1), "report": dedupe(r.stdout.strip()),
             "raw_report_chars": len(r.stdout), "log": str(out_dir / "stderr.log")}
-    (HERE / "codex-runs").mkdir(exist_ok=True)
-    (HERE / "codex-runs" / f"{cid}.json").write_text(json.dumps(summ, indent=1))
+    paths.CODEX_RUNS.mkdir(parents=True, exist_ok=True)  # public copy (05/12): was HERE / "codex-runs"
+    (paths.CODEX_RUNS / f"{cid}.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps({k: summ[k] for k in ("case", "exit", "secs")} | {"chars": len(summ["report"])}), flush=True)
 
 
 if __name__ == "__main__":
+    import paths
+    paths.require_new_run()  # public copy (05/12): never writes into the archived run
     cases = all_cases()
     ids = sys.argv[1:]
     if ids == ["--sample"]:
         s = json.load(open(HERE.parent / "cases" / "sample.json"))
-        ids = [i for i in s["order"] if not (HERE / "codex-runs" / f"{i}.json").exists()]
+        ids = [i for i in s["order"] if not (paths.CODEX_RUNS / f"{i}.json").exists()]
     for cid in ids:
         one(cid, cases[cid])

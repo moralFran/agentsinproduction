@@ -14,7 +14,8 @@ Writes judge/results.json and judge/results.md. Reads only; never calls a model.
 import json, math, pathlib, statistics as st
 
 HERE = pathlib.Path(__file__).resolve().parent
-J = HERE / "judge"
+import paths  # public copy (05/12): reads the run's directory: review/ (the archived run) unless V08_RUN_DIR is set
+J = paths.JUDGE
 S = json.load(open(HERE.parent / "cases" / "sample.json"))
 KEY, DET, NOI, CL = (json.load(open(J / f)) for f in ("key.json", "detect.json", "noise.json", "claims.json"))
 METHODS = ["P", "A", "B", "C", "codex"]
@@ -69,9 +70,9 @@ for m in METHODS:
 
 def final_run(case, m):
     if m == "codex":
-        c = json.load(open(HERE / "codex-runs" / f"{case}.json"))
+        c = json.load(open(paths.CODEX_RUNS / f"{case}.json"))
         return {"usd": None, "secs": c["secs"]}
-    att = sorted((HERE / "runs").glob(f"{case}__{m}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
+    att = sorted(paths.RUNS.glob(f"{case}__{m}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
     good = [json.load(open(p)) for p in att]
     good = [g for g in good if g.get("stop") not in ("infra_error", "account_refused")]
     return good[-1]

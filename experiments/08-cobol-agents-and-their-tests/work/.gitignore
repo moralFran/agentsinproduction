@@ -6,3 +6,15 @@ repro-old/T2/
 repro-old/T4/
 p1-sol/
 p1-mut/
+
+# Credentials (external review of the public copy, 05/12/2026): the experiment's Codex login, the writable copy each
+# attempt gets, and the backups return_codex_auth() makes. Never part of the repository.
+codex-auth/
+attempts/*/out/codex-home/
+rehearsals/
+**/auth.json
+**/auth.json.*
+
+# Outputs of a rerun of the reproductions (the published reports stay as the reference)
+repro-t2/raw-rerun/
+**/report.rerun.json

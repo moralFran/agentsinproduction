@@ -18,9 +18,11 @@ import argparse, json, pathlib, random, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from llm import BudgetExceeded, JudgeOutputError, judge_call        # noqa: E402
 from snap import WORK, all_cases                  # noqa: E402
+from tools import inside                          # noqa: E402
+import paths                                      # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-J = HERE / "judge"
+J = paths.JUDGE  # public copy (05/12): was HERE / "judge"; the run's directory (paths.py)
 S = json.load(open(HERE.parent / "cases" / "sample.json"))
 CASES = all_cases()
 SEED, K = 20261130, 2
@@ -28,7 +30,7 @@ PATHS = re.compile(r"(?:" + re.escape(str(WORK)) + r"|\$V08_WORK)/(?:codex/[^/\s
 
 
 def final_summary(case, cond):
-    att = sorted((HERE / "runs").glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
+    att = sorted((paths.RUNS).glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
     good = [p for p in att if json.load(open(p)).get("stop") not in ("infra_error", "account_refused")]
     return json.load(open((good or att)[-1])) if att else None
 
@@ -41,13 +43,13 @@ def blind():
             if s:
                 items.append({"case": case, "condition": cond, "attempt": s["attempt"], "complete": s["complete"],
                               "stop": s["stop"], "report": s["report"]})
-        cx = HERE / "codex-runs" / f"{case}.json"
+        cx = paths.CODEX_RUNS / f"{case}.json"
         if cx.exists():
             c = json.load(open(cx))
             items.append({"case": case, "condition": "codex", "attempt": 1, "complete": c["exit"] == 0,
                           "stop": "end_turn" if c["exit"] == 0 else f"exit {c['exit']}", "report": c["report"]})
     random.Random(SEED).shuffle(items)
-    J.mkdir(exist_ok=True)
+    J.mkdir(parents=True, exist_ok=True)
     key, reports = {}, {}
     for i, it in enumerate(items, 1):
         rid = f"R{i:02d}"
@@ -193,9 +195,10 @@ def detect():
 def excerpt(case, location):
     tree = WORK / "snapshots" / case / "tree"
     m = re.match(r"\s*([^\s:]+):?L?(\d+)?(?:-L?(\d+))?", location or "")
-    if not m or not (tree / m.group(1)).is_file():
+    f = inside(tree, m.group(1)) if m else None      # public copy (05/12): the path must stay inside the PR's copy
+    if f is None:
         return "(no readable file at the cited location)"
-    lines = (tree / m.group(1)).read_text(errors="replace").splitlines()
+    lines = f.read_text(errors="replace").splitlines()
     a = int(m.group(2) or 1); b = int(m.group(3) or a)
     lo, hi = max(1, a - 60), min(len(lines), b + 60)
     if hi - lo > 300:
@@ -231,6 +234,7 @@ def noise():
 
 
 if __name__ == "__main__":
+    paths.require_new_run()  # public copy (05/12): never writes into the archived run (its votes are cached by id)
     ap = argparse.ArgumentParser(); ap.add_argument("--stage", default="all")
     a = ap.parse_args()
     stages = {"blind": blind, "norm": norm, "detect": detect, "noise": noise}

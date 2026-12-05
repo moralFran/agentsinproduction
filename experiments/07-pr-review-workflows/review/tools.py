@@ -7,6 +7,15 @@ import json, pathlib, subprocess
 
 MAX_CHARS = 30_000
 
+
+def inside(root, rel):
+    """Public copy (05/12/2026, external review of the public copy): the file `rel` inside `root`, resolved after
+    following symlinks, or None when it escapes (an absolute path, '..', or a symlink pointing out) or is not a regular
+    file. The same rule as Tools._path, used by the judge and the audit, whose reads go into the judge's prompt."""
+    root = pathlib.Path(root).resolve()
+    q = (root / str(rel)).resolve()
+    return q if root in q.parents and q.is_file() else None
+
 TOOLS = [
     {"name": "read_file", "description": "Read a text file of the repository (at the pull request's head), with line numbers.",
      "input_schema": {"type": "object", "properties": {

@@ -124,7 +124,8 @@ Only `docker build` needs the network; everything after it runs offline, with no
 - **The bank's own tests** pass on the original code.
 - **The 30 rebuilt workspaces** are identical to the agents' original ones.
 - **`repro_t2_adjacent.py` and `repro_old_tests.py`** reproduce `work/repro-t2/report.json` and
-  `work/repro-old/report.json` exactly.
+  `work/repro-old/report.json` exactly. Since 05/12 they never overwrite them: a rerun writes `report.rerun.json` (and
+  `raw-rerun/`) next to the published files, only when every result is complete, and prints whether it matches.
 - **`show_v9.py`** prints the video's captures.
 - **Not rerun here:** `proofs34.py`.
 
@@ -146,12 +147,16 @@ Checked 04/12/2026: Claude Code's pilot-1 case `duplicate-id-not-adjacent` passe
 Codex's valid pilot-1 cases pass on both. (`credit-and-debit` shows up among "the agent's cases" for the first five
 attempts only because the base they got predates a file added to that case; see results, limits.)
 
-**A new attempt** needs the agent image and credentials:
+**A new attempt** needs the agent image, the agents' internal network and credentials:
 ```
 docker build -t aip-v09-agent -f docker/Dockerfile.agent docker
+docker network create --internal aip-v09-internal      # no route out; the agent reaches its API only through the proxy
 ```
+`run_attempt.py` checks that this network exists and is internal before it creates anything for the attempt.
 - **Claude Code:** `ANTHROPIC_API_KEY` in the environment.
-- **Codex:** a login in `work/codex-auth/`, created once with `CODEX_HOME=work/codex-auth codex login`.
+- **Codex:** a login in `work/codex-auth/`, created once with `CODEX_HOME=work/codex-auth codex login`. That folder,
+  each attempt's writable copy (`out/codex-home/`) and the backups the harness makes when the login is renewed are
+  ignored by git (`work/.gitignore` and `.gitignore`), so a `git add` cannot pick them up.
 - **Then:** `python3 harness/run_attempt.py --agent claude|codex --cond A|B|C --task T1..T6 --rep N --minutes 45 --budget 4`.
   `--fake` applies the reference solution instead of an agent, with no model call.
 
@@ -166,5 +171,16 @@ docker build -t aip-v09-agent -f docker/Dockerfile.agent docker
   docstring says so. `capture/render.sh` is unchanged and needs the channel's VHS theme and recording script, which are
   not public; run `show_v9.py` directly instead.
 - **`work/.gitignore`** (new) keeps rebuilt folders out of git.
-- **No code changes:** nothing in `bank/`, `harness/` or `pilot1-version/` was redacted, because none of it held a
-  path, key, account or name to remove.
+- **No redactions in the code:** nothing in `bank/`, `harness/` or `pilot1-version/` was redacted, because none of it
+  held a path, key, account or name to remove.
+
+**Behaviour changes for future runs** (05/12/2026, after an external review of this public copy; the published results
+were made before them, and rerunning both reproductions gives the same reports and raw outputs, byte for byte):
+- **Codex credentials ignored by git:** `work/.gitignore` and `.gitignore` now cover `work/codex-auth/`,
+  `out/codex-home/` and any `auth.json*`.
+- **`harness/repro_old_tests.py` and `harness/repro_t2_adjacent.py`:** they check that every result is complete (one
+  verdict per case) before writing, and write `report.rerun.json` / `raw-rerun/` instead of the published files. Before,
+  with the toolchain image missing, `repro_old_tests.py` wrote null results over the published report and only then
+  failed. Checked with a `docker` that always fails: nothing is written.
+- **`harness/run_attempt.py`:** `check_network()` stops a real attempt (not `--fake`) before anything is created when
+  `aip-v09-internal` is missing or not internal.

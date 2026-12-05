@@ -12,8 +12,16 @@ Francisco on 29/11 after the smoke: "US$ 60: 14 casos + 4 controles"):
   - Any other failure (stream cut, timeout, 5xx, overload, a killed process): the cost is unknown, so the worst case
     stays held as unreconciled until it is checked against the Console and settled with `llm.py --reconcile`
     (external review of 29/11: a cut stream used to book $0 and release everything).
-The ledger is a JSON file next to this module (ledger.json), with a lock, so parallel calls (specialists, verifiers,
-separate processes) share it safely; every call is also appended to ledger-calls.jsonl. The key is never printed or logged.
+The ledger is a JSON file (ledger.json), with a lock, so parallel calls (specialists, verifiers, separate processes)
+share it safely; every call is also appended to ledger-calls.jsonl. The key is never printed or logged.
+Public copy (05/12/2026, after the external review of the public copy; behaviour changes for future runs, tests 8a-8d in
+test_harness.py):
+  - the ledger lives in the run's directory (paths.py: review/ is the archived run; a new run sets V08_RUN_DIR) and is
+    created only by `llm.py --init --cap USD --judge-reserve USD`; a missing ledger is an error, never a silent default
+    (a default ledger had no judging reserve);
+  - the SDK's own retries are off (max_retries=0): with them, one reservation could cover two sends (e.g. a 500, then a
+    401 on the SDK's retry), and the 401 released the whole reservation, so the first send's unknown cost was lost.
+    Each send now has exactly one reservation; a failed review is redone (once) by collect.py, as before.
 
 Prices: platform.claude.com/docs/en/about-claude/pricing, read 29/11/2026 (Opus 5.5 per million tokens: input $4,
 5-minute cache write $5, cache read $0.20, output $20).
@@ -27,8 +35,8 @@ PRICE = {"input": 4.0, "write5m": 5.0, "write1h": 8.0, "read": 0.20, "output": 2
 TOTAL_CAP = 60.0
 NOT_BILLED = {400, 401, 403, 404, 413, 422}
 HERE = pathlib.Path(__file__).resolve().parent
-LEDGER = HERE / "ledger.json"
-CALLS = HERE / "ledger-calls.jsonl"
+sys.path.insert(0, str(HERE))
+from paths import CALLS, LEDGER          # noqa: E402  public copy (05/12): was HERE / "ledger.json" and HERE / "ledger-calls.jsonl"
 _tlock = threading.Lock()
 _client = None
 
@@ -44,16 +52,18 @@ def client():
                              capture_output=True, text=True).stdout.strip()
         if not key:
             raise RuntimeError("no Anthropic key in the keychain (service 'anthropic', account 'ANTHROPIC_API_KEY')")
-        _client = anthropic.Anthropic(api_key=key, max_retries=4, timeout=900)
+        _client = anthropic.Anthropic(api_key=key, max_retries=0, timeout=900)   # public copy (05/12): was max_retries=4
     return _client
 
 
 class _Ledger:
     def __enter__(self):
+        if not LEDGER.exists():                       # public copy (05/12): was a default ledger with no judging reserve
+            raise RuntimeError(f"no ledger at {LEDGER}: create it with `python3 review/llm.py --init --cap USD --judge-reserve USD`")
         _tlock.acquire()
         self.f = open(str(LEDGER) + ".lock", "w")
         fcntl.flock(self.f, fcntl.LOCK_EX)
-        d = json.load(open(LEDGER)) if LEDGER.exists() else {"total_cap": TOTAL_CAP, "spent": 0.0, "calls": 0, "reviews": {}}
+        d = json.load(open(LEDGER))
         d.setdefault("pending", {}); d.setdefault("unreconciled", {}); d.setdefault("reconciled", [])
         self.d = d
         return d
@@ -236,13 +246,38 @@ def judge_call(review_id, role, prompt, max_out=4096, cap=1.0):
         raise JudgeOutputError(f"{review_id}: output is not JSON ({info}): {e}", finish) from e
 
 
+def init_ledger(cap, judge_reserve):
+    """Public copy (05/12/2026): the only way to create a ledger, with the total cap and the judging reserve explicit."""
+    if not (math.isfinite(cap) and math.isfinite(judge_reserve) and 0 <= judge_reserve < cap):
+        raise SystemExit("--init needs finite values with 0 <= --judge-reserve < --cap")
+    if LEDGER.exists():
+        raise SystemExit(f"{LEDGER} already exists: a new collection needs a clean V08_RUN_DIR")
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
+    d = {"total_cap": cap, "judge_reserve": judge_reserve, "spent": 0.0, "calls": 0, "reviews": {}, "pending": {},
+         "unreconciled": {}, "reconciled": [], "notes": [time.strftime("%Y-%m-%d") + f": created with --init (cap {cap}, judge reserve {judge_reserve})"]}
+    LEDGER.write_text(json.dumps(d, indent=1))
+    return d
+
+
 def main():
     ap = argparse.ArgumentParser(description="ledger status and reconciliation")
+    ap.add_argument("--init", action="store_true", help="create the ledger of a new run (V08_RUN_DIR, clean)")
+    ap.add_argument("--cap", type=float, help="with --init: total cap in US$ (the archived run used 60)")
+    ap.add_argument("--judge-reserve", type=float, help="with --init: US$ kept for judging (the archived run used 6)")
     ap.add_argument("--status", action="store_true")
     ap.add_argument("--reconcile", nargs="+", metavar="ID", help="pending/unreconciled ids (or 'all') to settle")
     ap.add_argument("--usd", type=float, help="the real total cost of those ids, checked in the Console")
     ap.add_argument("--note", default="")
     a = ap.parse_args()
+    if a.init:
+        import paths
+        if paths.OUT == paths.ARCHIVE:
+            sys.exit("set V08_RUN_DIR to a clean directory: review/ holds the archived run")
+        if any((paths.OUT / x).exists() and any((paths.OUT / x).iterdir()) for x in ("runs", "codex-runs", "judge")):
+            sys.exit(f"{paths.OUT} is not clean (runs/, codex-runs/ or judge/ has files)")
+        if a.cap is None or a.judge_reserve is None:
+            sys.exit("--init needs --cap and --judge-reserve")
+        init_ledger(a.cap, a.judge_reserve)
     if a.reconcile and (a.usd is None or not math.isfinite(a.usd) or a.usd < 0):      # NaN/inf would disable every cap check
         sys.exit("--reconcile needs --usd: the real cost checked in the Console (0 only if it really cost nothing)")
     with _Ledger() as d:

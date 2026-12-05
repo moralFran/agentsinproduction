@@ -8,13 +8,14 @@ import collections, json, pathlib, statistics as st
 HERE = pathlib.Path(__file__).resolve().parent
 S = json.load(open(HERE.parent / "cases" / "sample.json"))
 CASES = S["bug_cases"] + S["controls"]
-J = HERE / "judge"
+import paths  # public copy (05/12): reads the run's directory: review/ (the archived run) unless V08_RUN_DIR is set
+J = paths.JUDGE
 NAMES = (("P", "Plain"), ("A", "Generalist"), ("B", "Specialists"), ("C", "Ready-made skill"))
 
 
 def attempts(case, cond):
     """Every attempt summary of one review, and the one that counts (the same rule as judge.final_summary)."""
-    att = sorted((HERE / "runs").glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
+    att = sorted(paths.RUNS.glob(f"{case}__{cond}__r1__a*.json"), key=lambda p: int(p.stem.rsplit("__a", 1)[1]))
     js = [json.load(open(p)) for p in att]
     good = [j for j in js if j["stop"] not in ("infra_error", "account_refused")]
     return (good or js)[-1], js
@@ -32,7 +33,7 @@ for k, name in NAMES:
           f"infrastructure errors {sum(j['stop'] == 'infra_error' for j in every)}")
 
 print("\n== Codex's own review (block 2)")
-cx = [json.load(open(p)) for p in sorted((HERE / "codex-runs").glob("*.json"))]
+cx = [json.load(open(p)) for p in sorted(paths.CODEX_RUNS.glob("*.json"))]
 cx = [c for c in cx if c["case"] in CASES]
 print(f"reviews {len(cx)}, exit codes {dict(collections.Counter(c['exit'] for c in cx))}, "
       f"{sorted({(c['codex_version'], c['model'], c['model_reasoning_effort']) for c in cx})}, "
@@ -51,7 +52,7 @@ print(f"post-unblinding audit of the inconclusive votes {len(audit)}: {dict(coll
 
 print("\n== spend (ledger-calls.jsonl: one line per model call; ledger.json: totals and held reservations)")
 by = collections.defaultdict(lambda: [0.0, 0])
-for line in open(HERE / "ledger-calls.jsonl"):
+for line in open(paths.CALLS):
     r = json.loads(line)
     if r["role"].startswith("judge"):
         stage = "judge (Gemini)"
@@ -64,7 +65,7 @@ for line in open(HERE / "ledger-calls.jsonl"):
     by[stage][0] += r["usd"]; by[stage][1] += 1
 for stage, (usd, n) in by.items():
     print(f"{stage:<50} US$ {usd:7.2f} in {n} calls")
-L = json.load(open(HERE / "ledger.json"))
+L = json.load(open(paths.LEDGER))
 held = sum(x["worst"] for x in L["unreconciled"].values())
 print(f"{'ledger total booked':<50} US$ {L['spent']:7.2f} in {L['calls']} calls; cap US$ {L['total_cap']:.0f}")
 print(f"{'held, cost unknown (worst case, never settled)':<50} US$ {held:7.2f} in {len(L['unreconciled'])} calls")

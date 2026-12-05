@@ -10,6 +10,9 @@ came back?" Reproduces, with no model call:
   2. the tests each agent wrote, run against that mutant;
   3. the repository's existing test for reason codes ("reject-codes", which has an adjacent duplicate), on the mutant.
 Prints a readable report and writes work/repro-t2/report.json.
+Public copy (05/12/2026, external review of repro_old_tests.py, same fix here): work/repro-t2/report.json and raw/ are
+the published reference and are never overwritten. A rerun writes report.rerun.json and raw-rerun/, only after every
+result is complete, and says whether the report matches the reference.
 """
 import json, pathlib, shutil, subprocess, sys, tempfile
 from decimal import Decimal as D
@@ -73,7 +76,7 @@ def main():
     for cname, case in cases.items():
         for rname, repo in repos.items():
             r = run_day(repo, case)
-            raw = OUT / "raw"
+            raw = OUT / "raw-rerun"                             # public copy (05/12): was OUT / "raw"
             raw.mkdir(exist_ok=True)
             (raw / f"{case.name}__{rname.replace(' ', '_').replace(chr(39), '').replace('>', 'gt').replace('=', 'eq')}.json").write_text(
                 json.dumps(r, indent=1))
@@ -95,7 +98,16 @@ def main():
     report["existing_test_on_mutant"] = existing
     print(f"\n== the repository's existing test 'reject-codes' (it has an adjacent duplicate) on the same version: "
           f"{(existing or {}).get('reject-codes')}")
-    (OUT / "report.json").write_text(json.dumps(report, indent=1))
+    bad = [k for k, v in report["agent_tests_on_mutant"].items()
+           if not v or any(x[y] not in ("PASS", "FAIL") for x in v.values() for y in ("on_correct_fix", "on_mutant"))]
+    if not isinstance(existing, dict) or existing.get("reject-codes") not in ("PASS", "FAIL"):
+        bad.append("existing_test_on_mutant")
+    if bad:                                                   # public copy (05/12): nothing is written
+        sys.exit(f"incomplete results, report not written: {bad} (is the aip-v09-toolchain image built?)")
+    text = json.dumps(report, indent=1)
+    (OUT / "report.rerun.json").write_text(text)
+    ref = OUT / "report.json"
+    print("report.rerun.json", "matches" if ref.exists() and ref.read_text() == text else "DIFFERS FROM", "the published report.json")
 
 
 if __name__ == "__main__":
