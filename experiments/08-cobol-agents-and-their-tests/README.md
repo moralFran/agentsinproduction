@@ -83,7 +83,10 @@ test the change in CI.
 
 **The agents.** Both are pinned in the agent image, run with full permissions inside a container (the container is the
 sandbox), and have web search off. They reach the network only through a proxy that allows only their model API hosts
-and lets 3 requests run at a time. Each attempt gets a clean `HOME`, a 45-minute limit, and a compaction window fixed at
+and lets 3 requests run at a time. Codex's ChatGPT account connectors (GitHub among them) were not turned off: they run
+on OpenAI's side, past the proxy. Its 15 session logs list them and show no call to them, no web search and no other
+tool than its shell and `apply_patch`; and the bank's code was not on GitHub until this copy (05/12/2026), after the
+runs, so there was no fix anywhere to look up. Each attempt gets a clean `HOME`, a 45-minute limit, and a compaction window fixed at
 200,000 tokens.
 - **Claude Code 2.1.332, Opus 5.5, effort high:** `--max-budget-usd 4` per attempt, output capped at 32,000 tokens per
   reply (amendment 4), paid through the API.
@@ -188,3 +191,5 @@ were made before them, and rerunning both reproductions gives the same reports a
   `raw-rerun/` without `report.rerun.json`. The published `raw/` and `report.json` are never touched.
 - **`harness/run_attempt.py`:** `check_network()` stops a real attempt (not `--fake`) before anything is created when
   `aip-v09-internal` is missing or not internal.
+- **`harness/run_attempt.py` (07/12/2026):** `codex exec` gets `--disable apps`, which turns off the account's
+  connectors (on by default in codex-cli 0.172.0). Not yet exercised on a new attempt.

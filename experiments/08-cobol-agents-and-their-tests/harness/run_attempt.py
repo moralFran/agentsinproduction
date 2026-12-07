@@ -86,8 +86,10 @@ def run_agent(agent, ws, task, cond, minutes, budget, logdir, attempt_id):
         shutil.copy2(CODEX_AUTH / "auth.json", home / "auth.json")   # writable copy; returned below if renewed
         mounts += ["-v", f"{home}:/work/codex-home"]
         env += ["-e", "CODEX_HOME=/work/codex-home"]
+        # public copy (07/12/2026): --disable apps turns off the ChatGPT account's connectors (GitHub among them), which
+        # run on OpenAI's side, past the proxy; the archived attempts had them listed and made no call (README)
         cmd = (f'timeout -s INT {secs} codex exec -c model="gpt-6-astra" -c model_reasoning_effort="high" '
-               f'-c model_auto_compact_token_limit=200000 --disable memories --disable web_search_request '
+               f'-c model_auto_compact_token_limit=200000 --disable memories --disable web_search_request --disable apps '
                f'--dangerously-bypass-approvals-and-sandbox --json -o /work/out/last-message.txt '
                f'"$(cat /work/out/prompt.md)" > /work/out/agent.jsonl 2> /work/out/agent.err; echo $? > /work/out/exit')
     t0 = time.time()
