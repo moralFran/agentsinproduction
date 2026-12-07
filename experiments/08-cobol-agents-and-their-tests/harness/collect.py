@@ -16,6 +16,8 @@
 import json, pathlib, random, subprocess, sys, threading, time
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import safefs                                               # noqa: E402  public copy (07/12/2026)
 ROOT = HERE.parent
 W = ROOT / "work"
 LEDGER = ROOT / "ledger.jsonl"
@@ -44,13 +46,13 @@ def infra_failure(aid):
     if "error" in run.get("run", {}):
         return True
     out = a / "out"
-    jl = out / "agent.jsonl"
-    err = (out / "agent.err").read_text(errors="replace") if (out / "agent.err").exists() else ""
-    if not jl.exists() or jl.stat().st_size == 0:
+    err = safefs.read_text(out, "agent.err", errors="replace") or ""     # public copy (07/12/2026): no link followed
+    jtext = safefs.read_text(out, "agent.jsonl", errors="replace")
+    if not jtext:
         return True
     refusal = ("usage limit", "rate limit", "Too Many Requests", "insufficient_quota", "overloaded", "Unauthorized")
     return any(r.lower() in err.lower() for r in refusal) and not (out / "last-message.txt").exists() and \
-        '"type":"result"' not in jl.read_text(errors="replace")[-4000:]
+        '"type":"result"' not in jtext[-4000:]
 
 
 def run_cell(task, agent, cond, rep):

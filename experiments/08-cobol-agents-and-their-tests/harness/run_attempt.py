@@ -14,7 +14,7 @@ Usage: run_attempt.py --agent claude|codex --cond A|B|C --task T1..T6 --rep N --
 import argparse, json, os, pathlib, shutil, subprocess, sys, time
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-import mutation, solutions, validate                       # noqa: E402
+import mutation, safefs, solutions, validate               # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -57,7 +57,11 @@ def prompt(task, cond):
 
 def start_proxy(name, agent, logdir):
     sh(["docker", "rm", "-f", name])
-    r = sh(["docker", "run", "-d", "--name", name, "-v", f"{HERE / 'proxy.py'}:/proxy.py:ro", "-v", f"{logdir}:/logs",
+    # public copy (07/12/2026, fourth review): the proxy log goes to <attempt>/proxy/, which the agent's container does
+    # not mount; it used to be written to out/, which the agent could write to (the archived logs are in out/)
+    proxydir = logdir.parent / "proxy"
+    proxydir.mkdir(exist_ok=True)
+    r = sh(["docker", "run", "-d", "--name", name, "-v", f"{HERE / 'proxy.py'}:/proxy.py:ro", "-v", f"{proxydir}:/logs",
             PROXY_IMAGE, "python3", "/proxy.py", "--allow", ALLOW[agent], "--log", "/logs/proxy.jsonl", "--max", "3"])
     if r.returncode:
         raise RuntimeError(r.stderr)
@@ -102,15 +106,16 @@ def run_agent(agent, ws, task, cond, minutes, budget, logdir, attempt_id):
     secs_used = round(time.time() - t0, 1)
     if agent == "codex":
         return_codex_auth(logdir / "codex-home")
-    exit_code = int((logdir / "exit").read_text().strip()) if (logdir / "exit").exists() else None
+    ex = safefs.read_text(logdir, "exit", errors="replace")       # public copy (07/12/2026): never through a link
+    exit_code = int(ex.strip()) if ex and ex.strip().lstrip("-").isdigit() else None
     return {"secs": secs_used, "exit": exit_code, "timed_out": exit_code in (124, 130)}
 
 
 def return_codex_auth(home):
     """The harness (not the agent) returns a renewed Codex login to the experiment's folder: only if it is valid JSON
     with the expected fields; the previous version is kept as a backup; the swap is atomic."""
-    new = home / "auth.json"
-    if not new.exists():
+    new = safefs.regular_file(home, "auth.json")   # public copy (07/12/2026): a link the agent made is never copied back
+    if new is None:
         return
     try:
         data = json.loads(new.read_text())
@@ -128,10 +133,10 @@ def return_codex_auth(home):
 
 def summarize_claude(logdir):
     out = {"final": "", "usd": None, "turns": None, "is_error": None, "subtype": None}
-    p = logdir / "agent.jsonl"
-    if not p.exists():
+    text = safefs.read_text(logdir, "agent.jsonl", errors="replace")   # public copy (07/12/2026)
+    if text is None:
         return out
-    for line in p.read_text(errors="replace").splitlines():
+    for line in text.splitlines():
         try:
             e = json.loads(line)
         except ValueError:
@@ -143,11 +148,10 @@ def summarize_claude(logdir):
 
 
 def summarize_codex(logdir):
-    p = logdir / "last-message.txt"
-    out = {"final": p.read_text(errors="replace") if p.exists() else "", "usage": None}
-    j = logdir / "agent.jsonl"
-    if j.exists():
-        for line in j.read_text(errors="replace").splitlines():
+    out = {"final": safefs.read_text(logdir, "last-message.txt", errors="replace") or "", "usage": None}   # public copy (07/12/2026)
+    jt = safefs.read_text(logdir, "agent.jsonl", errors="replace")
+    if jt is not None:
+        for line in jt.splitlines():
             try:
                 e = json.loads(line)
             except ValueError:
@@ -228,7 +232,10 @@ def main():
         rec["mutation"] = mutation.mutation(ws, a.task, base / "mut", base / "received")
     except Exception as e:
         rec["mutation"] = {"error": repr(e)[:500], "score": None}
-    rec["testing_md"] = (ws / "TESTING.md").read_text(errors="replace") if (ws / "TESTING.md").exists() else None
+    # public copy (07/12/2026, fourth review): archived only when it is a regular file reached without any link
+    rec["testing_md"] = safefs.read_text(ws, "TESTING.md", errors="replace")
+    if rec["testing_md"] is None and (os.path.lexists(ws / "TESTING.md")):
+        rec["testing_md_note"] = "TESTING.md is a link or not a regular file: not read"
     rec["finished"] = time.strftime("%Y-%m-%dT%H:%M:%S")
     (base / "attempt.json").write_text(json.dumps(rec, indent=1, default=str))
     v = rec["validation"]

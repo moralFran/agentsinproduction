@@ -11,6 +11,7 @@ import argparse, json, pathlib, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import reference as ref                                     # noqa: E402
+import safefs                                               # noqa: E402  public copy (07/12/2026)
 
 IMAGE = "aip-v09-toolchain"
 FILES = ["VALIDTXN", "REJECTS", "STMT", "HISTORY", "ACCOUNTS", "REPORT"]
@@ -30,6 +31,7 @@ def run_cobol(repo, data, days, workdir=None, fail_point=None):
                         "-v", f"{repo}:/src:ro", "-v", f"{work / 'data'}:/data",
                         IMAGE, "sh", "-c", f"cp -r /src /repo && cd /repo && {script}"],
                        capture_output=True, text=True)
+    safefs.guard_written(work / "data")     # public copy (07/12/2026): the agent's code ran with /data writable
     rcs = {}
     for line in r.stdout.splitlines():
         if line.startswith("RC "):

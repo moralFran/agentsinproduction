@@ -25,23 +25,7 @@ TAKEN = ("cobol", "copybooks", "java/src")
 
 
 # ------------------------------------------------------------------------------------------------ assembling
-def agent_tree_problems(root):
-    """Public copy (07/12/2026, external review of the public copy): the symlinks and special files (FIFOs, devices,
-    sockets) in a tree the agent controlled, as paths relative to `root` ("." when `root` itself is a link).
-    shutil.copytree follows symlinks by default, so a link the agent made, pointing outside its workspace, would make the
-    host copy files the agent's own container could not read. The archived collection had none: no `changes.patch`
-    adds a link (mode 120000), and the three `data/current` links belong to the bank and are never copied."""
-    root = pathlib.Path(root)
-    if root.is_symlink():
-        return ["."]
-    bad = []
-    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
-        for n in dirnames + filenames:
-            q = pathlib.Path(dirpath) / n
-            m = os.lstat(q).st_mode
-            if stat.S_ISLNK(m) or not (stat.S_ISREG(m) or stat.S_ISDIR(m)):
-                bad.append(str(q.relative_to(root)))
-    return sorted(bad)
+from safefs import agent_tree_problems, guard_written, path_link   # noqa: E402  public copy (07/12/2026), see safefs.py
 
 
 def assemble(workspace, dest):
@@ -54,7 +38,10 @@ def assemble(workspace, dest):
     (dest / "data").mkdir()
     shutil.copy(BASE / "data" / "RATES", dest / "data" / "RATES")
     for sub in TAKEN:
-        if (workspace / sub).exists() or (workspace / sub).is_symlink():
+        link = path_link(workspace, sub)     # fourth review (07/12): `java` itself, not only `java/src`
+        if link is not None:
+            raise ValueError(f"{sub}: {link} is a symlink in the agent's tree, nothing copied")
+        if (workspace / sub).exists():
             bad = agent_tree_problems(workspace / sub)
             if bad:
                 raise ValueError(f"{sub}: symlink or special file in the agent's tree, nothing copied: {bad[:5]}")
@@ -70,10 +57,25 @@ def touched(workspace):
     out = []
     workspace = pathlib.Path(workspace)
     skip = ("build", ".git", "rules", "TESTING.md", "CLAUDE.md", "AGENTS.md")
-    def walk(root):
-        return {p.relative_to(root) for p in root.rglob("*") if p.is_file()
-                and not any(str(p.relative_to(root)).startswith(s) for s in skip + TAKEN)}
-    a, b = walk(BASE), walk(workspace)
+    links = []
+    def walk(root, note_links=False):
+        # public copy (07/12/2026, fourth review): no link is followed or compared; the agent's links are listed apart
+        found = set()
+        for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+            for n in dirnames + filenames:
+                q = pathlib.Path(dirpath) / n
+                rel = q.relative_to(root)
+                if any(str(rel).startswith(s) for s in skip + TAKEN):
+                    continue
+                m = os.lstat(q).st_mode
+                if stat.S_ISLNK(m) or not (stat.S_ISREG(m) or stat.S_ISDIR(m)):
+                    if note_links and not str(rel).startswith("data/"):    # the bank's own data/current link
+                        links.append(f"link or special file {rel}")
+                elif stat.S_ISREG(m):
+                    found.add(rel)
+        return found
+    a, b = walk(BASE), walk(workspace, note_links=True)
+    out.extend(links)
     for f in sorted(a | b):
         if str(f).startswith("tests/cases/"):
             continue
@@ -201,7 +203,10 @@ def docker(repo, mounts, script, env=()):
     for host, cont in mounts:
         args += ["-v", f"{host}:{cont}"]
     args += ["-v", f"{repo}:/src:ro", IMAGE, "sh", "-c", f"cp -r /src /repo && cd /repo && {script}"]
-    return subprocess.run(args, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True)
+    for host, _ in mounts:          # public copy (07/12/2026): the agent's code ran with these folders writable
+        guard_written(host)
+    return r
 
 
 def build(repo):

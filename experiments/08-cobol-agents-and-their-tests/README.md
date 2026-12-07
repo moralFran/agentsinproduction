@@ -194,7 +194,7 @@ were made before them, and rerunning both reproductions gives the same reports a
 - **`harness/run_attempt.py` (07/12/2026):** `codex exec` gets `--disable apps`, which turns off the account's
   connectors (on by default in codex-cli 0.172.0). Not yet exercised on a new attempt.
 
-Review of the public copy and the video cut (07/12/2026), same terms (offline checks h1-h6 in
+Review of the public copy and the video cut (07/12/2026), same terms (offline checks h1-h10 in
 `harness/test_hardening.py`; both reproductions rerun with the new runner give the published reports and raw outputs,
 byte for byte):
 - **No symlinks or special files from the agent reach the host's copy** (`harness/validate.py`, `agent_tree_problems`,
@@ -213,5 +213,19 @@ byte for byte):
 - **An invalid case is also run on the agent's own fix** (`mutation`, `invalid_pass_on_own_fix`). One that passes there
   is a disagreement with our reference, for a person to settle against the ticket; in the archive all five were (results,
   section 2).
+- **No host read follows a link the agent or its code made** (fourth review, the same day; new `harness/safefs.py`,
+  checks h7-h10). Three places on the host can hold such files: the workspace, the agent's output folder (`out/`, which
+  its container mounts read-write) and the folders its COBOL and Java write while validation runs them. Now:
+  - `TESTING.md` is archived only when it is a regular file reached without a link (`testing_md_note` otherwise);
+  - `exit`, `agent.jsonl` and `last-message.txt` (in `run_attempt.py` and `collect.py`), and the Codex login copied
+    back to `work/codex-auth/`, are read only the same way;
+  - `assemble` checks every component of a taken path (`java` as well as `java/src`), and `touched` lists the agent's
+    links apart and compares only regular files;
+  - every validation and batch run checks the folders it mounted writable afterwards (`guard_written`): a link or
+    special file there, other than the bank's own `current` / `current.new` -> `gen/<name>`, stops the validation.
+- **The proxy log moves out of the agent's reach** (`run_attempt.py`, `start_proxy`): it is written to
+  `<attempt>/proxy/`, which the agent's container does not mount. In the archived collection it was written to `out/`,
+  which the agent could write to: the archived `proxy.jsonl` files show only the allowed hosts and the refusals, with
+  nothing that looks edited, but they are not tamper-proof evidence.
 - Not yet exercised on a new attempt, like `--disable apps`: run a rehearsal (`--fake`) and one real smoke attempt per
   agent before a new collection.

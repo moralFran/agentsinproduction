@@ -9,6 +9,11 @@
       name of the 30 attempts is a safe name: the changes do not alter what the collection measured
   h6  agent_cases never compares (filecmp follows links) a case with a symlink, nor a symlinked case directory: they
       are listed unread, and mutation() records them under "rejected" without running anything (third review, 07/12)
+  h7  safefs: a linked file or a linked parent is never read; guard_written allows only the bank's current links
+  h8  validate.assemble refuses a workspace whose `java` (the parent of the taken java/src) is a link
+  h9  validate.touched lists the agent's links apart and never compares through them; the bank's data/current is not listed
+  h10 the host's other reads of agent-writable places: TESTING.md, the CLI logs and the Codex login in out/, and the
+      folders the agent's code wrote during validation (validate.docker raises when one holds a link)
 Usage: python3 harness/test_hardening.py
 """
 import json, os, pathlib, shutil, subprocess, sys, tempfile
@@ -115,6 +120,75 @@ subprocess.run = real_run
 assert set(res.get("rejected", {})) == {old_case.name, "linked-dir"} and res["cases"] == [], res
 print(f"h6 ok: a case with a linked file ({old_case.name}) and a linked case directory are listed without filecmp touching them, "
       "and mutation() rejects both without running anything")
+
+# h7
+import safefs
+r7 = T / "r7"; (r7 / "sub").mkdir(parents=True); (r7 / "sub" / "ok.txt").write_text("fine\n")
+os.symlink(secret, r7 / "sub" / "leak.txt"); os.symlink(T / "outside-dir", r7 / "linkdir")
+assert safefs.read_text(r7, "sub/ok.txt") == "fine\n"
+assert safefs.read_text(r7, "sub/leak.txt") is None and safefs.read_text(r7, "linkdir/control") is None
+assert safefs.path_link(r7, "linkdir/control") == "linkdir"
+g7 = T / "g7"; (g7 / "gen" / "20270130-1").mkdir(parents=True)
+os.symlink("gen/20270130-1", g7 / "current"); os.symlink("gen/20270130-1", g7 / "current.new")
+safefs.guard_written(g7)                                            # the bank's own links pass
+os.symlink("/etc/hosts", g7 / "gen" / "20270130-1" / "REPORT")
+try:
+    safefs.guard_written(g7); raise SystemExit("h7: a planted REPORT link passed")
+except ValueError:
+    pass
+print("h7 ok: a linked file and a linked parent are never read; only the bank's current/current.new -> gen/<name> pass the guard")
+
+# h8
+ws8 = T / "ws8"; shutil.copytree(validate.BASE, ws8, ignore=shutil.ignore_patterns("build", "data"))
+outside_java = T / "outside-java"; shutil.copytree(ws8 / "java", outside_java); shutil.rmtree(ws8 / "java")
+(outside_java / "src" / "MARKER_OUTSIDE.java").write_text("// not the agent's\n")
+os.symlink(outside_java, ws8 / "java")
+try:
+    validate.assemble(ws8, T / "dest8"); raise SystemExit("h8: a linked java/ was copied")
+except ValueError as e:
+    assert "java" in str(e), e
+assert not list((T / "dest8").rglob("MARKER_OUTSIDE.java"))          # dest8 may hold the bank's own base, never the linked files
+print("h8 ok: a workspace whose java/ is a link is refused before java/src is copied")
+
+# h9
+ws9 = T / "ws9"; shutil.copytree(validate.BASE, ws9, ignore=shutil.ignore_patterns("build"), symlinks=True)
+(ws9 / "README.md").unlink(); os.symlink(secret, ws9 / "README.md")
+seen = []
+real_cmp9 = validate.filecmp.cmp
+validate.filecmp.cmp = lambda a, b, *k, **kw: seen.append(str(b)) or real_cmp9(a, b, *k, **kw)
+t9 = validate.touched(ws9)
+validate.filecmp.cmp = real_cmp9
+assert "link or special file README.md" in t9, t9
+assert not any("README.md" in x for x in seen), seen
+assert not any("data/current" in x for x in t9), t9
+print("h9 ok: touched() lists the agent's README.md link apart, never compares through it, and ignores the bank's data/current")
+
+# h10
+import run_attempt
+ws10 = T / "ws10"; ws10.mkdir(); os.symlink(secret, ws10 / "TESTING.md")
+assert safefs.read_text(ws10, "TESTING.md", errors="replace") is None
+out10 = T / "out10"; out10.mkdir()
+fake = T / "fake.jsonl"; fake.write_text('{"type":"result","result":"from outside","total_cost_usd":9}\n')
+os.symlink(fake, out10 / "agent.jsonl"); os.symlink(fake, out10 / "last-message.txt")
+assert run_attempt.summarize_claude(out10)["final"] == "" and run_attempt.summarize_codex(out10)["final"] == ""
+home10 = T / "home10"; home10.mkdir(); jfile = T / "token.json"; jfile.write_text('{"tokens": {"a": 1}}')
+os.symlink(jfile, home10 / "auth.json")
+auth10 = T / "auth10"; auth10.mkdir(); (auth10 / "auth.json").write_text('{"tokens": {"a": 0}}')
+saved = run_attempt.CODEX_AUTH; run_attempt.CODEX_AUTH = auth10
+run_attempt.return_codex_auth(home10)
+run_attempt.CODEX_AUTH = saved
+assert (auth10 / "auth.json").read_text() == '{"tokens": {"a": 0}}' and not list(auth10.glob("auth.json.bak-*"))
+mnt = T / "mnt10"; mnt.mkdir()
+real_run10 = validate.subprocess.run
+validate.subprocess.run = lambda *a, **k: (os.symlink("/etc/hosts", mnt / "REPORT"), subprocess.CompletedProcess(a, 0, "", ""))[1]
+try:
+    validate.docker(T, [(mnt, "/data")], "true"); raise SystemExit("h10: a link written during validation passed")
+except ValueError:
+    pass
+finally:
+    validate.subprocess.run = real_run10
+print("h10 ok: TESTING.md, agent.jsonl, last-message.txt and the Codex login are not read or copied back through links; "
+      "validate.docker raises when the agent's code left one in a mounted folder")
 
 shutil.rmtree(T, ignore_errors=True)
 print("ALL OK")
