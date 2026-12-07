@@ -200,6 +200,9 @@ def main():
     logdir = base / "out"
     logdir.mkdir(exist_ok=True)
     ws = workspace(base / "repo", a.agent, a.cond)
+    # public copy (07/12/2026, external review): the tests the agent received, so its new cases are found against that
+    # snapshot and not against whatever bank/ holds when mutation runs (pilot 1's first attempts, README limits)
+    shutil.copytree(BANK / "tests", base / "received" / "tests")
     rec = {"id": aid, "agent": a.agent, "cond": a.cond, "task": a.task, "rep": a.rep, "minutes": a.minutes,
            "budget": a.budget if a.agent == "claude" else None, "started": time.strftime("%Y-%m-%dT%H:%M:%S")}
     if a.fake:
@@ -222,7 +225,7 @@ def main():
     except Exception as e:
         rec["validation"] = {"solved": False, "layers": {}, "error": repr(e)[:500]}
     try:
-        rec["mutation"] = mutation.mutation(ws, a.task, base / "mut")
+        rec["mutation"] = mutation.mutation(ws, a.task, base / "mut", base / "received")
     except Exception as e:
         rec["mutation"] = {"error": repr(e)[:500], "score": None}
     rec["testing_md"] = (ws / "TESTING.md").read_text(errors="replace") if (ws / "TESTING.md").exists() else None

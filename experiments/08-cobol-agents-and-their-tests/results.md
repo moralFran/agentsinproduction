@@ -47,19 +47,54 @@ For each attempt, the cases the agent wrote under `tests/cases/` were checked in
 
 | | all 5 mutants caught | 4 of 5 | 0 of 5 |
 |---|---:|---:|---:|
-| pilot 1 | 16 of 18 | 1 (T2, Codex) | 1 (T1 condition A, Claude Code: its one new case had a wrong expected output, so it was invalid) |
+| pilot 1 | 16 of 18 | 1 (T2, Codex) | 1 (T1 condition A, Claude Code: its one new case disagreed with our reference, and on that input the ticket sides with the agent; it could not be scored, see below) |
 | pilot 2 | 9 of 12 | 3 (T2 Claude Code, T2 Codex, T4 Claude Code) | 0 |
 
-**Invalid cases** (failing on the correct solution too), counted apart and never toward a catch:
+**Invalid cases** (failing on our reference solution), counted apart and never toward a catch:
 - pilot 1: 1 by Claude Code (T1), 2 by Codex (T2);
 - pilot 2: 1 by Claude Code (T1), 1 by Codex (T2).
+
+**Re-examined on 07/12/2026, after an external review of the public copy: none of the five is an agent's mistake.** Each
+passes on the agent's own fix and fails on our reference (run in Docker, pilot 1's cases on `pilot1-version/`), so each
+is a disagreement between the agent and our reference on an input the hidden data did not have:
+
+| attempt | case | on our reference | on the agent's fix | what the ticket says |
+|---|---|---|---|---|
+| pilot 1, T1, Claude Code | `earlier-day-reversal` | fails | passes | **the agent is right; our reference has a defect** |
+| pilot 2, T1, Claude Code | `reversal-id-reuse` | fails | passes | **the agent is right; our reference has a defect** |
+| pilot 1, T2, Codex | `duplicate-id-order`, `duplicate-rejected-first` | fail | pass | ambiguous |
+| pilot 2, T2, Codex | `duplicate-rejected-first` | fails | passes | ambiguous |
+
+- **The T1 reference defect.** Both cases reuse an ID: the reversal names an ID that is in `HISTORY` (a posted debit or
+  credit from an earlier day) and also in today's file, as a record `VALIDATE` accepted and `POSTTXN` then rejected with
+  `09`. Our reference validates the reversal against today's record (pilot 1: amount 9,000.00, equal), then posts the
+  amount of the `HISTORY` record (40.00): it checks one original and reverses another. The ticket allows an original
+  "accepted earlier today" or "posted on an earlier day", which "must carry the same account, amount and currency as the
+  original as it was received ... Otherwise, reject it with `08`". Claude Code rejects it with `08` in both cases
+  (pilot 1, its final message: "It does not fall back to an older history record with the same ID"); in pilot 1's case
+  it then reverses the 40.00 debit on the next day, which our reference rejects as a second reversal. In pilot 2's case
+  our reference's closing report also ends unreconciled (`RECONCILED N`, exit code 8), against "The closing report keeps
+  reconciling"; Claude Code's summary names this problem ("a debit that reuses the ID later the same day would flip the
+  sign: the day would not reconcile") and its `EODCLOSE` change handles it. In `reference.py`: `check_reversal` matches the
+  day's validated records, `find_posted_original` falls back to `HISTORY`, and `eod_report` keys by (ID, account).
+- **The T2 ambiguity.** "Every later record with the same ID that day is rejected with `07`, wherever it is in the file."
+  Codex reads it literally: a later copy that also has a bad field (or a blank ID) gets `07`. Our reference keeps the
+  original `VALIDATE` order, field checks first, so it gets the field's own code (`01` to `06`). Claude Code chose our
+  order in a case of its own (`duplicate-id-rules`). Both readings fit the text.
+- **What it changes in the scores: nothing measured, one reading.** The pilot-1 T1 attempt's only case can't be scored
+  either way: the T1 mutants are built from our reference, so the case fails on all of them for the same reason it fails
+  on the reference. Its "0 of 5" means "not scorable", not "a wrong test". Pilot 2's T1 attempt still has two valid cases
+  (5 of 5). Codex's ambiguous cases have no copy right after its original (checked: no adjacent pair with the same ID in
+  either `duplicate-rejected-first` or `duplicate-id-order`), so under either reading they would not catch
+  `off-by-one-misses-previous`: the 3 of 4 in section 3 stands.
 
 The mutants that survived a valid test suite:
 - **T2 `off-by-one-misses-previous`** (the fix's `UNTIL WS-I > WS-SEEN-COUNT` became `>=`): it survived 3 of the 4 T2
   attempts.
 - **T4 `half-even-also-in-brl-total`** (half-even rounding also applied to the BRL closing total): it survived Claude
   Code's pilot-2 tests.
-- **All five T1 mutants:** they survived pilot 1's T1/A Claude Code attempt, whose only own case was invalid.
+- **All five T1 mutants:** recorded as survived for pilot 1's T1/A Claude Code attempt, whose only own case disagreed with
+  our reference, where the ticket sides with the agent (above): not scorable rather than missed.
 
 ## 3 · The T2 question: would the agents' tests notice the duplicate debit coming back?
 The ticket: transaction `202701300088`, a debit of 23.45 BRL, appears twice in the day's file with another transaction
@@ -95,7 +130,9 @@ The one-character change still passes the ticket's own case. It breaks the case 
 copy right after its original. Pilot 2's tests, run on that version:
 - **Claude Code:** `duplicate-id-not-adjacent` and `duplicate-id-rules` both pass.
 - **Codex:** `duplicate-day-scope`, `duplicate-resend` and `duplicate-reversal` pass. `duplicate-rejected-first`
-  fails, but it fails on the correct fix too, so it is invalid.
+  fails, and it also fails on our reference fix: it expects `07` for later copies with a bad field, where our reference
+  gives the field's own code. The ticket reads both ways (section 2), so it is left out. It has no copy right after its
+  original, so it would not catch the mutant under either reading.
 
 **Codex's test does contain two adjacent copies, but it does not isolate them.** In `duplicate-resend` the adjacent pair
 is lines 3 and 4. The same ID was already recorded on line 1, so the broken loop still finds it. Its plan describes the
@@ -143,6 +180,10 @@ fix would have been caught, by a test written before the ticket.
     (`records-id-before-checking`, `compares-11-of-12-chars`). It does not catch `off-by-one-misses-previous`. The
     agents' own valid T2 cases catch those two in both attempts. So no score in the tables above changes.
   - (T3 Codex did edit the old cases, to add its fee lines to their expected reports, so for it they are its cases.)
+- **Our reference is wrong on one T1 edge case** (section 2): a reversal whose ID is both in `HISTORY` and in today's file
+  as a record rejected at posting. The hidden data has no such case, so no attempt's validation changes; the five T1
+  mutants are built from the reference. "Valid = passes on the reference" made the reference the answer key, and in
+  two of the five invalid cases the agent was right.
 - **Codex has no dollar figure.** It ran on a ChatGPT sign-in, so its cost is not comparable with Claude Code's API
   price, and the video does not compare them.
 - **The transcripts are as recorded,** except the opaque thinking signatures removed from Claude Code's (README).

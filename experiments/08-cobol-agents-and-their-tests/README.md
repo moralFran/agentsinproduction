@@ -193,3 +193,23 @@ were made before them, and rerunning both reproductions gives the same reports a
   `aip-v09-internal` is missing or not internal.
 - **`harness/run_attempt.py` (07/12/2026):** `codex exec` gets `--disable apps`, which turns off the account's
   connectors (on by default in codex-cli 0.172.0). Not yet exercised on a new attempt.
+
+Review of the public copy and the video cut (07/12/2026), same terms (offline checks h1-h5 in
+`harness/test_hardening.py`; both reproductions rerun with the new runner give the published reports and raw outputs,
+byte for byte):
+- **No symlinks or special files from the agent reach the host's copy** (`harness/validate.py`, `agent_tree_problems`,
+  `assemble`). `shutil.copytree` follows symlinks, so a link the agent made pointing outside its workspace would have
+  made the host copy files its container could not read. A taken tree (`cobol`, `copybooks`, `java/src`) with a link,
+  FIFO or device is now refused before anything is copied. The collection had none: no `changes.patch` adds a link.
+- **Case names never enter the shell string** (`harness/mutation.py`, `run_cases`, `case_problem`). The case paths were
+  joined into the `sh -c` command; they now go as separate arguments (`"$@"`), and a case whose name is not a plain
+  directory name (`[A-Za-z0-9][A-Za-z0-9._-]*`) or that holds a link is refused and listed under `rejected`. All 161
+  recorded case names pass.
+- **New cases are found against the tests the agent received** (`agent_cases(workspace, base)`; `run_attempt.py` keeps
+  a snapshot in `received/` and passes it). It compared with whatever `bank/` held when mutation ran, which listed the
+  old `credit-and-debit` among the cases of pilot 1's first attempts (limits).
+- **An invalid case is also run on the agent's own fix** (`mutation`, `invalid_pass_on_own_fix`). One that passes there
+  is a disagreement with our reference, for a person to settle against the ticket; in the archive all five were (results,
+  section 2).
+- Not yet exercised on a new attempt, like `--disable apps`: run a rehearsal (`--fake`) and one real smoke attempt per
+  agent before a new collection.

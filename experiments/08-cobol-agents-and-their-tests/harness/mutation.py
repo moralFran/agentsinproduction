@@ -13,19 +13,25 @@ import filecmp, json, pathlib, re, shutil, subprocess, sys, tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import solutions                                            # noqa: E402
+from validate import agent_tree_problems                    # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
 BASE = HERE.parent / "bank"
 IMAGE = "aip-v09-toolchain"
+SAFE_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$")   # public copy (07/12/2026): a case name is a directory name
 
 
-def agent_cases(workspace):
+def agent_cases(workspace, base=None):
+    """Public copy (07/12/2026, external review): `base` is the repository the agent received (a snapshot with its
+    tests/cases), default the current bank. Pilot 1's first attempts received an earlier bank than BASE, and the old
+    `credit-and-debit` case was listed among their cases (README, limits)."""
     ws = pathlib.Path(workspace) / "tests" / "cases"
+    base_cases = (pathlib.Path(base) if base else BASE) / "tests" / "cases"
     out = []
     if not ws.is_dir():
         return out
     for d in sorted(p for p in ws.iterdir() if p.is_dir()):
-        b = BASE / "tests" / "cases" / d.name
+        b = base_cases / d.name
         if not b.exists() or filecmp.dircmp(d, b).diff_files or not same_tree(d, b):
             out.append(d)
     return out
@@ -37,17 +43,34 @@ def same_tree(a, b):
     return fa == fb and all(filecmp.cmp(a / f, b / f, shallow=False) for f in fa)
 
 
+def case_problem(d):
+    """Public copy (07/12/2026): why an agent's case directory is not run, or None. Its name goes into the runner's
+    arguments and its files are copied by the host."""
+    d = pathlib.Path(d)
+    if not SAFE_NAME.match(d.name):
+        return "unsafe name"
+    if agent_tree_problems(d):
+        return "symlink or special file"
+    return None
+
+
 def run_cases(repo, cases, timeout=900):
-    """Runs the given case directories on a repository with our runner. Returns {case: 'PASS'|'FAIL'} or None."""
+    """Runs the given case directories on a repository with our runner. Returns {case: 'PASS'|'FAIL'} or None.
+    Public copy (07/12/2026, external review): the case paths go to the runner as separate arguments ("$@"), never
+    spliced into the `sh -c` string, and a case with an unsafe name or a link is refused before anything is copied."""
+    for c in cases:
+        why = case_problem(c)
+        if why:
+            raise ValueError(f"case {pathlib.Path(c).name!r}: {why}")
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="v09-mut-"))
     for c in cases:
         shutil.copytree(c, tmp / c.name)
-    names = " ".join(f"/cases/{c.name}" for c in cases)
     try:
         r = subprocess.run(["docker", "run", "--rm", "--network", "none", "-v", f"{repo}:/src:ro", "-v", f"{tmp}:/cases:ro",
                             "-v", f"{BASE / 'tests' / 'run_cases.sh'}:/ours/run_cases.sh:ro", IMAGE, "sh", "-c",
-                            f"cp -r /src /repo && cd /repo && cp /ours/run_cases.sh tests/run_cases.sh && "
-                            f"sh jobs/build.sh >/dev/null 2>&1 && sh tests/run_cases.sh {names}; echo DONE"],
+                            'cp -r /src /repo && cd /repo && cp /ours/run_cases.sh tests/run_cases.sh && '
+                            'sh jobs/build.sh >/dev/null 2>&1 && sh tests/run_cases.sh "$@"; echo DONE',
+                            "sh", *[f"/cases/{c.name}" for c in cases]],
                            capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return None
@@ -63,10 +86,14 @@ def run_cases(repo, cases, timeout=900):
     return res if len(res) == len(cases) else None
 
 
-def mutation(workspace, task, work=None):
+def mutation(workspace, task, work=None, base=None):
     work = pathlib.Path(work or tempfile.mkdtemp(prefix="v09-mutwork-")).resolve()
-    cases = agent_cases(workspace)
+    found = agent_cases(workspace, base)
+    rejected = {c.name: case_problem(c) for c in found if case_problem(c)}   # public copy (07/12/2026)
+    cases = [c for c in found if c.name not in rejected]
     out = {"task": task, "cases": [c.name for c in cases]}
+    if rejected:
+        out["rejected"] = rejected
     if not cases:
         out.update(valid=[], invalid=[], exercises_change=[], mutants={}, score=0.0, note="no test case written")
         return out
@@ -78,6 +105,13 @@ def mutation(workspace, task, work=None):
     valid = [c for c in cases if on_sol.get(c.name) == "PASS"]
     out["valid"] = [c.name for c in valid]
     out["invalid"] = [c.name for c in cases if c not in valid]
+    # public copy (07/12/2026, external review): an "invalid" case is a disagreement with OUR reference. Run it on the
+    # agent's own fix too: one that passes there goes to human review against the ticket (in the archived collection all
+    # five did: two found a defect in the T1 reference, three an ambiguity in the T2 ticket; results.md section 2)
+    invalid = [c for c in cases if c not in valid]
+    if invalid:
+        on_own = run_cases(pathlib.Path(workspace).resolve(), invalid) or {}
+        out["invalid_pass_on_own_fix"] = [c.name for c in invalid if on_own.get(c.name) == "PASS"]
     if not valid:
         out.update(exercises_change=[], mutants={}, score=0.0, note="no valid test")
         return out
@@ -96,4 +130,5 @@ def mutation(workspace, task, work=None):
 
 
 if __name__ == "__main__":
-    print(json.dumps(mutation(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None), indent=1))
+    print(json.dumps(mutation(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else None,
+                              sys.argv[4] if len(sys.argv) > 4 else None), indent=1))

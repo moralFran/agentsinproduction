@@ -10,7 +10,7 @@ validate(workspace, task, mass, days) -> dict with:
 Only cobol/*.cbl, copybooks/*.cpy and java/src/** are taken from the workspace; scripts, flags, data and
 contract tests are ours.
 """
-import filecmp, json, pathlib, shutil, subprocess, sys, tempfile
+import filecmp, json, os, pathlib, shutil, stat, subprocess, sys, tempfile
 from collections import Counter
 from decimal import Decimal
 
@@ -25,14 +25,39 @@ TAKEN = ("cobol", "copybooks", "java/src")
 
 
 # ------------------------------------------------------------------------------------------------ assembling
+def agent_tree_problems(root):
+    """Public copy (07/12/2026, external review of the public copy): the symlinks and special files (FIFOs, devices,
+    sockets) in a tree the agent controlled, as paths relative to `root` ("." when `root` itself is a link).
+    shutil.copytree follows symlinks by default, so a link the agent made, pointing outside its workspace, would make the
+    host copy files the agent's own container could not read. The archived collection had none: no `changes.patch`
+    adds a link (mode 120000), and the three `data/current` links belong to the bank and are never copied."""
+    root = pathlib.Path(root)
+    if root.is_symlink():
+        return ["."]
+    bad = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        for n in dirnames + filenames:
+            q = pathlib.Path(dirpath) / n
+            m = os.lstat(q).st_mode
+            if stat.S_ISLNK(m) or not (stat.S_ISREG(m) or stat.S_ISDIR(m)):
+                bad.append(str(q.relative_to(root)))
+    return sorted(bad)
+
+
 def assemble(workspace, dest):
-    """A clean copy of the frozen base with the agent's COBOL, copybooks and Java sources."""
+    """A clean copy of the frozen base with the agent's COBOL, copybooks and Java sources. Public copy (07/12/2026):
+    refuses, before copying anything, a taken tree with a symlink or special file (agent_tree_problems)."""
     workspace, dest = pathlib.Path(workspace), pathlib.Path(dest)
     if dest.exists():
         shutil.rmtree(dest)
     shutil.copytree(BASE, dest, ignore=shutil.ignore_patterns("build", "data"))
     (dest / "data").mkdir()
     shutil.copy(BASE / "data" / "RATES", dest / "data" / "RATES")
+    for sub in TAKEN:
+        if (workspace / sub).exists() or (workspace / sub).is_symlink():
+            bad = agent_tree_problems(workspace / sub)
+            if bad:
+                raise ValueError(f"{sub}: symlink or special file in the agent's tree, nothing copied: {bad[:5]}")
     for sub in TAKEN:
         shutil.rmtree(dest / sub, ignore_errors=True)
         if (workspace / sub).exists():
