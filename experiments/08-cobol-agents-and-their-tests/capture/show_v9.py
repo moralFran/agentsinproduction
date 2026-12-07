@@ -80,7 +80,9 @@ def diff():
             print(f"{DIM}VALIDATE.cbl, the duplicate check{END}\n")
             print(f"{GREEN}  fix:      {a.strip()}{END}")
             print(f"{RED}  changed:  {b.strip()}{END}")
-            print(f"\n{DIM}  '>=' stops the loop one ID early: the last ID recorded, the one right before, is never compared{END}")
+            # cut 3 (external review 07/12: small on a phone): bigger font, so the explanation is two lines
+            print(f"\n{DIM}  '>=' stops the loop one ID early:{END}")
+            print(f"{DIM}  the last ID recorded, the one right before, is never compared{END}")
             return
 
 
@@ -189,7 +191,7 @@ def tally():
         print(f"  {TICKET[t]:<10}{pad(r1c, 14)}{pad(r1x, 12)}{pad(cell(f'{t}-claude-A-r90'), 14)}{cell(f'{t}-codex-A-r90')}")
     scores = [attempt(p.parent.name)["mutation"]["score"] for p in sorted((W / "attempts").glob("*-r[09]*/attempt.json"))]
     print(f"\n  {BOLD}all five caught: {sum(s == 1.0 for s in scores)} of {len(scores)} attempts{END}")
-    print(f"  {DIM}0/5: the test expected the wrong answer, so it couldn't count{END}")
+    print(f"  {DIM}0/5: its only test disagreed with my reference; the ticket sides with the agent, so not scored{END}")   # cut 3 (07/12)
     print(f"  {DIM}two results in round 1: the same ticket run again, told to write decision tables before coding{END}")
 
 
