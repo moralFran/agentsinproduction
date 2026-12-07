@@ -1,7 +1,8 @@
 # Experiment 08 · Two coding agents fix a COBOL bank batch: would their tests notice the bug coming back?
 
-> Video: "Two AI Agents Fixed a COBOL Bug. Their New Tests Missed It Coming Back."
-> TODO: add the video link here once it is public.
+> No video (07/12/2026). A cut was made, but the experiment was too thin to publish: the main question changed after the
+> warm-up rounds all passed, and the headline rests on one mutant in four runs (see the limits in `results.md`). The code,
+> data and results stay here as a record.
 
 **The question.** Two coding agents (Claude Code and Codex) fixed a planted bug in a small COBOL bank batch: a debit
 resent by the upstream system was posted twice. Both fixes were correct. Would the tests each agent wrote for its fix
