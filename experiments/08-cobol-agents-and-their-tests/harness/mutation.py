@@ -28,9 +28,17 @@ def agent_cases(workspace, base=None):
     ws = pathlib.Path(workspace) / "tests" / "cases"
     base_cases = (pathlib.Path(base) if base else BASE) / "tests" / "cases"
     out = []
+    if ws.parent.is_symlink() or ws.is_symlink():
+        raise ValueError("tests/ or tests/cases is a symlink: no case is read")
     if not ws.is_dir():
         return out
-    for d in sorted(p for p in ws.iterdir() if p.is_dir()):
+    for d in sorted(p for p in ws.iterdir() if p.is_dir() or p.is_symlink()):
+        # public copy (07/12/2026, third review): checked BEFORE any comparison, because filecmp follows symlinks and
+        # would read a linked file on the host; a case with a problem is listed without being opened, and mutation()
+        # records it under "rejected"
+        if case_problem(d):
+            out.append(d)
+            continue
         b = base_cases / d.name
         if not b.exists() or filecmp.dircmp(d, b).diff_files or not same_tree(d, b):
             out.append(d)
@@ -95,7 +103,8 @@ def mutation(workspace, task, work=None, base=None):
     if rejected:
         out["rejected"] = rejected
     if not cases:
-        out.update(valid=[], invalid=[], exercises_change=[], mutants={}, score=0.0, note="no test case written")
+        out.update(valid=[], invalid=[], exercises_change=[], mutants={}, score=0.0,
+                   note="every case was rejected" if rejected else "no test case written")
         return out
     sol = solutions.materialize(solutions.SOLUTIONS[task], work / "sol")
     on_sol = run_cases(sol, cases)

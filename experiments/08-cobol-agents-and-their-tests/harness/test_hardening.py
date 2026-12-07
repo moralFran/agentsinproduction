@@ -7,6 +7,8 @@
   h4  mutation.agent_cases attributes cases against the snapshot the agent received (base=), not only the current bank
   h5  on the archived attempts of pilot 2 (base = bank), agent_cases gives the recorded cases, and every recorded case
       name of the 30 attempts is a safe name: the changes do not alter what the collection measured
+  h6  agent_cases never compares (filecmp follows links) a case with a symlink, nor a symlinked case directory: they
+      are listed unread, and mutation() records them under "rejected" without running anything (third review, 07/12)
 Usage: python3 harness/test_hardening.py
 """
 import json, os, pathlib, shutil, subprocess, sys, tempfile
@@ -88,5 +90,31 @@ for d in sorted((ROOT / "work" / "attempts").iterdir()):
         assert got == names, (d.name, got, names)
         assert all(mutation.case_problem(d / "repo" / "tests" / "cases" / x) is None for x in names), d.name
 print(f"h5 ok: all {n_safe} recorded case names are safe; pilot 2's rebuilt attempts give their recorded cases, none refused")
+# h6
+import filecmp
+ws6 = T / "ws6"; shutil.copytree(validate.BASE, ws6, ignore=shutil.ignore_patterns("build", "data"))
+outside = T / "outside-control"; outside.write_text("20270129\n")
+old_case = sorted(p for p in (ws6 / "tests" / "cases").iterdir() if p.is_dir())[0]
+(old_case / "control").unlink(); os.symlink(outside, old_case / "control")       # an existing case, one file now a link
+outside_dir = T / "outside-dir"; shutil.copytree(old_case, outside_dir, symlinks=True)
+os.symlink(outside_dir, ws6 / "tests" / "cases" / "linked-dir")                   # a whole case directory as a link
+touched = []
+real_dircmp, real_cmp = filecmp.dircmp, filecmp.cmp
+def spy_dircmp(a, b, *k, **kw):
+    touched.append(str(a)); return real_dircmp(a, b, *k, **kw)
+def spy_cmp(a, b, *k, **kw):
+    touched.append(str(a)); return real_cmp(a, b, *k, **kw)
+mutation.filecmp.dircmp, mutation.filecmp.cmp = spy_dircmp, spy_cmp
+got = [c.name for c in mutation.agent_cases(ws6)]
+mutation.filecmp.dircmp, mutation.filecmp.cmp = real_dircmp, real_cmp
+assert old_case.name in got and "linked-dir" in got, got
+assert not any(old_case.name in x or "linked-dir" in x or "outside" in x for x in touched), touched
+subprocess.run = lambda *a, **k: (_ for _ in ()).throw(SystemExit("h6: docker was called"))
+res = mutation.mutation(ws6, "T2", T / "mut6")
+subprocess.run = real_run
+assert set(res.get("rejected", {})) == {old_case.name, "linked-dir"} and res["cases"] == [], res
+print(f"h6 ok: a case with a linked file ({old_case.name}) and a linked case directory are listed without filecmp touching them, "
+      "and mutation() rejects both without running anything")
+
 shutil.rmtree(T, ignore_errors=True)
 print("ALL OK")

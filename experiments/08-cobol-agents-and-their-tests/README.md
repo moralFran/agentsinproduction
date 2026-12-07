@@ -194,7 +194,7 @@ were made before them, and rerunning both reproductions gives the same reports a
 - **`harness/run_attempt.py` (07/12/2026):** `codex exec` gets `--disable apps`, which turns off the account's
   connectors (on by default in codex-cli 0.172.0). Not yet exercised on a new attempt.
 
-Review of the public copy and the video cut (07/12/2026), same terms (offline checks h1-h5 in
+Review of the public copy and the video cut (07/12/2026), same terms (offline checks h1-h6 in
 `harness/test_hardening.py`; both reproductions rerun with the new runner give the published reports and raw outputs,
 byte for byte):
 - **No symlinks or special files from the agent reach the host's copy** (`harness/validate.py`, `agent_tree_problems`,
@@ -204,7 +204,9 @@ byte for byte):
 - **Case names never enter the shell string** (`harness/mutation.py`, `run_cases`, `case_problem`). The case paths were
   joined into the `sh -c` command; they now go as separate arguments (`"$@"`), and a case whose name is not a plain
   directory name (`[A-Za-z0-9][A-Za-z0-9._-]*`) or that holds a link is refused and listed under `rejected`. All 161
-  recorded case names pass.
+  recorded case names pass. After a third review the same day, `agent_cases` checks each case for links **before**
+  comparing it with the base (`filecmp` follows links, so the comparison itself read a linked file on the host); a
+  linked `tests/` or `tests/cases` stops the step (check h6).
 - **New cases are found against the tests the agent received** (`agent_cases(workspace, base)`; `run_attempt.py` keeps
   a snapshot in `received/` and passes it). It compared with whatever `bank/` held when mutation ran, which listed the
   old `credit-and-debit` among the cases of pilot 1's first attempts (limits).
