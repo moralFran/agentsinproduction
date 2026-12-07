@@ -176,7 +176,11 @@ def tally():
         p = W / "attempts" / aid / "attempt.json"
         if not p.exists():
             return ""
-        sc = attempt(aid)["mutation"]["score"]
+        m = attempt(aid)["mutation"]
+        if m.get("invalid") and not m.get("exercises_change") and not m.get("score"):   # cut 4 (third review, 07/12): its
+            # only own test disagreed with our reference (the old credit-and-debit listed as valid exercises nothing)
+            return f"{DIM}n/s{END}"
+        sc = m["score"]
         n = round(sc * 5)
         c = GREEN if n == 5 else (YEL if n >= 3 else RED)
         return f"{c}{n}/5{END}"
@@ -190,8 +194,8 @@ def tally():
         pad = lambda s, w: s + " " * (w - len(re.sub(r"\x1b\[[0-9;]*m", "", s)))
         print(f"  {TICKET[t]:<10}{pad(r1c, 14)}{pad(r1x, 12)}{pad(cell(f'{t}-claude-A-r90'), 14)}{cell(f'{t}-codex-A-r90')}")
     scores = [attempt(p.parent.name)["mutation"]["score"] for p in sorted((W / "attempts").glob("*-r[09]*/attempt.json"))]
-    print(f"\n  {BOLD}all five caught: {sum(s == 1.0 for s in scores)} of {len(scores)} attempts{END}")
-    print(f"  {DIM}0/5: its only test disagreed with my reference; the ticket sides with the agent, so not scored{END}")   # cut 3 (07/12)
+    print(f"\n  {BOLD}all five caught: {sum(s == 1.0 for s in scores)} of {len(scores)} attempts{END}  {DIM}· 1 not scorable{END}")   # cut 4 (third review, 07/12)
+    print(f"  {DIM}n/s, not scorable: its only test disagreed with my reference, and the ticket sides with the agent{END}")   # cut 4 (07/12)
     print(f"  {DIM}two results in round 1: the same ticket run again, told to write decision tables before coding{END}")
 
 
