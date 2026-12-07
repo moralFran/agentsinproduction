@@ -85,7 +85,8 @@ The four methods (`review/conditions.py`):
   per case: the base on `main`, the PR on branch `pr`, and the PR's title and description as the commit message.
 - **Version and model:** codex-cli 0.172.0 with its configured model, `gpt-6-astra` at effort `xhigh`.
 - **Isolation:** a separate `CODEX_HOME` holding only that config and a read-only permission profile (the copy and
-  the OS minimum; network off), with memories off.
+  the OS minimum; network off for its commands), with memories off. The profile did not cover the ChatGPT account's
+  GitHub connector: see "Could a reviewer see the fix?" below.
 - **What it does not isolate:** the model changes too, so it does not separate workflow from model.
 - **Cost:** none measured; it ran on a subscription, not the API.
 
@@ -107,6 +108,25 @@ Then:
 - input is priced as a 5-minute cache write, and the output at `max_tokens`;
 - a call that would pass the review's cap or the total is refused;
 - a call cut off with an unknown cost stays held until it is reconciled.
+
+### Could a reviewer see the fix?
+No reviewer had the fix in its copy, and the logs show none went looking for it. Checked on 07/12/2026, after the run,
+on the session logs kept in the work folder (they stay out of this copy: local paths and account details):
+- **The copy:** `git archive` of the PR's merge commit, so no `.git`, no history and no remote. The fix was merged later,
+  so it is not in the files. Codex's repository holds two commits (the base and the PR) and no remote.
+- **Claude's four methods:** four tools, all inside the copy (`review/tools.py`); no web search, no web fetch, no shell.
+  The 132 reviewer transcripts (scored, smoke and discarded attempts) hold 1,353 tool calls: `read_file` 830,
+  `search` 514, `list_dir` 5, `view_diff` 4. None is a server tool.
+- **Codex:** the permission profile turned the network off for the commands it ran, and its 19 session logs show no web
+  search and no network attempt. **The profile did not cover the GitHub connector of the ChatGPT account Codex was
+  logged into** (`codex_apps`, with tools such as `github_fetch_file`). Those calls run on OpenAI's side, outside the
+  sandbox, and the tools were listed in every session. Codex used them once, in `tailscale-21359`: two files of a
+  dependency, `golang/net` at `v0.59.0` (`internal/socks/socks.go`, `proxy/socks5.go`). Not Tailscale's repository,
+  and not the fix; its verdict on that case was "no". So the fix stayed unseen because of what Codex did, not because
+  the isolation blocked it.
+- **Training data:** the PRs in the sample were merged from 13/07/2026 on, and their fixes from 29/07/2026 to
+  20/11/2026. Claude Opus 5.5's training data ends in June 2026 and gpt-6-astra's on 30/04/2026 (the providers' model
+  pages), so neither model can have seen a PR or its fix in training.
 
 ## Reading the numbers
 ```
@@ -234,3 +254,9 @@ the new schemas):
 - **The block estimate survives a restart** (`review/collect.py`, `finished_blocks`). The cost of each finished block
   is rebuilt from the ledger, so the next block's estimate uses the largest finished block across runs of
   `collect.py` (it restarted from the US$ 4 floor; in the archived run the largest block cost US$ 3.82, under it).
+
+Check of the archived logs on whether a reviewer could see the fix (07/12/2026; see "Could a reviewer see the fix?"):
+- **Codex without the account's connectors** (`review/codex_review.py`). It adds `--disable apps` to `codex review`
+  (codex-cli 0.172.0 has `apps` on by default), and `connector_calls()` lists any connector call in the run's session
+  log; the list goes into the summary as `connector_calls`, with a warning. On the archived logs it finds the two calls
+  of `tailscale-21359` and none in the other 18 sessions. Not yet exercised on a new collection.

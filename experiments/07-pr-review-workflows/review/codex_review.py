@@ -83,6 +83,34 @@ def dedupe(report):
     return "\n".join(out)
 
 
+def connector_calls(home, repo, since=0.0):
+    """Public copy (07/12/2026, check of the archived run): the account connector calls (`tools.mcp__<name>(` in the
+    code Codex runs, or a direct `mcp__` call) in the session logs under `home`/sessions whose working directory is
+    `repo`, modified after `since`. The permission profile turns the network off for Codex's commands, but a ChatGPT
+    connector such as GitHub runs on OpenAI's side: in the archived run, tailscale-21359 used it twice (two files of
+    golang/net v0.59.0, a dependency; not Tailscale and not the fix). Empty list = none."""
+    calls = []
+    for f in sorted(pathlib.Path(home, "sessions").rglob("rollout-*.jsonl")):
+        if f.stat().st_mtime < since:
+            continue
+        cwd, found = None, []
+        for line in open(f, errors="replace"):
+            try:
+                d = json.loads(line)
+            except ValueError:
+                continue
+            p = d.get("payload") or {}
+            if d.get("type") == "turn_context" and cwd is None:
+                cwd = p.get("cwd")
+            if p.get("type") == "custom_tool_call":
+                found += re.findall(r"tools\.(mcp__[A-Za-z0-9_]+)\(", p.get("input") or "")
+            elif p.get("type") == "function_call" and str(p.get("name", "")).startswith("mcp__"):
+                found.append(p["name"])
+        if cwd and pathlib.Path(cwd).resolve() == pathlib.Path(repo).resolve():
+            calls += found
+    return calls
+
+
 def codex_defaults():
     cfg = (pathlib.Path.home() / ".codex" / "config.toml").read_text()
     get = lambda k: (re.search(rf'^\s*{k}\s*=\s*"([^"]+)"', cfg, re.M) or [None, None])[1]
@@ -121,7 +149,9 @@ def one(cid, c):
     env["GIT_CONFIG_GLOBAL"] = "/dev/null"      # ~/.gitconfig is (rightly) unreadable in the sandbox: without these,
     env["GIT_CONFIG_NOSYSTEM"] = "1"            # git status exits 128 and the reviewer spends time on the environment
     env.update({"GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "core.excludesFile", "GIT_CONFIG_VALUE_0": "/dev/null"})  # ~/.config/git/ignore
-    r = subprocess.run(["codex", "review", "--base", "main", "--title", title, "--disable", "memories",
+    # public copy (07/12/2026): `--disable apps` turns off the ChatGPT account's connectors (GitHub among them), which
+    # run on OpenAI's side and are not covered by the permission profile; see connector_calls() and the README
+    r = subprocess.run(["codex", "review", "--base", "main", "--title", title, "--disable", "memories", "--disable", "apps",
                         "-c", 'default_permissions="v08"'],
                        cwd=repo, capture_output=True, text=True, timeout=3600, env=env)
     (out_dir / "review.txt").write_text(r.stdout)
@@ -129,7 +159,10 @@ def one(cid, c):
     summ = {"case": cid, "condition": "codex", **codex_defaults(), "isolation": "CODEX_HOME=WORK/codex-home, profile v08 "
             "(reads: OS minimum + the copy only; network off), memories off, no user AGENTS.md/instructions",
             "exit": r.returncode, "secs": round(time.time() - t0, 1), "report": dedupe(r.stdout.strip()),
-            "raw_report_chars": len(r.stdout), "log": str(out_dir / "stderr.log")}
+            "raw_report_chars": len(r.stdout), "log": str(out_dir / "stderr.log"),
+            "connector_calls": connector_calls(home, repo, t0)}   # public copy (07/12/2026)
+    if summ["connector_calls"]:
+        print(f"WARNING {cid}: {len(summ['connector_calls'])} connector call(s) outside the sandbox: {summ['connector_calls']}", flush=True)
     paths.CODEX_RUNS.mkdir(parents=True, exist_ok=True)  # public copy (05/12): was HERE / "codex-runs"
     (paths.CODEX_RUNS / f"{cid}.json").write_text(json.dumps(summ, indent=1))
     print(json.dumps({k: summ[k] for k in ("case", "exit", "secs")} | {"chars": len(summ["report"])}), flush=True)
