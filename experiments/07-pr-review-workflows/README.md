@@ -1,7 +1,6 @@
 # Experiment 07 · Four ways to ask an AI agent for a PR review: known bugs found, claims to check, cost
 
-> Video: "Which AI PR Review Workflow Actually Catches Bugs?"
-> TODO: add the video link here once it is public.
+> Video: ["Which AI PR Review Workflow Actually Catches Bugs?"](https://youtu.be/7yORrqSTH34) (Dec 7, 2026)
 
 **The question.** You ask an AI agent to review a pull request. Which way of asking finds the bug that is really in
 there, which bugs does it miss, how many claims does it leave you to check, and what does it cost? Four methods on the

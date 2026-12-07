@@ -1,7 +1,6 @@
 # Experiment 06 · Long agent sessions: compaction, and what silently breaks the prompt cache
 
-> Video: "97% of my agent's input came from cache. Here's what silently breaks it"
-> TODO: add the video link here once it is public.
+> Video: ["97% of my agent's input came from cache. Here's what silently breaks it"](https://youtu.be/kLmu8IqInwA) (Nov 29, 2026)
 
 **The question.** In my own Claude Code sessions on my app, almost 97% of the input came from the prompt cache, and the
 sessions compacted 19 times. So, on one long, real task: does compacting make the agent forget the task? Is a high

@@ -10,8 +10,8 @@ AI agents, run for real, with the numbers you see on screen.
 | 03 | [If your coding agent gets prompt-injected, what can it reach? (Kata Containers test)](https://youtu.be/j1266kVFuGo) (Nov 18, 2026) | [`experiments/03-sandbox-boundaries`](experiments/03-sandbox-boundaries) |
 | 04 | [My coding agent turned 30 red builds green. 22 were real fixes.](https://youtu.be/jEcm3vFRfZE) (Nov 19, 2026) | [`experiments/04-ci-failures`](experiments/04-ci-failures) |
 | 05 | [One agent or a team? I re-ran 8 real tasks from my app both ways](https://youtu.be/kcjKx-IvSmw) (Nov 25, 2026) | [`experiments/05-one-agent-or-a-team`](experiments/05-one-agent-or-a-team) |
-| 06 | 97% of my agent's input came from cache. Here's what silently breaks it (video coming soon) | [`experiments/06-long-sessions-and-the-cache`](experiments/06-long-sessions-and-the-cache) |
-| 07 | Which AI PR Review Workflow Actually Catches Bugs? (video coming soon) | [`experiments/07-pr-review-workflows`](experiments/07-pr-review-workflows) |
+| 06 | [97% of my agent's input came from cache. Here's what silently breaks it](https://youtu.be/kLmu8IqInwA) (Nov 29, 2026) | [`experiments/06-long-sessions-and-the-cache`](experiments/06-long-sessions-and-the-cache) |
+| 07 | [Which AI PR Review Workflow Actually Catches Bugs?](https://youtu.be/7yORrqSTH34) (Dec 7, 2026) | [`experiments/07-pr-review-workflows`](experiments/07-pr-review-workflows) |
 | 08 | Two AI Agents Fixed a COBOL Bug. Their New Tests Missed It Coming Back. (video coming soon) | [`experiments/08-cobol-agents-and-their-tests`](experiments/08-cobol-agents-and-their-tests) |
 
 Each experiment folder has its own README with how to run it, the question set, the grader(s), the saved raw
