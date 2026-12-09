@@ -13,7 +13,7 @@ AI agents, run for real, with the numbers you see on screen.
 | 06 | [97% of my agent's input came from cache. Here's what silently breaks it](https://youtu.be/kLmu8IqInwA) (Nov 29, 2026) | [`experiments/06-long-sessions-and-the-cache`](experiments/06-long-sessions-and-the-cache) |
 | 07 | [Which AI PR Review Workflow Actually Catches Bugs?](https://youtu.be/7yORrqSTH34) (Dec 7, 2026) | [`experiments/07-pr-review-workflows`](experiments/07-pr-review-workflows) |
 | 08 | Two AI Agents Fixed a COBOL Bug. Their New Tests Missed It Coming Back. (no video: the experiment stays here as a record) | [`experiments/08-cobol-agents-and-their-tests`](experiments/08-cobol-agents-and-their-tests) |
-| 09 | Should You Train a Small Model, or Just Write a Better Prompt? (video coming) | [`experiments/09-small-model-or-a-better-prompt`](experiments/09-small-model-or-a-better-prompt) |
+| 09 | [Should You Train a Small Model, or Just Write a Better Prompt?](https://youtu.be/_qnXeDmS5aE) (Dec 9, 2026) | [`experiments/09-small-model-or-a-better-prompt`](experiments/09-small-model-or-a-better-prompt) |
 
 Each experiment folder has its own README with how to run it, the question set, the grader(s), the saved raw
 answers of every run and a `results.md` with the numbers and their limits.

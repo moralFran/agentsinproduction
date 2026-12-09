@@ -1,6 +1,6 @@
 # Experiment 09 · Train a small model, or write a better prompt? Qwen3.5-9B with LoRA vs Claude Opus 5.5 on contract clauses
 
-> Video: "Should You Train a Small Model, or Just Write a Better Prompt?" (coming; production id `A-v11`).
+> Video: ["Should You Train a Small Model, or Just Write a Better Prompt?"](https://youtu.be/_qnXeDmS5aE) (Dec 9, 2026; production id `A-v11`).
 
 **The question.** You ask a model for a contract clause with terms you already negotiated. Does a small open model,
 trained by me for exactly this job, deliver a clause that is faithful to the request and well drafted more often than
