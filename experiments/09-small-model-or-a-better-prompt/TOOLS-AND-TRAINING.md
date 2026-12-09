@@ -1,4 +1,4 @@
-# V10 · Tools and how model D was trained, step by step
+# Experiment 09 (V10) · Tools and how model D was trained, step by step
 
 This file explains each tool used to run and train the small model, and records **every command that was run and what
 it returned**, in the order it happened. Full logs are in `logs/`, numbered in the same order. The experiment's rules

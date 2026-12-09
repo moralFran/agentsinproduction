@@ -1,4 +1,7 @@
-# V10 results · A small model we trained vs Claude Opus 5.5 at drafting contract clauses exactly as asked
+# Experiment 09 · Results: a small model we trained vs Claude Opus 5.5 at drafting contract clauses exactly as asked
+
+Names: experiment 09 in the public repository; "V10" in the working notes and file names (private folder `v10-specialist`);
+`A-v11` is the video's production id. Experiment 08 has no video, so the numbers no longer line up one to one.
 
 **Status: final (09/12/2026).** The scores became final under the rule fixed before the data (design amendment 6). The
 human check behind that status turned out to be a mixed human and AI reading (see "Limits", item 3).
@@ -302,7 +305,13 @@ These describe D's behaviour; none of them changes a verdict.
 8. **Opus settings.** A and B ran at effort "medium", the model's default, with reasoning that cannot be turned off.
    The small models ran in non-thinking mode.
 9. **The regrade of the paper's answers** (section 7) includes 4 overrides from a reading that was not blind.
-10. **Scale.** 40 requests × 3 runs per setup. A real difference of about 25 points or more comes out as a clear
+10. **The answer keys reword the requests.** 80 of the 131 key terms differ from the request's own words (compared
+    after lower-casing and dropping punctuation). Usually that is only rewording, but in `leg_license_as_is` the request
+    says "Zero uptime SLA" and the key says "There is no uptime SLA": the judge failed "There is a zero uptime SLA."
+    and the re-reading passed it. Of CR's 15 judge failures that the re-reading turned into passes, 6 involve a failing
+    term whose key rewords the request. The keys were frozen before any answer, so they stay as they are; this may
+    favour CR on the corrected scoreboard.
+11. **Scale.** 40 requests × 3 runs per setup. A real difference of about 25 points or more comes out as a clear
     verdict; smaller ones may not.
 
 ## 10. Files

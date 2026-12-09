@@ -1,4 +1,4 @@
-# V10 · Criteria: our trained small model vs generalist Opus on contract clauses (translation of the design)
+# Experiment 09 (V10) · Criteria: our trained small model vs generalist Opus on contract clauses (translation of the design)
 
 Translated from the Portuguese design (DESENHO.md, kept in the private working notes) on 09/12/2026. The original governs; nothing was changed in substance.
 
