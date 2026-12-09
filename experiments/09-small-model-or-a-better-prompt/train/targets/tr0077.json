@@ -1,0 +1,23 @@
+{
+ "id": "tr0077",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:01:12",
+ "tries": [
+  {
+   "text": "**Service Level**\nAgency targets 99% monthly availability. If availability is below 99% but at least 95%, Client gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Client's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Sole Remedy Risk:** The clause states credits are the \"sole remedy,\" which may prevent the Client from seeking damages for consequential losses or terminating the agreement for repeated failures, potentially exposing the Client to significant risk if the service disruption is severe.\n*   **Missing Definition:** The clause references \"monthly availability\" and \"that month's fee\" without defining how availability is calculated (e.g., uptime percentage, response time) or how the fee is determined, which could lead to disputes over the credit calculation.\n*   **No Cure Period:** The clause lacks a cure period (e.g., Agency gets 30 days to fix the issue before the credit applies), which is a standard best practice to encourage quick resolution of minor technical glitches.\n*   **One-Sided Termination:** Given the \"sole remedy\" restriction, the Client likely needs a separate termination right if the Agency fails to cure issues or if availability falls below a certain threshold for multiple consecutive months, as the current text does not allow the Client to walk away.",
+   "stop": "stop",
+   "in": 421,
+   "out": 302,
+   "tps": 52.4,
+   "secs": 6.2,
+   "seed": 916888412,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\nAgency targets 99% monthly availability. If availability is below 99% but at least 95%, Client gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Client's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Sole Remedy Risk:** The clause states credits are the \"sole remedy,\" which may prevent the Client from seeking damages for consequential losses or terminating the agreement for repeated failures, potentially exposing the Client to significant risk if the service disruption is severe.\n*   **Missing Definition:** The clause references \"monthly availability\" and \"that month's fee\" without defining how availability is calculated (e.g., uptime percentage, response time) or how the fee is determined, which could lead to disputes over the credit calculation.\n*   **No Cure Period:** The clause lacks a cure period (e.g., Agency gets 30 days to fix the issue before the credit applies), which is a standard best practice to encourage quick resolution of minor technical glitches.\n*   **One-Sided Termination:** Given the \"sole remedy\" restriction, the Client likely needs a separate termination right if the Agency fails to cure issues or if availability falls below a certain threshold for multiple consecutive months, as the current text does not allow the Client to walk away.",
+ "final_stop": "stop"
+}

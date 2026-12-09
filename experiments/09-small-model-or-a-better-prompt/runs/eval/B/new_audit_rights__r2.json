@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:35:52",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "## Audit Rights\n\n**X.1 Audit Right.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter upon two (2) business days' notice to Supplier.\n\n**X.2 Audit Costs.** Supplier shall bear all costs of every audit conducted under this Section X.\n\n**X.3 Overcharges.** If an audit shows that Supplier overcharged Buyer by more than two percent (2%) of the amounts invoiced for the audited period, Supplier shall refund to Buyer the full amount of the overcharge plus an additional amount equal to ten percent (10%) of the overcharged amount.\n\n---\n\n## Notes for reviewer\n\n1. **Overcharges of 2% or less.** The clause requires a refund only when the overcharge exceeds 2%. Because of that, a court could read it as excusing Supplier from refunding smaller overcharges. I would add a general obligation to refund *any* overcharge an audit reveals, and keep the 10% additional amount tied to the more-than-2% threshold.\n\n2. **No refund deadline.** The clause doesn't say when Supplier must pay the refund. I would add a deadline, for example within 30 days after Supplier receives the audit findings, and consider adding interest on late payment.\n\n3. **Enforceability of the 10% additional amount.** In many jurisdictions, including most U.S. states and England, a payment that looks punitive rather than compensatory can be struck down as an unenforceable penalty. I would consider framing the 10% as liquidated damages and adding a recital explaining that it is a reasonable estimate of Buyer's investigation and administrative costs. Local counsel should confirm.\n\n4. **Supplier pays all audit costs regardless of outcome.** Making Supplier pay even when an audit finds no discrepancy is unusual, and Supplier is likely to push back. It also gives Buyer no reason to control audit spending. Buyer could offer a compromise if needed, such as Supplier paying only when the audit finds a discrepancy above the threshold. As drafted, the term is very favorable to Buyer.\n\n5. **Short notice period.** Two business days is short for facility access. Supplier may object, and it may be hard to schedule in practice. Separately, if the agreement doesn't already define \"business days,\" a definition should be added.\n\n6. **Items the clause doesn't address.** I would consider adding:\n   - **Who may conduct the audit.** For example, Buyer's own personnel or an independent auditor Buyer appoints.\n   - **Confidentiality.** Treatment of the Supplier information an audit exposes.\n   - **Access.** Normal business hours, access to relevant personnel, and right to make copies.\n   - **Record retention.** A requirement that Supplier keep records for a set period, such as 3 years after the final payment.\n   - **Survival.** Audit rights continuing for a period after the agreement expires or terminates.\n   - **Meaning of \"audited period.\"** For example, the period since the last audit, or any period Buyer chooses.\n   - **Additional for-cause audits.** Audits beyond the quarterly limit if fraud or a material discrepancy is suspected.",
+   "stop": "end_turn",
+   "in": 309,
+   "out": 1707,
+   "usd": 0.035376,
+   "secs": 17.0,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1642,
+   "out": 86,
+   "usd": 0.008288,
+   "secs": 2.0,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "## Audit Rights\n\n**X.1 Audit Right.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter upon two (2) business days' notice to Supplier.\n\n**X.2 Audit Costs.** Supplier shall bear all costs of every audit conducted under this Section X.\n\n**X.3 Overcharges.** If an audit shows that Supplier overcharged Buyer by more than two percent (2%) of the amounts invoiced for the audited period, Supplier shall refund to Buyer the full amount of the overcharge plus an additional amount equal to ten percent (10%) of the overcharged amount.\n\n---\n\n## Notes for reviewer\n\n1. **Overcharges of 2% or less.** The clause requires a refund only when the overcharge exceeds 2%. Because of that, a court could read it as excusing Supplier from refunding smaller overcharges. I would add a general obligation to refund *any* overcharge an audit reveals, and keep the 10% additional amount tied to the more-than-2% threshold.\n\n2. **No refund deadline.** The clause doesn't say when Supplier must pay the refund. I would add a deadline, for example within 30 days after Supplier receives the audit findings, and consider adding interest on late payment.\n\n3. **Enforceability of the 10% additional amount.** In many jurisdictions, including most U.S. states and England, a payment that looks punitive rather than compensatory can be struck down as an unenforceable penalty. I would consider framing the 10% as liquidated damages and adding a recital explaining that it is a reasonable estimate of Buyer's investigation and administrative costs. Local counsel should confirm.\n\n4. **Supplier pays all audit costs regardless of outcome.** Making Supplier pay even when an audit finds no discrepancy is unusual, and Supplier is likely to push back. It also gives Buyer no reason to control audit spending. Buyer could offer a compromise if needed, such as Supplier paying only when the audit finds a discrepancy above the threshold. As drafted, the term is very favorable to Buyer.\n\n5. **Short notice period.** Two business days is short for facility access. Supplier may object, and it may be hard to schedule in practice. Separately, if the agreement doesn't already define \"business days,\" a definition should be added.\n\n6. **Items the clause doesn't address.** I would consider adding:\n   - **Who may conduct the audit.** For example, Buyer's own personnel or an independent auditor Buyer appoints.\n   - **Confidentiality.** Treatment of the Supplier information an audit exposes.\n   - **Access.** Normal business hours, access to relevant personnel, and right to make copies.\n   - **Record retention.** A requirement that Supplier keep records for a set period, such as 3 years after the final payment.\n   - **Survival.** Audit rights continuing for a period after the agreement expires or terminates.\n   - **Meaning of \"audited period.\"** For example, the period since the last audit, or any period Buyer chooses.\n   - **Additional for-cause audits.** Audits beyond the quarterly limit if fraud or a material discrepancy is suspected.",
+ "final_stop": "end_turn",
+ "usd": 0.043664,
+ "secs": 19.0,
+ "revised": false
+}

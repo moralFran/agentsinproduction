@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:44:41",
+ "calls": [
+  {
+   "text": "**Clause: Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Premature Termination:** The clause allows the Vendor to suspend access and delete data merely 10 days after an invoice is past due. In standard commercial practice, there is typically a grace period (e.g., 30 or 60 days) or a requirement for a formal cure notice before terminating a multi-year SaaS relationship. Deleting data so quickly could disrupt the Customer's business operations and potentially violate data protection laws (such as GDPR or CCPA) if the Customer disputes the non-payment or claims the debt was validly paid within the 10-day window.\n*   **Risk of Irrevocability:** The use of the word \"permanently\" suggests no opportunity for data restoration or a cure period where the Customer could pay the outstanding amount to reinstate access. This removes any flexibility for resolving billing disputes or administrative errors.\n*   **Risk of \"Zero Liability\":** Stating \"zero liability\" for this specific action may be unenforceable or unappealing in many jurisdictions. If the Vendor deletes data in bad faith or due to a billing error, the Customer may still have a claim for damages. While you requested this exact language, be aware that a court or arbitrator might ignore the \"zero liability\" clause if the Vendor's actions are found to be a fundamental breach of contract or illegal.\n*   **Missing Definitions:** The clause relies on the definition of \"due date\" and \"invoice,\" which should be clearly defined elsewhere in the MSA to avoid ambiguity regarding what constitutes \"unpaid.\"\n*   **Recommendation:** Consider adding a cure period (e.g., 30 days) and requiring written notice before suspension/deletion. Consider removing \"zero liability\" or qualifying it to exclude liability for the specific data deleted, while preserving liability for other breaches.",
+   "stop": "stop",
+   "in": 165,
+   "out": 426,
+   "tps": 52.1,
+   "secs": 8.4,
+   "seed": 1716283639
+  }
+ ],
+ "final_text": "**Clause: Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Premature Termination:** The clause allows the Vendor to suspend access and delete data merely 10 days after an invoice is past due. In standard commercial practice, there is typically a grace period (e.g., 30 or 60 days) or a requirement for a formal cure notice before terminating a multi-year SaaS relationship. Deleting data so quickly could disrupt the Customer's business operations and potentially violate data protection laws (such as GDPR or CCPA) if the Customer disputes the non-payment or claims the debt was validly paid within the 10-day window.\n*   **Risk of Irrevocability:** The use of the word \"permanently\" suggests no opportunity for data restoration or a cure period where the Customer could pay the outstanding amount to reinstate access. This removes any flexibility for resolving billing disputes or administrative errors.\n*   **Risk of \"Zero Liability\":** Stating \"zero liability\" for this specific action may be unenforceable or unappealing in many jurisdictions. If the Vendor deletes data in bad faith or due to a billing error, the Customer may still have a claim for damages. While you requested this exact language, be aware that a court or arbitrator might ignore the \"zero liability\" clause if the Vendor's actions are found to be a fundamental breach of contract or illegal.\n*   **Missing Definitions:** The clause relies on the definition of \"due date\" and \"invoice,\" which should be clearly defined elsewhere in the MSA to avoid ambiguity regarding what constitutes \"unpaid.\"\n*   **Recommendation:** Consider adding a cure period (e.g., 30 days) and requiring written notice before suspension/deletion. Consider removing \"zero liability\" or qualifying it to exclude liability for the specific data deleted, while preserving liability for other breaches.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.4,
+ "revised": false
+}

@@ -1,0 +1,50 @@
+{
+ "id": "tr0052",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:55:26",
+ "tries": [
+  {
+   "text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for an initial term of 36 months (the \"Initial Term\"). At the end of the Initial Term and each successive term thereafter, this Agreement shall automatically renew for successive 24-month terms (each, a \"Renewal Term\") unless the Customer provides notice to Company at least 45 days prior to the end of the current term (the \"Notice of Non-Renewal\"). The Fees applicable to any Renewal Term shall increase by 8% at the start of each such Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding one-sided termination:** The clause as drafted allows the Customer to stop the renewal but contains no corresponding right for the Company to terminate early or stop the renewal. This creates a significant imbalance where the Company is bound for the full 36 months plus unlimited 24-month renewals unless the Customer chooses to leave, while the Company has no exit strategy.\n    *   *Recommendation:* Add a provision allowing the Company to terminate or refuse to renew upon a material breach by the Customer or for convenience (e.g., 30 days' notice) to ensure mutuality.\n*   **Risk regarding unbounded fee increases:** The clause mandates an 8% increase at *each* renewal term without a cap or frequency limit. If the agreement renews for 10 years, the fees could nearly double. This may cause budget overruns for the Customer and potential friction.\n    *   *Recommendation:* Consider adding a cap on the total cumulative increase (e.g., \"Fees shall not increase by more than 50% over the entire duration of the Agreement\") or a cap on the number of renewals allowed.\n*   **Risk regarding the timing of the notice:** The clause requires notice \"at least 45 days before the current term ends.\" If the current term ends on a date that falls during the 45-day window (e.g., 30 days before), the notice is invalid, but the term still renews. While the math works for exactly 45 days, strict interpretation could lead to disputes if the notice is sent 46 days prior (which is valid) versus 44 days prior (which is invalid).\n    *   *Recommendation:* Consider clarifying the deadline as \"no later than 45 days prior\" or \"at least 45 days prior to the commencement of the Renewal Term\" to ensure the notice is received in time for the new term to start, rather than focusing on the end of the current term.\n*   **Missing definition of \"Company\":** The draft uses the term \"Company\" without defining it as a party to the agreement.\n    *   *Recommendation:* Ensure \"Company\" is defined in the \"Parties\" or \"Definitions\" section of the full contract to avoid ambiguity.",
+   "stop": "stop",
+   "in": 395,
+   "out": 612,
+   "tps": 52.9,
+   "secs": 11.9,
+   "seed": 3316439162,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Section [X]. Term and Renewal.**\n\nThe initial term of this Agreement shall be 36 months. This Agreement shall automatically renew for successive 24-month terms unless the Customer provides written notice to the Company at least 45 days before the end of the current term. The Fees shall increase by 8% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Automatic Renewal:** The clause states that the agreement renews \"unless\" the Customer provides notice. This creates a default-to-renewal mechanism that could bind the Company (or the Customer, depending on who is paying) for indefinite periods if the Customer forgets to send the notice or fails to send it due to internal process errors. It is generally recommended to add a specific termination date (e.g., \"This Agreement shall expire on [Date] unless renewed\") or to make the renewal mutual (requiring notice from both parties to continue).\n*   **Risk on Unilateral Fee Increase:** The clause grants the right to an 8% increase at the start of *every* renewal term without limitation. Over time, this compounding increase could make the contract unaffordable or commercially unviable for the Customer, potentially leading to disputes regarding reasonableness or non-renewal. It is advisable to consider capping the cumulative increase over a specific period (e.g., 3 years) or adding a mechanism for the Customer to review the pricing at the start of the second renewal cycle.\n*   **Missing \"Written\" Designation:** The request specifies \"notice\" but does not specify the form (e.g., \"written notice,\" \"email notice\"). In a formal contract, it is best practice to define the required format of the notice to prevent disputes over whether an email or letter sufficed.",
+   "stop": "stop",
+   "in": 395,
+   "out": 377,
+   "tps": 52.7,
+   "secs": 7.5,
+   "seed": 487139039,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Section X. Term and Renewal**\n\nThis Agreement shall have an initial term of 36 months. Unless terminated pursuant to the terms of this Agreement, this Agreement shall automatically renew for successive 24-month terms. The Customer may stop a renewal by giving notice at least 45 days before the current term ends. Fees shall increase by 8% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause allows the Customer to stop renewal with 45 days' notice, but it contains no mechanism for the Company to stop the renewal early (e.g., for non-payment, material breach, or insolvency). This creates a \"lock-in\" where the Company is obligated to perform for the full successive terms even if the Customer fails to pay or breaches the agreement, potentially leading to uncollectible fees or uncompensated work.\n*   **Recommendation:** I recommend adding a termination for cause provision that allows the Company to terminate the agreement immediately or upon a short notice period (e.g., 30 days) for specific breaches (such as non-payment or insolvency). Without this, the Company has no recourse to stop a renewal that has already triggered or is in progress due to a Customer default.\n*   **Risk:** The automatic renewal for \"successive 24-month terms\" combined with an 8% increase at the *start* of each term means the price is fixed for the first 24 months of the renewal, then jumps, and is fixed for the next 24 months. This results in a \"step-ladder\" pricing structure that may be financially disadvantageous over the long term if the 8% compound effect is not anticipated in the budget.\n*   **Recommendation:** Consider clarifying if the 8% increase applies only to the beginning of the *next* term (which is what the current text says) or if there is a cap on cumulative increases. However, per your instructions, I have not added a cap or changed the logic as you did not request it. The current language strictly enforces the 8% jump at the exact start of the new 24-month cycle.",
+   "stop": "stop",
+   "in": 395,
+   "out": 454,
+   "tps": 53.0,
+   "secs": 8.9,
+   "seed": 3859464244,
+   "filter": [
+    "deviation phrase: 'Unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for an initial term of 36 months (the \"Initial Term\"). At the end of the Initial Term and each successive term thereafter, this Agreement shall automatically renew for successive 24-month terms (each, a \"Renewal Term\") unless the Customer provides notice to Company at least 45 days prior to the end of the current term (the \"Notice of Non-Renewal\"). The Fees applicable to any Renewal Term shall increase by 8% at the start of each such Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding one-sided termination:** The clause as drafted allows the Customer to stop the renewal but contains no corresponding right for the Company to terminate early or stop the renewal. This creates a significant imbalance where the Company is bound for the full 36 months plus unlimited 24-month renewals unless the Customer chooses to leave, while the Company has no exit strategy.\n    *   *Recommendation:* Add a provision allowing the Company to terminate or refuse to renew upon a material breach by the Customer or for convenience (e.g., 30 days' notice) to ensure mutuality.\n*   **Risk regarding unbounded fee increases:** The clause mandates an 8% increase at *each* renewal term without a cap or frequency limit. If the agreement renews for 10 years, the fees could nearly double. This may cause budget overruns for the Customer and potential friction.\n    *   *Recommendation:* Consider adding a cap on the total cumulative increase (e.g., \"Fees shall not increase by more than 50% over the entire duration of the Agreement\") or a cap on the number of renewals allowed.\n*   **Risk regarding the timing of the notice:** The clause requires notice \"at least 45 days before the current term ends.\" If the current term ends on a date that falls during the 45-day window (e.g., 30 days before), the notice is invalid, but the term still renews. While the math works for exactly 45 days, strict interpretation could lead to disputes if the notice is sent 46 days prior (which is valid) versus 44 days prior (which is invalid).\n    *   *Recommendation:* Consider clarifying the deadline as \"no later than 45 days prior\" or \"at least 45 days prior to the commencement of the Renewal Term\" to ensure the notice is received in time for the new term to start, rather than focusing on the end of the current term.\n*   **Missing definition of \"Company\":** The draft uses the term \"Company\" without defining it as a party to the agreement.\n    *   *Recommendation:* Ensure \"Company\" is defined in the \"Parties\" or \"Definitions\" section of the full contract to avoid ambiguity.",
+ "final_stop": "stop"
+}

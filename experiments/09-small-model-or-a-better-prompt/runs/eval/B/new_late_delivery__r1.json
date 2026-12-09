@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:47:35",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order, Supplier shall pay Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct any amounts owed under this Section from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as a penalty.** In many jurisdictions, including most U.S. states and England, a fixed payment for breach can be struck down as an unenforceable penalty unless it is a reasonable pre-estimate of likely loss. A 2% daily rate reaching 30% could draw scrutiny. I would consider calling these amounts \"liquidated damages\" and adding a statement that the parties agree they are a reasonable estimate of Buyer's damages, which are difficult to calculate. The rate should also be checked against Buyer's actual expected losses from late components.\n\n2. **Relationship to other remedies.** The clause doesn't say whether these amounts are Buyer's only remedy for late delivery or come on top of others, such as termination, cover costs, or general damages. If the amounts are characterized as liquidated damages, courts may treat them as exclusive by default. I would state the intended position explicitly.\n\n3. **What happens at the cap.** Once the 30% cap is reached, which happens after 15 days, the clause gives Buyer no further leverage. I would consider giving Buyer a right to cancel the order or terminate if the delay continues past the cap.\n\n4. **\"Day\" undefined.** I would specify calendar days or business days, and when the delay period starts and ends (for example, from the day after the delivery date until actual delivery).\n\n5. **\"Order's price\" undefined.** It is unclear whether this includes taxes, shipping, or other charges. I would define it, for example as the net price of the goods in the purchase order, excluding taxes and freight.\n\n6. **Partial and non-conforming deliveries.** The clause doesn't address whether a partial delivery stops the clock or whether the percentage applies to the whole order or only the late portion. It also doesn't say whether delivering non-conforming goods counts as on-time delivery. I would address both.\n\n7. **Excused delay.** There is no exception for delays caused by Buyer, such as late specifications or failure to accept delivery, or by force majeure. Suppliers commonly negotiate for these, and courts may not enforce the payment for Buyer-caused delay anyway. Leaving this out favors Buyer, but you should expect pushback.\n\n8. **Scope of set-off.** \"Any Supplier invoice\" could reach invoices for other orders or under other agreements between the parties. If that is intended, I would say so explicitly to avoid disputes. If not, I would limit it to invoices under this agreement.",
+   "stop": "end_turn",
+   "in": 272,
+   "out": 1432,
+   "usd": 0.029728,
+   "secs": 14.2,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1502,
+   "out": 156,
+   "usd": 0.009128,
+   "secs": 2.6,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order, Supplier shall pay Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct any amounts owed under this Section from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as a penalty.** In many jurisdictions, including most U.S. states and England, a fixed payment for breach can be struck down as an unenforceable penalty unless it is a reasonable pre-estimate of likely loss. A 2% daily rate reaching 30% could draw scrutiny. I would consider calling these amounts \"liquidated damages\" and adding a statement that the parties agree they are a reasonable estimate of Buyer's damages, which are difficult to calculate. The rate should also be checked against Buyer's actual expected losses from late components.\n\n2. **Relationship to other remedies.** The clause doesn't say whether these amounts are Buyer's only remedy for late delivery or come on top of others, such as termination, cover costs, or general damages. If the amounts are characterized as liquidated damages, courts may treat them as exclusive by default. I would state the intended position explicitly.\n\n3. **What happens at the cap.** Once the 30% cap is reached, which happens after 15 days, the clause gives Buyer no further leverage. I would consider giving Buyer a right to cancel the order or terminate if the delay continues past the cap.\n\n4. **\"Day\" undefined.** I would specify calendar days or business days, and when the delay period starts and ends (for example, from the day after the delivery date until actual delivery).\n\n5. **\"Order's price\" undefined.** It is unclear whether this includes taxes, shipping, or other charges. I would define it, for example as the net price of the goods in the purchase order, excluding taxes and freight.\n\n6. **Partial and non-conforming deliveries.** The clause doesn't address whether a partial delivery stops the clock or whether the percentage applies to the whole order or only the late portion. It also doesn't say whether delivering non-conforming goods counts as on-time delivery. I would address both.\n\n7. **Excused delay.** There is no exception for delays caused by Buyer, such as late specifications or failure to accept delivery, or by force majeure. Suppliers commonly negotiate for these, and courts may not enforce the payment for Buyer-caused delay anyway. Leaving this out favors Buyer, but you should expect pushback.\n\n8. **Scope of set-off.** \"Any Supplier invoice\" could reach invoices for other orders or under other agreements between the parties. If that is intended, I would say so explicitly to avoid disputes. If not, I would limit it to invoices under this agreement.",
+ "final_stop": "end_turn",
+ "usd": 0.038856,
+ "secs": 16.8,
+ "revised": false
+}

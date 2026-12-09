@@ -1,0 +1,23 @@
+{
+ "id": "tr0396",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:30:10",
+ "tries": [
+  {
+   "text": "**Confidentiality**\n\nThe Shipper agrees to hold all information shared by the Carrier in confidence for a period of seven (7) years following the termination or expiration of this Agreement. This obligation shall apply to all information shared by the Carrier, whether marked as confidential or not. The Shipper shall return or destroy all copies of such information within ten (10) days of the Carrier's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Information\":** The draft uses the phrase \"all information shared by the Carrier.\" In practice, this could be interpreted as extremely broad, potentially covering routine logistics data (e.g., shipment dates, standard pricing, delivery windows) which are often expected to be shared openly between logistics partners. Consider adding a definition or a specific list of what constitutes \"Confidential Information\" to avoid inadvertently binding the Shipper to protect non-sensitive operational data.\n*   **Definition of \"Copies\":** The term \"all copies\" can be legally ambiguous regarding digital data, backups, or fragments stored in different systems (e.g., email vs. a database). If the Shipper's IT infrastructure makes total destruction difficult, this clause could create operational friction or technical impossibility. You might consider specifying \"all copies in their possession and control\" or clarifying the method of destruction if this were a mutual term, though currently, the absolute language remains per your constraints.\n*   **Enforceability Risk:** A 7-year post-termination confidentiality period for *all* shared information (including unmarked data) may be challenged in some jurisdictions as unreasonable or against public policy, particularly if the information includes general market data or public records. Ensure your jurisdiction's laws on post-contractual non-competes/confidentiality align with this duration.",
+   "stop": "stop",
+   "in": 352,
+   "out": 366,
+   "tps": 51.8,
+   "secs": 7.4,
+   "seed": 3160765711,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Confidentiality**\n\nThe Shipper agrees to hold all information shared by the Carrier in confidence for a period of seven (7) years following the termination or expiration of this Agreement. This obligation shall apply to all information shared by the Carrier, whether marked as confidential or not. The Shipper shall return or destroy all copies of such information within ten (10) days of the Carrier's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Information\":** The draft uses the phrase \"all information shared by the Carrier.\" In practice, this could be interpreted as extremely broad, potentially covering routine logistics data (e.g., shipment dates, standard pricing, delivery windows) which are often expected to be shared openly between logistics partners. Consider adding a definition or a specific list of what constitutes \"Confidential Information\" to avoid inadvertently binding the Shipper to protect non-sensitive operational data.\n*   **Definition of \"Copies\":** The term \"all copies\" can be legally ambiguous regarding digital data, backups, or fragments stored in different systems (e.g., email vs. a database). If the Shipper's IT infrastructure makes total destruction difficult, this clause could create operational friction or technical impossibility. You might consider specifying \"all copies in their possession and control\" or clarifying the method of destruction if this were a mutual term, though currently, the absolute language remains per your constraints.\n*   **Enforceability Risk:** A 7-year post-termination confidentiality period for *all* shared information (including unmarked data) may be challenged in some jurisdictions as unreasonable or against public policy, particularly if the information includes general market data or public records. Ensure your jurisdiction's laws on post-contractual non-competes/confidentiality align with this duration.",
+ "final_stop": "stop"
+}

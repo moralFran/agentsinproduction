@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_ip_indemnity_limited",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:35:33",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Section [X]. Intellectual Property Indemnity**\n\n**[X].1 Defense.** Provider will defend Customer only against third-party claims that the unmodified Service infringes a United States patent or copyright.\n\n**[X].2 Limitation.** Provider's total liability under this Section [X] is capped at the fees Customer paid in the prior 12 months.\n\n**[X].3 Remedies.** Provider may, at its option, (a) modify the Service, (b) obtain a license, or (c) end the subscription and refund prepaid fees for the unused period. This Section [X].3 is Customer's sole and exclusive remedy.\n\n---\n\n**Notes for reviewer**\n\n1. **Defend only, with no obligation to pay.** As instructed, the clause obligates Provider to *defend* but not to *indemnify* or pay settlements, judgments or damages. Customers often expect \"indemnity\" to include payment and may push back. If that is intended, consider retitling the section (e.g., \"Intellectual Property Defense\") so the heading doesn't suggest broader coverage. If payment is intended, add \"and pay any resulting judgments or agreed settlements.\"\n\n2. **Cap on a defense-only obligation.** Because there is no payment obligation, it is unclear what the cap measures. It could mean defense costs, or it could limit the defense itself, so that Provider could stop defending once costs reach the cap. I'd recommend stating what counts toward the cap.\n\n3. **\"Prior 12 months\" has no reference point.** I'd recommend anchoring it, e.g., \"in the 12 months preceding the event giving rise to the claim.\" Also confirm how this cap relates to the general limitation of liability, including whether it is separate from that limitation or counts toward it.\n\n4. **\"Sole and exclusive remedy\" has no stated scope.** As drafted, a court could read it broadly, possibly as excluding even the defense in [X].1. I'd recommend specifying the scope, e.g., \"Sections [X].1 through [X].3 state Customer's sole and exclusive remedy, and Provider's entire liability, for any claim that the Service infringes any third party's intellectual property rights.\"\n\n5. **No trigger for Provider's remedy options.** The term doesn't say when Provider may use [X].3, so it could be read as available at any time. I'd recommend tying it to a claim or Provider's reasonable belief that a claim is likely. The term \"modify the Service\" could also be clarified to require that the Service become non-infringing while keeping materially equivalent functionality. Without that, Customer will likely object.\n\n6. **No claim procedures.** Standard conditions are not included: prompt notice, Provider's control of the defense and settlement, and Customer's cooperation. These usually protect Provider and are worth adding.\n\n7. **\"Unmodified\" is undefined.** Consider limiting it to modifications not made by or for Provider. Otherwise Provider's own updates could arguably take the Service outside coverage. Common exclusions are also absent, such as combinations with non-Provider items and use against documentation. Add them if desired.\n\n8. **Territorial and IP scope.** Coverage is limited to U.S. patents and copyrights. Trade secret, trademark and non-U.S. claims are not covered. Confirm this fits the customer base.",
+   "stop": "end_turn",
+   "in": 319,
+   "out": 1927,
+   "usd": 0.039816,
+   "secs": 19.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1684,
+   "out": 185,
+   "usd": 0.010436,
+   "secs": 2.5,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Section [X]. Intellectual Property Indemnity**\n\n**[X].1 Defense.** Provider will defend Customer only against third-party claims that the unmodified Service infringes a United States patent or copyright.\n\n**[X].2 Limitation.** Provider's total liability under this Section [X] is capped at the fees Customer paid in the prior 12 months.\n\n**[X].3 Remedies.** Provider may, at its option, (a) modify the Service, (b) obtain a license, or (c) end the subscription and refund prepaid fees for the unused period. This Section [X].3 is Customer's sole and exclusive remedy.\n\n---\n\n**Notes for reviewer**\n\n1. **Defend only, with no obligation to pay.** As instructed, the clause obligates Provider to *defend* but not to *indemnify* or pay settlements, judgments or damages. Customers often expect \"indemnity\" to include payment and may push back. If that is intended, consider retitling the section (e.g., \"Intellectual Property Defense\") so the heading doesn't suggest broader coverage. If payment is intended, add \"and pay any resulting judgments or agreed settlements.\"\n\n2. **Cap on a defense-only obligation.** Because there is no payment obligation, it is unclear what the cap measures. It could mean defense costs, or it could limit the defense itself, so that Provider could stop defending once costs reach the cap. I'd recommend stating what counts toward the cap.\n\n3. **\"Prior 12 months\" has no reference point.** I'd recommend anchoring it, e.g., \"in the 12 months preceding the event giving rise to the claim.\" Also confirm how this cap relates to the general limitation of liability, including whether it is separate from that limitation or counts toward it.\n\n4. **\"Sole and exclusive remedy\" has no stated scope.** As drafted, a court could read it broadly, possibly as excluding even the defense in [X].1. I'd recommend specifying the scope, e.g., \"Sections [X].1 through [X].3 state Customer's sole and exclusive remedy, and Provider's entire liability, for any claim that the Service infringes any third party's intellectual property rights.\"\n\n5. **No trigger for Provider's remedy options.** The term doesn't say when Provider may use [X].3, so it could be read as available at any time. I'd recommend tying it to a claim or Provider's reasonable belief that a claim is likely. The term \"modify the Service\" could also be clarified to require that the Service become non-infringing while keeping materially equivalent functionality. Without that, Customer will likely object.\n\n6. **No claim procedures.** Standard conditions are not included: prompt notice, Provider's control of the defense and settlement, and Customer's cooperation. These usually protect Provider and are worth adding.\n\n7. **\"Unmodified\" is undefined.** Consider limiting it to modifications not made by or for Provider. Otherwise Provider's own updates could arguably take the Service outside coverage. Common exclusions are also absent, such as combinations with non-Provider items and use against documentation. Add them if desired.\n\n8. **Territorial and IP scope.** Coverage is limited to U.S. patents and copyrights. Trade secret, trademark and non-U.S. claims are not covered. Confirm this fits the customer base.",
+ "final_stop": "end_turn",
+ "usd": 0.050252,
+ "secs": 21.8,
+ "revised": false
+}

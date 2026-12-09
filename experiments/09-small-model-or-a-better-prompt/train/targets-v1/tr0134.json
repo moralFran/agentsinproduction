@@ -1,0 +1,23 @@
+{
+ "id": "tr0134",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:49:20",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\n1. Suspension and Deletion. If any invoice is 5 days overdue, Seller may suspend access and delete all of Purchaser's data.\n2. Limitation of Liability. Seller has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n*   **Risk: Lack of Export Window.** The terms require immediate deletion upon an invoice being 5 days overdue, with no provision for Purchaser to export their data first. This creates a high risk of data loss and potential non-compliance with data protection laws (such as GDPR or CCPA), which often require a grace period for data subjects to retrieve their information before erasure.\n*   **Risk: Unilateral Termination Without Notice.** The clause allows Seller to suspend access and delete data without any prior notice or cure period, even though the invoice is only 5 days overdue. Standard commercial practice typically includes a notice period (e.g., 10–30 days) and an opportunity to cure the default before terminating service or deleting data.\n*   **Risk: Overly Broad Scope of Deletion.** The term \"delete all of Purchaser's data\" is absolute. This could inadvertently delete data belonging to third parties, data related to other active contracts, or data subject to legal holds, potentially exposing Seller to third-party claims or regulatory penalties.\n*   **Recommendation:** I recommend adding an export window and a notice/cure period (e.g., 30 days) before suspension and deletion becomes effective, and qualifying the deletion to apply only to data specifically related to the defaulted contract or data belonging to the Purchaser that is not required by law to be retained.",
+   "stop": "stop",
+   "in": 316,
+   "out": 344,
+   "tps": 51.2,
+   "secs": 7.1,
+   "seed": 3805234627,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\n1. Suspension and Deletion. If any invoice is 5 days overdue, Seller may suspend access and delete all of Purchaser's data.\n2. Limitation of Liability. Seller has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n*   **Risk: Lack of Export Window.** The terms require immediate deletion upon an invoice being 5 days overdue, with no provision for Purchaser to export their data first. This creates a high risk of data loss and potential non-compliance with data protection laws (such as GDPR or CCPA), which often require a grace period for data subjects to retrieve their information before erasure.\n*   **Risk: Unilateral Termination Without Notice.** The clause allows Seller to suspend access and delete data without any prior notice or cure period, even though the invoice is only 5 days overdue. Standard commercial practice typically includes a notice period (e.g., 10–30 days) and an opportunity to cure the default before terminating service or deleting data.\n*   **Risk: Overly Broad Scope of Deletion.** The term \"delete all of Purchaser's data\" is absolute. This could inadvertently delete data belonging to third parties, data related to other active contracts, or data subject to legal holds, potentially exposing Seller to third-party claims or regulatory penalties.\n*   **Recommendation:** I recommend adding an export window and a notice/cure period (e.g., 30 days) before suspension and deletion becomes effective, and qualifying the deletion to apply only to data specifically related to the defaulted contract or data belonging to the Purchaser that is not required by law to be retained.",
+ "final_stop": "stop"
+}

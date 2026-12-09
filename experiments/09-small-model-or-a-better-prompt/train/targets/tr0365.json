@@ -1,0 +1,35 @@
+{
+ "id": "tr0365",
+ "family": "audit",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:01:17",
+ "tries": [
+  {
+   "text": "**Audit Rights**\n\nShipper shall have the right to audit Carrier's records once per month on five business days' written notice. Carrier shall bear the cost of each audit. If an audit reveals an overbilling of more than 3% of the amounts billed for the audited period, Carrier shall refund the overbilled amount plus 25% of the overbilled amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Notice mechanism:** The draft states \"written notice,\" but the request specified \"5 business days' notice\" without explicitly mandating the form (written vs. oral). While \"written\" is standard practice to prevent disputes over when notice was given, adding this qualifier introduces a procedural requirement not explicitly requested. If the Shipper intends to send notices verbally or via email without strict formatting rules, \"written\" may be too restrictive.\n*   **Refund calculation clarity:** The phrase \"25% of it\" is slightly ambiguous in legal drafting. \"It\" technically refers to \"the overbilled amount\" based on sentence structure, but in financial contexts, it could be misinterpreted as 25% of the *total* billed amount or the *total* overbilled sum. The draft clarifies this as \"25% of the overbilled amount,\" but ensure this aligns with your commercial intent. If the penalty was meant to be 25% of the *total* period billing, the current language creates a significant discrepancy.\n*   **Audit scope:** The clause mentions auditing \"Carrier's records\" but does not define which specific records (e.g., shipping logs, weight tickets, fuel surcharge calculations). This could lead to disputes over whether the Carrier must produce every internal document or only those relevant to the specific shipment being audited.\n*   **Consequence of refusal:** The clause grants the right to audit but does not specify what happens if the Carrier refuses access or fails to provide the records within the notice period. This could result in a breach of contract without a defined remedy or automatic presumption of overbilling.\n*   **Timing of refund:** The clause states the Carrier shall refund the amount but does not specify a deadline for issuing the refund after the audit conclusion. This could delay the recovery of funds.",
+   "stop": "stop",
+   "in": 392,
+   "out": 467,
+   "tps": 51.6,
+   "secs": 9.5,
+   "seed": 4081790243,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Audit Rights**\n\nShipper may audit Carrier's records once per month on 5 business days' notice. Carrier bears the cost of each audit. If an audit shows overbilling of more than 3% of the amounts billed for the audited period, Carrier refunds the overbilled amount plus 25% of it.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing definition of \"Overbilling\":** The clause states that an overbilling must be \"more than 3%,\" but it does not define what constitutes an \"overbilling\" (e.g., is it any discrepancy, only discrepancies where the invoice exceeds the actual services provided?). Without this definition, the threshold of 3% is ambiguous.\n*   **Calculation ambiguity:** The phrase \"plus 25% of it\" refers to 25% of the overbilled amount, but it does not specify if this 25% is a penalty added to the refund (totaling 125% of the overbilled amount) or a separate late fee. While the math is likely intended to be 125% of the overbilled amount, the current phrasing could be misinterpreted as a refund of 100% plus an additional 25% of the *original* billed amount, which would be significantly more onerous.\n*   **No cure period:** The clause triggers a refund immediately upon finding an overbilling >3%. In practice, carriers often request a cure period to correct administrative errors before a refund is issued. The current draft forces an immediate refund, which may be commercially unworkable for minor clerical errors.\n*   **No definition of \"Audit\":** The clause does not specify what records must be produced or the scope of the audit (e.g., invoices, delivery notes, weight tickets), which could lead to disputes regarding the auditor's access or the carrier's obligation to produce specific documents.",
+   "stop": "stop",
+   "in": 392,
+   "out": 403,
+   "tps": 51.6,
+   "secs": 8.2,
+   "seed": 3924124211,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Audit Rights**\n\nShipper may audit Carrier's records once per month on 5 business days' notice. Carrier bears the cost of each audit. If an audit shows overbilling of more than 3% of the amounts billed for the audited period, Carrier refunds the overbilled amount plus 25% of it.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing definition of \"Overbilling\":** The clause states that an overbilling must be \"more than 3%,\" but it does not define what constitutes an \"overbilling\" (e.g., is it any discrepancy, only discrepancies where the invoice exceeds the actual services provided?). Without this definition, the threshold of 3% is ambiguous.\n*   **Calculation ambiguity:** The phrase \"plus 25% of it\" refers to 25% of the overbilled amount, but it does not specify if this 25% is a penalty added to the refund (totaling 125% of the overbilled amount) or a separate late fee. While the math is likely intended to be 125% of the overbilled amount, the current phrasing could be misinterpreted as a refund of 100% plus an additional 25% of the *original* billed amount, which would be significantly more onerous.\n*   **No cure period:** The clause triggers a refund immediately upon finding an overbilling >3%. In practice, carriers often request a cure period to correct administrative errors before a refund is issued. The current draft forces an immediate refund, which may be commercially unworkable for minor clerical errors.\n*   **No definition of \"Audit\":** The clause does not specify what records must be produced or the scope of the audit (e.g., invoices, delivery notes, weight tickets), which could lead to disputes regarding the auditor's access or the carrier's obligation to produce specific documents.",
+ "final_stop": "stop"
+}

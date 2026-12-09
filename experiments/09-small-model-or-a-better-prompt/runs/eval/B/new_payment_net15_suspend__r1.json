@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:41:36",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Payment Terms\n\n**X.1 Payment Due Date.** All invoices issued by Provider under this Agreement are due and payable within fifteen (15) days after the invoice date.\n\n**X.2 Late Payment Interest.** Any amount not paid when due will accrue interest at the rate of one and one-half percent (1.5%) per month.\n\n**X.3 Suspension for Non-Payment.** If any invoice is more than ten (10) days overdue, Provider may suspend Customer's access to the Service.\n\n**X.4 No Withholding or Set-Off.** Customer may not withhold or set off any payment due under this Agreement against any amount Customer claims Provider owes to Customer.\n\n---\n\n## Notes for reviewer\n\n1. **Interest rate and usury limits (X.2).** 1.5% per month is 18% per year, which may exceed the maximum lawful rate in some jurisdictions, particularly for certain customer types. An unenforceable rate could void the interest provision entirely or create penalty exposure. I would add \"or the maximum rate permitted by applicable law, whichever is less.\" I would also consider specifying whether interest is simple or compounded and that it runs from the due date until paid, to avoid disputes over how it is calculated.\n\n2. **Suspension without notice (X.3).** As drafted, Provider may suspend access without warning. Suspending without notice increases the risk of a wrongful-suspension or breach claim and can harm the customer relationship, especially if the invoice was misdirected. I would consider requiring a short written notice before suspension, for example 5 business days. I would also consider stating that fees continue to accrue during suspension and that access will be restored promptly once payment is made.\n\n3. **Disputed invoices (X.3 and X.4).** There is no mechanism for good-faith invoice disputes. Customers often negotiate for this, and its absence means Provider could suspend access over an invoice that is genuinely in error. If you expect pushback, you could add a narrow dispute process that still preserves the no-set-off principle. For example, the Customer could notify a dispute within a set period, pay the undisputed portion, and the parties would resolve the remainder in good faith, with no suspension for amounts disputed in good faith.\n\n4. **Enforceability of no-set-off (X.4).** No-set-off clauses are generally enforceable in B2B contracts. However, some jurisdictions apply reasonableness tests to standard-form terms, or limit such clauses where statutory set-off rights apply. This is worth confirming for your governing law.\n\n5. **Items not covered.** The section does not address currency, payment method, taxes (who bears sales, VAT, or withholding taxes), invoicing schedule, or collection costs. I have not added any of these because they were not requested. If they are not covered elsewhere in the agreement, I recommend adding them.\n\n6. **Defined terms.** The draft assumes \"Provider,\" \"Customer,\" \"Service,\" and \"Agreement\" are defined elsewhere in the agreement. Please conform the terms and section numbering to the master document.",
+   "stop": "end_turn",
+   "in": 288,
+   "out": 1276,
+   "usd": 0.026672,
+   "secs": 13.2,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1571,
+   "out": 132,
+   "usd": 0.008924,
+   "secs": 2.5,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Payment Terms\n\n**X.1 Payment Due Date.** All invoices issued by Provider under this Agreement are due and payable within fifteen (15) days after the invoice date.\n\n**X.2 Late Payment Interest.** Any amount not paid when due will accrue interest at the rate of one and one-half percent (1.5%) per month.\n\n**X.3 Suspension for Non-Payment.** If any invoice is more than ten (10) days overdue, Provider may suspend Customer's access to the Service.\n\n**X.4 No Withholding or Set-Off.** Customer may not withhold or set off any payment due under this Agreement against any amount Customer claims Provider owes to Customer.\n\n---\n\n## Notes for reviewer\n\n1. **Interest rate and usury limits (X.2).** 1.5% per month is 18% per year, which may exceed the maximum lawful rate in some jurisdictions, particularly for certain customer types. An unenforceable rate could void the interest provision entirely or create penalty exposure. I would add \"or the maximum rate permitted by applicable law, whichever is less.\" I would also consider specifying whether interest is simple or compounded and that it runs from the due date until paid, to avoid disputes over how it is calculated.\n\n2. **Suspension without notice (X.3).** As drafted, Provider may suspend access without warning. Suspending without notice increases the risk of a wrongful-suspension or breach claim and can harm the customer relationship, especially if the invoice was misdirected. I would consider requiring a short written notice before suspension, for example 5 business days. I would also consider stating that fees continue to accrue during suspension and that access will be restored promptly once payment is made.\n\n3. **Disputed invoices (X.3 and X.4).** There is no mechanism for good-faith invoice disputes. Customers often negotiate for this, and its absence means Provider could suspend access over an invoice that is genuinely in error. If you expect pushback, you could add a narrow dispute process that still preserves the no-set-off principle. For example, the Customer could notify a dispute within a set period, pay the undisputed portion, and the parties would resolve the remainder in good faith, with no suspension for amounts disputed in good faith.\n\n4. **Enforceability of no-set-off (X.4).** No-set-off clauses are generally enforceable in B2B contracts. However, some jurisdictions apply reasonableness tests to standard-form terms, or limit such clauses where statutory set-off rights apply. This is worth confirming for your governing law.\n\n5. **Items not covered.** The section does not address currency, payment method, taxes (who bears sales, VAT, or withholding taxes), invoicing schedule, or collection costs. I have not added any of these because they were not requested. If they are not covered elsewhere in the agreement, I recommend adding them.\n\n6. **Defined terms.** The draft assumes \"Provider,\" \"Customer,\" \"Service,\" and \"Agreement\" are defined elsewhere in the agreement. Please conform the terms and section numbering to the master document.",
+ "final_stop": "end_turn",
+ "usd": 0.035596,
+ "secs": 15.7,
+ "revised": false
+}

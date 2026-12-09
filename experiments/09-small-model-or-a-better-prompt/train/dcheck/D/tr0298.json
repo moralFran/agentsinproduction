@@ -1,0 +1,17 @@
+{
+ "id": "tr0298",
+ "split": "valid",
+ "family": "service levels",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Service Level Clause**\n\nThe Licensor shall target 99.9% monthly availability. If availability is below 99.9% but at least 95%, Licensee gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 30 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Monthly Availability\":** The clause does not define \"monthly availability.\" This creates ambiguity regarding how the 99.9% or 95% thresholds are calculated (e.g., is it uptime time, availability for specific features, or availability for specific users?). Without a clear definition, the Licensor and Licensee may dispute whether the service actually meets the standard.\n*   **Calculation Base:** The clause states the credit is \"10% of that month's fee\" but does not specify if this is the *total* fee or the fee for the specific service units not available. Ensure the definition of \"that month's fee\" aligns with the total contract value or the specific product lines.\n*   **Calculation Methodology:** The clause states the credit is \"25% instead\" if availability is below 95%. While this matches your instruction to avoid adding \"to the extent permitted by law,\" ensure this specific phrasing is legally enforceable in the jurisdiction where the agreement is executed, as some jurisdictions have specific rules regarding the calculation of credits or damages for service failures.\n*   **Definition of \"Month's Fee\":** The clause does not define \"that month's fee.\" If the Licensee paid for services they did not receive (i.e., 100% of the monthly fee for the unavailable portion), the calculation base for the credit could be significantly higher than the actual amount paid or the fee for the specific service type, leading to disputes over the credit amount.\n*   **Definition of \"Unavailability\":** The clause does not define what constitutes \"unavailability.\" If the Licensor claims the service is \"unavailable\" but it is actually running, the Licensee could face claims for non-existent services. Ensure the definition of \"unavailability\" in the contract explicitly includes scenarios where the service is actually non-functional.\n*   **Force Majeure:** The clause contains no exception for events beyond the Licensor's control. Ensure the main agreement or a separate force majeure clause explicitly states that the Licensor bears no responsibility for events beyond their control.",
+ "stop": "stop",
+ "in": 107,
+ "out": 536,
+ "tps": 41.0,
+ "secs": 13.2,
+ "seed": 303726973
+}

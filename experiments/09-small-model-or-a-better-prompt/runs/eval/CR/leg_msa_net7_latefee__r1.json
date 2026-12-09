@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:37:41",
+ "calls": [
+  {
+   "text": "**Section 5. Payment and Renewal**\n\n5.1 Payment Terms. Buyer shall pay all undisputed Invoices within seven (7) days of the Invoice date (Net 7).\n\n5.2 Late Fees. Any payment not received by the due date specified in Section 5.1 shall be considered overdue. Buyer shall pay a late fee of two percent (2%) per week on the overdue balance until the balance is paid in full.\n\n5.3 Automatic Renewal. This Agreement shall automatically renew for successive twenty-four (24) month terms unless Buyer provides written notice of cancellation to Seller at least ninety (90) days prior to the expiration of the then-current term.\n\n5.4 No Prorated Refunds. In the event of early termination, Buyer shall be entitled to no prorated refunds.\n\n***\n\n### Notes for reviewer\n\n*   **High Interest Rate Risk:** The requested late fee is 2% per week. Annualized, this equals approximately 104% interest (2% * 52 weeks). This is significantly higher than standard commercial rates (typically 1.5% per month or ~18% APR) and may trigger usury laws in many jurisdictions or cause Buyer to reject the contract during negotiation. I recommend clarifying if this was intended as a monthly rate or capping the total late fee at a reasonable annual percentage.\n*   **Ambiguity in \"Overdue Balance\":** The clause states the fee applies to the \"overdue balance.\" It is critical to ensure the calculation method is clear (e.g., does it compound? Is it calculated on the original invoice amount or the unpaid principal only?). Without this definition, disputes could arise regarding whether interest accrues on interest.\n*   **Cancellation Mechanics:** The automatic renewal clause requires written notice 90 days prior to expiration. Ensure the contract defines the specific method of delivery for this notice (e.g., email, certified mail) and identifies the exact recipient address to avoid disputes over whether valid notice was given.\n*   **Early Termination Scope:** The \"No prorated refunds\" term is extremely broad. It prevents *any* refund upon early termination, even if the Buyer has paid for a full year but only used the service for two months. Depending on the service model, this could be viewed as unconscionable or unenforceable by a court if the Buyer did not receive the full value paid. Consider qualifying this term to apply only to refunds for the unused portion of a term if the Buyer paid in advance.",
+   "stop": "stop",
+   "in": 185,
+   "out": 528,
+   "tps": 52.0,
+   "secs": 10.4,
+   "seed": 1576735
+  }
+ ],
+ "final_text": "**Section 5. Payment and Renewal**\n\n5.1 Payment Terms. Buyer shall pay all undisputed Invoices within seven (7) days of the Invoice date (Net 7).\n\n5.2 Late Fees. Any payment not received by the due date specified in Section 5.1 shall be considered overdue. Buyer shall pay a late fee of two percent (2%) per week on the overdue balance until the balance is paid in full.\n\n5.3 Automatic Renewal. This Agreement shall automatically renew for successive twenty-four (24) month terms unless Buyer provides written notice of cancellation to Seller at least ninety (90) days prior to the expiration of the then-current term.\n\n5.4 No Prorated Refunds. In the event of early termination, Buyer shall be entitled to no prorated refunds.\n\n***\n\n### Notes for reviewer\n\n*   **High Interest Rate Risk:** The requested late fee is 2% per week. Annualized, this equals approximately 104% interest (2% * 52 weeks). This is significantly higher than standard commercial rates (typically 1.5% per month or ~18% APR) and may trigger usury laws in many jurisdictions or cause Buyer to reject the contract during negotiation. I recommend clarifying if this was intended as a monthly rate or capping the total late fee at a reasonable annual percentage.\n*   **Ambiguity in \"Overdue Balance\":** The clause states the fee applies to the \"overdue balance.\" It is critical to ensure the calculation method is clear (e.g., does it compound? Is it calculated on the original invoice amount or the unpaid principal only?). Without this definition, disputes could arise regarding whether interest accrues on interest.\n*   **Cancellation Mechanics:** The automatic renewal clause requires written notice 90 days prior to expiration. Ensure the contract defines the specific method of delivery for this notice (e.g., email, certified mail) and identifies the exact recipient address to avoid disputes over whether valid notice was given.\n*   **Early Termination Scope:** The \"No prorated refunds\" term is extremely broad. It prevents *any* refund upon early termination, even if the Buyer has paid for a full year but only used the service for two months. Depending on the service model, this could be viewed as unconscionable or unenforceable by a court if the Buyer did not receive the full value paid. Consider qualifying this term to apply only to refunds for the unused portion of a term if the Buyer paid in advance.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.4,
+ "revised": false
+}

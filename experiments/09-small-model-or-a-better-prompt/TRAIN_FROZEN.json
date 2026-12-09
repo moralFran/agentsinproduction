@@ -1,0 +1,68 @@
+{
+ "frozen_at": "2026-12-08T13:24:04",
+ "sha256": {
+  "train/requests.jsonl": "65c5f175f1921ffce926e0538065e49b5e3e5ea319c5d318a8ea8e4e4ae87d05",
+  "train/p2_ids.json": "680659857e90caaae355d6d193f20d37917c372fe6a32115140a801eddf4c4b0",
+  "build/gen_train.py": "816eb696804c2ec6ac24d8dca6123560e06b5502982e068a9fae55db459bf2a7",
+  "harness/train_filter.py": "5e237a548af85008fb14022d44e56ae62cf7f54bcea598b4f996ff6d514313b6",
+  "keys/generic_signals.json": "71b62f4adfaabf863a29b068fe37f3360b446a90c12f3bf87f78b591d423c045",
+  "harness/run_local.py": "c35f6074011a6c92c9ceca5037bff0e78a95f1e5dca513e48689d1adb219bb23",
+  "MODEL.json": "b6611229175f8c99b703395d3d6425c87211351053704c9956aa9f48acf7630d",
+  "build/t_prompt_check.py": "0d9d020a1f821cc8ed859df2c5b03f48d4451c64b8e508e5338210ba7a345eca",
+  "build/targets_provenance.py": "a9aa44ed5ff5d9ab6a6edc890fe8bc607b240b550dff277a569d24ff903eb4d8",
+  "train/targets.provenance.json": "d37ab8b3d74c60807b14b8c529bd55029ac01b6a085c532835c659a20565f9c9",
+  "build/make_sft.py": "d737737aeb12b90e0211a7da3fe8b44a6290fdf6e8716ff001d324b321ea148e",
+  "train/sft/train.jsonl": "59642fb24cb6d2bb4532321724f6ecc249544aaca2b0a1e0bd93d427cfa83a73",
+  "train/sft/valid.jsonl": "4315973dac9efb2f1fb1edd83531120fef142f7e84e5fead32b0097e48f67ca7",
+  "train/sft/manifest.json": "9881eb5378a4d25099fdeae25a55d5e9deebc9971230f3272849d37ea7b4739b",
+  "build/lora_setup.py": "c34e7735993c6926b34c84cb15303eae31ce6a588bb6edc775e590787ae1a072",
+  "train/lora.yaml": "cd760f418acbccfd0a74dfd148125bc65f3450d89863d4cbba327407223f5842",
+  "train/ADAPTER.json": "cdc9308fb548927ef2a94cb878dd2ddada058fef13d4b6e889842fa63901eb5d",
+  "build/d_behaviour_check.py": "707136db9469f3931f21ca618c7f39ef619c03d5281fbb3c8334e6aaba2779da"
+ },
+ "stages": [
+  {
+   "at": "2026-12-08T13:24:04",
+   "what": "1: training requests, P2 hold-out and the automatic filter, before any model output",
+   "files": [
+    "train/requests.jsonl",
+    "train/p2_ids.json",
+    "build/gen_train.py",
+    "harness/train_filter.py",
+    "keys/generic_signals.json"
+   ]
+  },
+  {
+   "at": "2026-12-08T13:27:58",
+   "what": "2: the local runner (rule, checklist text, sampling, 3 attempts) and the model manifest, before generating the training targets",
+   "files": [
+    "harness/run_local.py",
+    "MODEL.json"
+   ]
+  },
+  {
+   "at": "2026-12-08T14:40:41",
+   "what": "3: checklist v2 in the local runner (labels are reminders, not wording to copy; the checklist is not to be mentioned), after reading 30 v1 targets and before any training; v1 outputs kept in train/targets-v1, train/p2-v1 and train/p2-judged-v1.jsonl; run_local.py v1 sha256 was e590d8bfe229350f10b528ba9822338f4c400572abc441b59ff232e28979437d",
+   "files": [
+    "harness/run_local.py",
+    "build/t_prompt_check.py"
+   ]
+  },
+  {
+   "at": "2026-12-08T19:23:12",
+   "what": "4: D's training data, LoRA config, chosen adapter (checkpoint 152 by the frozen validation-loss rule, adapter sha256 6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009, checked by run_local.adapter_info) and the behaviour check, before any evaluation output of C, CR or D",
+   "files": [
+    "build/targets_provenance.py",
+    "train/targets.provenance.json",
+    "build/make_sft.py",
+    "train/sft/train.jsonl",
+    "train/sft/valid.jsonl",
+    "train/sft/manifest.json",
+    "build/lora_setup.py",
+    "train/lora.yaml",
+    "train/ADAPTER.json",
+    "build/d_behaviour_check.py"
+   ]
+  }
+ ]
+}

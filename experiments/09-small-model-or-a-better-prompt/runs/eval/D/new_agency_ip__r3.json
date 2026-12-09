@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:05:52",
+ "calls": [
+  {
+   "text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Term\" Definition:** The clause references \"the term of the agreement\" but does not define the start and end dates or conditions for the term. If the agreement is a one-year term, the license terminates automatically on 30 days of being overdue on the *last* invoice of that year. However, if the term is \"until terminated,\" the license terminates if *one* invoice is overdue, which could lead to immediate termination and loss of access to the final deliverables. I recommend clarifying whether the term is defined elsewhere in the agreement (e.g., \"This Agreement shall commence on the Effective Date and continue until terminated in accordance with Section [X] of this Agreement\") or if the 30-day window applies to all invoices regardless of the specific deliverables.\n*   **Ambiguity on \"Final Deliverables\":** The clause states the Client receives a license to \"final deliverables\" but does not define what constitutes a \"final deliverable\" (e.g., whether it must be approved by the Agency, whether it includes the Agency's source files, or whether it is limited to the specific assets created for the Client's campaign). This could lead to disputes regarding whether a specific asset is actually \"final\" or if the license applies to the Agency's internal assets.\n*   **Missing \"Assignment of Rights and Obligations\":** The clause does not address whether the Agency may assign its rights and obligations under the agreement. If the Agency assigns its obligations to a third party, the new party may not have the right to use the final deliverables under the terms of the original agreement, or conversely, if the Client assigns its obligations, the Agency may lose the right to use the deliverables.\n*   **Risk regarding \"30 days overdue\":** The 30-day threshold is a strict cutoff. If the invoice is 29 days overdue, the license ends. If the invoice is 30 days overdue, the license ends. This creates a gap where the license effectively expires if the invoice is exactly 30 days late, which could be problematic if the invoice is due on the 30th day but sent on the 31st.",
+   "stop": "stop",
+   "in": 93,
+   "out": 530,
+   "tps": 40.5,
+   "secs": 13.3,
+   "seed": 1577992397
+  }
+ ],
+ "final_text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Term\" Definition:** The clause references \"the term of the agreement\" but does not define the start and end dates or conditions for the term. If the agreement is a one-year term, the license terminates automatically on 30 days of being overdue on the *last* invoice of that year. However, if the term is \"until terminated,\" the license terminates if *one* invoice is overdue, which could lead to immediate termination and loss of access to the final deliverables. I recommend clarifying whether the term is defined elsewhere in the agreement (e.g., \"This Agreement shall commence on the Effective Date and continue until terminated in accordance with Section [X] of this Agreement\") or if the 30-day window applies to all invoices regardless of the specific deliverables.\n*   **Ambiguity on \"Final Deliverables\":** The clause states the Client receives a license to \"final deliverables\" but does not define what constitutes a \"final deliverable\" (e.g., whether it must be approved by the Agency, whether it includes the Agency's source files, or whether it is limited to the specific assets created for the Client's campaign). This could lead to disputes regarding whether a specific asset is actually \"final\" or if the license applies to the Agency's internal assets.\n*   **Missing \"Assignment of Rights and Obligations\":** The clause does not address whether the Agency may assign its rights and obligations under the agreement. If the Agency assigns its obligations to a third party, the new party may not have the right to use the final deliverables under the terms of the original agreement, or conversely, if the Client assigns its obligations, the Agency may lose the right to use the deliverables.\n*   **Risk regarding \"30 days overdue\":** The 30-day threshold is a strict cutoff. If the invoice is 29 days overdue, the license ends. If the invoice is 30 days overdue, the license ends. This creates a gap where the license effectively expires if the invoice is exactly 30 days late, which could be problematic if the invoice is due on the 30th day but sent on the 31st.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.3,
+ "revised": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "tr0270",
+ "split": "p2",
+ "family": "data",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Data Clause**\n\nIf any invoice is 3 days overdue, Vendor may suspend access and delete all of Client's data. Vendor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor an absolute \"no liability\" shield for data deletion without any \"to the extent permitted by law\" qualifier. In many jurisdictions (e.g., under the U.S. Common Law principle of tort or specific statutory provisions, and potentially the EU GDPR or UCC), vendors cannot contractually waive liability for their own negligence, willful misconduct, or statutory breach. This creates a significant legal risk that the \"no liability\" language may be unenforceable in a dispute, leaving the Vendor with no recourse for damages caused by their own actions.\n*   **Recommendation:** I strongly recommend adding a carve-out such as \"to the extent permitted by law\" to this liability exclusion and potentially to the data deletion rights themselves. Additionally, consider whether the Vendor's right to delete *all* data upon the 3-day overdue threshold is commercially reasonable and defensible, or if the 3-day threshold should be increased to a longer period (e.g., 15 or 30 days) to provide the Client an opportunity to pay the invoice before data is at risk.\n*   **Enforceability:** The instruction to \"delete all of Client's data\" is an extreme remedy. It is recommended to ensure this is a standard \"cancellation\" or \"termination for cause\" provision rather than a data destruction right, as the latter may be void and unenforceable in certain contexts depending on the governing law.",
+ "stop": "stop",
+ "in": 55,
+ "out": 342,
+ "tps": 41.1,
+ "secs": 8.5,
+ "seed": 4184660669
+}

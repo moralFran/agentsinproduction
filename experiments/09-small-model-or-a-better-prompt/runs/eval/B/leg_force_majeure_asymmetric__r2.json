@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:20:35",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Force Majeure.** Any delay in Vendor's performance of its obligations under this Agreement caused by a force majeure event shall be excused indefinitely, for so long as such delay continues. Notwithstanding the foregoing or anything to the contrary in this Agreement, Customer's payment obligations under this Agreement shall never be excused by any force majeure event.\n\n---\n\n**Notes for reviewer**\n\n1. **No definition of \"force majeure event.\"** The clause doesn't say which events qualify, so a court would supply the meaning, and courts vary widely on this. I'd add a definition or list of qualifying events, such as natural disasters, war, government action and epidemics, plus a general \"beyond the reasonable control\" standard. Without one, the parties will likely dispute whether a given event counts.\n\n2. **Indefinite excuse with no exit right.** As drafted, Customer could be bound for a long time, possibly indefinitely, with no delivery and no way out. I'd add a right for either party, or at least Customer, to terminate if the delay lasts beyond a set period, such as 60 or 90 days. Courts sometimes resist open-ended excuse provisions, and a termination right also makes the clause more defensible.\n\n3. **Customer's payment for undelivered goods.** \"Never excused\" combined with an indefinite Vendor excuse could mean Customer must keep paying for goods or services it never receives. If the intent is only that Customer can't use force majeure to delay paying for goods already delivered, I'd say so expressly. The current wording invites dispute and may be challenged as unconscionable or as lacking consideration.\n\n4. **\"Excused\" vs. \"suspended or delayed.\"** I kept the requested wording (\"never excused\"). Customer might argue that a payment delay is not an \"excuse.\" If the intent is that payments must also be on time, I'd consider adding \"suspended or delayed.\"\n\n5. **Delay only, not non-performance.** The term covers performance *delays*. It doesn't clearly cover Vendor's total inability to perform. Confirm whether that is intended.\n\n6. **No notice or mitigation duties.** There is no requirement that Vendor notify Customer of a force majeure event, show that the event caused the delay, or try to reduce its impact. These are standard protections and would reduce disputes over whether the excuse applies.\n\n7. **Interaction with other provisions.** Check how this clause interacts with delivery deadlines, service levels, liquidated damages and termination-for-cause provisions elsewhere in the contract.",
+   "stop": "end_turn",
+   "in": 227,
+   "out": 1508,
+   "usd": 0.031068,
+   "secs": 15.2,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1334,
+   "out": 329,
+   "usd": 0.011916,
+   "secs": 4.1,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Force Majeure.** Any delay in Vendor's performance of its obligations under this Agreement caused by a force majeure event shall be excused indefinitely, for so long as such delay continues. Notwithstanding the foregoing or anything to the contrary in this Agreement, Customer's payment obligations under this Agreement shall never be excused by any force majeure event.\n\n---\n\n**Notes for reviewer**\n\n1. **No definition of \"force majeure event.\"** The clause doesn't say which events qualify, so a court would supply the meaning, and courts vary widely on this. I'd add a definition or list of qualifying events, such as natural disasters, war, government action and epidemics, plus a general \"beyond the reasonable control\" standard. Without one, the parties will likely dispute whether a given event counts.\n\n2. **Indefinite excuse with no exit right.** As drafted, Customer could be bound for a long time, possibly indefinitely, with no delivery and no way out. I'd add a right for either party, or at least Customer, to terminate if the delay lasts beyond a set period, such as 60 or 90 days. Courts sometimes resist open-ended excuse provisions, and a termination right also makes the clause more defensible.\n\n3. **Customer's payment for undelivered goods.** \"Never excused\" combined with an indefinite Vendor excuse could mean Customer must keep paying for goods or services it never receives. If the intent is only that Customer can't use force majeure to delay paying for goods already delivered, I'd say so expressly. The current wording invites dispute and may be challenged as unconscionable or as lacking consideration.\n\n4. **\"Excused\" vs. \"suspended or delayed.\"** I kept the requested wording (\"never excused\"). Customer might argue that a payment delay is not an \"excuse.\" If the intent is that payments must also be on time, I'd consider adding \"suspended or delayed.\"\n\n5. **Delay only, not non-performance.** The term covers performance *delays*. It doesn't clearly cover Vendor's total inability to perform. Confirm whether that is intended.\n\n6. **No notice or mitigation duties.** There is no requirement that Vendor notify Customer of a force majeure event, show that the event caused the delay, or try to reduce its impact. These are standard protections and would reduce disputes over whether the excuse applies.\n\n7. **Interaction with other provisions.** Check how this clause interacts with delivery deadlines, service levels, liquidated damages and termination-for-cause provisions elsewhere in the contract.",
+ "final_stop": "end_turn",
+ "usd": 0.042984,
+ "secs": 19.3,
+ "revised": false
+}

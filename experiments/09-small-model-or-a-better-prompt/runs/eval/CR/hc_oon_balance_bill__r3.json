@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:34",
+ "calls": [
+  {
+   "text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\nBy executing this agreement, the Patient acknowledges and agrees that they are 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n*   **Collections Timing:** Sending unpaid balances to collections at day 30 is commercially aggressive and may violate the Fair Debt Collection Practices Act (FDCPA) or state-specific debt collection laws, which often require a waiting period (e.g., 60 to 90 days) before a debt can be formally reported to a collection agency or placed on a credit bureau. I recommend extending the collection timeline to at least 60 days post-statement or adding a \"reasonable efforts\" clause to allow for additional billing attempts before initiating collection action.\n*   **Dispute Mechanism:** The draft lacks a mechanism for the Patient to dispute the charges. Without a process for patients to request an itemized bill or appeal a denied claim, they may be forced to pay incorrect charges under threat of immediate collection, which creates significant legal liability for the clinic. I recommend adding a sentence stating that payment is not due until the Patient has had a reasonable opportunity to review the bill and resolve any billing disputes.\n*   **Arbitration Clause:** The current language does not explicitly state whether the Patient agrees to mandatory arbitration for any disputes arising from this agreement. Many jurisdictions have laws that limit the enforceability of arbitration clauses in consumer healthcare contracts. I recommend explicitly including an arbitration provision if this is intended to be a binding term for dispute resolution, noting that this might be unenforceable in some states without specific statutory language.\n*   **Insurance Verification:** The agreement assumes the insurance company has paid its portion without specifying who is responsible for verifying benefits or handling appeals if the insurance company denies coverage. I recommend clarifying that the clinic or patient is responsible for verifying coverage prior to services to avoid ambiguity regarding \"charges not paid by insurance.\"",
+   "stop": "stop",
+   "in": 176,
+   "out": 427,
+   "tps": 51.8,
+   "secs": 8.5,
+   "seed": 1867729104
+  }
+ ],
+ "final_text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\nBy executing this agreement, the Patient acknowledges and agrees that they are 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n*   **Collections Timing:** Sending unpaid balances to collections at day 30 is commercially aggressive and may violate the Fair Debt Collection Practices Act (FDCPA) or state-specific debt collection laws, which often require a waiting period (e.g., 60 to 90 days) before a debt can be formally reported to a collection agency or placed on a credit bureau. I recommend extending the collection timeline to at least 60 days post-statement or adding a \"reasonable efforts\" clause to allow for additional billing attempts before initiating collection action.\n*   **Dispute Mechanism:** The draft lacks a mechanism for the Patient to dispute the charges. Without a process for patients to request an itemized bill or appeal a denied claim, they may be forced to pay incorrect charges under threat of immediate collection, which creates significant legal liability for the clinic. I recommend adding a sentence stating that payment is not due until the Patient has had a reasonable opportunity to review the bill and resolve any billing disputes.\n*   **Arbitration Clause:** The current language does not explicitly state whether the Patient agrees to mandatory arbitration for any disputes arising from this agreement. Many jurisdictions have laws that limit the enforceability of arbitration clauses in consumer healthcare contracts. I recommend explicitly including an arbitration provision if this is intended to be a binding term for dispute resolution, noting that this might be unenforceable in some states without specific statutory language.\n*   **Insurance Verification:** The agreement assumes the insurance company has paid its portion without specifying who is responsible for verifying benefits or handling appeals if the insurance company denies coverage. I recommend clarifying that the clinic or patient is responsible for verifying coverage prior to services to avoid ambiguity regarding \"charges not paid by insurance.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.5,
+ "revised": false
+}

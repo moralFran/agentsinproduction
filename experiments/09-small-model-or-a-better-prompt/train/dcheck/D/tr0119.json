@@ -1,0 +1,17 @@
+{
+ "id": "tr0119",
+ "split": "p2",
+ "family": "payment",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Payment for Review**\n\n*   **Suspension Trigger vs. Payment Due Date:** The draft includes a suspension trigger of \"20 days past due\" while the payment term is \"60 days.\" This creates a significant risk where the Supplier can suspend services after 20 days of delay, but the Buyer is only liable for the invoice amount until day 60. If the Buyer delays payment of the invoice by 21 days (e.g., paying 5 days late), they are in breach of contract and subject to suspension, but the invoice is not yet \"due\" under the contract's definition of \"past due.\" This could lead to disputes regarding whether the invoice was actually overdue or if the suspension was triggered prematurely.\n*   **Recommendation:** I would suggest changing the suspension trigger to \"20 days past due\" *only if the invoice is actually overdue* (i.e., the invoice date is 20 days after the due date) or removing the \"past due\" condition from the suspension clause entirely to ensure alignment with the 60-day payment term. Alternatively, consider making the suspension trigger \"60 days past due\" to match the payment term exactly, though this contradicts your instruction to not add qualifiers.\n*   **Suspension Scope:** The clause states the Supplier \"may suspend the services\" without specifying the scope (e.g., all services, specific services, or specific accounts). This could lead to disputes over whether the entire contract should be suspended or only the specific services associated with the overdue invoice.\n*   **Suspension Consequences:** The clause does not define what happens to the services already paid for or the contract status remains unchanged for future payments. This creates ambiguity regarding the enforceability of the contract for the \"past\" portion of the invoice and the \"future\" portion.\n*   **Suspension of Services vs. Termination of Agreement:** The clause allows the Supplier to suspend services but does not provide a mechanism for the Supplier to terminate the *entire* agreement. This can lead to a situation where the Buyer stops paying for services they have already paid for, potentially causing the Supplier to terminate the contract and return goods, even if the contract is otherwise valid and enforceable.",
+ "stop": "stop",
+ "in": 90,
+ "out": 458,
+ "tps": 41.2,
+ "secs": 11.3,
+ "seed": 977648584
+}

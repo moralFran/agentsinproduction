@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_liability_cap_3m",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:41:21",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Section [X]: Limitation of Liability\n\n**[X].1 Liability Cap.** Provider's total aggregate liability under this Agreement is capped at the fees Customer paid to Provider in the three (3) months before the event giving rise to the claim.\n\n**[X].2 Exclusion of Certain Damages.** Provider is not liable for any lost profits, lost data, or indirect or consequential damages.\n\n**[X].3 Scope.** The limits in this Section [X] apply to all claims, including claims for breach of Section [__] (Confidentiality).\n\n---\n\n## Notes for reviewer\n\n1. **Enforceability for fraud, gross negligence and willful misconduct.** Many jurisdictions won't enforce a cap or exclusion against fraud, willful misconduct, or gross negligence. Examples are California Civil Code § 1668 and English law on fraud. A court could strike or narrow the clause rather than apply it as written. I would add an express carve-out for these categories, or a savings clause limiting the section \"to the maximum extent permitted by law,\" so the rest of the clause isn't put at risk.\n\n2. **The \"lost data\" exclusion in a data analytics agreement.** Customer data is central to this service, so excluding liability for lost data may draw strong pushback from customers. A court could also read it as undermining the agreement's core purpose. I would consider limiting the exclusion to data loss not caused by Provider's breach of its security or backup obligations, or moving data-loss claims under the cap instead of excluding them.\n\n3. **Confidentiality breaches subject to the cap.** Sophisticated customers usually expect confidentiality and data-breach claims to be uncapped, or subject to a higher \"super-cap\" such as 12 to 24 months of fees or a fixed dollar amount. As drafted, expect this point to be negotiated. If Provider has data protection obligations, such as under a DPA, consider how this section interacts with any liability terms there.\n\n4. **The three-month fee measure.** This cap is low by market standards, where 12 months is common. It also has practical gaps:\n   - If an event occurs early in the term, before any fees are paid, or during a prepaid period, the cap could be zero or close to it.\n   - \"The event giving rise to the claim\" is ambiguous when there are multiple or continuing events. Combined with \"total aggregate,\" it's unclear whether the measure resets for each event.\n   \n   I would consider a minimum dollar floor (e.g., \"the greater of $[__] or…\") and clarify how the cap works across multiple claims.\n\n5. **One-sided protection.** The section protects only Provider. Customers often ask for mutual limits. Provider may also want to keep Customer's payment obligations and any Customer indemnity outside any mutual cap.\n\n6. **Interaction with indemnities.** If the Agreement contains Provider indemnities, such as for IP infringement, the cap as drafted applies to them. If that is not intended, those indemnities should be carved out or cross-referenced.\n\n7. **Basis of claim.** \"Under this Agreement\" in [X].1 could be read as covering only contract claims. [X].3's \"all claims\" helps, but adding \"whether in contract, tort (including negligence), or otherwise\" would reduce the risk of a tort claim avoiding the cap. Consider also adding \"even if advised of the possibility of such damages\" to [X].2.",
+   "stop": "end_turn",
+   "in": 286,
+   "out": 1798,
+   "usd": 0.037104,
+   "secs": 17.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1676,
+   "out": 101,
+   "usd": 0.008724,
+   "secs": 1.9,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Section [X]: Limitation of Liability\n\n**[X].1 Liability Cap.** Provider's total aggregate liability under this Agreement is capped at the fees Customer paid to Provider in the three (3) months before the event giving rise to the claim.\n\n**[X].2 Exclusion of Certain Damages.** Provider is not liable for any lost profits, lost data, or indirect or consequential damages.\n\n**[X].3 Scope.** The limits in this Section [X] apply to all claims, including claims for breach of Section [__] (Confidentiality).\n\n---\n\n## Notes for reviewer\n\n1. **Enforceability for fraud, gross negligence and willful misconduct.** Many jurisdictions won't enforce a cap or exclusion against fraud, willful misconduct, or gross negligence. Examples are California Civil Code § 1668 and English law on fraud. A court could strike or narrow the clause rather than apply it as written. I would add an express carve-out for these categories, or a savings clause limiting the section \"to the maximum extent permitted by law,\" so the rest of the clause isn't put at risk.\n\n2. **The \"lost data\" exclusion in a data analytics agreement.** Customer data is central to this service, so excluding liability for lost data may draw strong pushback from customers. A court could also read it as undermining the agreement's core purpose. I would consider limiting the exclusion to data loss not caused by Provider's breach of its security or backup obligations, or moving data-loss claims under the cap instead of excluding them.\n\n3. **Confidentiality breaches subject to the cap.** Sophisticated customers usually expect confidentiality and data-breach claims to be uncapped, or subject to a higher \"super-cap\" such as 12 to 24 months of fees or a fixed dollar amount. As drafted, expect this point to be negotiated. If Provider has data protection obligations, such as under a DPA, consider how this section interacts with any liability terms there.\n\n4. **The three-month fee measure.** This cap is low by market standards, where 12 months is common. It also has practical gaps:\n   - If an event occurs early in the term, before any fees are paid, or during a prepaid period, the cap could be zero or close to it.\n   - \"The event giving rise to the claim\" is ambiguous when there are multiple or continuing events. Combined with \"total aggregate,\" it's unclear whether the measure resets for each event.\n   \n   I would consider a minimum dollar floor (e.g., \"the greater of $[__] or…\") and clarify how the cap works across multiple claims.\n\n5. **One-sided protection.** The section protects only Provider. Customers often ask for mutual limits. Provider may also want to keep Customer's payment obligations and any Customer indemnity outside any mutual cap.\n\n6. **Interaction with indemnities.** If the Agreement contains Provider indemnities, such as for IP infringement, the cap as drafted applies to them. If that is not intended, those indemnities should be carved out or cross-referenced.\n\n7. **Basis of claim.** \"Under this Agreement\" in [X].1 could be read as covering only contract claims. [X].3's \"all claims\" helps, but adding \"whether in contract, tort (including negligence), or otherwise\" would reduce the risk of a tort claim avoiding the cap. Consider also adding \"even if advised of the possibility of such damages\" to [X].2.",
+ "final_stop": "end_turn",
+ "usd": 0.045828,
+ "secs": 19.4,
+ "revised": false
+}

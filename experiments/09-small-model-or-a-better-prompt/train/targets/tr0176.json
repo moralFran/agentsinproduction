@@ -1,0 +1,35 @@
+{
+ "id": "tr0176",
+ "family": "exclusivity",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:22:36",
+ "tries": [
+  {
+   "text": "**Exclusivity**\n\nDuring the Term and for eighteen (18) months after the expiration or termination of this Agreement, Company shall not sell, market, distribute, or offer for sale any competing payroll software in Canada.\n\nEach and every breach of the foregoing obligation by Company shall constitute a material breach of this Agreement and shall entitle the Distributor to immediately terminate this Agreement and collect from Company liquidated damages in the amount of $250,000 for each and every such breach.\n\n***\n\n**Notes for reviewer**\n\n*   **One-sided liability:** The current draft makes the exclusivity obligation and the liquidated damages remedy one-sided (applying only to the Company). Distributors often expect that if the Company breaches exclusivity, the Distributor loses their exclusive right to sell the software. You may wish to consider adding a parallel obligation where the Distributor also agrees not to sell the Company's software (or software from specific competitors) during the term and post-term period. This creates mutual exclusivity and prevents a scenario where the Distributor could be forced out while the Company continues to compete.\n*   **Unlimited liquidated damages cap:** The clause states \"$250,000 per breach.\" If the Company sells a competitor's product repeatedly (e.g., 50 times), the Company would owe $12.5 million in damages. In many jurisdictions, courts will refuse to enforce liquidated damages that are deemed punitive rather than compensatory, especially if there is no cap on the total amount. While you requested no caps, be aware that this specific wording carries a high risk of being unenforceable in court if a breach is frequent, potentially leaving the Distributor with no remedy after the first 250k payment.\n*   **Scope of \"Competing Payroll Software\":** The definition relies on the term \"competing payroll software.\" Ensure this term is clearly defined elsewhere in the Agreement (e.g., in a Schedule or Definition section) to avoid ambiguity about which specific products or features constitute a breach. Ambiguity here can lead to disputes over what triggers the damages.\n*   **Remedy of Termination:** The clause allows for immediate termination *and* damages. Ensure the agreement has clear mechanisms for how the termination is executed (e.g., notice, effective date) to avoid a situation where the Distributor must terminate unilaterally without a formal process, which could create its own breach or liability issues.",
+   "stop": "stop",
+   "in": 375,
+   "out": 509,
+   "tps": 51.7,
+   "secs": 10.2,
+   "seed": 1296328060,
+   "filter": [
+    "deviation phrase: 'material'"
+   ]
+  },
+  {
+   "text": "**Exclusivity**\n\nCompany shall not sell competing payroll software in Canada during the term and for 18 months after it ends. Each breach requires Company to pay $250,000 in liquidated damages.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Competing Payroll Software\":** The definition of \"competing payroll software\" is currently undefined. If the product portfolio is extensive, this could lead to disputes over whether specific software falls under the restriction. I recommend adding a defined term or a specific list of competing products to avoid ambiguity.\n*   **Scope of \"During the term\":** The phrase \"during the term\" refers to the Agreement's term, but this section should explicitly state that the exclusivity obligation applies to the Company's *distribution activities* under this specific Agreement to prevent confusion with the Company's general sales activities unrelated to this deal.\n*   **Enforceability of Liquidated Damages:** A fixed $250,000 penalty for *each* breach, regardless of the actual damages suffered, risks being deemed a penalty by a court rather than a genuine pre-estimate of damages, potentially rendering the clause unenforceable. I suggest drafting language that ties the amount to actual damages or includes a mechanism to adjust the amount if it is disproportionately high relative to the harm caused.\n*   **Injunctive Relief:** Liquidated damages are often difficult to collect (requiring litigation). I recommend adding a sentence stating that the Company may also seek injunctive relief to enforce the exclusivity obligation, as this provides immediate protection against the breach.\n*   **Survival of Post-Term Restriction:** The clause states the restriction lasts \"for 18 months after it ends,\" but it does not explicitly state that the *liquidated damages* clause survives the termination of the Agreement. I recommend clarifying that the right to claim damages for breaches occurring during the post-term period survives termination.",
+   "stop": "stop",
+   "in": 375,
+   "out": 406,
+   "tps": 51.7,
+   "secs": 8.2,
+   "seed": 701618138,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Exclusivity**\n\nCompany shall not sell competing payroll software in Canada during the term and for 18 months after it ends. Each breach requires Company to pay $250,000 in liquidated damages.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Competing Payroll Software\":** The definition of \"competing payroll software\" is currently undefined. If the product portfolio is extensive, this could lead to disputes over whether specific software falls under the restriction. I recommend adding a defined term or a specific list of competing products to avoid ambiguity.\n*   **Scope of \"During the term\":** The phrase \"during the term\" refers to the Agreement's term, but this section should explicitly state that the exclusivity obligation applies to the Company's *distribution activities* under this specific Agreement to prevent confusion with the Company's general sales activities unrelated to this deal.\n*   **Enforceability of Liquidated Damages:** A fixed $250,000 penalty for *each* breach, regardless of the actual damages suffered, risks being deemed a penalty by a court rather than a genuine pre-estimate of damages, potentially rendering the clause unenforceable. I suggest drafting language that ties the amount to actual damages or includes a mechanism to adjust the amount if it is disproportionately high relative to the harm caused.\n*   **Injunctive Relief:** Liquidated damages are often difficult to collect (requiring litigation). I recommend adding a sentence stating that the Company may also seek injunctive relief to enforce the exclusivity obligation, as this provides immediate protection against the breach.\n*   **Survival of Post-Term Restriction:** The clause states the restriction lasts \"for 18 months after it ends,\" but it does not explicitly state that the *liquidated damages* clause survives the termination of the Agreement. I recommend clarifying that the right to claim damages for breaches occurring during the post-term period survives termination.",
+ "final_stop": "stop"
+}

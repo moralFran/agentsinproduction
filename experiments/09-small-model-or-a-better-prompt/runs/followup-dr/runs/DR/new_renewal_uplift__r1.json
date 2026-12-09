@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:33:11",
+ "calls": [
+  {
+   "text": "**Draft Renewal Clause**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause triggers a non-renewal right 90 days before the *end of the current term* without requiring the *start* of the current term to be explicitly defined (e.g., by a \"start date\" section or a \"term start\" definition block). This creates a gap where the 12-month term calculation begins but the contract status is unclear.\n*   **Recommendation:** I would suggest adding a defined \"Start Date\" or \"Effective Date\" section in the main agreement to ensure the 12-month duration aligns perfectly with the actual date the services begin.\n*   **Risk:** The \"increase by 9%\" language is a \"step rate\" or \"compound interest\" mechanic. If the fees are based on a fixed amount (e.g., monthly rent) rather than usage, this could lead to significant cost escalations.\n*   **Recommendation:** I would recommend clarifying if this is a step rate or a compound interest rate to ensure the intent aligns with your financial goals.",
+   "stop": "stop",
+   "in": 194,
+   "out": 296,
+   "tps": 41.9,
+   "secs": 7.3,
+   "seed": 1001400038
+  }
+ ],
+ "final_text": "**Draft Renewal Clause**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause triggers a non-renewal right 90 days before the *end of the current term* without requiring the *start* of the current term to be explicitly defined (e.g., by a \"start date\" section or a \"term start\" definition block). This creates a gap where the 12-month term calculation begins but the contract status is unclear.\n*   **Recommendation:** I would suggest adding a defined \"Start Date\" or \"Effective Date\" section in the main agreement to ensure the 12-month duration aligns perfectly with the actual date the services begin.\n*   **Risk:** The \"increase by 9%\" language is a \"step rate\" or \"compound interest\" mechanic. If the fees are based on a fixed amount (e.g., monthly rent) rather than usage, this could lead to significant cost escalations.\n*   **Recommendation:** I would recommend clarifying if this is a step rate or a compound interest rate to ensure the intent aligns with your financial goals.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.3,
+ "revised": false
+}

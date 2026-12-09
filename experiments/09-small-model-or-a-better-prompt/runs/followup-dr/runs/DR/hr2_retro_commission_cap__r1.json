@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr2_retro_commission_cap",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:20:03",
+ "calls": [
+  {
+   "text": "**Sales Compensation Plan**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a \"cap on any single deal\" without a definition of \"single deal\" (e.g., per transaction, per transaction line, or per customer). If the cap is applied strictly to a single line item, it may be commercially unviable for a large, multi-line deal or if the Company is paying multiple commissions under a single contract term.\n*   **Recommendation:** I would recommend adding a definition of \"single deal\" (e.g., \"cap on any single deal or any single transaction line\") or clarifying that the cap applies to the total commission across the entire contract term.\n*   **Risk:** The cap applies to \"late-stage pipeline prior to signature.\" This creates a risk that if the Company negotiates a deal that is highly favorable (e.g., a high-value, high-margin, or high-fee deal) but the counterparty pushes back on price or terms, the Company may be forced to sign a deal they are willing to accept only if the cap is lifted, even if they are prepared to accept a lower fee.\n*   **Recommendation:** I would suggest adding language stating that the cap applies to \"all deals\" or rephrasing to allow the Company to choose between capping the commission on the specific deal or the total contract value.",
+   "stop": "stop",
+   "in": 163,
+   "out": 320,
+   "tps": 42.7,
+   "secs": 7.7,
+   "seed": 163274273
+  }
+ ],
+ "final_text": "**Sales Compensation Plan**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a \"cap on any single deal\" without a definition of \"single deal\" (e.g., per transaction, per transaction line, or per customer). If the cap is applied strictly to a single line item, it may be commercially unviable for a large, multi-line deal or if the Company is paying multiple commissions under a single contract term.\n*   **Recommendation:** I would recommend adding a definition of \"single deal\" (e.g., \"cap on any single deal or any single transaction line\") or clarifying that the cap applies to the total commission across the entire contract term.\n*   **Risk:** The cap applies to \"late-stage pipeline prior to signature.\" This creates a risk that if the Company negotiates a deal that is highly favorable (e.g., a high-value, high-margin, or high-fee deal) but the counterparty pushes back on price or terms, the Company may be forced to sign a deal they are willing to accept only if the cap is lifted, even if they are prepared to accept a lower fee.\n*   **Recommendation:** I would suggest adding language stating that the cap applies to \"all deals\" or rephrasing to allow the Company to choose between capping the commission on the specific deal or the total contract value.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.7,
+ "revised": false
+}

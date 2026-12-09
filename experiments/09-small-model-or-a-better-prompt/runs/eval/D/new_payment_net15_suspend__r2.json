@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:52:40",
+ "calls": [
+  {
+   "text": "**Payment**\n\nThe Customer shall pay all Invoices issued by the Provider Net 15 from the Invoice Date. All amounts due and not paid by the due date shall accrue interest at the rate of 1.5% per month on the overdue balance until such time as the overdue amount is paid in full. The Provider may suspend Customer's access to the Service if any Invoice is more than 10 days overdue. Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension vs. Payment Obligation:** The clause allows the Provider to suspend access if an invoice is more than 10 days overdue, while simultaneously requiring the Customer to pay *all* invoices (including the overdue one) without withholding or set-off rights. This creates a high risk of immediate service termination for a single invoice that may be valid and enforceable, potentially causing service disruption and business continuity issues.\n*   **Recommendation:** I recommend adding language to the suspension trigger (e.g., \"if any invoice is more than 10 days overdue and the Customer has failed to cure such overdue invoice by the due date\") or removing the absolute prohibition on withholding/set-off rights if the Customer is in a state of material breach of contract. Alternatively, consider making the suspension trigger based on the Provider's judgment of the Customer's intent to perform, rather than a specific number of days.\n*   **Interest Accrual Mechanics:** The interest rate of 1.5% per month equals 18% per annum. This is a high rate that could be unenforceable in many jurisdictions (especially those with statutory interest caps). Ensure that the governing law and the specific business context support such high rates, or consider capping the rate to a statutory maximum or a commercial \"reasonable rate.\"\n*   **Definition of \"Invoice Date\":** The term \"Invoice Date\" is not defined in this section. Ensure \"Invoice Date\" is clearly defined in the Definitions section of the agreement to avoid disputes over when the 15-day clock starts.\n*   **Suspension Scope:** The clause states \"Customer's access to the Service\" is suspended. This could be interpreted as a total ban on the entire agreement, including access to future products, modules, or services provided by the Provider, even if the specific invoice in question was paid later. Ensure the \"Service\" is defined to limit the suspension to the specific service modules or products related to the overdue invoice.",
+   "stop": "stop",
+   "in": 101,
+   "out": 518,
+   "tps": 40.9,
+   "secs": 12.8,
+   "seed": 1108303627
+  }
+ ],
+ "final_text": "**Payment**\n\nThe Customer shall pay all Invoices issued by the Provider Net 15 from the Invoice Date. All amounts due and not paid by the due date shall accrue interest at the rate of 1.5% per month on the overdue balance until such time as the overdue amount is paid in full. The Provider may suspend Customer's access to the Service if any Invoice is more than 10 days overdue. Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension vs. Payment Obligation:** The clause allows the Provider to suspend access if an invoice is more than 10 days overdue, while simultaneously requiring the Customer to pay *all* invoices (including the overdue one) without withholding or set-off rights. This creates a high risk of immediate service termination for a single invoice that may be valid and enforceable, potentially causing service disruption and business continuity issues.\n*   **Recommendation:** I recommend adding language to the suspension trigger (e.g., \"if any invoice is more than 10 days overdue and the Customer has failed to cure such overdue invoice by the due date\") or removing the absolute prohibition on withholding/set-off rights if the Customer is in a state of material breach of contract. Alternatively, consider making the suspension trigger based on the Provider's judgment of the Customer's intent to perform, rather than a specific number of days.\n*   **Interest Accrual Mechanics:** The interest rate of 1.5% per month equals 18% per annum. This is a high rate that could be unenforceable in many jurisdictions (especially those with statutory interest caps). Ensure that the governing law and the specific business context support such high rates, or consider capping the rate to a statutory maximum or a commercial \"reasonable rate.\"\n*   **Definition of \"Invoice Date\":** The term \"Invoice Date\" is not defined in this section. Ensure \"Invoice Date\" is clearly defined in the Definitions section of the agreement to avoid disputes over when the 15-day clock starts.\n*   **Suspension Scope:** The clause states \"Customer's access to the Service\" is suspended. This could be interpreted as a total ban on the entire agreement, including access to future products, modules, or services provided by the Provider, even if the specific invoice in question was paid later. Ensure the \"Service\" is defined to limit the suspension to the specific service modules or products related to the overdue invoice.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.8,
+ "revised": false
+}

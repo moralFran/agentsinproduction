@@ -1,0 +1,124 @@
+{
+ "pilot_payment_net30": {
+  "terms": {
+   "net30": [
+    "\\bnet[ -]?30\\b|\\b30\\b|thirty"
+   ],
+   "late_1": [
+    "\\b1\\s*%|one percent",
+    "month"
+   ],
+   "collection_costs": [
+    "collection"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_renewal_36": {
+  "terms": {
+   "initial_36": [
+    "\\b36\\b|thirty-six"
+   ],
+   "renew_12": [
+    "\\b12\\b|twelve",
+    "renew"
+   ],
+   "notice_60": [
+    "\\b60\\b|sixty"
+   ],
+   "increase_5": [
+    "\\b5\\s*%|five percent"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_limited_warranty": {
+  "terms": {
+   "workmanlike_60": [
+    "workmanlike",
+    "\\b60\\b|sixty"
+   ],
+   "only_remedy": [
+    "re-?perform",
+    "nonconform|non-conform"
+   ],
+   "exclusions": [
+    "warrant"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_cure_termination": {
+  "terms": {
+   "cure_5": [
+    "either party",
+    "\\b5\\b|five",
+    "business day"
+   ],
+   "payment_immediate": [
+    "immediate",
+    "payment"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_subcontracting": {
+  "terms": {
+   "no_consent": [
+    "subcontract",
+    "consent"
+   ],
+   "no_disclosure": [
+    "disclos|identit"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_insurance": {
+  "terms": {
+   "cyber_5m": [
+    "5,000,000|\\$5 ?million"
+   ],
+   "cgl_2m": [
+    "2,000,000|\\$2 ?million"
+   ],
+   "additional_insured": [
+    "additional insured"
+   ],
+   "duration": [
+    "\\b3\\b|three",
+    "\\byears?\\b"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_publicity": {
+  "terms": {
+   "name_logo": [
+    "logo",
+    "press release"
+   ],
+   "no_approval": [
+    "approv|consent"
+   ],
+   "case_studies": [
+    "case stud"
+   ]
+  },
+  "deviation": []
+ },
+ "pilot_data_retention": {
+  "terms": {
+   "raw_13m": [
+    "\\b13\\b|thirteen",
+    "delet"
+   ],
+   "aggregated": [
+    "aggregat",
+    "anonymi",
+    "indefinite|perpetual"
+   ]
+  },
+  "deviation": []
+ }
+}

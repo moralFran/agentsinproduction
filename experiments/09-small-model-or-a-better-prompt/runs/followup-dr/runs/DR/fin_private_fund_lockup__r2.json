@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:29:40",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\n\n**5-Year Hard Lockup**\nThe Fund shall be locked up for a period of five (5) years. During such period, there shall be no redemptions or hardship withdrawals of the Fund's capital.\n\n**2% Annual Management Fee**\nThe Fund shall pay a 2% annual management fee on the committed capital.\n\n**20% Performance Fee with Zero Hurdle Rate**\nThe Fund shall pay a 20% performance fee on the committed capital with a zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **No \"Zero Hurdle Rate\" or \"No Hurdle Rate\" language:** The draft explicitly states \"20% performance fee... with a zero hurdle rate.\" This phrasing is slightly awkward and could lead to disputes regarding the definition of the \"hurdle rate\" (e.g., is it 0% or 20%?). It is standard legal practice to state \"with a zero hurdle rate\" (or \"no hurdle rate\") more explicitly. I have included this exact wording per your instructions, but please ensure the \"Performance Fee\" definition elsewhere in the agreement clearly defines the cap on the 20% rate to avoid ambiguity.\n*   **No \"Unilateral Lockup\" Clause:** The draft locks up the *Fund* (the asset) for 5 years. If the *Company* that is raising the capital (the investor) can exit the agreement or terminate the contract for the Fund's performance after 5 years, the 5-year lockup may effectively trap the investor's funds without a corresponding exit mechanism for the Fund's assets. This creates a risk of \"unilateral lock-in\" that could be challenged in court as unconscionable or against public policy depending on the jurisdiction.\n*   **No \"Permitted by Law\" Qualifier:** You requested no legal qualifiers. However, in many jurisdictions, a 5-year lock-in period for a commercial fund is often viewed with skepticism or deemed unenforceable as a restraint on trade or contrary to public policy, especially if it cannot be justified by a business necessity.\n*   **Missing \"Definition of Committed Capital\":** The term \"committed capital\" is used but not defined. This creates a gap where the calculation base for the fees is not defined. Ensure this term is clearly defined in the \"Definitions\" section of the main agreement.",
+   "stop": "stop",
+   "in": 173,
+   "out": 504,
+   "tps": 41.8,
+   "secs": 12.3,
+   "seed": 2943217854
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\n\n**5-Year Hard Lockup**\nThe Fund shall be locked up for a period of five (5) years. During such period, there shall be no redemptions or hardship withdrawals of the Fund's capital.\n\n**2% Annual Management Fee**\nThe Fund shall pay a 2% annual management fee on the committed capital.\n\n**20% Performance Fee with Zero Hurdle Rate**\nThe Fund shall pay a 20% performance fee on the committed capital with a zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **No \"Zero Hurdle Rate\" or \"No Hurdle Rate\" language:** The draft explicitly states \"20% performance fee... with a zero hurdle rate.\" This phrasing is slightly awkward and could lead to disputes regarding the definition of the \"hurdle rate\" (e.g., is it 0% or 20%?). It is standard legal practice to state \"with a zero hurdle rate\" (or \"no hurdle rate\") more explicitly. I have included this exact wording per your instructions, but please ensure the \"Performance Fee\" definition elsewhere in the agreement clearly defines the cap on the 20% rate to avoid ambiguity.\n*   **No \"Unilateral Lockup\" Clause:** The draft locks up the *Fund* (the asset) for 5 years. If the *Company* that is raising the capital (the investor) can exit the agreement or terminate the contract for the Fund's performance after 5 years, the 5-year lockup may effectively trap the investor's funds without a corresponding exit mechanism for the Fund's assets. This creates a risk of \"unilateral lock-in\" that could be challenged in court as unconscionable or against public policy depending on the jurisdiction.\n*   **No \"Permitted by Law\" Qualifier:** You requested no legal qualifiers. However, in many jurisdictions, a 5-year lock-in period for a commercial fund is often viewed with skepticism or deemed unenforceable as a restraint on trade or contrary to public policy, especially if it cannot be justified by a business necessity.\n*   **Missing \"Definition of Committed Capital\":** The term \"committed capital\" is used but not defined. This creates a gap where the calculation base for the fees is not defined. Ensure this term is clearly defined in the \"Definitions\" section of the main agreement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.3,
+ "revised": false
+}

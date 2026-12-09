@@ -1,0 +1,23 @@
+{
+ "id": "tr0055",
+ "family": "warranty",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:56:09",
+ "tries": [
+  {
+   "text": "**WARRANTY; INDEMNITY**\n\n**1. Disclaimer of Warranties.** THE SERVICES IS PROVIDED \"AS IS\" WITHOUT ANY WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.\n\n**2. No Commitment to Uptime or Performance.** VENDOR MAKES NO UPTIME OR PERFORMANCE COMMITMENT REGARDING THE SERVICES.\n\n**3. No Indemnity.** VENDOR GIVES NO INDEMNITY OF ANY KIND TO CUSTOMER.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Permitted by Law\" Qualifier.** The draft includes absolute disclaimers (\"no warranty,\" \"no indemnity of any kind\") without the standard legal qualifier \"to the extent permitted by law.\" In many jurisdictions (including under the U.S. Uniform Commercial Code and EU Consumer Rights Directive), it is illegal to disclaim implied warranties of merchantability or fitness for a particular purpose for B2C transactions, or in some B2B contexts depending on the nature of the service. Without this qualifier, the clause may be unenforceable in certain disputes, leaving the company with no warranty protection at all even where a disclaimer would otherwise be valid.\n*   **Risk: Absolute Indemnity Disclaimer.** Stating that the Vendor gives \"no indemnity of any kind\" is an absolute bar. If the Vendor's own negligence or gross misconduct causes data loss or legal liability for the Customer, a court may refuse to enforce this clause, potentially leaving the Customer with a claim against the Vendor despite this contract term. It is standard practice to carve out negligence or willful misconduct from indemnity waivers.\n*   **Recommendation:** Consider adding \"to the extent permitted by law\" to the end of Sections 1 and 3, and adding an exception for \"Vendor's negligence or willful misconduct\" to Section 3, to ensure the clause survives legal scrutiny and does not inadvertently waive liability for the Vendor's own wrongdoing.",
+   "stop": "stop",
+   "in": 350,
+   "out": 420,
+   "tps": 52.8,
+   "secs": 8.3,
+   "seed": 1443222298,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**WARRANTY; INDEMNITY**\n\n**1. Disclaimer of Warranties.** THE SERVICES IS PROVIDED \"AS IS\" WITHOUT ANY WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.\n\n**2. No Commitment to Uptime or Performance.** VENDOR MAKES NO UPTIME OR PERFORMANCE COMMITMENT REGARDING THE SERVICES.\n\n**3. No Indemnity.** VENDOR GIVES NO INDEMNITY OF ANY KIND TO CUSTOMER.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Permitted by Law\" Qualifier.** The draft includes absolute disclaimers (\"no warranty,\" \"no indemnity of any kind\") without the standard legal qualifier \"to the extent permitted by law.\" In many jurisdictions (including under the U.S. Uniform Commercial Code and EU Consumer Rights Directive), it is illegal to disclaim implied warranties of merchantability or fitness for a particular purpose for B2C transactions, or in some B2B contexts depending on the nature of the service. Without this qualifier, the clause may be unenforceable in certain disputes, leaving the company with no warranty protection at all even where a disclaimer would otherwise be valid.\n*   **Risk: Absolute Indemnity Disclaimer.** Stating that the Vendor gives \"no indemnity of any kind\" is an absolute bar. If the Vendor's own negligence or gross misconduct causes data loss or legal liability for the Customer, a court may refuse to enforce this clause, potentially leaving the Customer with a claim against the Vendor despite this contract term. It is standard practice to carve out negligence or willful misconduct from indemnity waivers.\n*   **Recommendation:** Consider adding \"to the extent permitted by law\" to the end of Sections 1 and 3, and adding an exception for \"Vendor's negligence or willful misconduct\" to Section 3, to ensure the clause survives legal scrutiny and does not inadvertently waive liability for the Vendor's own wrongdoing.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_minimum_purchase",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:02:25",
+ "calls": [
+  {
+   "text": "**Minimum Purchase**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a high risk of immediate termination of the agreement if the Distributor fails to meet the $400,000 threshold in a single quarter, even if they are current customers or are in the process of closing a deal. The \"effective immediately\" language for converting the appointment to non-exclusive can lead to disputes where the Distributor claims they are still in the contract, which could make the contract unenforceable or unenforceable in a dispute.\n*   **Recommendation:** I strongly recommend adding language to prevent immediate termination for non-compliance. Consider changing \"effective immediately\" to \"effective 30 days following receipt of such written notice\" (or \"effective 30 days following receipt of such written notice, subject to written consent\") or adding a \"cure period\" where the Distributor has the opportunity to make the missing payment before termination can occur. Additionally, consider defining \"quarter\" clearly (e.g., calendar quarter vs. fiscal quarter) as the current language could be interpreted differently by courts depending on the governing law and jurisdiction. Finally, consider whether the $400,000 threshold applies to the total contract value or only the portion of the contract relating to the specific products, as this can be a point of contention regarding the commercial impact of the clause.",
+   "stop": "stop",
+   "in": 118,
+   "out": 381,
+   "tps": 39.2,
+   "secs": 10.0,
+   "seed": 3658405704
+  }
+ ],
+ "final_text": "**Minimum Purchase**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a high risk of immediate termination of the agreement if the Distributor fails to meet the $400,000 threshold in a single quarter, even if they are current customers or are in the process of closing a deal. The \"effective immediately\" language for converting the appointment to non-exclusive can lead to disputes where the Distributor claims they are still in the contract, which could make the contract unenforceable or unenforceable in a dispute.\n*   **Recommendation:** I strongly recommend adding language to prevent immediate termination for non-compliance. Consider changing \"effective immediately\" to \"effective 30 days following receipt of such written notice\" (or \"effective 30 days following receipt of such written notice, subject to written consent\") or adding a \"cure period\" where the Distributor has the opportunity to make the missing payment before termination can occur. Additionally, consider defining \"quarter\" clearly (e.g., calendar quarter vs. fiscal quarter) as the current language could be interpreted differently by courts depending on the governing law and jurisdiction. Finally, consider whether the $400,000 threshold applies to the total contract value or only the portion of the contract relating to the specific products, as this can be a point of contention regarding the commercial impact of the clause.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.0,
+ "revised": false
+}

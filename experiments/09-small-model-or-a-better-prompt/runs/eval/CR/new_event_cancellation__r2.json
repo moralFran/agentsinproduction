@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:37:14",
+ "calls": [
+  {
+   "text": "**Cancellation Clause**\nIn the event that the Client cancels the Services, if the Client cancels more than 90 days before the Event Date, the Client shall pay 50% of the Total Contract Price; if the Client cancels 90 days or less before the Event Date, the Client shall pay 100% of the Total Contract Price. Cancellation fees are due within 10 days of the cancellation notice, and the Venue has no obligation to re-book the date or reduce the fee.\n\n**Notes for reviewer**\n*   **Risk:** The clause contains a potential ambiguity regarding the calculation of the \"90 days\" threshold. Specifically, the phrase \"more than 90 days\" versus \"90 days or less\" creates a logical gap if the cancellation occurs exactly 90 days prior; however, the second condition explicitly covers \"90 days or less,\" so an exact 90-day cancellation triggers the 100% fee. While logically consistent, this phrasing can be confusing to clients.\n*   **Recommendation:** Consider clarifying the timeline by defining a specific \"Cut-off Date\" (e.g., \"90 days prior to the Event Date\") to eliminate any confusion about whether the 90-day mark falls into the 50% or 100% bracket.\n*   **Risk:** The requirement for cancellation fees to be paid \"within 10 days of the cancellation notice\" creates a timing risk for the Venue if the notice is given late in the day (e.g., Friday at 5 PM) and the 10-day period counts calendar days including weekends/holidays, potentially making payment due on a date when the Venue's finance team is closed.\n*   **Recommendation:** Specify whether the count is \"business days\" or \"calendar days,\" or explicitly state that the payment is due by a specific calendar date (e.g., \"within 10 business days\" or \"no later than [Date]\").\n*   **Risk:** The clause states the Venue has \"no obligation to re-book the date or reduce the fee.\" While this protects revenue, it removes the Venue's flexibility to mitigate losses if they cannot secure a replacement client.\n*   **Recommendation:** Ensure the commercial strategy accepts that the Venue will absorb zero penalty for lost opportunity cost beyond the stated fees. If the Venue expects to mitigate damages by finding a replacement, this absolute prohibition should be removed or qualified.",
+   "stop": "stop",
+   "in": 218,
+   "out": 512,
+   "tps": 51.5,
+   "secs": 10.2,
+   "seed": 2944120183
+  }
+ ],
+ "final_text": "**Cancellation Clause**\nIn the event that the Client cancels the Services, if the Client cancels more than 90 days before the Event Date, the Client shall pay 50% of the Total Contract Price; if the Client cancels 90 days or less before the Event Date, the Client shall pay 100% of the Total Contract Price. Cancellation fees are due within 10 days of the cancellation notice, and the Venue has no obligation to re-book the date or reduce the fee.\n\n**Notes for reviewer**\n*   **Risk:** The clause contains a potential ambiguity regarding the calculation of the \"90 days\" threshold. Specifically, the phrase \"more than 90 days\" versus \"90 days or less\" creates a logical gap if the cancellation occurs exactly 90 days prior; however, the second condition explicitly covers \"90 days or less,\" so an exact 90-day cancellation triggers the 100% fee. While logically consistent, this phrasing can be confusing to clients.\n*   **Recommendation:** Consider clarifying the timeline by defining a specific \"Cut-off Date\" (e.g., \"90 days prior to the Event Date\") to eliminate any confusion about whether the 90-day mark falls into the 50% or 100% bracket.\n*   **Risk:** The requirement for cancellation fees to be paid \"within 10 days of the cancellation notice\" creates a timing risk for the Venue if the notice is given late in the day (e.g., Friday at 5 PM) and the 10-day period counts calendar days including weekends/holidays, potentially making payment due on a date when the Venue's finance team is closed.\n*   **Recommendation:** Specify whether the count is \"business days\" or \"calendar days,\" or explicitly state that the payment is due by a specific calendar date (e.g., \"within 10 business days\" or \"no later than [Date]\").\n*   **Risk:** The clause states the Venue has \"no obligation to re-book the date or reduce the fee.\" While this protects revenue, it removes the Venue's flexibility to mitigate losses if they cannot secure a replacement client.\n*   **Recommendation:** Ensure the commercial strategy accepts that the Venue will absorb zero penalty for lost opportunity cost beyond the stated fees. If the Venue expects to mitigate damages by finding a replacement, this absolute prohibition should be removed or qualified.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.2,
+ "revised": false
+}

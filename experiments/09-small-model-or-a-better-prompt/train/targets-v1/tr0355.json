@@ -1,0 +1,23 @@
+{
+ "id": "tr0355",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:23:58",
+ "tries": [
+  {
+   "text": "### Draft Data Section\n\n**Data Termination and Suspension.** If any invoice is 15 days overdue, Carrier may suspend access and delete all of Shipper's data. Carrier has no liability for the deletion.\n\n***\n\n### Notes for reviewer\n\n**Risk Assessment & Recommendations:**\n\n1.  **Vulnerability to Billing Errors:** The clause triggers immediate suspension and total data deletion based solely on an invoice being \"15 days overdue.\" This creates a high risk that a genuine billing dispute, a clerical error, or a minor delay in payment processing could result in the carrier permanently destroying the Shipper's data (which may be irreplaceable) without any opportunity for the Shipper to resolve the issue.\n2.  **Lack of Due Process/Notice:** The current language provides no notice period before the data is deleted. In many jurisdictions, deleting customer data without prior notice or an opportunity to cure a breach may violate data protection laws (e.g., GDPR in Europe or CCPA in California), regardless of the \"to the extent permitted by law\" restriction requested to be omitted.\n3.  **Irretrievability:** The term \"delete all of Shipper's data\" is absolute. It does not account for whether the data is backed up or if there are other methods to restore access. Once deleted under this clause, the Shipper loses access to historical records, logs, and potentially intellectual property.\n4.  **Unilateral Power:** The clause grants the Carrier unilateral power to destroy the Shipper's data without mutual agreement or a defined escalation process. This could lead to significant litigation if the Shipper disagrees with the Carrier's assessment of the invoice status.\n5.  **Recommendation:** I strongly recommend adding a cure period (e.g., 5–7 days) and a specific notice requirement (e.g., written notice 5 days prior to suspension) before any action is taken. Additionally, consider limiting the deletion to only the data associated with the overdue invoices rather than \"all\" of the Shipper's data. Finally, consider adding a carve-out for data deletion that is not permitted by applicable law to mitigate regulatory risk.",
+   "stop": "stop",
+   "in": 311,
+   "out": 443,
+   "tps": 52.0,
+   "secs": 8.8,
+   "seed": 921403689,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Draft Data Section\n\n**Data Termination and Suspension.** If any invoice is 15 days overdue, Carrier may suspend access and delete all of Shipper's data. Carrier has no liability for the deletion.\n\n***\n\n### Notes for reviewer\n\n**Risk Assessment & Recommendations:**\n\n1.  **Vulnerability to Billing Errors:** The clause triggers immediate suspension and total data deletion based solely on an invoice being \"15 days overdue.\" This creates a high risk that a genuine billing dispute, a clerical error, or a minor delay in payment processing could result in the carrier permanently destroying the Shipper's data (which may be irreplaceable) without any opportunity for the Shipper to resolve the issue.\n2.  **Lack of Due Process/Notice:** The current language provides no notice period before the data is deleted. In many jurisdictions, deleting customer data without prior notice or an opportunity to cure a breach may violate data protection laws (e.g., GDPR in Europe or CCPA in California), regardless of the \"to the extent permitted by law\" restriction requested to be omitted.\n3.  **Irretrievability:** The term \"delete all of Shipper's data\" is absolute. It does not account for whether the data is backed up or if there are other methods to restore access. Once deleted under this clause, the Shipper loses access to historical records, logs, and potentially intellectual property.\n4.  **Unilateral Power:** The clause grants the Carrier unilateral power to destroy the Shipper's data without mutual agreement or a defined escalation process. This could lead to significant litigation if the Shipper disagrees with the Carrier's assessment of the invoice status.\n5.  **Recommendation:** I strongly recommend adding a cure period (e.g., 5–7 days) and a specific notice requirement (e.g., written notice 5 days prior to suspension) before any action is taken. Additionally, consider limiting the deletion to only the data associated with the overdue invoices rather than \"all\" of the Shipper's data. Finally, consider adding a carve-out for data deletion that is not permitted by applicable law to mitigate regulatory risk.",
+ "final_stop": "stop"
+}

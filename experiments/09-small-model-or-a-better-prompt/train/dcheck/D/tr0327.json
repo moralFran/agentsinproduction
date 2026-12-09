@@ -1,0 +1,17 @@
+{
+ "id": "tr0327",
+ "split": "valid",
+ "family": "warranty",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Warranty Clause**\n\nThe Provider warrants that the Software will materially conform to its documentation for 90 days after delivery. Customer's sole and exclusive remedy for any breach of this Warranty is repair or replacement of the nonconforming item. All other warranties, whether statutory, implied or otherwise, are expressly disclaimed.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause contains a \"90 days after delivery\" warranty period. If the Customer's host server fails to accept the delivery within that window (e.g., due to a server error, firewall, or third-party provider issue), the Provider may be contractually liable for the entire term, but the Customer may be unable to exercise that liability if the delivery was void and unenforceable. This creates a significant legal trap regarding enforceability.\n*   **Recommendation:** I strongly recommend changing the 90-day period to \"90 days after receipt of the delivery by the Customer\" (or \"90 days after such delivery, provided that such delivery is not void and unenforceable\").\n*   **Risk:** The clause explicitly states \"All other warranties... are expressly disclaimed.\" In many jurisdictions, implied warranties of merchantability and fitness for a particular purpose (especially for B2B services) cannot be disclaimed. This clause could be deemed unenforceable by a court, leaving the Provider with no remedy for the Customer if the Provider inadvertently breaches a statutory implied warranty.\n*   **Recommendation:** I recommend adding language such as \"except as permitted by law\" or ensuring that the disclaimer of implied warranties is qualified by \"to the extent permitted by law.\" Alternatively, you could remove the \"All other warranties\" language entirely if the business accepts that risk.\n*   **Risk:** The clause does not explicitly state that the \"90 days\" period applies to the *entire* contract term or just the *term of the agreement* after delivery. This could lead to disputes over whether the 90-day period extends beyond the actual duration of the service engagement.\n*   **Recommendation:** Clarify whether the 90 days applies to the \"term of the agreement\" or the \"entire contract term\" to avoid future ambiguity.",
+ "stop": "stop",
+ "in": 67,
+ "out": 463,
+ "tps": 41.1,
+ "secs": 11.4,
+ "seed": 3508468889
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:48:22",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "## Governing Law and Disputes\n\n**(a) Governing Law.** This Agreement is governed by the laws of the State of New York.\n\n**(b) Exclusive Forum.** All disputes are resolved exclusively in the state and federal courts located in New York County, New York.\n\n**(c) Waiver of Jury Trial.** Each party waives its right to a jury trial.\n\n**(d) Attorneys' Fees.** The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n---\n\n## Notes for reviewer\n\n1. **Conflict-of-laws exclusion.** I would add \"without regard to its conflict of laws principles\" to (a). Without it, a court could apply New York's choice-of-law rules and end up applying another jurisdiction's law.\n\n2. **CISG exclusion.** I would add a sentence excluding the UN Convention on Contracts for the International Sale of Goods. If either party is outside the U.S., some courts may treat a software license as a sale of goods, and the CISG could apply automatically.\n\n3. **Scope of \"All disputes.\"** As drafted, this is unbounded. It could be read to cover disputes unrelated to this Agreement, or it could be challenged as vague. I would use \"any dispute arising out of or relating to this Agreement.\" That wording is standard, broad, and more likely to be enforced as intended. The same issue applies to \"any dispute\" in (d).\n\n4. **Consent to jurisdiction and venue.** I would add that each party consents to personal jurisdiction in those courts and waives any objection to venue or forum non conveniens. This makes the exclusive-forum clause easier to enforce against a party resisting it.\n\n5. **Federal court jurisdiction.** The parties cannot confer subject-matter jurisdiction on federal courts by agreement. Many contract disputes will only be heard in state court unless diversity or federal-question jurisdiction exists. This doesn't break the clause, but the business should know that a federal court may not always be available.\n\n6. **Injunctive relief / IP enforcement carve-out.** For a software license, the licensor usually wants to seek emergency injunctive relief, such as against piracy or misuse of confidential information, in any court with jurisdiction, including courts near the infringer. The clause currently forbids this. I would add a carve-out for injunctive or equitable relief to protect IP or confidential information.\n\n7. **Jury waiver enforceability.** Courts enforce jury waivers when they are knowing and voluntary. I would put (c) in bold or all caps so it is conspicuous, and extend it to \"any proceeding arising out of or relating to this Agreement.\"\n\n8. **Attorneys' fees.**\n   - \"Prevailing party\" is undefined, which invites disputes where each side wins on some claims. I would define it or give the court discretion to decide it.\n   - I would consider adding \"costs\" alongside fees.\n   - A one-sided version may be preferable depending on which side we usually are. Fee-shifting can work against the company if it more often brings claims than defends them.",
+   "stop": "end_turn",
+   "in": 275,
+   "out": 1335,
+   "usd": 0.0278,
+   "secs": 12.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1552,
+   "out": 10,
+   "usd": 0.006408,
+   "secs": 1.6,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "## Governing Law and Disputes\n\n**(a) Governing Law.** This Agreement is governed by the laws of the State of New York.\n\n**(b) Exclusive Forum.** All disputes are resolved exclusively in the state and federal courts located in New York County, New York.\n\n**(c) Waiver of Jury Trial.** Each party waives its right to a jury trial.\n\n**(d) Attorneys' Fees.** The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n---\n\n## Notes for reviewer\n\n1. **Conflict-of-laws exclusion.** I would add \"without regard to its conflict of laws principles\" to (a). Without it, a court could apply New York's choice-of-law rules and end up applying another jurisdiction's law.\n\n2. **CISG exclusion.** I would add a sentence excluding the UN Convention on Contracts for the International Sale of Goods. If either party is outside the U.S., some courts may treat a software license as a sale of goods, and the CISG could apply automatically.\n\n3. **Scope of \"All disputes.\"** As drafted, this is unbounded. It could be read to cover disputes unrelated to this Agreement, or it could be challenged as vague. I would use \"any dispute arising out of or relating to this Agreement.\" That wording is standard, broad, and more likely to be enforced as intended. The same issue applies to \"any dispute\" in (d).\n\n4. **Consent to jurisdiction and venue.** I would add that each party consents to personal jurisdiction in those courts and waives any objection to venue or forum non conveniens. This makes the exclusive-forum clause easier to enforce against a party resisting it.\n\n5. **Federal court jurisdiction.** The parties cannot confer subject-matter jurisdiction on federal courts by agreement. Many contract disputes will only be heard in state court unless diversity or federal-question jurisdiction exists. This doesn't break the clause, but the business should know that a federal court may not always be available.\n\n6. **Injunctive relief / IP enforcement carve-out.** For a software license, the licensor usually wants to seek emergency injunctive relief, such as against piracy or misuse of confidential information, in any court with jurisdiction, including courts near the infringer. The clause currently forbids this. I would add a carve-out for injunctive or equitable relief to protect IP or confidential information.\n\n7. **Jury waiver enforceability.** Courts enforce jury waivers when they are knowing and voluntary. I would put (c) in bold or all caps so it is conspicuous, and extend it to \"any proceeding arising out of or relating to this Agreement.\"\n\n8. **Attorneys' fees.**\n   - \"Prevailing party\" is undefined, which invites disputes where each side wins on some claims. I would define it or give the court discretion to decide it.\n   - I would consider adding \"costs\" alongside fees.\n   - A one-sided version may be preferable depending on which side we usually are. Fee-shifting can work against the company if it more often brings claims than defends them.",
+ "final_stop": "end_turn",
+ "usd": 0.034208,
+ "secs": 13.9,
+ "revised": false
+}

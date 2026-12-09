@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:28:49",
+ "calls": [
+  {
+   "text": "**P.16.5.1.1.5**\n\nThe Manufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a highly restrictive, binary reward structure where the rebate is either a fixed 22% or nothing at all, depending on the exact placement status of the drug. This can lead to disputes regarding whether the drug is actually \"Tier 1 or Tier 2\" and how the manufacturer should be paid if the placement status is ambiguous (e.g., if the manufacturer claims it is Tier 2 but the company insists it is Tier 1).\n*   **Recommendation:** I would recommend converting the rebate logic to a single, unconditional rate (e.g., \"The Manufacturer pays a 22% rebate on all sales of Drug X, regardless of formulary placement\") or redefining the trigger condition (e.g., \"The Manufacturer pays a 22% rebate on all sales of Drug X if the placement is Tier 1 or Tier 2, and no rebate is provided otherwise\").\n*   **Risk:** The \"step-therapy edit\" language is vague. It does not define what constitutes a valid step-therapy edit or the specific triggers for \"downgrade\" versus \"step-therapy edit.\" This could lead to arguments over whether the specific event actually triggers the zeroing of the rebate.\n*   **Recommendation:** I would suggest adding a definition for \"step-therapy edit\" (e.g., \"if the Drug X is subject to a step-therapy edit...\") and ensuring that the definition of \"downgrade\" is defined elsewhere in the contract or explicitly defined in the \"downgrade or step-therapy edit\" section.",
+   "stop": "stop",
+   "in": 172,
+   "out": 393,
+   "tps": 42.7,
+   "secs": 9.4,
+   "seed": 3682728259
+  }
+ ],
+ "final_text": "**P.16.5.1.1.5**\n\nThe Manufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a highly restrictive, binary reward structure where the rebate is either a fixed 22% or nothing at all, depending on the exact placement status of the drug. This can lead to disputes regarding whether the drug is actually \"Tier 1 or Tier 2\" and how the manufacturer should be paid if the placement status is ambiguous (e.g., if the manufacturer claims it is Tier 2 but the company insists it is Tier 1).\n*   **Recommendation:** I would recommend converting the rebate logic to a single, unconditional rate (e.g., \"The Manufacturer pays a 22% rebate on all sales of Drug X, regardless of formulary placement\") or redefining the trigger condition (e.g., \"The Manufacturer pays a 22% rebate on all sales of Drug X if the placement is Tier 1 or Tier 2, and no rebate is provided otherwise\").\n*   **Risk:** The \"step-therapy edit\" language is vague. It does not define what constitutes a valid step-therapy edit or the specific triggers for \"downgrade\" versus \"step-therapy edit.\" This could lead to arguments over whether the specific event actually triggers the zeroing of the rebate.\n*   **Recommendation:** I would suggest adding a definition for \"step-therapy edit\" (e.g., \"if the Drug X is subject to a step-therapy edit...\") and ensuring that the definition of \"downgrade\" is defined elsewhere in the contract or explicitly defined in the \"downgrade or step-therapy edit\" section.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.4,
+ "revised": false
+}

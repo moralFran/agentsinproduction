@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:07:45",
+ "calls": [
+  {
+   "text": "**Ren\n\n**Renewal Clause**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause contains a significant financial penalty mechanism (\"Fees... increase by 9% over the fees for the prior term\") without a cap on the total duration of the contract or the total amount of fees paid. This creates a high risk of unbounded cost escalation that could make the deal commercially unviable or lead to disputes regarding whether the increase was intended as a business decision or a penalty.\n*   **Recommendation:** I strongly recommend adding a cap on the total fees paid or the total term length of the contract to ensure the deal remains enforceable and commercially reasonable. Additionally, consider clarifying that the fee increase is a standard business practice for the specific service lines or products involved, and if the contract is not automatically renewed, the fee for the next term would be the current fee (if no increase occurs), or the agreement terminates.\n*   **Observation:** The current draft is entirely one-sided, allowing the \"either party\" to terminate by non-renewal for the *current* term's end date, but the fee structure is rigid and tied strictly to the prior term's fees. This can make the contract difficult to negotiate for future cost increases or changes in business volume if the \"prior term\" was not a standard commercial agreement (e.g., if the prior term was a free trial or a heavily discounted price).",
+   "stop": "stop",
+   "in": 89,
+   "out": 359,
+   "tps": 40.4,
+   "secs": 9.1,
+   "seed": 2688318667
+  }
+ ],
+ "final_text": "**Ren\n\n**Renewal Clause**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause contains a significant financial penalty mechanism (\"Fees... increase by 9% over the fees for the prior term\") without a cap on the total duration of the contract or the total amount of fees paid. This creates a high risk of unbounded cost escalation that could make the deal commercially unviable or lead to disputes regarding whether the increase was intended as a business decision or a penalty.\n*   **Recommendation:** I strongly recommend adding a cap on the total fees paid or the total term length of the contract to ensure the deal remains enforceable and commercially reasonable. Additionally, consider clarifying that the fee increase is a standard business practice for the specific service lines or products involved, and if the contract is not automatically renewed, the fee for the next term would be the current fee (if no increase occurs), or the agreement terminates.\n*   **Observation:** The current draft is entirely one-sided, allowing the \"either party\" to terminate by non-renewal for the *current* term's end date, but the fee structure is rigid and tied strictly to the prior term's fees. This can make the contract difficult to negotiate for future cost increases or changes in business volume if the \"prior term\" was not a standard commercial agreement (e.g., if the prior term was a free trial or a heavily discounted price).",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

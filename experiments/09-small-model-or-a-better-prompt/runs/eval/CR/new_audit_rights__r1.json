@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:39",
+ "calls": [
+  {
+   "text": "**Audit Rights**\n\n1. **Audit Rights.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice.\n\n2. **Audit Costs.** Supplier bears all costs of every audit.\n\n3. **Refund.** If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Facilities\":** The clause grants Buyer access to Supplier's \"facilities.\" In practice, this could be interpreted broadly to include physical premises, third-party logistics centers, or even facilities of unrelated subsidiaries if the contract definition of \"Supplier\" or \"Agreement\" is not strictly defined elsewhere. This could create significant operational disruption or liability if the Buyer accesses areas not directly related to the specific goods/services under this Agreement.\n*   **Refund Calculation Ambiguity:** The phrase \"plus an additional 10% of the overcharged amount\" creates a potential calculation ambiguity. Does the 10% penalty apply to the *entire* amount invoiced for the period if the threshold is breached, or strictly to the specific dollar amount that constitutes the \"overcharge\"? For example, if the overcharge is $10,000, does the refund equal $11,000 ($10k + 10% of $10k) or does it imply a different compounding mechanism? Without precise mathematical definitions, this could lead to disputes during enforcement.\n*   **Notice Timing:** \"2 business days' notice\" relies on the definition of \"business days.\" If the quarter ends on a weekend or holiday, the timing of the audit window could be unintentionally delayed or advanced depending on local jurisdiction laws regarding holidays, which might not align with the Supplier's internal scheduling.\n*   **Liability Cap:** The penalty (10% of the overcharge) is uncapped. If a systemic pricing error results in a massive overcharge across millions of dollars, this clause exposes the Supplier to a penalty that may be disproportionately high relative to the contract value or other damages, potentially triggering disproportionate liability clauses elsewhere in the agreement.\n*   **Audit Duration/Access:** The clause does not specify the maximum duration of the audit (e.g., 5 business days), which could lead to prolonged access to the Supplier's premises, causing significant business interruption.\n*   **Remedies Scope:** The clause only addresses refunds for overcharges. It does not specify remedies for undercharges (if the Supplier undercharged), nor does it address what happens if the audit reveals compliance issues other than pricing (e.g., quality defects, safety violations).",
+   "stop": "stop",
+   "in": 213,
+   "out": 583,
+   "tps": 52.1,
+   "secs": 11.4,
+   "seed": 3864554616
+  }
+ ],
+ "final_text": "**Audit Rights**\n\n1. **Audit Rights.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice.\n\n2. **Audit Costs.** Supplier bears all costs of every audit.\n\n3. **Refund.** If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Facilities\":** The clause grants Buyer access to Supplier's \"facilities.\" In practice, this could be interpreted broadly to include physical premises, third-party logistics centers, or even facilities of unrelated subsidiaries if the contract definition of \"Supplier\" or \"Agreement\" is not strictly defined elsewhere. This could create significant operational disruption or liability if the Buyer accesses areas not directly related to the specific goods/services under this Agreement.\n*   **Refund Calculation Ambiguity:** The phrase \"plus an additional 10% of the overcharged amount\" creates a potential calculation ambiguity. Does the 10% penalty apply to the *entire* amount invoiced for the period if the threshold is breached, or strictly to the specific dollar amount that constitutes the \"overcharge\"? For example, if the overcharge is $10,000, does the refund equal $11,000 ($10k + 10% of $10k) or does it imply a different compounding mechanism? Without precise mathematical definitions, this could lead to disputes during enforcement.\n*   **Notice Timing:** \"2 business days' notice\" relies on the definition of \"business days.\" If the quarter ends on a weekend or holiday, the timing of the audit window could be unintentionally delayed or advanced depending on local jurisdiction laws regarding holidays, which might not align with the Supplier's internal scheduling.\n*   **Liability Cap:** The penalty (10% of the overcharge) is uncapped. If a systemic pricing error results in a massive overcharge across millions of dollars, this clause exposes the Supplier to a penalty that may be disproportionately high relative to the contract value or other damages, potentially triggering disproportionate liability clauses elsewhere in the agreement.\n*   **Audit Duration/Access:** The clause does not specify the maximum duration of the audit (e.g., 5 business days), which could lead to prolonged access to the Supplier's premises, causing significant business interruption.\n*   **Remedies Scope:** The clause only addresses refunds for overcharges. It does not specify remedies for undercharges (if the Supplier undercharged), nor does it address what happens if the audit reveals compliance issues other than pricing (e.g., quality defects, safety violations).",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

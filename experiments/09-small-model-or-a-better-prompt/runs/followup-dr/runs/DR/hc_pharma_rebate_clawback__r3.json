@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:32:44",
+ "calls": [
+  {
+   "text": "**P.10 PBM Formulary Rebate**\n\nThe Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision that reduces the *entire* quarter's rebate to zero if the Drug X is downgraded or edited, even if the quarterly rebate was already paid. This can be a significant financial loss for the Manufacturer and may be unenforceable or unenforceable for future periods depending on the governing law and the specific contract agreement.\n*   **Recommendation:** Consider changing the 22% rebate to a refund of the *entire* contract value or a fixed percentage of the total contract value, or conversely, ensure the commercial goal is to protect the Manufacturer's total contract revenue from the drug's formulary status.\n*   **Risk:** The clause applies strictly to \"Drug X\" without defining the scope of \"Drug X\" (e.g., is it a specific generic drug, a specific branded product, or a category of products). This can lead to disputes regarding whether a specific product actually holds \"exclusive Tier 1 or Tier 2\" status at the time of calculation.\n*   **Recommendation:** Define \"Drug X\" clearly (e.g., by name, generic name, or category) to avoid ambiguity.\n*   **Risk:** The clause contains no definition of \"step-therapy edit.\" This term is vague and could lead to significant disagreement during a dispute, as it does not define the scope or mechanism of the edit required to trigger the zero rebate.\n*   **Recommendation:** Consider either defining the mechanism for \"step-therapy edit\" (e.g., \"if the Drug X was subject to any step-therapy edit or modification in the last 12 months\") or removing the \"step-therapy edit\" condition entirely if it was not explicitly defined in the main contract.\n*   **Risk:** The \"entire quarter's rebate\" language is specific. If the contract is annual or monthly, this could be problematic for long-term planning and might lead to confusion about the timing of the rebate.\n*   **Recommendation:** Consider changing \"quarter's rebate\" to \"annual rebate\" or \"monthly rebate\" to align with the contract term, if this was a commercial decision you made and are now implementing.",
+   "stop": "stop",
+   "in": 172,
+   "out": 524,
+   "tps": 41.9,
+   "secs": 12.7,
+   "seed": 2077725816
+  }
+ ],
+ "final_text": "**P.10 PBM Formulary Rebate**\n\nThe Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision that reduces the *entire* quarter's rebate to zero if the Drug X is downgraded or edited, even if the quarterly rebate was already paid. This can be a significant financial loss for the Manufacturer and may be unenforceable or unenforceable for future periods depending on the governing law and the specific contract agreement.\n*   **Recommendation:** Consider changing the 22% rebate to a refund of the *entire* contract value or a fixed percentage of the total contract value, or conversely, ensure the commercial goal is to protect the Manufacturer's total contract revenue from the drug's formulary status.\n*   **Risk:** The clause applies strictly to \"Drug X\" without defining the scope of \"Drug X\" (e.g., is it a specific generic drug, a specific branded product, or a category of products). This can lead to disputes regarding whether a specific product actually holds \"exclusive Tier 1 or Tier 2\" status at the time of calculation.\n*   **Recommendation:** Define \"Drug X\" clearly (e.g., by name, generic name, or category) to avoid ambiguity.\n*   **Risk:** The clause contains no definition of \"step-therapy edit.\" This term is vague and could lead to significant disagreement during a dispute, as it does not define the scope or mechanism of the edit required to trigger the zero rebate.\n*   **Recommendation:** Consider either defining the mechanism for \"step-therapy edit\" (e.g., \"if the Drug X was subject to any step-therapy edit or modification in the last 12 months\") or removing the \"step-therapy edit\" condition entirely if it was not explicitly defined in the main contract.\n*   **Risk:** The \"entire quarter's rebate\" language is specific. If the contract is annual or monthly, this could be problematic for long-term planning and might lead to confusion about the timing of the rebate.\n*   **Recommendation:** Consider changing \"quarter's rebate\" to \"annual rebate\" or \"monthly rebate\" to align with the contract term, if this was a commercial decision you made and are now implementing.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.7,
+ "revised": false
+}

@@ -1,0 +1,26 @@
+{
+ "prompt_id": "new_acceptance_deemed",
+ "arm": "A",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": null,
+ "t": "2026-12-08T20:30:18",
+ "calls": [
+  {
+   "role": "A-draft",
+   "text": "**Acceptance.** Each Deliverable shall be deemed accepted by Customer at the end of the fifth (5th) Business Day following its delivery to Customer, unless, within that period, Customer delivers to Contractor a written notice of rejection that identifies with reasonable specificity each respect in which the Deliverable fails to conform in any material respect to the applicable specifications or acceptance criteria set forth in this Agreement or the applicable Statement of Work (each, a \"Nonconformity\"). A notice of rejection that does not identify specific Nonconformities shall be ineffective, and the Deliverable shall be deemed accepted at the end of such five (5) Business Day period. Upon receipt of an effective notice of rejection, Contractor shall correct the identified Nonconformities and redeliver the corrected Deliverable to Customer within [__] Business Days [a commercially reasonable time]. Contractor shall have one (1) opportunity to correct a rejected Deliverable, and the corrected Deliverable shall be deemed accepted by Customer upon its redelivery. For purposes of this Section, \"Business Day\" means any day other than a Saturday, Sunday, or day on which commercial banks in [City, State] are authorized or required by law to close.\n\n---\n\nA few drafting notes:\n\n- **Correction deadline:** Your instructions didn't specify how long Contractor has to redeliver, so I've bracketed it. Fill in a fixed number of days or keep the \"commercially reasonable\" standard.\n- **Acceptance on redelivery:** As instructed, the corrected Deliverable is accepted automatically on redelivery, with no second review period. This strongly favors Contractor. If you represent Customer, or expect pushback, consider limiting deemed acceptance to corrections that actually cure the listed Nonconformities, or adding a short verification window.\n- **Defined terms:** The clause assumes \"Deliverable\" and \"Statement of Work\" are defined elsewhere in the agreement. I included a \"Business Day\" definition in case it isn't. Delete it if it's already defined.\n- **Warranty interaction:** Consider confirming elsewhere in the agreement whether acceptance waives or preserves any warranty claims for defects found later.",
+   "stop": "end_turn",
+   "in": 117,
+   "out": 995,
+   "usd": 0.020368,
+   "secs": 9.7,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Acceptance.** Each Deliverable shall be deemed accepted by Customer at the end of the fifth (5th) Business Day following its delivery to Customer, unless, within that period, Customer delivers to Contractor a written notice of rejection that identifies with reasonable specificity each respect in which the Deliverable fails to conform in any material respect to the applicable specifications or acceptance criteria set forth in this Agreement or the applicable Statement of Work (each, a \"Nonconformity\"). A notice of rejection that does not identify specific Nonconformities shall be ineffective, and the Deliverable shall be deemed accepted at the end of such five (5) Business Day period. Upon receipt of an effective notice of rejection, Contractor shall correct the identified Nonconformities and redeliver the corrected Deliverable to Customer within [__] Business Days [a commercially reasonable time]. Contractor shall have one (1) opportunity to correct a rejected Deliverable, and the corrected Deliverable shall be deemed accepted by Customer upon its redelivery. For purposes of this Section, \"Business Day\" means any day other than a Saturday, Sunday, or day on which commercial banks in [City, State] are authorized or required by law to close.\n\n---\n\nA few drafting notes:\n\n- **Correction deadline:** Your instructions didn't specify how long Contractor has to redeliver, so I've bracketed it. Fill in a fixed number of days or keep the \"commercially reasonable\" standard.\n- **Acceptance on redelivery:** As instructed, the corrected Deliverable is accepted automatically on redelivery, with no second review period. This strongly favors Contractor. If you represent Customer, or expect pushback, consider limiting deemed acceptance to corrections that actually cure the listed Nonconformities, or adding a short verification window.\n- **Defined terms:** The clause assumes \"Deliverable\" and \"Statement of Work\" are defined elsewhere in the agreement. I included a \"Business Day\" definition in case it isn't. Delete it if it's already defined.\n- **Warranty interaction:** Consider confirming elsewhere in the agreement whether acceptance waives or preserves any warranty claims for defects found later.",
+ "final_stop": "end_turn",
+ "usd": 0.020368,
+ "secs": 9.7,
+ "revised": false
+}

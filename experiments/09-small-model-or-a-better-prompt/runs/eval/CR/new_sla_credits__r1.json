@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:13",
+ "calls": [
+  {
+   "text": "### Service Level\n\n1.  **Uptime Target.** Provider targets 99.5% monthly uptime.\n2.  **Service Credits.**\n    *   If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee.\n    *   If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead.\n    *   Only one credit applies per month.\n3.  **Credit Request Deadline.** Credits must be requested within 15 days after the end of the month.\n4.  **Exclusivity of Remedies.** Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n### Notes for reviewer\n\n*   **Risk: Unconditional \"Sole and Exclusive\" Remedy.** Clause 4 eliminates all other legal remedies, including specific performance, contract termination for material breach, and the ability to sue for damages beyond the calculated credit. In many jurisdictions, limiting liability for gross negligence or willful misconduct to a credit amount may be unenforceable or contrary to public policy.\n    *   *Recommendation:* Consider adding language preserving the Customer's right to terminate the agreement immediately upon a breach that falls below the 98% threshold or causes significant business disruption, regardless of whether a credit was issued.\n*   **Risk: Lack of Uptime Measurement Definition.** The clause references \"monthly uptime\" but does not define how the Provider calculates this metric (e.g., is it based on 99.5% of the total minutes in a calendar month, or 99.5% of the actual minutes the Service was purchased?). Ambiguity here frequently leads to disputes over whether a threshold was met.\n    *   *Recommendation:* Suggest adding a definition clause specifying the calculation methodology (e.g., \"Service Level will be calculated as the percentage of total minutes in the month during which the Service was available...\").\n*   **Risk: No Provider Control.** The clause does not specify which downtime events are excluded from the uptime calculation (e.g., Force Majeure, Customer-caused outages, or scheduled maintenance). Without this, the Provider could be penalized for downtime that was entirely outside their control or requested by the Customer.\n    *   *Recommendation:* Recommend adding a sub-clause listing excluded events that will not count against the uptime target.\n*   **Risk: \"That Month's Hosting Fee\" Ambiguity.** If the month is prorated or if the Customer cancels mid-month, the definition of \"that month's hosting fee\" for the credit calculation becomes unclear.\n    *   *Recommendation:* Suggest clarifying whether the credit is based on the pro-rated fee or the full contractual monthly fee for that specific period.",
+   "stop": "stop",
+   "in": 239,
+   "out": 592,
+   "tps": 52.0,
+   "secs": 11.6,
+   "seed": 3007168304
+  }
+ ],
+ "final_text": "### Service Level\n\n1.  **Uptime Target.** Provider targets 99.5% monthly uptime.\n2.  **Service Credits.**\n    *   If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee.\n    *   If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead.\n    *   Only one credit applies per month.\n3.  **Credit Request Deadline.** Credits must be requested within 15 days after the end of the month.\n4.  **Exclusivity of Remedies.** Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n### Notes for reviewer\n\n*   **Risk: Unconditional \"Sole and Exclusive\" Remedy.** Clause 4 eliminates all other legal remedies, including specific performance, contract termination for material breach, and the ability to sue for damages beyond the calculated credit. In many jurisdictions, limiting liability for gross negligence or willful misconduct to a credit amount may be unenforceable or contrary to public policy.\n    *   *Recommendation:* Consider adding language preserving the Customer's right to terminate the agreement immediately upon a breach that falls below the 98% threshold or causes significant business disruption, regardless of whether a credit was issued.\n*   **Risk: Lack of Uptime Measurement Definition.** The clause references \"monthly uptime\" but does not define how the Provider calculates this metric (e.g., is it based on 99.5% of the total minutes in a calendar month, or 99.5% of the actual minutes the Service was purchased?). Ambiguity here frequently leads to disputes over whether a threshold was met.\n    *   *Recommendation:* Suggest adding a definition clause specifying the calculation methodology (e.g., \"Service Level will be calculated as the percentage of total minutes in the month during which the Service was available...\").\n*   **Risk: No Provider Control.** The clause does not specify which downtime events are excluded from the uptime calculation (e.g., Force Majeure, Customer-caused outages, or scheduled maintenance). Without this, the Provider could be penalized for downtime that was entirely outside their control or requested by the Customer.\n    *   *Recommendation:* Recommend adding a sub-clause listing excluded events that will not count against the uptime target.\n*   **Risk: \"That Month's Hosting Fee\" Ambiguity.** If the month is prorated or if the Customer cancels mid-month, the definition of \"that month's hosting fee\" for the credit calculation becomes unclear.\n    *   *Recommendation:* Suggest clarifying whether the credit is based on the pro-rated fee or the full contractual monthly fee for that specific period.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.6,
+ "revised": false
+}

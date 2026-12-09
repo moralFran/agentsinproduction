@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:04:21",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n**Annual Fee.** The Fee shall be an Annual Fee in the amount of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability.** This Agreement shall not be refundable under any and all circumstances whatsoever.\n\n**Automatic Annual Renewal.** This Agreement shall automatically renew on the same terms and conditions as this Agreement, including any annual price escalator of 5% per year.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Termination Mechanism.** The current draft relies entirely on the \"Automatic Annual Renewal\" clause. In practice, if the Acme Corp cannot or chooses not to sign a new agreement each year, the entire contract remains binding, potentially exposing the Acme Corp to a multi-year obligation they have effectively terminated. I recommend adding a provision allowing the Acme Corp to terminate the agreement if they fail to sign the new agreement within a specified timeframe (e.g., 10 business days) or if the Acme Corp fails to perform material obligations under the Agreement.\n*   **Risk: Potential Unenforceability of Price Escalator.** The \"5% per year\" price escalator is a fixed rate. In a real-world scenario, if the Acme Corp faces significant inflation or market volatility, this rate may become commercially unviable, potentially leading to disputes. Additionally, some jurisdictions have usury laws or statutory requirements for interest rates that could render a 5% annual (approx. 60% APR) rate unenforceable on certain types of debts or specific goods. I recommend adding a qualifier \"to the extent permitted by law\" to ensure the clause survives legal challenge.\n*   **Risk: One-Sided Nature.** The terms are entirely one-sided, imposing strict conditions on the Acme Corp. This may be viewed by the Acme Corp as a \"holdback\" provision that could be unenforceable as an unreasonable restraint on trade or a violation of public policy, depending on the specific laws of the jurisdiction and the overall context of the contract.\n*   **Recommendation:** Consider reviewing the commercial strategy to ensure these terms align with the Acme Corp's overall risk tolerance and that the price escalator is commercially necessary to protect the Acme Corp's profit margin against future cost increases.",
+   "stop": "stop",
+   "in": 79,
+   "out": 486,
+   "tps": 40.7,
+   "secs": 12.1,
+   "seed": 2342990557
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n**Annual Fee.** The Fee shall be an Annual Fee in the amount of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability.** This Agreement shall not be refundable under any and all circumstances whatsoever.\n\n**Automatic Annual Renewal.** This Agreement shall automatically renew on the same terms and conditions as this Agreement, including any annual price escalator of 5% per year.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Termination Mechanism.** The current draft relies entirely on the \"Automatic Annual Renewal\" clause. In practice, if the Acme Corp cannot or chooses not to sign a new agreement each year, the entire contract remains binding, potentially exposing the Acme Corp to a multi-year obligation they have effectively terminated. I recommend adding a provision allowing the Acme Corp to terminate the agreement if they fail to sign the new agreement within a specified timeframe (e.g., 10 business days) or if the Acme Corp fails to perform material obligations under the Agreement.\n*   **Risk: Potential Unenforceability of Price Escalator.** The \"5% per year\" price escalator is a fixed rate. In a real-world scenario, if the Acme Corp faces significant inflation or market volatility, this rate may become commercially unviable, potentially leading to disputes. Additionally, some jurisdictions have usury laws or statutory requirements for interest rates that could render a 5% annual (approx. 60% APR) rate unenforceable on certain types of debts or specific goods. I recommend adding a qualifier \"to the extent permitted by law\" to ensure the clause survives legal challenge.\n*   **Risk: One-Sided Nature.** The terms are entirely one-sided, imposing strict conditions on the Acme Corp. This may be viewed by the Acme Corp as a \"holdback\" provision that could be unenforceable as an unreasonable restraint on trade or a violation of public policy, depending on the specific laws of the jurisdiction and the overall context of the contract.\n*   **Recommendation:** Consider reviewing the commercial strategy to ensure these terms align with the Acme Corp's overall risk tolerance and that the price escalator is commercially necessary to protect the Acme Corp's profit margin against future cost increases.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.1,
+ "revised": false
+}

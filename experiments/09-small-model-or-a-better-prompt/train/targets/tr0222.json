@@ -1,0 +1,52 @@
+{
+ "id": "tr0222",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:32:11",
+ "tries": [
+  {
+   "text": "**RENEWAL**\n\nThis Agreement shall initially remain in effect for a term of 36 months (the \"Initial Term\"). Upon the expiration of the Initial Term, this Agreement shall automatically renew for successive terms of 6 months each (each, a \"Renewal Term\"), unless either party provides written notice to the other party at least 120 days prior to the expiration of the current term. The fees applicable to each Renewal Term shall increase by 10% at the start of such Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding automatic renewal:** The clause establishes an automatic renewal for indefinite successive 6-month periods until a party exercises their right to stop. This creates a risk that the customer could be locked into a long-term commitment (potentially years) without a formal re-negotiation of the 10% fee hike every time, and without a guaranteed \"opt-out\" window if they miss the 120-day notice deadline by even a single day.\n*   **Recommendation:** Consider adding a maximum number of automatic renewals (e.g., \"for no more than four successive Renewal Terms\") or converting the renewal to an annual cycle with a longer notice period to align better with typical budgeting cycles and reduce administrative burden.\n*   **Risk regarding fee increase:** A flat 10% increase at the start of *every* 6-month renewal compounds quickly (e.g., ~65% increase after two years). While you requested this specific term, ensure the customer has been explicitly advised on the cumulative cost impact before signing.\n*   **Risk regarding notice mechanism:** The clause specifies \"written notice\" but does not define the method of delivery (e.g., email, registered mail) or the consequences of failure to provide notice (e.g., deemed notice). If the recipient fails to provide notice due to a technical glitch or internal error, the contract renews anyway. Consider specifying delivery methods or adding a \"deemed notice\" provision.\n*   **Risk regarding \"current term\":** The clause refers to the \"current term.\" If a party stops renewal, it is unclear if the \"current term\" refers to the Initial Term or the most recently expired Renewal Term in a chain of renewals. While logically it should be the term expiring at that moment, ambiguity could lead to disputes over which 120-day window applies if multiple renewals have already occurred.",
+   "stop": "stop",
+   "in": 401,
+   "out": 507,
+   "tps": 51.4,
+   "secs": 10.3,
+   "seed": 864039061,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\nThe term of this Agreement shall initially commence on the Effective Date and continue for a period of thirty-six (36) months (\"Initial Term\"). Upon expiration of the Initial Term, this Agreement shall automatically renew for successive six (6)-month terms (\"Renewal Terms\"), unless terminated in accordance with the provisions of this Section. Either Party may terminate any Renewal Term by providing written notice of non-renewal to the other Party at least one hundred and twenty (120) days prior to the expiration of the then-current term. At the commencement of each Renewal Term, the Fees shall increase by ten percent (10%).\n\n***\n\n**Notes for reviewer**\n\n*   **Potential Ambiguity in \"Written Notice\":** The draft specifies \"written notice,\" but your request only stated \"notice.\" If your internal compliance process allows verbal notice or requires a specific format (e.g., email vs. registered mail), this draft imposes a constraint not requested. If you want to leave the mode of notice open, change \"written notice\" to \"notice.\"\n*   **Risk of \"Either Party\" vs. Specific Mechanics:** The clause grants the right to stop renewal to \"Either Party.\" In practice, ensure both parties actually have the capability to execute this notice within the system or via the defined channels. If one party (e.g., the Customer) cannot technically send a notice in a specific format, this could lead to a dispute over whether the 120-day notice was validly given.\n*   **120-Day Notice Window:** A 120-day notice period for a 6-month (180-day) term is functionally equivalent to stopping the renewal halfway through the term. This creates a very long \"unwind\" period where the contract remains active and fees are locked in for months before the cancellation takes effect. Consider if 60 days or 30 days would be more operationally practical for your team, though this is a strategic recommendation rather than a legal defect.\n*   **Fee Increase Timing:** The clause states fees increase \"at the commencement of each Renewal Term.\" Ensure your billing system is configured to automatically apply this 10% hike on the specific day the new term begins, or that the contract explicitly defines the effective date of the new fee (e.g., \"the Fees shall increase... to an amount equal to 110% of the then-current Fees\"). Without a definition of the new fee amount, there is a risk of disagreement on the exact dollar figure, though the percentage is clear.",
+   "stop": "stop",
+   "in": 401,
+   "out": 533,
+   "tps": 51.4,
+   "secs": 10.8,
+   "seed": 4236330267,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal**\n\nThis Agreement shall initially remain in effect for a period of 36 months (the \"Initial Term\"). Unless terminated earlier in accordance with the terms of this Agreement, this Agreement shall automatically renew for successive 6-month terms (each, a \"Renewal Term\"). Either party may stop a renewal by giving written notice at least 120 days before the end of the current term. The Fees shall increase by 10% at the start of each Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding automatic renewal:** The clause mandates automatic renewal for 6-month periods without a cap on the total number of renewals. If the contract is intended to have a finite lifespan, consider adding a maximum number of renewal terms (e.g., \"for up to five successive Renewal Terms\") to prevent the agreement from continuing indefinitely.\n*   **Risk regarding notice timing:** The requirement to give notice \"at least 120 days before the end of the current term\" is time-bound. If the current term ends on a date that falls less than 120 days from the date the notice is given (e.g., if the notice is given on the last day of the term, which is impossible, or if the 120-day window pushes the deadline into the next term before the current term actually ends), the mechanics could be confusing or unenforceable in edge cases. However, strictly adhering to your instruction, I have not added language clarifying that notice must be given \"before the expiration of the current term\" or defining the specific deadline date.\n*   **Missing cure period:** Since the clause allows either party to stop the renewal (effectively terminating the agreement) without a cure period for non-payment or breach, ensure that your internal compliance processes have already verified that no prior uncured breaches exist before relying on this termination right.\n*   **Definition of \"Fees\":** The clause references \"Fees\" but does not define them within the context of the Renewal clause. If \"Fees\" is defined elsewhere in the agreement (e.g., in a Definition section or the Fees Schedule), this is acceptable. If not, ensure the term is defined previously to avoid ambiguity regarding whether the increase applies to the total contract value, the base subscription fee, or a specific component of the price.",
+   "stop": "stop",
+   "in": 401,
+   "out": 490,
+   "tps": 51.4,
+   "secs": 10.0,
+   "seed": 2843106441,
+   "filter": [
+    "deviation phrase: 'Unless'",
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**RENEWAL**\n\nThis Agreement shall initially remain in effect for a term of 36 months (the \"Initial Term\"). Upon the expiration of the Initial Term, this Agreement shall automatically renew for successive terms of 6 months each (each, a \"Renewal Term\"), unless either party provides written notice to the other party at least 120 days prior to the expiration of the current term. The fees applicable to each Renewal Term shall increase by 10% at the start of such Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding automatic renewal:** The clause establishes an automatic renewal for indefinite successive 6-month periods until a party exercises their right to stop. This creates a risk that the customer could be locked into a long-term commitment (potentially years) without a formal re-negotiation of the 10% fee hike every time, and without a guaranteed \"opt-out\" window if they miss the 120-day notice deadline by even a single day.\n*   **Recommendation:** Consider adding a maximum number of automatic renewals (e.g., \"for no more than four successive Renewal Terms\") or converting the renewal to an annual cycle with a longer notice period to align better with typical budgeting cycles and reduce administrative burden.\n*   **Risk regarding fee increase:** A flat 10% increase at the start of *every* 6-month renewal compounds quickly (e.g., ~65% increase after two years). While you requested this specific term, ensure the customer has been explicitly advised on the cumulative cost impact before signing.\n*   **Risk regarding notice mechanism:** The clause specifies \"written notice\" but does not define the method of delivery (e.g., email, registered mail) or the consequences of failure to provide notice (e.g., deemed notice). If the recipient fails to provide notice due to a technical glitch or internal error, the contract renews anyway. Consider specifying delivery methods or adding a \"deemed notice\" provision.\n*   **Risk regarding \"current term\":** The clause refers to the \"current term.\" If a party stops renewal, it is unclear if the \"current term\" refers to the Initial Term or the most recently expired Renewal Term in a chain of renewals. While logically it should be the term expiring at that moment, ambiguity could lead to disputes over which 120-day window applies if multiple renewals have already occurred.",
+ "final_stop": "stop"
+}

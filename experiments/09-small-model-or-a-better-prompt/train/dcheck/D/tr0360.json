@@ -1,0 +1,17 @@
+{
+ "id": "tr0360",
+ "split": "valid",
+ "family": "liability",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Limitation of Liability**\n\nAgency's total aggregate liability for all claims is capped at $10,000. Agency is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding data breach claims:** The instruction to include \"data breach\" claims within the scope of the liability cap is a high-risk provision for the Agency. In many jurisdictions (including the US under common law principles or specific statutes like the UCC and common law principles for negligence/tort, and the EU under specific consumer protection laws), liability caps that attempt to limit or exclude liability for data breaches or fundamental breaches of contract are unenforceable. This clause creates a significant risk that the entire clause may be struck down entirely, rendering the $10,000 cap useless for any future claims, including claims arising from data breaches.\n*   **Recommendation:** I strongly recommend either adding a carve-out stating that the liability cap does not apply to data breach claims (or that the cap is void and unenforceable in such cases) or removing data breach claims from the scope of claims subject to the cap entirely.\n*   **Recommendation regarding \"every claim\":** The phrase \"These limits apply to every claim, including data breach and confidentiality claims\" is extremely broad. \"Every claim\" typically includes claims arising from the Agency's gross negligence, willful misconduct, or fundamental breach of contract, which are often excluded from liability caps to ensure enforceability. Additionally, excluding liability for \"confidentiality\" claims can lead to disputes over whether the breach was actually caused by the Agency's actions or by third-party error.\n*   **Recommendation regarding \"lost revenue\":** \"Lost revenue\" can be a significant form of damage in commercial contexts (e.g., if the Agency's failure to perform results in the loss of a deal with a major client). Excluding this specific type of loss might be a commercial disadvantage for the Client.",
+ "stop": "stop",
+ "in": 82,
+ "out": 424,
+ "tps": 41.4,
+ "secs": 10.4,
+ "seed": 3276028758
+}

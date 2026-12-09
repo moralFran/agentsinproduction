@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:35:49",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"US hospital system\" is narrow and could be interpreted as excluding non-US systems (e.g., if the vendor sells to a non-US hospital, they are not restricted). This creates a significant gap in the scope of the exclusivity restriction.\n*   **Recommendation:** I recommend changing \"US hospital system\" to \"any hospital system\" or \"any medical service provider\" to ensure the restriction applies broadly, or conversely, limiting it to \"US hospital systems\" if that was the specific business decision you made.\n*   **Risk:** The definition of \"competing analytics software\" is vague. Without a clear definition of what constitutes \"competing\" or \"analytics\" within this specific context, the vendor may inadvertently breach the clause by selling products that are later deemed \"not competing\" or \"not analytics\" based on the strict definition of \"competitor\" or \"product category\" elsewhere in the agreement (which you have not provided).\n*   **Recommendation:** Consider adding a specific definition of \"competing analytics software\" (e.g., by name, functionality, or a functional definition) or relying on a general \"product\" restriction if the vendor's actual product is obviously competitive.",
+   "stop": "stop",
+   "in": 172,
+   "out": 306,
+   "tps": 42.7,
+   "secs": 7.4,
+   "seed": 3933240321
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"US hospital system\" is narrow and could be interpreted as excluding non-US systems (e.g., if the vendor sells to a non-US hospital, they are not restricted). This creates a significant gap in the scope of the exclusivity restriction.\n*   **Recommendation:** I recommend changing \"US hospital system\" to \"any hospital system\" or \"any medical service provider\" to ensure the restriction applies broadly, or conversely, limiting it to \"US hospital systems\" if that was the specific business decision you made.\n*   **Risk:** The definition of \"competing analytics software\" is vague. Without a clear definition of what constitutes \"competing\" or \"analytics\" within this specific context, the vendor may inadvertently breach the clause by selling products that are later deemed \"not competing\" or \"not analytics\" based on the strict definition of \"competitor\" or \"product category\" elsewhere in the agreement (which you have not provided).\n*   **Recommendation:** Consider adding a specific definition of \"competing analytics software\" (e.g., by name, functionality, or a functional definition) or relying on a general \"product\" restriction if the vendor's actual product is obviously competitive.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.4,
+ "revised": false
+}

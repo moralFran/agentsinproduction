@@ -1,0 +1,23 @@
+{
+ "id": "tr0321",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:51:02",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nCarrier shall retain Shipper's logs for a period of six months following the termination of the engagement, after which Carrier shall permanently delete such logs. Carrier reserves the right to retain anonymised statistics derived from the logs indefinitely and to utilize such anonymised statistics for any purpose whatsoever.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term allowing the Carrier to use \"anonymised statistics for any purpose whatsoever\" is extremely broad and creates significant legal exposure. \"Any purpose\" could arguably include selling the data, using it for unrelated marketing, or leveraging it for AI training without specific consent, which may violate data protection laws (such as GDPR or CCPA) depending on the jurisdiction and the nature of the original data.\n*   **Recommendation:** I strongly recommend narrowing this to a specific, business-relevant scope (e.g., \"for operational improvement, product development, and internal analysis\") and replacing \"forever\" with a defined retention period or a standard \"as long as necessary\" phrase tied to legal or regulatory requirements. This protects the Company from claims of misuse and ensures compliance with data minimization principles.",
+   "stop": "stop",
+   "in": 352,
+   "out": 235,
+   "tps": 52.1,
+   "secs": 4.9,
+   "seed": 26651475,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\nCarrier shall retain Shipper's logs for a period of six months following the termination of the engagement, after which Carrier shall permanently delete such logs. Carrier reserves the right to retain anonymised statistics derived from the logs indefinitely and to utilize such anonymised statistics for any purpose whatsoever.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term allowing the Carrier to use \"anonymised statistics for any purpose whatsoever\" is extremely broad and creates significant legal exposure. \"Any purpose\" could arguably include selling the data, using it for unrelated marketing, or leveraging it for AI training without specific consent, which may violate data protection laws (such as GDPR or CCPA) depending on the jurisdiction and the nature of the original data.\n*   **Recommendation:** I strongly recommend narrowing this to a specific, business-relevant scope (e.g., \"for operational improvement, product development, and internal analysis\") and replacing \"forever\" with a defined retention period or a standard \"as long as necessary\" phrase tied to legal or regulatory requirements. This protects the Company from claims of misuse and ensures compliance with data minimization principles.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0366",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:01:26",
+ "tries": [
+  {
+   "text": "**Service Level**\nSupplier targets 99% monthly availability. If availability is below 99% but at least 97%, Buyer gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Buyer's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Ambiguity in Credit Calculation:** The clause states \"15% of that month's fee\" for the 97–99% range but \"25% instead\" for below 97%. The word \"instead\" could be interpreted as replacing the 15% credit entirely, whereas the intent is likely that the credit escalates to 25% (i.e., 25% total). Consider changing \"instead\" to \"25% total\" or rephrasing to explicitly state the tiered nature (e.g., \"15% for the portion between 97% and 99%, and 25% for the portion below 97%\") to avoid calculation disputes.\n*   **Definition of \"Monthly Availability\":** The clause does not define how \"availability\" is calculated (e.g., uptime, repairable time, or operational readiness). Without a defined metric, the Supplier and Buyer may measure availability differently, leading to conflicts over whether the 99% or 97% threshold was met.\n*   **Definition of \"Month's Fee\":** The clause references \"that month's fee\" but does not define whether this refers to the total monthly contract amount or the prorated fee for the specific equipment in question. This could lead to disputes over the credit amount if the lease is for partial equipment or involves variable usage fees.\n*   **Risk of Sole Remedy:** The term \"sole remedy\" is absolute and excludes other potential liabilities (such as consequential damages for business interruption). Ensure this aligns with the Buyer's overall risk tolerance and other contract provisions regarding indemnification or termination for material breach.",
+   "stop": "stop",
+   "in": 417,
+   "out": 434,
+   "tps": 51.6,
+   "secs": 8.8,
+   "seed": 1668827788,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\nSupplier targets 99% monthly availability. If availability is below 99% but at least 97%, Buyer gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Buyer's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Ambiguity in Credit Calculation:** The clause states \"15% of that month's fee\" for the 97–99% range but \"25% instead\" for below 97%. The word \"instead\" could be interpreted as replacing the 15% credit entirely, whereas the intent is likely that the credit escalates to 25% (i.e., 25% total). Consider changing \"instead\" to \"25% total\" or rephrasing to explicitly state the tiered nature (e.g., \"15% for the portion between 97% and 99%, and 25% for the portion below 97%\") to avoid calculation disputes.\n*   **Definition of \"Monthly Availability\":** The clause does not define how \"availability\" is calculated (e.g., uptime, repairable time, or operational readiness). Without a defined metric, the Supplier and Buyer may measure availability differently, leading to conflicts over whether the 99% or 97% threshold was met.\n*   **Definition of \"Month's Fee\":** The clause references \"that month's fee\" but does not define whether this refers to the total monthly contract amount or the prorated fee for the specific equipment in question. This could lead to disputes over the credit amount if the lease is for partial equipment or involves variable usage fees.\n*   **Risk of Sole Remedy:** The term \"sole remedy\" is absolute and excludes other potential liabilities (such as consequential damages for business interruption). Ensure this aligns with the Buyer's overall risk tolerance and other contract provisions regarding indemnification or termination for material breach.",
+ "final_stop": "stop"
+}

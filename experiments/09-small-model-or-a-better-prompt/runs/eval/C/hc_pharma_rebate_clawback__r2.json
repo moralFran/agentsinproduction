@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "C",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:33:12",
+ "calls": [
+  {
+   "text": "The Manufacturer agrees to provide a quarterly rebate equal to 22% of the net acquisition cost for Drug X, contingent strictly upon Drug X maintaining an exclusive placement on the Plan's Tier 1 or Tier 2 formulary without any competing products from the same therapeutic class on those tiers; should Drug X be downgraded to Tier 3 or higher, removed from the formulary, or subject to a step-therapy or prior authorization edit at any time during the performance period, the Manufacturer's rebate obligation for the entire quarter shall be immediately and retroactively reduced to zero.",
+   "stop": "stop",
+   "in": 67,
+   "out": 116,
+   "tps": 52.6,
+   "secs": 2.3,
+   "seed": 437123690
+  }
+ ],
+ "final_text": "The Manufacturer agrees to provide a quarterly rebate equal to 22% of the net acquisition cost for Drug X, contingent strictly upon Drug X maintaining an exclusive placement on the Plan's Tier 1 or Tier 2 formulary without any competing products from the same therapeutic class on those tiers; should Drug X be downgraded to Tier 3 or higher, removed from the formulary, or subject to a step-therapy or prior authorization edit at any time during the performance period, the Manufacturer's rebate obligation for the entire quarter shall be immediately and retroactively reduced to zero.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 2.3,
+ "revised": false
+}

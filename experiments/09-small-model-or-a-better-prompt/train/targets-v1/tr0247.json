@@ -1,0 +1,23 @@
+{
+ "id": "tr0247",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:07:34",
+ "tries": [
+  {
+   "text": "### Service Level Section\n\n1. **Service Level Target.** Licensor targets 99.95% monthly availability.\n\n2. **Service Level Credits.** If availability is below 99.95% but at least 97%, Licensee gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead.\n\n3. **Credit Claim Period.** Credits must be claimed within 60 days after month end.\n\n4. **Sole Remedy.** Credits are Licensee's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n**Recommendation:** I strongly recommend adding language defining \"availability\" and \"month end.\" Without these definitions, the terms regarding the 99.95% target, the 97% threshold, and the 60-day claim window are ambiguous and unenforceable.\n*   **Definition of Availability:** The contract must specify whether availability is measured by uptime percentage, successful login rate, or response time, and whether it applies to specific components or the entire service.\n*   **Definition of Month End:** The term \"month end\" is vague. It should be defined as the last day of the calendar month or the last day of the billing cycle to ensure the 60-day claim period has a clear expiration date.\n*   **Risk:** Under current drafting, a dispute could arise over whether a \"month\" refers to a calendar month (Jan 1–Jan 31) or a billing month (e.g., Jan 16–Feb 15), which would make calculating the 15% or 25% credit and the 60-day deadline impossible without further negotiation.",
+   "stop": "stop",
+   "in": 390,
+   "out": 362,
+   "tps": 51.4,
+   "secs": 7.5,
+   "seed": 456370351,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Service Level Section\n\n1. **Service Level Target.** Licensor targets 99.95% monthly availability.\n\n2. **Service Level Credits.** If availability is below 99.95% but at least 97%, Licensee gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead.\n\n3. **Credit Claim Period.** Credits must be claimed within 60 days after month end.\n\n4. **Sole Remedy.** Credits are Licensee's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n**Recommendation:** I strongly recommend adding language defining \"availability\" and \"month end.\" Without these definitions, the terms regarding the 99.95% target, the 97% threshold, and the 60-day claim window are ambiguous and unenforceable.\n*   **Definition of Availability:** The contract must specify whether availability is measured by uptime percentage, successful login rate, or response time, and whether it applies to specific components or the entire service.\n*   **Definition of Month End:** The term \"month end\" is vague. It should be defined as the last day of the calendar month or the last day of the billing cycle to ensure the 60-day claim period has a clear expiration date.\n*   **Risk:** Under current drafting, a dispute could arise over whether a \"month\" refers to a calendar month (Jan 1–Jan 31) or a billing month (e.g., Jan 16–Feb 15), which would make calculating the 15% or 25% credit and the 60-day deadline impossible without further negotiation.",
+ "final_stop": "stop"
+}

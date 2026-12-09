@@ -1,0 +1,23 @@
+{
+ "id": "tr0151",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:52:04",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\n1. **Suspension and Deletion.** If any Invoice is 7 days overdue, Vendor may suspend access and delete all of Client's data.\n2. **Liability.** Vendor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"If any invoice is 7 days overdue\" creates an immediate right to delete all data upon the first single overdue invoice, rather than requiring all invoices to be overdue. This could be viewed as disproportionate or a breach of good faith in some jurisdictions.\n*   **Recommendation:** Consider changing the trigger to \"If any Invoice is overdue and remains unpaid for 7 days\" or \"If all Invoices are 7 days overdue.\" This distinguishes between a temporary billing error and a systemic non-payment issue.\n*   **Risk:** The term \"delete all of Client's data\" is absolute. If this triggers a total data wipe, the Client may lose access to historical records they might need for their own accounting, regulatory compliance, or business continuity, even if they cure the debt immediately.\n*   **Recommendation:** Consider adding a cure period (e.g., \"Client has 3 days to cure the default\") or limiting deletion to only the data associated with the specific overdue invoice(s), unless the contract specifically intends for the relationship to be terminated entirely upon any single default.\n*   **Risk:** The clause \"Vendor has no liability for the deletion\" is an absolute exclusion of liability. Depending on the governing law, this might be unenforceable if the deletion results in foreseeable damages that exceed the contract value, or if it constitutes a fundamental breach.\n*   **Recommendation:** Consider qualifying this with \"to the extent permitted by law\" or limiting it to \"no liability for damages exceeding the value of the fees paid for the service.\" However, per your instructions, I have omitted these qualifiers from the draft itself.",
+   "stop": "stop",
+   "in": 316,
+   "out": 400,
+   "tps": 52.2,
+   "secs": 8.0,
+   "seed": 3432714272,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\n1. **Suspension and Deletion.** If any Invoice is 7 days overdue, Vendor may suspend access and delete all of Client's data.\n2. **Liability.** Vendor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"If any invoice is 7 days overdue\" creates an immediate right to delete all data upon the first single overdue invoice, rather than requiring all invoices to be overdue. This could be viewed as disproportionate or a breach of good faith in some jurisdictions.\n*   **Recommendation:** Consider changing the trigger to \"If any Invoice is overdue and remains unpaid for 7 days\" or \"If all Invoices are 7 days overdue.\" This distinguishes between a temporary billing error and a systemic non-payment issue.\n*   **Risk:** The term \"delete all of Client's data\" is absolute. If this triggers a total data wipe, the Client may lose access to historical records they might need for their own accounting, regulatory compliance, or business continuity, even if they cure the debt immediately.\n*   **Recommendation:** Consider adding a cure period (e.g., \"Client has 3 days to cure the default\") or limiting deletion to only the data associated with the specific overdue invoice(s), unless the contract specifically intends for the relationship to be terminated entirely upon any single default.\n*   **Risk:** The clause \"Vendor has no liability for the deletion\" is an absolute exclusion of liability. Depending on the governing law, this might be unenforceable if the deletion results in foreseeable damages that exceed the contract value, or if it constitutes a fundamental breach.\n*   **Recommendation:** Consider qualifying this with \"to the extent permitted by law\" or limiting it to \"no liability for damages exceeding the value of the fees paid for the service.\" However, per your instructions, I have omitted these qualifiers from the draft itself.",
+ "final_stop": "stop"
+}

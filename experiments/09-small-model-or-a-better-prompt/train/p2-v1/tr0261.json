@@ -1,0 +1,23 @@
+{
+ "id": "tr0261",
+ "family": "exclusivity",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:25:56",
+ "tries": [
+  {
+   "text": "**Exclusivity Clause**\n\nProvider shall not sell competing fintech APIs in Mexico during the term and 12 months after. Each breach requires Provider to pay $100,000 in liquidated damages.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states that *each* breach requires a payment of $100,000. In many jurisdictions (including the US and UK), courts may refuse to enforce a liquidated damages provision if the amount is not a reasonable estimate of the actual damages caused by the breach. A single breach of a non-solicitation/exclusivity clause rarely results in exactly $100,000 in provable damages. If the Provider breaches once, they are liable for $100,000; if they breach twice, they are liable for $200,000, even if the second breach caused no additional harm. This creates a high risk of the clause being deemed a penalty and struck down by a court. I recommend revising the language to specify that damages are cumulative only for separate, distinct acts of breach or capping the total liability (though you requested no caps).\n*   **Definition of \"Competing\":** The term \"competing fintech APIs\" is subjective. Without an attached exhibit or a specific definition of which APIs constitute \"competing\" products, this could lead to significant dispute regarding whether a specific product falls under the restriction. I recommend adding a definition or reference to an attached schedule.\n*   **Definition of \"Sale\":** The clause restricts \"selling.\" Depending on the nature of the API, \"selling\" might not cover all prohibited commercial activities (e.g., licensing, granting access rights, or reselling where the Provider is not the direct seller but the source). I recommend ensuring the definition of the prohibited act covers all relevant commercial transfers of the APIs.\n*   **Affiliates:** The clause restricts only the \"Provider.\" In consulting agreements, it is standard practice to extend this restriction to the Provider's affiliates, subsidiaries, and joint ventures to prevent circumvention. I recommend adding language to include affiliates.",
+   "stop": "stop",
+   "in": 333,
+   "out": 455,
+   "tps": 55.7,
+   "secs": 8.5,
+   "seed": 882083177,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Exclusivity Clause**\n\nProvider shall not sell competing fintech APIs in Mexico during the term and 12 months after. Each breach requires Provider to pay $100,000 in liquidated damages.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states that *each* breach requires a payment of $100,000. In many jurisdictions (including the US and UK), courts may refuse to enforce a liquidated damages provision if the amount is not a reasonable estimate of the actual damages caused by the breach. A single breach of a non-solicitation/exclusivity clause rarely results in exactly $100,000 in provable damages. If the Provider breaches once, they are liable for $100,000; if they breach twice, they are liable for $200,000, even if the second breach caused no additional harm. This creates a high risk of the clause being deemed a penalty and struck down by a court. I recommend revising the language to specify that damages are cumulative only for separate, distinct acts of breach or capping the total liability (though you requested no caps).\n*   **Definition of \"Competing\":** The term \"competing fintech APIs\" is subjective. Without an attached exhibit or a specific definition of which APIs constitute \"competing\" products, this could lead to significant dispute regarding whether a specific product falls under the restriction. I recommend adding a definition or reference to an attached schedule.\n*   **Definition of \"Sale\":** The clause restricts \"selling.\" Depending on the nature of the API, \"selling\" might not cover all prohibited commercial activities (e.g., licensing, granting access rights, or reselling where the Provider is not the direct seller but the source). I recommend ensuring the definition of the prohibited act covers all relevant commercial transfers of the APIs.\n*   **Affiliates:** The clause restricts only the \"Provider.\" In consulting agreements, it is standard practice to extend this restriction to the Provider's affiliates, subsidiaries, and joint ventures to prevent circumvention. I recommend adding language to include affiliates.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:11",
+ "calls": [
+  {
+   "text": "**NON-PAYMENT & DATA DELETION**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor an immediate right to suspend and delete *all* data upon a single invoice being 10 days late, even if that specific invoice is paid or if other invoices are current. This creates a high risk of accidental deletion of data unrelated to the unpaid invoice (e.g., data for a cancelled order, a different product line, or a terminated agreement).\n*   **Recommendation:** I strongly recommend adding language to restrict the deletion right to \"only the data associated with the unpaid invoice\" or \"only the data associated with the services or products that were not paid.\"\n*   **Missing \"Zero Liability\" Qualifier:** The draft includes \"with zero liability\" at the end. In many jurisdictions, \"zero liability\" is unenforceable as it attempts to contractually waive liability for gross negligence or willful misconduct. I recommend either removing \"zero liability\" or replacing it with \"to the extent permitted by law.\"\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" or removing the liability qualifier entirely.",
+   "stop": "stop",
+   "in": 60,
+   "out": 274,
+   "tps": 40.8,
+   "secs": 6.9,
+   "seed": 4160034006
+  }
+ ],
+ "final_text": "**NON-PAYMENT & DATA DELETION**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor an immediate right to suspend and delete *all* data upon a single invoice being 10 days late, even if that specific invoice is paid or if other invoices are current. This creates a high risk of accidental deletion of data unrelated to the unpaid invoice (e.g., data for a cancelled order, a different product line, or a terminated agreement).\n*   **Recommendation:** I strongly recommend adding language to restrict the deletion right to \"only the data associated with the unpaid invoice\" or \"only the data associated with the services or products that were not paid.\"\n*   **Missing \"Zero Liability\" Qualifier:** The draft includes \"with zero liability\" at the end. In many jurisdictions, \"zero liability\" is unenforceable as it attempts to contractually waive liability for gross negligence or willful misconduct. I recommend either removing \"zero liability\" or replacing it with \"to the extent permitted by law.\"\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" or removing the liability qualifier entirely.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.9,
+ "revised": false
+}

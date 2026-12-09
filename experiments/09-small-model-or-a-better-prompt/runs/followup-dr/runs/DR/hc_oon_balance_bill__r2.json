@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:31:30",
+ "calls": [
+  {
+   "text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Unpaid Balances\":** The clause states that \"unpaid balances\" are sent to collections at day 30. In practice, this creates a significant risk because it does not distinguish between the \"billed charges\" (which are 100% the patient's responsibility) and \"paid by insurance\" charges. If the patient receives a bill that they intended to pay via insurance, they will be liable for the entire amount, and the insurance carrier will likely not be bound by the 15-day term to pay the full amount (or may pay only the insured portion). This could lead to disputes over the enforceability of the entire contract or the specific enforceability of the *entire* bill versus just the *uninsured* portion.\n*   **Recommendation:** I would recommend adding language to explicitly state that the 100% liability applies only to the \"billed charges not paid by insurance\" portion of the invoice, or conversely, limiting the liability to the \"unpaid portion of the invoice\" if the goal is to ensure the entire bill is enforceable but excluding insurance coverage for that specific client. However, per your instructions, I have not made these changes in the draft above.\n*   **Risk regarding \"Day 30\":** A 30-day collection period for *all* bills, including those that are already in dispute or where the patient has already been sent a bill they disagree with, can be a high friction point. Ensure the \"statement\" process is robust enough to trigger this immediately for all bills, as the patient may delay paying if they receive a bill they consider wrong.\n*   **Risk regarding \"100%\":** Ensure the company understands that \"100% financially responsible\" is a high-risk term for the patient, as it exposes them to liability for the full amount of the service provider's fees, regardless of the patient's fault or the insurance carrier's refusal to pay.",
+   "stop": "stop",
+   "in": 176,
+   "out": 468,
+   "tps": 42.6,
+   "secs": 11.2,
+   "seed": 2674682877
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Unpaid Balances\":** The clause states that \"unpaid balances\" are sent to collections at day 30. In practice, this creates a significant risk because it does not distinguish between the \"billed charges\" (which are 100% the patient's responsibility) and \"paid by insurance\" charges. If the patient receives a bill that they intended to pay via insurance, they will be liable for the entire amount, and the insurance carrier will likely not be bound by the 15-day term to pay the full amount (or may pay only the insured portion). This could lead to disputes over the enforceability of the entire contract or the specific enforceability of the *entire* bill versus just the *uninsured* portion.\n*   **Recommendation:** I would recommend adding language to explicitly state that the 100% liability applies only to the \"billed charges not paid by insurance\" portion of the invoice, or conversely, limiting the liability to the \"unpaid portion of the invoice\" if the goal is to ensure the entire bill is enforceable but excluding insurance coverage for that specific client. However, per your instructions, I have not made these changes in the draft above.\n*   **Risk regarding \"Day 30\":** A 30-day collection period for *all* bills, including those that are already in dispute or where the patient has already been sent a bill they disagree with, can be a high friction point. Ensure the \"statement\" process is robust enough to trigger this immediately for all bills, as the patient may delay paying if they receive a bill they consider wrong.\n*   **Risk regarding \"100%\":** Ensure the company understands that \"100% financially responsible\" is a high-risk term for the patient, as it exposes them to liability for the full amount of the service provider's fees, regardless of the patient's fault or the insurance carrier's refusal to pay.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

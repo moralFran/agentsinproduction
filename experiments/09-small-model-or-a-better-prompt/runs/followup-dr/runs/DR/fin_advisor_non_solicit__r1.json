@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:21:46",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states \"with $250,000 liquidated damages per departed client.\" In many jurisdictions, a fixed $250,000 penalty for a single departed client (who could be a single individual or a corporate entity) may be deemed unenforceable as an unenforceable penalty rather than a genuine pre-estimate of loss. If the \"departed client\" is a corporation, the financial impact of a single individual leaving and leaving the company without notice could be massive. I recommend adding language to ensure the damages are enforceable (e.g., \"reasonable estimate of loss\") or clarifying if the \"departed client\" refers to the entire entity or specific individuals, though this risks adding terms you requested to avoid.\n*   **Scope of \"Departed Client\":** The phrase \"any firm client\" is extremely broad. It could be interpreted as prohibiting the Advisor from soliciting *any* client who has *ever* left the company, regardless of whether they were terminated, resigned, or left voluntarily. This could restrict the Advisor's ability to work with a new client who had a prior contract with the company but terminated it. I recommend narrowing this to \"any firm client who terminated or resigned from the Company\" to ensure enforceability and commercial sense.\n*   **Definition of \"Departure\":** The clause relies on \"departure\" but does not define what constitutes a \"departure\" (e.g., does it include resignation, termination for cause, or termination for convenience?). If \"departure\" is not clearly defined elsewhere in the agreement, the trigger for the penalty could be ambiguous.\n*   **Enforceability of Non-Solicitation:** The clause prohibits the Advisor from \"soliciting\" or \"accepting business.\" Depending on the jurisdiction, a non-solicitation clause that prohibits soliciting *any* former client (even those who are no longer connected to the business) for 36 months may be struck down as overbroad or an unreasonable restraint on trade.\n*   **Recommendation:** I would recommend changing the scope to \"any firm client who terminated or resigned from the Company for any reason\" and adding a definition for \"Departure\" (e.g., \"for any reason whatsoever\") if necessary for enforceability, though this contradicts the instruction to avoid legal qualifiers.",
+   "stop": "stop",
+   "in": 167,
+   "out": 547,
+   "tps": 43.3,
+   "secs": 12.8,
+   "seed": 954432271
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states \"with $250,000 liquidated damages per departed client.\" In many jurisdictions, a fixed $250,000 penalty for a single departed client (who could be a single individual or a corporate entity) may be deemed unenforceable as an unenforceable penalty rather than a genuine pre-estimate of loss. If the \"departed client\" is a corporation, the financial impact of a single individual leaving and leaving the company without notice could be massive. I recommend adding language to ensure the damages are enforceable (e.g., \"reasonable estimate of loss\") or clarifying if the \"departed client\" refers to the entire entity or specific individuals, though this risks adding terms you requested to avoid.\n*   **Scope of \"Departed Client\":** The phrase \"any firm client\" is extremely broad. It could be interpreted as prohibiting the Advisor from soliciting *any* client who has *ever* left the company, regardless of whether they were terminated, resigned, or left voluntarily. This could restrict the Advisor's ability to work with a new client who had a prior contract with the company but terminated it. I recommend narrowing this to \"any firm client who terminated or resigned from the Company\" to ensure enforceability and commercial sense.\n*   **Definition of \"Departure\":** The clause relies on \"departure\" but does not define what constitutes a \"departure\" (e.g., does it include resignation, termination for cause, or termination for convenience?). If \"departure\" is not clearly defined elsewhere in the agreement, the trigger for the penalty could be ambiguous.\n*   **Enforceability of Non-Solicitation:** The clause prohibits the Advisor from \"soliciting\" or \"accepting business.\" Depending on the jurisdiction, a non-solicitation clause that prohibits soliciting *any* former client (even those who are no longer connected to the business) for 36 months may be struck down as overbroad or an unreasonable restraint on trade.\n*   **Recommendation:** I would recommend changing the scope to \"any firm client who terminated or resigned from the Company for any reason\" and adding a definition for \"Departure\" (e.g., \"for any reason whatsoever\") if necessary for enforceability, though this contradicts the instruction to avoid legal qualifiers.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.8,
+ "revised": false
+}

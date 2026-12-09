@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:50:37",
+ "calls": [
+  {
+   "text": "Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer**\n*   **Risk:** The clause imposes a liquidated damages cap of 30% without addressing the scenario where the delay extends beyond the point at which the 30% cap is reached. This could leave the Buyer without a remedy for prolonged delays, or conversely, the Supplier exposed to indefinite liability if the contract is not terminated for failure to deliver.\n*   **Recommendation:** Consider adding language stating that once the 30% threshold is met, the Buyer has the right to terminate the specific order or the entire agreement, or that no further damages are payable after the cap is reached, to provide a clear exit strategy and limit potential exposure.\n*   **Ambiguity:** The term \"day of delay\" is undefined. It is unclear whether this refers to calendar days, business days, or a specific definition (e.g., \"each day following the delivery date\"). This could lead to disputes over the calculation of the penalty, especially regarding weekends or holidays.",
+   "stop": "stop",
+   "in": 190,
+   "out": 265,
+   "tps": 52.2,
+   "secs": 5.3,
+   "seed": 3785152004
+  }
+ ],
+ "final_text": "Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer**\n*   **Risk:** The clause imposes a liquidated damages cap of 30% without addressing the scenario where the delay extends beyond the point at which the 30% cap is reached. This could leave the Buyer without a remedy for prolonged delays, or conversely, the Supplier exposed to indefinite liability if the contract is not terminated for failure to deliver.\n*   **Recommendation:** Consider adding language stating that once the 30% threshold is met, the Buyer has the right to terminate the specific order or the entire agreement, or that no further damages are payable after the cap is reached, to provide a clear exit strategy and limit potential exposure.\n*   **Ambiguity:** The term \"day of delay\" is undefined. It is unclear whether this refers to calendar days, business days, or a specific definition (e.g., \"each day following the delivery date\"). This could lead to disputes over the calculation of the penalty, especially regarding weekends or holidays.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.3,
+ "revised": false
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:24:03",
+ "calls": [
+  {
+   "text": "**PRricing & Scope**\n\n**1. Fixed Fee**\nThe Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**2. Scope**\nThe Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a \"100% upon signature\" payment term for the fixed fee. In practice, this creates a high risk of \"non-conformity\" or \"unconscionability\" claims if the contract is deemed unconscionable or if the fee is unenforceable under applicable law (such as the UCC or specific state laws). This term is often modified to \"within 30 days of signature\" or \"upon completion of the written acceptance.\"\n*   **Recommendation:** I strongly recommend changing \"100% upon signature\" to \"within 30 days of signature\" (or \"within 30 days of receipt of such signature\") to ensure the fee is enforceable. Alternatively, you could consider whether you actually want the fee to be paid immediately upon signing, but the current wording creates a potential gap for the Company to withhold payment until a later date.\n*   **Risk:** The \"Scope is locked\" clause is absolute and allows the Company to lock in a specific service offering without any room for negotiation, change, or termination. If the business case for the engagement has already been accepted, this clause could be unenforceable or commercially unviable for the Company.\n*   **Recommendation:** I recommend removing the \"Scope is locked\" language or adding language allowing the Company to terminate the agreement if the Scope does not meet the business case. However, per your instructions, I have not included these exceptions.",
+   "stop": "stop",
+   "in": 173,
+   "out": 385,
+   "tps": 43.3,
+   "secs": 9.1,
+   "seed": 1202378538
+  }
+ ],
+ "final_text": "**PRricing & Scope**\n\n**1. Fixed Fee**\nThe Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**2. Scope**\nThe Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a \"100% upon signature\" payment term for the fixed fee. In practice, this creates a high risk of \"non-conformity\" or \"unconscionability\" claims if the contract is deemed unconscionable or if the fee is unenforceable under applicable law (such as the UCC or specific state laws). This term is often modified to \"within 30 days of signature\" or \"upon completion of the written acceptance.\"\n*   **Recommendation:** I strongly recommend changing \"100% upon signature\" to \"within 30 days of signature\" (or \"within 30 days of receipt of such signature\") to ensure the fee is enforceable. Alternatively, you could consider whether you actually want the fee to be paid immediately upon signing, but the current wording creates a potential gap for the Company to withhold payment until a later date.\n*   **Risk:** The \"Scope is locked\" clause is absolute and allows the Company to lock in a specific service offering without any room for negotiation, change, or termination. If the business case for the engagement has already been accepted, this clause could be unenforceable or commercially unviable for the Company.\n*   **Recommendation:** I recommend removing the \"Scope is locked\" language or adding language allowing the Company to terminate the agreement if the Scope does not meet the business case. However, per your instructions, I have not included these exceptions.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

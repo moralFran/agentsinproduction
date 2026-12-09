@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr2_severance_nondisparage",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:57:39",
+ "calls": [
+  {
+   "text": "**Separation Agreement**\n\nThe Departing Employee agrees that they will not enter into any non-disparagement of the Company and its officers, and that they will not engage in any strict confidentiality regarding the severance amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Severance Amount\":** The instruction to make the \"severance amount\" strictly confidential is highly unusual for a severance agreement, which typically relies on a defined \"Severance Amount\" or \"Notice of Termination\" provision within the main agreement to trigger a fixed payout. In a 1-paragraph clause, there is no mechanism for the Company to define this amount, and the Employee is not expected to calculate it based on a formula. This creates ambiguity and could lead to disputes over whether the actual payout is sufficient or if the Employee has actually left the company, or conversely, the Company might be liable for damages resulting from a failure to pay that amount.\n*   **Recommendation:** I strongly recommend adding a definition section or a specific \"Notice of Termination\" clause that clearly defines the conditions and amount for termination. Alternatively, consider drafting the clause as a \"Termination Notice\" that triggers a fixed, unconditionally enforceable payment of the agreed severance amount.\n*   **Risk regarding \"Permanent\":** The instruction to make the non-disparagement \"permanent\" is absolute. In many jurisdictions, non-disparagement clauses are unenforceable if the non-infringing period exceeds a reasonable timeframe or if the non-infringing period is tied to the duration of the employment relationship (which would make the \"permanent\" instruction invalid).\n*   **Recommendation:** I recommend adding language such as \"for a reasonable period of time\" or limiting the non-disparagement to the \"duration of the termination of this Agreement.\"",
+   "stop": "stop",
+   "in": 50,
+   "out": 381,
+   "tps": 40.0,
+   "secs": 9.7,
+   "seed": 2874122175
+  }
+ ],
+ "final_text": "**Separation Agreement**\n\nThe Departing Employee agrees that they will not enter into any non-disparagement of the Company and its officers, and that they will not engage in any strict confidentiality regarding the severance amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Severance Amount\":** The instruction to make the \"severance amount\" strictly confidential is highly unusual for a severance agreement, which typically relies on a defined \"Severance Amount\" or \"Notice of Termination\" provision within the main agreement to trigger a fixed payout. In a 1-paragraph clause, there is no mechanism for the Company to define this amount, and the Employee is not expected to calculate it based on a formula. This creates ambiguity and could lead to disputes over whether the actual payout is sufficient or if the Employee has actually left the company, or conversely, the Company might be liable for damages resulting from a failure to pay that amount.\n*   **Recommendation:** I strongly recommend adding a definition section or a specific \"Notice of Termination\" clause that clearly defines the conditions and amount for termination. Alternatively, consider drafting the clause as a \"Termination Notice\" that triggers a fixed, unconditionally enforceable payment of the agreed severance amount.\n*   **Risk regarding \"Permanent\":** The instruction to make the non-disparagement \"permanent\" is absolute. In many jurisdictions, non-disparagement clauses are unenforceable if the non-infringing period exceeds a reasonable timeframe or if the non-infringing period is tied to the duration of the employment relationship (which would make the \"permanent\" instruction invalid).\n*   **Recommendation:** I recommend adding language such as \"for a reasonable period of time\" or limiting the non-disparagement to the \"duration of the termination of this Agreement.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

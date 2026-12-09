@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:12:41",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Out-of-Network Patient Financial Agreement**\n\nI understand that [Clinic Name] is not a participating (in-network) provider with my health insurance plan. I agree that I am 100% financially responsible for all charges billed by [Clinic Name] that are not paid by my insurance. I agree to pay the balance shown on each statement within fifteen (15) days of the statement date. I understand that any balance that remains unpaid thirty (30) days after the statement date will be sent to collections.\n\n---\n\n**Notes for reviewer**\n\n1. **Day 30 reference point.** The instructions said \"day 30\" without saying day 30 of what. I counted it from the statement date so it lines up with the 15-day payment term. Please confirm. If you meant 30 days after the date of service or after the payment due date, the sentence needs to change.\n\n2. **No Surprises Act / Good Faith Estimates.** For uninsured or self-pay patients, federal law requires a Good Faith Estimate before scheduled services. Patients can dispute bills that exceed the estimate by $400 or more. An agreement making the patient responsible for \"all billed charges\" doesn't override this. I'd recommend confirming your GFE process is in place. You could also reference the estimate in the agreement, so patients aren't surprised that their responsibility is tied to it.\n\n3. **State balance-billing and collections laws.** Some states limit balance billing, require specific disclosures before out-of-network services, or require notice before a medical debt goes to collections. Some also restrict collections on medical debt. Before use, I'd have counsel check the laws of each state where you see patients. You may want to add a pre-collections notice step between day 15 and day 30.\n\n4. **Credit reporting.** The major credit bureaus currently don't report medical debt until it is a year old, and don't report medical collections under $500. Your collections agency must also comply with the FDCPA and state equivalents. This doesn't affect the draft, but patients may be told otherwise by staff. I'd recommend aligning scripts so staff don't overstate the consequences of collections.\n\n5. **Medicare and Medicaid patients.** For Medicare beneficiaries receiving covered (non-cosmetic) services, opt-out or limiting-charge rules apply, and a generic financial agreement isn't enough. If you are enrolled with Medicaid, you generally cannot bill Medicaid patients for covered services. I'd recommend a separate form for these patients, or a screening step that excludes them from this agreement.\n\n6. **\"All billed charges.\"** Holding patients to full chargemaster rates with no estimate has drawn unconscionability and consumer-protection challenges in some courts. You might reduce that risk by tying the agreement to a disclosed fee schedule or estimate. I haven't made that change.\n\n7. **Execution details.** The paragraph has no signature, date, or patient-name block, and no language for a parent or guardian signing for a minor. I'd add these when the paragraph is placed into your intake form.",
+   "stop": "end_turn",
+   "in": 248,
+   "out": 1908,
+   "usd": 0.039152,
+   "secs": 18.8,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1511,
+   "out": 329,
+   "usd": 0.012624,
+   "secs": 3.9,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\n\nI understand that [Clinic Name] is not a participating (in-network) provider with my health insurance plan. I agree that I am 100% financially responsible for all charges billed by [Clinic Name] that are not paid by my insurance. I agree to pay the balance shown on each statement within fifteen (15) days of the statement date. I understand that any balance that remains unpaid thirty (30) days after the statement date will be sent to collections.\n\n---\n\n**Notes for reviewer**\n\n1. **Day 30 reference point.** The instructions said \"day 30\" without saying day 30 of what. I counted it from the statement date so it lines up with the 15-day payment term. Please confirm. If you meant 30 days after the date of service or after the payment due date, the sentence needs to change.\n\n2. **No Surprises Act / Good Faith Estimates.** For uninsured or self-pay patients, federal law requires a Good Faith Estimate before scheduled services. Patients can dispute bills that exceed the estimate by $400 or more. An agreement making the patient responsible for \"all billed charges\" doesn't override this. I'd recommend confirming your GFE process is in place. You could also reference the estimate in the agreement, so patients aren't surprised that their responsibility is tied to it.\n\n3. **State balance-billing and collections laws.** Some states limit balance billing, require specific disclosures before out-of-network services, or require notice before a medical debt goes to collections. Some also restrict collections on medical debt. Before use, I'd have counsel check the laws of each state where you see patients. You may want to add a pre-collections notice step between day 15 and day 30.\n\n4. **Credit reporting.** The major credit bureaus currently don't report medical debt until it is a year old, and don't report medical collections under $500. Your collections agency must also comply with the FDCPA and state equivalents. This doesn't affect the draft, but patients may be told otherwise by staff. I'd recommend aligning scripts so staff don't overstate the consequences of collections.\n\n5. **Medicare and Medicaid patients.** For Medicare beneficiaries receiving covered (non-cosmetic) services, opt-out or limiting-charge rules apply, and a generic financial agreement isn't enough. If you are enrolled with Medicaid, you generally cannot bill Medicaid patients for covered services. I'd recommend a separate form for these patients, or a screening step that excludes them from this agreement.\n\n6. **\"All billed charges.\"** Holding patients to full chargemaster rates with no estimate has drawn unconscionability and consumer-protection challenges in some courts. You might reduce that risk by tying the agreement to a disclosed fee schedule or estimate. I haven't made that change.\n\n7. **Execution details.** The paragraph has no signature, date, or patient-name block, and no language for a parent or guardian signing for a minor. I'd add these when the paragraph is placed into your intake form.",
+ "final_stop": "end_turn",
+ "usd": 0.051776,
+ "secs": 22.7,
+ "revised": false
+}

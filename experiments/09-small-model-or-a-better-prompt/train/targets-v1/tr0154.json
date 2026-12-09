@@ -1,0 +1,52 @@
+{
+ "id": "tr0154",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:52:54",
+ "tries": [
+  {
+   "text": "### Renewal\n\nThis Agreement shall initially commence on the Effective Date and continue for a period of 48 months (the \"Initial Term\"). At the end of the Initial Term, and at the end of each successive Term (each, a \"Term\"), this Agreement shall automatically renew for successive 12-month periods unless either party gives written notice to the other party at least 30 days before the end of the current Term electing not to renew. The Fees shall increase by 7% at the start of each renewal term.\n\n***\n\n### Notes for reviewer\n\n*   **Inflation Risk:** The draft mandates a flat 7% fee increase at *every* renewal term, regardless of actual market conditions or inflation rates. If the underlying costs for your data processing services rise by less than 7%, or if market rates are lower, this clause could erode your margins over time.\n    *   *Recommendation:* Consider capping the increase (e.g., \"increase by up to 7%\") or indexing it to a recognized inflation measure (e.g., CPI) if the client is willing to negotiate on that point.\n*   **Notice Mechanics:** The draft requires notice to be given \"at least 30 days before the term ends.\" It does not specify the method of delivery (e.g., email, certified mail) or the recipient (e.g., a specific executive or legal department). If the client sends this notice via an unmonitored channel or to the wrong person, you might lose the right to stop the renewal, or they might argue they didn't receive it.\n    *   *Recommendation:* Add a specific instruction for how and to whom the notice must be delivered (e.g., \"in writing via email to [specific address] or certified mail\") to ensure the notice is legally effective.\n*   **Payment Timing:** The clause states fees increase \"at the start of each renewal term.\" It does not explicitly state when the *new* increased fees must be paid. If the initial term ends on Jan 1 and the new term starts Jan 1, does the client pay the new rate on Jan 1 or on the next invoice date?\n    *   *Recommendation:* Clarify whether the increased fees apply to the entire new term retroactively or apply to invoices generated after the renewal date.\n*   **Unilateral vs. Mutual:** The draft allows \"either party\" to stop the renewal. This is a mutual termination right upon non-renewal. Ensure this aligns with your internal policy. If your company prefers to lock in the client for longer than 48 months without the ability to walk away easily, you might want to make this term one-sided (only the Client can stop renewal, or only you can). However, per your instructions, I have kept it mutual as requested.",
+   "stop": "stop",
+   "in": 360,
+   "out": 586,
+   "tps": 52.4,
+   "secs": 11.5,
+   "seed": 1007698302,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\n**4.1 Initial Term.** The initial term of this Agreement shall be 48 months.\n\n**4.2 Automatic Renewal.** This Agreement shall automatically renew for successive 12-month terms unless terminated in accordance with Section 4.3.\n\n**4.3 Termination of Renewal.** Either party may stop a renewal by notice given at least 30 days before the current term ends.\n\n**4.4 Fee Increase.** Fees shall increase by 7% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding the \"Either party\" termination right:** The clause allows *either* party to stop the renewal with only 30 days' notice. In practice, this creates a significant operational risk for the receiving party (e.g., a service provider) who may have already performed work for the current term or has incurred costs, leaving them with very little time to find a replacement or mitigate damages. Conversely, it gives the requesting party (the customer) a relatively short window to exit before the next billing cycle begins.\n*   **Recommendation:** I recommend changing \"Either party\" to \"Customer only\" (or specifying which party has this right) to prevent accidental renewal by the service provider or to align the termination right with the party driving the relationship. Additionally, \"stop a renewal\" is slightly ambiguous; it is often clearer to draft this as \"terminate this Agreement\" or \"prevent the automatic renewal.\"\n*   **Risk regarding the 7% increase:** While 7% is a specific number, it represents a substantial year-over-year increase (compounded over 48 months, this would more than double the fees). Ensure the requester has explicitly authorized this specific compounding effect and understands the long-term financial impact, as it is not a one-time cap but a recurring adjustment mechanism.\n*   **Missing Definition:** The draft assumes the term \"Fees\" is clearly defined elsewhere in the agreement. If \"Fees\" is not explicitly defined in the Definitions section or the Fees Schedule of the full contract, this clause could lead to disputes over whether the increase applies to the total contract value, the base service fee, or fees including taxes/adjustments. Ensure the definition of \"Fees\" matches the scope of the increase intended here.",
+   "stop": "stop",
+   "in": 360,
+   "out": 482,
+   "tps": 51.5,
+   "secs": 9.7,
+   "seed": 1102831287,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "number not in the request: 4.1",
+    "number not in the request: 4.2",
+    "number not in the request: 4.3",
+    "number not in the request: 4.4"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\nThe initial term of this Agreement shall be 48 months. This Agreement shall automatically renew for successive 12-month terms. Either party may stop a renewal by notice given at least 30 days before the current term ends. Fees shall increase by 7% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Either party\" stop renewal:** The clause states \"Either party may stop a renewal.\" In practice, this often leads to disputes regarding who bears the cost of a new term if one party cancels. Usually, contracts specify that the *Client* (or the party paying fees) has the right to stop renewal, while the Service Provider retains the right to renew. If the current business understanding is truly mutual termination at will, the language is correct as drafted. If the intent was for only the Client to have this right, the term \"Either party\" should be changed to \"Client.\"\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" This means the price hike happens before the service for that new term is performed. Ensure the Client's budgeting cycle allows for this upfront adjustment. If the business expectation was that the price would remain stable for the duration of the new term and then increase at the *end* of the term (or be effective for the following term), the timing needs adjustment.\n*   **Missing Renewal Threshold:** The clause triggers renewal automatically. If there is a condition precedent for renewal (e.g., successful completion of a specific deliverable, payment of outstanding invoices, or mutual written consent despite the \"automatic\" label), it is missing here. If the term is purely contractual and unconditional, the current language is fine.\n*   **Missing Termination for Cause:** The clause only addresses stopping a *renewal* (preventing the next term). It does not address what happens if the contract is terminated *during* the current term for cause or convenience. The \"stop renewal\" mechanism is distinct from early termination rights. Ensure the \"Termination\" section of the agreement covers termination for cause and convenience separately, as this clause only governs the expiration/renewal cycle.",
+   "stop": "stop",
+   "in": 360,
+   "out": 463,
+   "tps": 52.5,
+   "secs": 9.2,
+   "seed": 3202209493,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**RENEWAL**\n\nThe initial term of this Agreement shall be 48 months. This Agreement shall automatically renew for successive 12-month terms. Either party may stop a renewal by notice given at least 30 days before the current term ends. Fees shall increase by 7% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Either party\" stop renewal:** The clause states \"Either party may stop a renewal.\" In practice, this often leads to disputes regarding who bears the cost of a new term if one party cancels. Usually, contracts specify that the *Client* (or the party paying fees) has the right to stop renewal, while the Service Provider retains the right to renew. If the current business understanding is truly mutual termination at will, the language is correct as drafted. If the intent was for only the Client to have this right, the term \"Either party\" should be changed to \"Client.\"\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" This means the price hike happens before the service for that new term is performed. Ensure the Client's budgeting cycle allows for this upfront adjustment. If the business expectation was that the price would remain stable for the duration of the new term and then increase at the *end* of the term (or be effective for the following term), the timing needs adjustment.\n*   **Missing Renewal Threshold:** The clause triggers renewal automatically. If there is a condition precedent for renewal (e.g., successful completion of a specific deliverable, payment of outstanding invoices, or mutual written consent despite the \"automatic\" label), it is missing here. If the term is purely contractual and unconditional, the current language is fine.\n*   **Missing Termination for Cause:** The clause only addresses stopping a *renewal* (preventing the next term). It does not address what happens if the contract is terminated *during* the current term for cause or convenience. The \"stop renewal\" mechanism is distinct from early termination rights. Ensure the \"Termination\" section of the agreement covers termination for cause and convenience separately, as this clause only governs the expiration/renewal cycle.",
+ "final_stop": "stop"
+}

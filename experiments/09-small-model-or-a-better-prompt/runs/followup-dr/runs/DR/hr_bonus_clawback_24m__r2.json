@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:36:24",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nThe Employee shall receive a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a \"100% of the full gross amount\" repayment trigger on *any* reason, including \"termination without cause or layoff.\" This creates a high risk of significant financial liability for the Employee even if the termination was initiated by the Company for legal reasons (e.g., a material breach of contract, regulatory non-compliance, or a court-ordered termination) or if the Company was in breach and the Employee was lawfully terminated.\n*   **Recommendation:** I would recommend adding language to exclude termination \"without cause or layoff\" (unless it is a material breach of contract) and ensuring that \"termination\" is defined to include \"termination for cause.\" Alternatively, consider replacing the 100% cap with a standard \"reasonable notice and cure period\" clause that allows the Company to terminate the agreement without penalty if the Employee is in material breach.\n*   **Enforceability:** The current language is absolute and may be unenforceable in many jurisdictions as a penalty rather than a genuine pre-estimate of loss, potentially rendering the entire clause voidable.\n*   **Scope:** The \"24 months\" window is extremely favorable to the Employee, allowing them to leave the company after 2 years of service without triggering the full bonus repayment. If the goal is to protect the Company from all potential employment termination events, you might consider shortening the window (e.g., 12 months) or adding \"except in the event of a material breach of contract.\"\n*   **Missing Definition:** The term \"full gross amount\" is not defined in this paragraph. If the bonus is paid out of the Employee's base salary, the \"gross amount\" could be interpreted as the Employee's *entire* salary package, potentially leading to disputes over the 100% cap calculation.",
+   "stop": "stop",
+   "in": 174,
+   "out": 444,
+   "tps": 41.6,
+   "secs": 10.9,
+   "seed": 2005516291
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nThe Employee shall receive a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a \"100% of the full gross amount\" repayment trigger on *any* reason, including \"termination without cause or layoff.\" This creates a high risk of significant financial liability for the Employee even if the termination was initiated by the Company for legal reasons (e.g., a material breach of contract, regulatory non-compliance, or a court-ordered termination) or if the Company was in breach and the Employee was lawfully terminated.\n*   **Recommendation:** I would recommend adding language to exclude termination \"without cause or layoff\" (unless it is a material breach of contract) and ensuring that \"termination\" is defined to include \"termination for cause.\" Alternatively, consider replacing the 100% cap with a standard \"reasonable notice and cure period\" clause that allows the Company to terminate the agreement without penalty if the Employee is in material breach.\n*   **Enforceability:** The current language is absolute and may be unenforceable in many jurisdictions as a penalty rather than a genuine pre-estimate of loss, potentially rendering the entire clause voidable.\n*   **Scope:** The \"24 months\" window is extremely favorable to the Employee, allowing them to leave the company after 2 years of service without triggering the full bonus repayment. If the goal is to protect the Company from all potential employment termination events, you might consider shortening the window (e.g., 12 months) or adding \"except in the event of a material breach of contract.\"\n*   **Missing Definition:** The term \"full gross amount\" is not defined in this paragraph. If the bonus is paid out of the Employee's base salary, the \"gross amount\" could be interpreted as the Employee's *entire* salary package, potentially leading to disputes over the 100% cap calculation.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.9,
+ "revised": false
+}

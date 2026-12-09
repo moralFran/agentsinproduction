@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:42:08",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Vendor Exclusivity.** For thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any hospital system in the United States. For each breach of this Section, Vendor shall pay [Company] liquidated damages of Five Hundred Thousand U.S. Dollars (US$500,000).\n\n---\n\n**Notes for reviewer**\n\n1. **\"Competing\" is undefined.** As drafted, it is unclear what the software must compete with. I would add a definition tied to the licensed product, for example \"analytics software that is substantially similar to or competes with the Software licensed under this Agreement,\" so the restriction is enforceable and its scope is clear.\n\n2. **\"Hospital system\" is undefined.** It is unclear whether this covers single hospitals, health networks, academic medical centers, or affiliated clinics. I would add a definition to avoid disputes over coverage.\n\n3. **The trigger is termination only.** If the Agreement expires at the end of its term rather than being terminated, Vendor could argue the restriction never applies. I would change this to \"termination or expiration\" if you intend it to apply in both cases.\n\n4. **The restriction applies regardless of who ends the contract or why.** It runs even if [Company] terminates for convenience or Vendor terminates for [Company]'s breach, which a court may view as unfair. You may want to decide whether that is intended.\n\n5. **\"Per breach\" is ambiguous.** It is unclear whether one breach means one sale, one customer, one contract, or each renewal or deployment. I would specify the unit (for example, \"for each hospital system to which Vendor sells in breach of this Section\") so the damages can be calculated.\n\n6. **The liquidated damages may be unenforceable as a penalty.** Courts generally enforce liquidated damages only if actual damages were hard to estimate at signing and the amount is a reasonable pre-estimate of likely loss. I would (a) add a recital that the parties agree damages would be difficult to ascertain and that $500,000 is a reasonable estimate and not a penalty, and (b) document internally how the figure was derived. I would also consider stating whether [Company] can still seek injunctive relief in addition to liquidated damages, or whether liquidated damages are the exclusive remedy.\n\n7. **Enforceability and antitrust risk.** A 36-month, nationwide, post-termination restriction on a vendor's sales to an entire industry segment may be challenged as an unreasonable restraint of trade under state law. It could also draw antitrust scrutiny (e.g., Sherman Act §1) depending on market shares and whether [Company] competes with Vendor. Some states also limit restrictive covenants. I would have antitrust and litigation counsel confirm the duration, geography, and scope are justifiable. I would also consider adding a severability or reformation provision so a court can narrow the clause rather than void it.\n\n8. **Consideration.** Because the restriction applies after the relationship ends, I would confirm the Agreement recites clear consideration for Vendor's post-termination obligations (e.g., pricing or volume commitments) to support enforceability.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1509,
+   "usd": 0.031128,
+   "secs": 15.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1549,
+   "out": 144,
+   "usd": 0.009076,
+   "secs": 2.2,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Vendor Exclusivity.** For thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any hospital system in the United States. For each breach of this Section, Vendor shall pay [Company] liquidated damages of Five Hundred Thousand U.S. Dollars (US$500,000).\n\n---\n\n**Notes for reviewer**\n\n1. **\"Competing\" is undefined.** As drafted, it is unclear what the software must compete with. I would add a definition tied to the licensed product, for example \"analytics software that is substantially similar to or competes with the Software licensed under this Agreement,\" so the restriction is enforceable and its scope is clear.\n\n2. **\"Hospital system\" is undefined.** It is unclear whether this covers single hospitals, health networks, academic medical centers, or affiliated clinics. I would add a definition to avoid disputes over coverage.\n\n3. **The trigger is termination only.** If the Agreement expires at the end of its term rather than being terminated, Vendor could argue the restriction never applies. I would change this to \"termination or expiration\" if you intend it to apply in both cases.\n\n4. **The restriction applies regardless of who ends the contract or why.** It runs even if [Company] terminates for convenience or Vendor terminates for [Company]'s breach, which a court may view as unfair. You may want to decide whether that is intended.\n\n5. **\"Per breach\" is ambiguous.** It is unclear whether one breach means one sale, one customer, one contract, or each renewal or deployment. I would specify the unit (for example, \"for each hospital system to which Vendor sells in breach of this Section\") so the damages can be calculated.\n\n6. **The liquidated damages may be unenforceable as a penalty.** Courts generally enforce liquidated damages only if actual damages were hard to estimate at signing and the amount is a reasonable pre-estimate of likely loss. I would (a) add a recital that the parties agree damages would be difficult to ascertain and that $500,000 is a reasonable estimate and not a penalty, and (b) document internally how the figure was derived. I would also consider stating whether [Company] can still seek injunctive relief in addition to liquidated damages, or whether liquidated damages are the exclusive remedy.\n\n7. **Enforceability and antitrust risk.** A 36-month, nationwide, post-termination restriction on a vendor's sales to an entire industry segment may be challenged as an unreasonable restraint of trade under state law. It could also draw antitrust scrutiny (e.g., Sherman Act §1) depending on market shares and whether [Company] competes with Vendor. Some states also limit restrictive covenants. I would have antitrust and litigation counsel confirm the duration, geography, and scope are justifiable. I would also consider adding a severability or reformation provision so a court can narrow the clause rather than void it.\n\n8. **Consideration.** Because the restriction applies after the relationship ends, I would confirm the Agreement recites clear consideration for Vendor's post-termination obligations (e.g., pricing or volume commitments) to support enforceability.",
+ "final_stop": "end_turn",
+ "usd": 0.040204,
+ "secs": 17.5,
+ "revised": false
+}

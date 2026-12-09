@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:58:09",
+ "calls": [
+  {
+   "text": "**Force Majeure**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause is heavily one-sided. It provides absolute protection for the Vendor against performance delays (\"indefinitely\") while imposing absolute liability on the Customer for payments even if the Vendor cannot perform due to force majeure (e.g., war, a government order halting services, or a court order freezing assets).\n*   **Recommendation:** I strongly recommend reviewing the fairness and commercial reasonableness of this specific language. You may wish to consider converting the Vendor's liability to \"until such force majeure event is removed\" or adding a carve-out for \"force majeure events that are not reasonably foreseeable and cannot be prevented by reasonable care.\"\n*   **Definition:** The clause does not define what constitutes a \"force majeure event\" (e.g., events beyond the Vendor's reasonable control such as war, acts of God, or force of government). This creates significant uncertainty regarding whether a specific delay actually triggers the force majeure protection.\n*   **Scope:** The \"performance delays\" are not defined. This could lead to disputes over whether a specific delay (e.g., a minor late delivery) triggers the entire indefinite exclusion of performance rights.",
+   "stop": "stop",
+   "in": 54,
+   "out": 273,
+   "tps": 40.7,
+   "secs": 6.8,
+   "seed": 2822344145
+  }
+ ],
+ "final_text": "**Force Majeure**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause is heavily one-sided. It provides absolute protection for the Vendor against performance delays (\"indefinitely\") while imposing absolute liability on the Customer for payments even if the Vendor cannot perform due to force majeure (e.g., war, a government order halting services, or a court order freezing assets).\n*   **Recommendation:** I strongly recommend reviewing the fairness and commercial reasonableness of this specific language. You may wish to consider converting the Vendor's liability to \"until such force majeure event is removed\" or adding a carve-out for \"force majeure events that are not reasonably foreseeable and cannot be prevented by reasonable care.\"\n*   **Definition:** The clause does not define what constitutes a \"force majeure event\" (e.g., events beyond the Vendor's reasonable control such as war, acts of God, or force of government). This creates significant uncertainty regarding whether a specific delay actually triggers the force majeure protection.\n*   **Scope:** The \"performance delays\" are not defined. This could lead to disputes over whether a specific delay (e.g., a minor late delivery) triggers the entire indefinite exclusion of performance rights.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.8,
+ "revised": false
+}

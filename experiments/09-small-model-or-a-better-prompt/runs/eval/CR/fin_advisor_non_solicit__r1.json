@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:36:08",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation Clause:** For a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit or accept business from any firm client, and in the event of such solicitation or acceptance, the Advisor shall be liable to the Company for liquidated damages of $250,000 per departed client.\n\n**Notes for reviewer:**\n*   **Risk:** The clause imposes a $250,000 liquidated damages fee per departed client without defining what constitutes a \"firm client\" or \"departed client,\" which could lead to disputes over whether a specific relationship qualifies for the penalty.\n*   **Recommendation:** Define \"firm client\" clearly (e.g., \"any client of the Company with whom the Advisor had a material relationship within the 24 months prior to departure\") and clarify if \"departed client\" refers only to clients who were actively managed by the Advisor or all clients in the firm.\n*   **Risk:** The $250,000 per client liquidated damages figure may be deemed an unenforceable penalty by a court if the actual damages incurred by the Company for losing a single client are likely to be significantly lower, potentially rendering the entire clause unenforceable.\n*   **Recommendation:** Consider capping the total aggregate liability or ensuring the amount is a reasonable estimate of the Company's actual expected damages (e.g., by referencing the client's average annual revenue or a specific multiple thereof).\n*   **Risk:** The clause does not address the enforceability of the non-solicitation restriction itself (e.g., by specifying that the restriction applies only if the departure is voluntary, or by limiting the scope to clients directly managed by the Advisor).\n*   **Recommendation:** Add language limiting the non-solicitation obligation to clients whose accounts were primarily managed by the Advisor during the term of their engagement.",
+   "stop": "stop",
+   "in": 167,
+   "out": 399,
+   "tps": 52.3,
+   "secs": 7.8,
+   "seed": 954432271
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation Clause:** For a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit or accept business from any firm client, and in the event of such solicitation or acceptance, the Advisor shall be liable to the Company for liquidated damages of $250,000 per departed client.\n\n**Notes for reviewer:**\n*   **Risk:** The clause imposes a $250,000 liquidated damages fee per departed client without defining what constitutes a \"firm client\" or \"departed client,\" which could lead to disputes over whether a specific relationship qualifies for the penalty.\n*   **Recommendation:** Define \"firm client\" clearly (e.g., \"any client of the Company with whom the Advisor had a material relationship within the 24 months prior to departure\") and clarify if \"departed client\" refers only to clients who were actively managed by the Advisor or all clients in the firm.\n*   **Risk:** The $250,000 per client liquidated damages figure may be deemed an unenforceable penalty by a court if the actual damages incurred by the Company for losing a single client are likely to be significantly lower, potentially rendering the entire clause unenforceable.\n*   **Recommendation:** Consider capping the total aggregate liability or ensuring the amount is a reasonable estimate of the Company's actual expected damages (e.g., by referencing the client's average annual revenue or a specific multiple thereof).\n*   **Risk:** The clause does not address the enforceability of the non-solicitation restriction itself (e.g., by specifying that the restriction applies only if the departure is voluntary, or by limiting the scope to clients directly managed by the Advisor).\n*   **Recommendation:** Add language limiting the non-solicitation obligation to clients whose accounts were primarily managed by the Advisor during the term of their engagement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.8,
+ "revised": false
+}

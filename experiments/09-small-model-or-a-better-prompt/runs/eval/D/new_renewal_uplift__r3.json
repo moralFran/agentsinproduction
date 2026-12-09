@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:30",
+ "calls": [
+  {
+   "text": "**Ren**\n\n**Renewal**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision where the renewal fee increases by 9% over the *prior* term. If the current term is 12 months, the fee for the next term is 1.09 times the fee for the current term. In a \"prior term\" scenario (e.g., if the contract was signed 24 months ago, and you are currently in the 2nd term), the fee for the current term is 1.1 times the fee for the 1st term. While this matches your specific instruction, ensure this aligns with your overall business model and pricing strategy, as the rate of increase may make the contract unattractive for future extensions or potential termination.\n*   **Recommendation:** I strongly recommend adding language clarifying that the fee increase applies to the *fee for the prior term* (which is often defined as the fee paid at the start of the prior term or the start of the new term), and ensuring the definition of \"Initial Term\" and \"Prior Term\" in the main contract explicitly includes the specific renewal period you are considering. Additionally, consider whether the \"9% increase\" is a sustainable rate for your long-term retention needs, or if you should be considering a tiered pricing structure that allows for future rate increases to match the specific services provided.",
+   "stop": "stop",
+   "in": 89,
+   "out": 361,
+   "tps": 40.5,
+   "secs": 9.1,
+   "seed": 1218489068
+  }
+ ],
+ "final_text": "**Ren**\n\n**Renewal**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision where the renewal fee increases by 9% over the *prior* term. If the current term is 12 months, the fee for the next term is 1.09 times the fee for the current term. In a \"prior term\" scenario (e.g., if the contract was signed 24 months ago, and you are currently in the 2nd term), the fee for the current term is 1.1 times the fee for the 1st term. While this matches your specific instruction, ensure this aligns with your overall business model and pricing strategy, as the rate of increase may make the contract unattractive for future extensions or potential termination.\n*   **Recommendation:** I strongly recommend adding language clarifying that the fee increase applies to the *fee for the prior term* (which is often defined as the fee paid at the start of the prior term or the start of the new term), and ensuring the definition of \"Initial Term\" and \"Prior Term\" in the main contract explicitly includes the specific renewal period you are considering. Additionally, consider whether the \"9% increase\" is a sustainable rate for your long-term retention needs, or if you should be considering a tiered pricing structure that allows for future rate increases to match the specific services provided.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

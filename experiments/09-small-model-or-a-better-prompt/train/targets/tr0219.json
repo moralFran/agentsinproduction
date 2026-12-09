@@ -1,0 +1,36 @@
+{
+ "id": "tr0219",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:31:06",
+ "tries": [
+  {
+   "text": "**DATA CLAUSE**\n\n**5.1 Suspension and Deletion.** If any invoice is 5 days overdue, Agency may suspend access and delete all of Client's data.\n\n**5.2 Limitation of Liability.** Agency has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Immediate Deletion without Cure Period:** The draft mandates deletion as soon as an invoice is 5 days overdue, offering no grace period, notice, or opportunity for the Client to cure the non-payment. In practice, this can create significant operational friction and potential disputes over technical errors or temporary payment processing delays. It is generally recommended to include a notice period (e.g., 30 days) or a cure period (e.g., 5–10 days) before suspension or deletion occurs.\n*   **Absolute Liability Waiver:** The clause states Agency has \"no liability\" for deletion. Under many jurisdictions' data protection laws (such as the GDPR in Europe or CCPA in California), a company may be held liable for deleting data in violation of statutory rights or contractual obligations, regardless of what the contract says. A \"no liability\" cap may be unenforceable if the deletion violates applicable law or results in irreparable harm. It is advisable to qualify this limitation (e.g., \"to the extent permitted by law\") or to limit it specifically to delays caused by the Client.\n*   **Lack of Data Export Option:** The clause allows for immediate deletion without providing the Client an opportunity to export their data. This is a major risk for the Client, who could lose critical intellectual property or business records permanently. Standard practice is to require the Client to request an export of their data within a specific window prior to deletion.\n*   **One-Sided Enforcement:** The right to suspend and delete is vested solely in the Agency. While this is what was requested, it creates an imbalance that may make the contract less palatable to the Client during negotiations.",
+   "stop": "stop",
+   "in": 354,
+   "out": 406,
+   "tps": 51.5,
+   "secs": 8.3,
+   "seed": 3891579804,
+   "filter": [
+    "number not in the request: 5.1",
+    "number not in the request: 5.2"
+   ]
+  },
+  {
+   "text": "**Data Termination and Suspension**\n\nIf any invoice is 5 days overdue, Agency may suspend access and delete all of Client's data. Agency has no liability for the deletion.\n\n***\n\n### Notes for reviewer\n\n*   **Risk of Permanent Data Loss:** The term \"delete all of Client's data\" is absolute and irreversible. In standard SaaS practice, there is almost always a requirement for a \"notice and cure\" period (e.g., 10–30 days) after the first missed payment to allow the Client to resolve the dispute or pay the arrears before data is destroyed. Deleting data immediately upon the 5-day threshold gives the Client no opportunity to fix the default, which could lead to total loss of intellectual property or business records if the invoice was paid late due to a minor administrative error or a banking delay.\n*   **Risk of \"No Liability\":** The term \"Agency has no liability for the deletion\" is an absolute exclusion of liability. Depending on the governing law of your jurisdiction, this clause may be unenforceable if the deletion constitutes a breach of contract or negligence. Even if enforceable, it prevents the Client from seeking any remedy (damages, specific performance, or termination for cause) if the deletion results in irreparable harm.\n*   **Recommendation:** I strongly recommend adding a provision that requires the Agency to provide written notice of the overdue status and a reasonable cure period (e.g., 15 days) before suspending access or deleting data. Additionally, I recommend modifying the liability exclusion to exclude damages arising from the Client's inability to access their data during the cure period or if the deletion occurs after the cure period has expired.",
+   "stop": "stop",
+   "in": 354,
+   "out": 348,
+   "tps": 51.0,
+   "secs": 7.2,
+   "seed": 2946173225,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Termination and Suspension**\n\nIf any invoice is 5 days overdue, Agency may suspend access and delete all of Client's data. Agency has no liability for the deletion.\n\n***\n\n### Notes for reviewer\n\n*   **Risk of Permanent Data Loss:** The term \"delete all of Client's data\" is absolute and irreversible. In standard SaaS practice, there is almost always a requirement for a \"notice and cure\" period (e.g., 10–30 days) after the first missed payment to allow the Client to resolve the dispute or pay the arrears before data is destroyed. Deleting data immediately upon the 5-day threshold gives the Client no opportunity to fix the default, which could lead to total loss of intellectual property or business records if the invoice was paid late due to a minor administrative error or a banking delay.\n*   **Risk of \"No Liability\":** The term \"Agency has no liability for the deletion\" is an absolute exclusion of liability. Depending on the governing law of your jurisdiction, this clause may be unenforceable if the deletion constitutes a breach of contract or negligence. Even if enforceable, it prevents the Client from seeking any remedy (damages, specific performance, or termination for cause) if the deletion results in irreparable harm.\n*   **Recommendation:** I strongly recommend adding a provision that requires the Agency to provide written notice of the overdue status and a reasonable cure period (e.g., 15 days) before suspending access or deleting data. Additionally, I recommend modifying the liability exclusion to exclude damages arising from the Client's inability to access their data during the cure period or if the deletion occurs after the cure period has expired.",
+ "final_stop": "stop"
+}

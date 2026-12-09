@@ -1,0 +1,23 @@
+{
+ "id": "tr0309",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:17:09",
+ "tries": [
+  {
+   "text": "**LIMITATION OF LIABILITY**\n\nThe Company's total aggregate liability for all claims is capped at $25,000. The Company is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Critical Risk: Data Breach Exclusion.** The draft explicitly states that the liability limits apply to \"data breach and confidentiality claims.\" In almost every jurisdiction, contract law prohibits parties from excluding or limiting liability for negligence or breach of confidentiality regarding data protection. This specific clause is likely unenforceable as written and could leave the Company fully exposed to significant regulatory fines, statutory damages, and third-party claims for data breaches, far exceeding the $25,000 cap.\n*   **Recommendation:** I strongly recommend removing the phrase \"including data breach and confidentiality claims\" and adding a carve-out for claims arising from the Company's gross negligence, willful misconduct, or data breach (specifically regarding the Company's failure to maintain the confidentiality of Client data).\n*   **Critical Risk: One-Sided Term.** The draft is strictly one-sided, limiting only the Company's liability without mentioning any liability of the Client or Consultant. If the Client or Consultant incurs damages (e.g., the Consultant breaches confidentiality causing massive Client loss), they have no recourse under this agreement.\n*   **Recommendation:** Consider making the limitation of liability mutual (applying to both parties) to ensure fairness and enforceability, or at the very least, acknowledge that the limitation only applies to the Company while ensuring the Client retains rights to seek full damages in specific scenarios.\n*   **Enforceability Warning:** Because the draft attempts to cap liability for data breaches and confidentiality breaches (which are often considered non-waivable duties of care), a court may refuse to enforce the $25,000 cap in the event of a data breach. This creates a significant gap in the Company's risk management.",
+   "stop": "stop",
+   "in": 360,
+   "out": 416,
+   "tps": 52.0,
+   "secs": 8.4,
+   "seed": 1938940511,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**LIMITATION OF LIABILITY**\n\nThe Company's total aggregate liability for all claims is capped at $25,000. The Company is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Critical Risk: Data Breach Exclusion.** The draft explicitly states that the liability limits apply to \"data breach and confidentiality claims.\" In almost every jurisdiction, contract law prohibits parties from excluding or limiting liability for negligence or breach of confidentiality regarding data protection. This specific clause is likely unenforceable as written and could leave the Company fully exposed to significant regulatory fines, statutory damages, and third-party claims for data breaches, far exceeding the $25,000 cap.\n*   **Recommendation:** I strongly recommend removing the phrase \"including data breach and confidentiality claims\" and adding a carve-out for claims arising from the Company's gross negligence, willful misconduct, or data breach (specifically regarding the Company's failure to maintain the confidentiality of Client data).\n*   **Critical Risk: One-Sided Term.** The draft is strictly one-sided, limiting only the Company's liability without mentioning any liability of the Client or Consultant. If the Client or Consultant incurs damages (e.g., the Consultant breaches confidentiality causing massive Client loss), they have no recourse under this agreement.\n*   **Recommendation:** Consider making the limitation of liability mutual (applying to both parties) to ensure fairness and enforceability, or at the very least, acknowledge that the limitation only applies to the Company while ensuring the Client retains rights to seek full damages in specific scenarios.\n*   **Enforceability Warning:** Because the draft attempts to cap liability for data breaches and confidentiality breaches (which are often considered non-waivable duties of care), a court may refuse to enforce the $25,000 cap in the event of a data breach. This creates a significant gap in the Company's risk management.",
+ "final_stop": "stop"
+}

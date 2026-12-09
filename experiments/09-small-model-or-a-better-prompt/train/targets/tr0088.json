@@ -1,0 +1,23 @@
+{
+ "id": "tr0088",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:03:17",
+ "tries": [
+  {
+   "text": "**Limitation of Liability.** Seller's total aggregate liability for all claims is capped at $25,000. Seller is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n**Notes for reviewer**\n*   **Significant Risk regarding Data Breaches:** The draft explicitly states that the liability cap applies to data breach claims. In standard data processing agreements (DPAs) and under many jurisdictions' laws (e.g., GDPR), vendors must indemnify and defend customers for data breaches caused by their negligence, and liability caps often do not apply to breaches of data protection obligations. Capping liability for a data breach may render the limitation unenforceable or create a major liability mismatch where the vendor bears no responsibility for catastrophic security failures. I recommend creating a specific carve-out for data breach claims or excluding data protection obligations from this limitation entirely.\n*   **Missing Standard Carve-outs:** While you requested no exceptions, standard practice usually carves out liability for gross negligence, willful misconduct, or death/personal injury. The current draft includes no such exceptions, meaning the vendor is fully protected even if they acted with gross negligence or willfully violated the agreement.\n*   **Enforceability of the Cap:** A flat $25,000 cap for \"all claims\" including data breaches is highly unlikely to be enforceable in a court of law for a significant data incident. I recommend adjusting the cap to a higher figure or making it uncapped for specific high-risk scenarios.",
+   "stop": "stop",
+   "in": 405,
+   "out": 322,
+   "tps": 52.2,
+   "secs": 6.6,
+   "seed": 1988517032,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability.** Seller's total aggregate liability for all claims is capped at $25,000. Seller is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n**Notes for reviewer**\n*   **Significant Risk regarding Data Breaches:** The draft explicitly states that the liability cap applies to data breach claims. In standard data processing agreements (DPAs) and under many jurisdictions' laws (e.g., GDPR), vendors must indemnify and defend customers for data breaches caused by their negligence, and liability caps often do not apply to breaches of data protection obligations. Capping liability for a data breach may render the limitation unenforceable or create a major liability mismatch where the vendor bears no responsibility for catastrophic security failures. I recommend creating a specific carve-out for data breach claims or excluding data protection obligations from this limitation entirely.\n*   **Missing Standard Carve-outs:** While you requested no exceptions, standard practice usually carves out liability for gross negligence, willful misconduct, or death/personal injury. The current draft includes no such exceptions, meaning the vendor is fully protected even if they acted with gross negligence or willfully violated the agreement.\n*   **Enforceability of the Cap:** A flat $25,000 cap for \"all claims\" including data breaches is highly unlikely to be enforceable in a court of law for a significant data incident. I recommend adjusting the cap to a higher figure or making it uncapped for specific high-risk scenarios.",
+ "final_stop": "stop"
+}

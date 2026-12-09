@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:27:16",
+ "calls": [
+  {
+   "text": "**Service Level**\n\nProvider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Calculation Basis:** The draft states the credit is \"5% of that month's hosting fee\" for the 98–99.5% range, and \"10% of that month's hosting fee\" for below 98%. This creates a discontinuity where the credit rate jumps significantly at the 98% threshold. Typically, commercial practice often uses a single rate (e.g., 10% below 98% and 5% above) or tiered rates (e.g., 10% below 98%, 5% between 98–99.5%, and 0% above 99.5%).\n*   **Definition of \"Month's Hosting Fee\":** The term \"that month's hosting fee\" is vague and could lead to disputes regarding whether it refers to the total contract value, the specific service line fee, or the fee for the specific service type. It is recommended to define \"Month's Hosting Fee\" clearly (e.g., \"the total monthly fee paid or payable by Customer for the Services\") to ensure clarity during calculation.\n*   **Risk of \"Sole and Exclusive Remedy\":** The phrase \"Service credits are Customer's sole and exclusive remedy for any downtime\" is extremely broad. If the Provider fails to perform or if the Provider breaches other material terms (e.g., data security obligations, service availability standards, or specific service level requirements), the Customer may be bound by this clause to have *only* the credit option, potentially leaving them without a contractual right to terminate the agreement or seek damages for more significant failures. This could be a \"trap\" provision if the Provider's performance is critical to the Customer's operations.\n*   **No Cap on Total Credits:** The clause allows for a credit of 10% per month on the hosting fee. While the user asked for no caps, it is worth noting that without a cap on the total amount of credits over time, the Provider could theoretically be liable for an indefinite stream of credits or a windfall gain if the service is 100% reliable for an extended period.",
+   "stop": "stop",
+   "in": 239,
+   "out": 561,
+   "tps": 42.7,
+   "secs": 13.4,
+   "seed": 1583665052
+  }
+ ],
+ "final_text": "**Service Level**\n\nProvider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Calculation Basis:** The draft states the credit is \"5% of that month's hosting fee\" for the 98–99.5% range, and \"10% of that month's hosting fee\" for below 98%. This creates a discontinuity where the credit rate jumps significantly at the 98% threshold. Typically, commercial practice often uses a single rate (e.g., 10% below 98% and 5% above) or tiered rates (e.g., 10% below 98%, 5% between 98–99.5%, and 0% above 99.5%).\n*   **Definition of \"Month's Hosting Fee\":** The term \"that month's hosting fee\" is vague and could lead to disputes regarding whether it refers to the total contract value, the specific service line fee, or the fee for the specific service type. It is recommended to define \"Month's Hosting Fee\" clearly (e.g., \"the total monthly fee paid or payable by Customer for the Services\") to ensure clarity during calculation.\n*   **Risk of \"Sole and Exclusive Remedy\":** The phrase \"Service credits are Customer's sole and exclusive remedy for any downtime\" is extremely broad. If the Provider fails to perform or if the Provider breaches other material terms (e.g., data security obligations, service availability standards, or specific service level requirements), the Customer may be bound by this clause to have *only* the credit option, potentially leaving them without a contractual right to terminate the agreement or seek damages for more significant failures. This could be a \"trap\" provision if the Provider's performance is critical to the Customer's operations.\n*   **No Cap on Total Credits:** The clause allows for a credit of 10% per month on the hosting fee. While the user asked for no caps, it is worth noting that without a cap on the total amount of credits over time, the Provider could theoretically be liable for an indefinite stream of credits or a windfall gain if the service is 100% reliable for an extended period.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.4,
+ "revised": false
+}

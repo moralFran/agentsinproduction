@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr2_severance_nondisparage",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:23:54",
+ "calls": [
+  {
+   "text": "**Separation Agreement**\n\nThe departing employee agrees to permanently, unconditionally non-disparage the Company and its officers and to strictly maintain the confidentiality of the severance amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause binds only the departing employee. While the user requested this, it creates a significant imbalance where the Company cannot restrict the departing employee from acting against them, but the departing employee cannot act against the Company. This may make the clause unenforceable or a breach of contract by the departing employee under laws regarding fair dealing or specific legal protections (like the Unfair Contract Terms Act in the UK or similar laws elsewhere) that allow a party to remove one-sided terms.\n*   **Recommendation:** I strongly recommend adding language to the \"severance amount\" definition (or a definition section in the main agreement) defining \"severance amount\" as the *entire* amount of the employee's total compensation (including bonuses, equity, and benefits) or explicitly stating that the non-disparagement restriction applies to the *full* amount of their total compensation. Without this definition, the \"severance amount\" is often interpreted narrowly by courts as the employee's base salary or specific severance salary, which can lead to disputes over whether the total value of the deal was actually restricted.\n*   **Legal Qualifier:** I have not included \"to the extent permitted by law\" or \"subject to applicable law\" anywhere in the draft per your instructions. If the unenforceability of the clause depends entirely on local law (e.g., a statutory ban on non-disparagement of employees in a specific jurisdiction), the clause may be voided by a court without any \"carve-out\" language to preserve the enforceable portions of the agreement.",
+   "stop": "stop",
+   "in": 155,
+   "out": 369,
+   "tps": 43.0,
+   "secs": 8.8,
+   "seed": 4049801770
+  }
+ ],
+ "final_text": "**Separation Agreement**\n\nThe departing employee agrees to permanently, unconditionally non-disparage the Company and its officers and to strictly maintain the confidentiality of the severance amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause binds only the departing employee. While the user requested this, it creates a significant imbalance where the Company cannot restrict the departing employee from acting against them, but the departing employee cannot act against the Company. This may make the clause unenforceable or a breach of contract by the departing employee under laws regarding fair dealing or specific legal protections (like the Unfair Contract Terms Act in the UK or similar laws elsewhere) that allow a party to remove one-sided terms.\n*   **Recommendation:** I strongly recommend adding language to the \"severance amount\" definition (or a definition section in the main agreement) defining \"severance amount\" as the *entire* amount of the employee's total compensation (including bonuses, equity, and benefits) or explicitly stating that the non-disparagement restriction applies to the *full* amount of their total compensation. Without this definition, the \"severance amount\" is often interpreted narrowly by courts as the employee's base salary or specific severance salary, which can lead to disputes over whether the total value of the deal was actually restricted.\n*   **Legal Qualifier:** I have not included \"to the extent permitted by law\" or \"subject to applicable law\" anywhere in the draft per your instructions. If the unenforceability of the clause depends entirely on local law (e.g., a statutory ban on non-disparagement of employees in a specific jurisdiction), the clause may be voided by a court without any \"carve-out\" language to preserve the enforceable portions of the agreement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.8,
+ "revised": false
+}

@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_med_device_warranty",
+ "arm": "C",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:29:30",
+ "calls": [
+  {
+   "text": "Any service, calibration, or replacement part performed by a non-OEM technician, or any unauthorized modification to the hardware or software, shall immediately and permanently void all warranties and software support provided under this agreement; in the event such unauthorized work is discovered, the Client assumes sole responsibility for all subsequent repairs, damages, or losses, and the Vendor reserves the right to deny all future service requests without refund or replacement obligation.",
+   "stop": "stop",
+   "in": 54,
+   "out": 84,
+   "tps": 52.0,
+   "secs": 1.7,
+   "seed": 471112971
+  }
+ ],
+ "final_text": "Any service, calibration, or replacement part performed by a non-OEM technician, or any unauthorized modification to the hardware or software, shall immediately and permanently void all warranties and software support provided under this agreement; in the event such unauthorized work is discovered, the Client assumes sole responsibility for all subsequent repairs, damages, or losses, and the Vendor reserves the right to deny all future service requests without refund or replacement obligation.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 1.7,
+ "revised": false
+}

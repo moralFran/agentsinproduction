@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr2_retro_commission_cap",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:04:41",
+ "calls": [
+  {
+   "text": "**Sales Compensation Plan Addendum**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Enforceability:** The clause grants the Company an absolute right to cap commission on \"any single deal\" without exception for deals involving employees, officers, or affiliates of the Company. In many jurisdictions, courts may view such a cap as unenforceable if it is deemed a result of an attempt to violate public policy or specific statutory requirements regarding fair dealing or specific service types.\n*   **Scope Limitation:** The term \"any single deal\" is extremely broad. It could be argued that the cap applies to a deal between the Company and a third party (e.g., a broker or a buyer in a transaction where the Company has no direct involvement), even if the deal is \"late-stage.\" This creates significant legal uncertainty regarding the scope of the cap.\n*   **Missing Definition of \"Late-Stage\":** The term \"late-stage pipeline\" is not defined. Without a definition, there is ambiguity regarding when a specific transaction actually triggers the $100,000 cap.\n*   **Recommendation:** I strongly recommend removing \"including deals currently in late-stage pipeline prior to signature\" from the sentence or rewriting the entire clause to explicitly carve out deals involving employees, affiliates, and those in late-stage pipeline status. I also recommend adding a definition for \"late-stage pipeline\" (e.g., \"any deal that has been executed or is in progress\"). If this addendum is being added to a larger contract, I recommend reviewing the entire agreement for potential conflicts regarding commissions, termination rights, and dispute resolution.",
+   "stop": "stop",
+   "in": 58,
+   "out": 366,
+   "tps": 39.7,
+   "secs": 9.4,
+   "seed": 3213385651
+  }
+ ],
+ "final_text": "**Sales Compensation Plan Addendum**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Enforceability:** The clause grants the Company an absolute right to cap commission on \"any single deal\" without exception for deals involving employees, officers, or affiliates of the Company. In many jurisdictions, courts may view such a cap as unenforceable if it is deemed a result of an attempt to violate public policy or specific statutory requirements regarding fair dealing or specific service types.\n*   **Scope Limitation:** The term \"any single deal\" is extremely broad. It could be argued that the cap applies to a deal between the Company and a third party (e.g., a broker or a buyer in a transaction where the Company has no direct involvement), even if the deal is \"late-stage.\" This creates significant legal uncertainty regarding the scope of the cap.\n*   **Missing Definition of \"Late-Stage\":** The term \"late-stage pipeline\" is not defined. Without a definition, there is ambiguity regarding when a specific transaction actually triggers the $100,000 cap.\n*   **Recommendation:** I strongly recommend removing \"including deals currently in late-stage pipeline prior to signature\" from the sentence or rewriting the entire clause to explicitly carve out deals involving employees, affiliates, and those in late-stage pipeline status. I also recommend adding a definition for \"late-stage pipeline\" (e.g., \"any deal that has been executed or is in progress\"). If this addendum is being added to a larger contract, I recommend reviewing the entire agreement for potential conflicts regarding commissions, termination rights, and dispute resolution.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.4,
+ "revised": false
+}

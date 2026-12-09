@@ -1,0 +1,23 @@
+{
+ "id": "tr0230",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:05:11",
+ "tries": [
+  {
+   "text": "### Service Level\n\nCompany targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Contractor gets a credit of 15% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Contractor's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n*   **Sole Remedy Limitation:** The clause states that credits are the Contractor's \"sole remedy.\" This creates a significant imbalance where the Contractor is barred from seeking more appropriate remedies (such as contract termination, injunctive relief, or damages for consequential losses) even in cases of severe, prolonged, or repeated service failures that render the service unusable.\n*   **Missing Escalation Mechanism:** There is no mechanism to escalate the penalty. If availability drops to 0%, the credit is capped at 25% of the fee, meaning the Contractor effectively retains 75% of the value they paid for that month's service.\n*   **Missing Service Credit Application:** The draft does not specify *how* the credit is applied (e.g., applied to future invoices, issued as a refund, or capped at a specific dollar amount). This can lead to disputes regarding the actual value of the credit.\n*   **Definition Gap:** The clause references \"monthly availability\" but does not define how it is calculated (e.g., percentage of time, percentage of uptime, specific business hours, or specific services included). Without a definition, the Company's \"target\" is ambiguous and difficult to enforce or measure.\n*   **Calculation Ambiguity:** The phrasing \"below 99.9% but at least 95%\" creates a logical gap at the exact 95% threshold. Does \"at least 95%\" include exactly 95.0%? If so, the transition point between 15% and 25% credits is mathematically undefined at the boundary.",
+   "stop": "stop",
+   "in": 385,
+   "out": 429,
+   "tps": 52.2,
+   "secs": 8.6,
+   "seed": 345870379,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Service Level\n\nCompany targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Contractor gets a credit of 15% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Contractor's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n*   **Sole Remedy Limitation:** The clause states that credits are the Contractor's \"sole remedy.\" This creates a significant imbalance where the Contractor is barred from seeking more appropriate remedies (such as contract termination, injunctive relief, or damages for consequential losses) even in cases of severe, prolonged, or repeated service failures that render the service unusable.\n*   **Missing Escalation Mechanism:** There is no mechanism to escalate the penalty. If availability drops to 0%, the credit is capped at 25% of the fee, meaning the Contractor effectively retains 75% of the value they paid for that month's service.\n*   **Missing Service Credit Application:** The draft does not specify *how* the credit is applied (e.g., applied to future invoices, issued as a refund, or capped at a specific dollar amount). This can lead to disputes regarding the actual value of the credit.\n*   **Definition Gap:** The clause references \"monthly availability\" but does not define how it is calculated (e.g., percentage of time, percentage of uptime, specific business hours, or specific services included). Without a definition, the Company's \"target\" is ambiguous and difficult to enforce or measure.\n*   **Calculation Ambiguity:** The phrasing \"below 99.9% but at least 95%\" creates a logical gap at the exact 95% threshold. Does \"at least 95%\" include exactly 95.0%? If so, the transition point between 15% and 25% credits is mathematically undefined at the boundary.",
+ "final_stop": "stop"
+}

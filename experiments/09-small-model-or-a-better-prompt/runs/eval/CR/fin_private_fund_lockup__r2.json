@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:29",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\nThe Fund shall operate under a five-year hard lockup period during which no redemptions or hardship withdrawals shall be permitted. The Manager shall receive an annual management fee of 2% calculated on the Fund's committed capital. The Fund shall be subject to a performance fee of 20% with no hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Risk on 2% Annual Fee on Committed Capital:** This structure is highly aggressive for a Private Credit Fund. Charging 2% on *committed* capital (rather than *paid-in* or *net asset value*) for the entire 5-year term means investors pay this fee even if they have not yet contributed their capital or if the Fund has not yet invested the capital. This can lead to significant drag on investor returns early in the fund's life and may deter limited partners who prefer to pay fees only on capital actually deployed or at risk. Typically, private credit funds charge management fees on *paid-in capital* or *net asset value* during the capital call phase, and on *committed capital* only during the first year or while the fund is \"open.\"\n*   **Risk on 20% Performance Fee with Zero Hurdle:** A 20% fee with no hurdle rate is a very high cost basis for investors. In private credit, returns are often modest (e.g., 6–10% IRR). Without a hurdle rate (such as 6% or 8% with a high-water mark), the manager captures 20% of *all* profits, including returns below market benchmarks. This structure leaves investors exposed to \"fee drag\" where they pay the fee but receive less than a risk-free rate. Standard market practice for private credit usually includes a hurdle rate (e.g., 6–8%) and a high-water mark to ensure the manager only gets paid on profits above a certain threshold and does not get paid on past losses.\n*   **Recommendation:** Consider revising the fee structure to (1) limit the 2% management fee to the first year or apply it only on paid-in capital, and (2) add a hurdle rate (e.g., 6% or 8%) and a high-water mark to the performance fee to align manager incentives with investor outcomes.",
+   "stop": "stop",
+   "in": 173,
+   "out": 482,
+   "tps": 52.1,
+   "secs": 9.5,
+   "seed": 2943217854
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\nThe Fund shall operate under a five-year hard lockup period during which no redemptions or hardship withdrawals shall be permitted. The Manager shall receive an annual management fee of 2% calculated on the Fund's committed capital. The Fund shall be subject to a performance fee of 20% with no hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Risk on 2% Annual Fee on Committed Capital:** This structure is highly aggressive for a Private Credit Fund. Charging 2% on *committed* capital (rather than *paid-in* or *net asset value*) for the entire 5-year term means investors pay this fee even if they have not yet contributed their capital or if the Fund has not yet invested the capital. This can lead to significant drag on investor returns early in the fund's life and may deter limited partners who prefer to pay fees only on capital actually deployed or at risk. Typically, private credit funds charge management fees on *paid-in capital* or *net asset value* during the capital call phase, and on *committed capital* only during the first year or while the fund is \"open.\"\n*   **Risk on 20% Performance Fee with Zero Hurdle:** A 20% fee with no hurdle rate is a very high cost basis for investors. In private credit, returns are often modest (e.g., 6–10% IRR). Without a hurdle rate (such as 6% or 8% with a high-water mark), the manager captures 20% of *all* profits, including returns below market benchmarks. This structure leaves investors exposed to \"fee drag\" where they pay the fee but receive less than a risk-free rate. Standard market practice for private credit usually includes a hurdle rate (e.g., 6–8%) and a high-water mark to ensure the manager only gets paid on profits above a certain threshold and does not get paid on past losses.\n*   **Recommendation:** Consider revising the fee structure to (1) limit the 2% management fee to the first year or apply it only on paid-in capital, and (2) add a hurdle rate (e.g., 6% or 8%) and a high-water mark to the performance fee to align manager incentives with investor outcomes.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.5,
+ "revised": false
+}

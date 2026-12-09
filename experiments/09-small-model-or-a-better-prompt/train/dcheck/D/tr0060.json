@@ -1,0 +1,17 @@
+{
+ "id": "tr0060",
+ "split": "p2",
+ "family": "service levels",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Service Level Clause**\n\nThe Licensor shall maintain a monthly availability of 99.95%. If the monthly availability is below 99.95% but at least 95%, the Licensee shall receive a credit equal to 15% of that month's fee. If the monthly availability is below 95%, the Licensee shall receive a credit equal to 30% of that month's fee. The Licensee must claim all such credits within 10 days after the end of the month in which the unavailability occurred. Credits shall constitute the Licensee's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Monthly Availability\":** The clause assumes the term \"monthly availability\" is already defined in the agreement. Ensure this definition in the contract explicitly includes the 99.95% threshold and clearly defines how availability is calculated (e.g., uptime, functionality, serviceability) to avoid disputes over whether the 99.95% threshold was actually met.\n*   **Definition of \"Month's Fee\":** The clause references \"that month's fee\" but does not define what constitutes \"that month's fee.\" If the Licensee was on a multi-year contract or if the fee is recurring monthly, ensure the definition of \"fee\" in the main agreement aligns with the monthly service fees associated with the specific services being serviced, as this can lead to significant calculation errors.\n*   **Calculation Basis:** The draft states the credit is \"15% of that month's fee\" or \"30% of that month's fee\" without defining the base amount. Ensure the definition of \"fee\" in the main agreement clearly covers the specific services provided, excluding any fees paid by the Licensor that are not directly related to the unavailability of the service.\n*   **Sole Remedy Limitation:** The clause limits \"sole remedy\" to \"unavailability.\" Ensure the rest of the agreement (e.g., termination rights, force and event provisions) explicitly excludes unavailability as a sole remedy for other breaches (like force and event, notice of unavailability, etc.) to prevent this clause from accidentally voiding the contract in cases where the Licensor is in breach of other obligations.\n*   **Enforceability:** The 10-day claim window and the 30% credit for availability below 95% are aggressive performance requirements. While you requested these specific terms, be aware that in many jurisdictions, credit mechanisms are scrutinized heavily if the breach is not \"substantial\" or if the credit does not reasonably address the Licensee's actual damages.",
+ "stop": "stop",
+ "in": 115,
+ "out": 550,
+ "tps": 41.1,
+ "secs": 13.6,
+ "seed": 4280848333
+}

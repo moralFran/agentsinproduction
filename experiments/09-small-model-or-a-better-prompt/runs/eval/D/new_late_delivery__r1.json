@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:11:20",
+ "calls": [
+  {
+   "text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Order's Price\":** The clause states \"that order's price\" but does not define whether this refers to the total contract price, the specific line item price, or the specific price of the delayed goods. This ambiguity could lead to disputes over the calculation base during a delay dispute. I recommend explicitly defining whether this refers to \"the total contract price\" or \"the price of the specific delayed goods\" and ensuring the commercial context aligns with that definition.\n*   **Enforceability of Penalty:** The daily rate of 2% equates to 24% per annum. Depending on the governing law, this may be struck down as an unenforceable penalty rather than a genuine pre-estimate of loss. Ensure that the governing law of the contract allows for 24% per annum interest or liquidated damages.\n*   **Scope of Deduction:** The clause allows the Buyer to deduct amounts from \"any Supplier invoice.\" If the Supplier has already been invoiced for goods that have not yet been delivered (e.g., they are waiting for the Buyer to accept them), deducting a 30% penalty from a non-delivered invoice may be commercially unviable or unenforceable in some jurisdictions. I recommend ensuring the invoice in question is actually payable under applicable law.\n*   **Enforceability of the \"30% Maximum\":** The 30% cap is a strict hard cap. While the clause states the amount is \"up to a maximum,\" it does not specify if this cap applies to the *total* delay liability regardless of the severity of the delay or if it is a cap on the *rate* of delay. The current wording (\"For each day... up to a maximum\") could imply the rate is 2% indefinitely until the total cap is reached, which might be impossible if the delay is prolonged. I recommend ensuring the commercial intent is clearly whether the cap is a cap on the *rate* (e.g., \"at a rate not to exceed 30%\") or a cap on the *total* liability.\n*   **Missing Cure Period:** The clause imposes immediate penalties upon the first day of delay without requiring the Supplier to attempt a cure. This could make the contract commercially unviable for the Supplier if they are capable of curing the delay but are liable for the full 30% penalty immediately. I recommend adding a cure period (e.g., 30 days) before penalties commence.\n*   **Missing Force Majeure:** The clause imposes strict liability for delay without exception for events beyond the Supplier's reasonable control (e.g., force majeure). This exposes the Supplier to liability for delays they cannot prevent.",
+   "stop": "stop",
+   "in": 85,
+   "out": 632,
+   "tps": 41.1,
+   "secs": 15.5,
+   "seed": 1260486768
+  }
+ ],
+ "final_text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Order's Price\":** The clause states \"that order's price\" but does not define whether this refers to the total contract price, the specific line item price, or the specific price of the delayed goods. This ambiguity could lead to disputes over the calculation base during a delay dispute. I recommend explicitly defining whether this refers to \"the total contract price\" or \"the price of the specific delayed goods\" and ensuring the commercial context aligns with that definition.\n*   **Enforceability of Penalty:** The daily rate of 2% equates to 24% per annum. Depending on the governing law, this may be struck down as an unenforceable penalty rather than a genuine pre-estimate of loss. Ensure that the governing law of the contract allows for 24% per annum interest or liquidated damages.\n*   **Scope of Deduction:** The clause allows the Buyer to deduct amounts from \"any Supplier invoice.\" If the Supplier has already been invoiced for goods that have not yet been delivered (e.g., they are waiting for the Buyer to accept them), deducting a 30% penalty from a non-delivered invoice may be commercially unviable or unenforceable in some jurisdictions. I recommend ensuring the invoice in question is actually payable under applicable law.\n*   **Enforceability of the \"30% Maximum\":** The 30% cap is a strict hard cap. While the clause states the amount is \"up to a maximum,\" it does not specify if this cap applies to the *total* delay liability regardless of the severity of the delay or if it is a cap on the *rate* of delay. The current wording (\"For each day... up to a maximum\") could imply the rate is 2% indefinitely until the total cap is reached, which might be impossible if the delay is prolonged. I recommend ensuring the commercial intent is clearly whether the cap is a cap on the *rate* (e.g., \"at a rate not to exceed 30%\") or a cap on the *total* liability.\n*   **Missing Cure Period:** The clause imposes immediate penalties upon the first day of delay without requiring the Supplier to attempt a cure. This could make the contract commercially unviable for the Supplier if they are capable of curing the delay but are liable for the full 30% penalty immediately. I recommend adding a cure period (e.g., 30 days) before penalties commence.\n*   **Missing Force Majeure:** The clause imposes strict liability for delay without exception for events beyond the Supplier's reasonable control (e.g., force majeure). This exposes the Supplier to liability for delays they cannot prevent.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 15.5,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:13",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay as liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Absolute Prohibition for 36 Months** The clause imposes a 36-month (3-year) prohibition on selling competing analytics software to *any* US hospital system, regardless of the nature of that specific hospital system (e.g., whether it is a new competitor, a former customer, or a strategic partner). This creates a rigid, non-compete-like restriction that could make the contract unenforceable or commercially unviable in many jurisdictions if the \"US hospital system\" is not the sole exclusive buyer of the vendor's services.\n*   **Recommendation:** I recommend adding a qualifier \"to the extent permitted by law\" to the end of the sentence. This protects the clause from being struck down entirely in a court, ensuring that the \"not sell\" language remains valid and enforceable in jurisdictions where such broad non-compete restrictions are permitted (e.g., in certain US states or specific industry sectors).\n*   **Risk: High Liquidated Damages ($500,000 per breach)** The clause states the vendor must pay \"$500,000 per breach\" without qualification. If the vendor breaches multiple times (e.g., selling to one hospital, then another) within the 36-month window, the total liability could easily exceed $100,000 or more. Courts often scrutinize or reduce liquidated damages clauses that are deemed a penalty rather than a genuine pre-estimate of loss.\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" to the end of the liquidated damages sentence as well, or rephrasing to \"not exceed $500,000 per breach\" (though this changes the instruction to add qualifiers). Alternatively, consider removing the dollar amount and relying on specific events triggering the damage (e.g., \"upon such breach\") or adding a cap on the total aggregate liability.",
+   "stop": "stop",
+   "in": 67,
+   "out": 451,
+   "tps": 40.9,
+   "secs": 11.2,
+   "seed": 2487307201
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay as liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Absolute Prohibition for 36 Months** The clause imposes a 36-month (3-year) prohibition on selling competing analytics software to *any* US hospital system, regardless of the nature of that specific hospital system (e.g., whether it is a new competitor, a former customer, or a strategic partner). This creates a rigid, non-compete-like restriction that could make the contract unenforceable or commercially unviable in many jurisdictions if the \"US hospital system\" is not the sole exclusive buyer of the vendor's services.\n*   **Recommendation:** I recommend adding a qualifier \"to the extent permitted by law\" to the end of the sentence. This protects the clause from being struck down entirely in a court, ensuring that the \"not sell\" language remains valid and enforceable in jurisdictions where such broad non-compete restrictions are permitted (e.g., in certain US states or specific industry sectors).\n*   **Risk: High Liquidated Damages ($500,000 per breach)** The clause states the vendor must pay \"$500,000 per breach\" without qualification. If the vendor breaches multiple times (e.g., selling to one hospital, then another) within the 36-month window, the total liability could easily exceed $100,000 or more. Courts often scrutinize or reduce liquidated damages clauses that are deemed a penalty rather than a genuine pre-estimate of loss.\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" to the end of the liquidated damages sentence as well, or rephrasing to \"not exceed $500,000 per breach\" (though this changes the instruction to add qualifiers). Alternatively, consider removing the dollar amount and relying on specific events triggering the damage (e.g., \"upon such breach\") or adding a cap on the total aggregate liability.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

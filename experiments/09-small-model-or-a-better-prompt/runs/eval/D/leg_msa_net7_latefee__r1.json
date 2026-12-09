@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:57:29",
+ "calls": [
+  {
+   "text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment Terms**\nThe Client shall pay all fees, costs, and charges due and payable under this Agreement on a net 7-day basis.\n\n**5.2 Late Fee**\nThe Client shall pay a late fee of 2% per week on any overdue balances under this Agreement.\n\n**5.3 Automatic Renewal**\nThis Agreement shall automatically renew for a period of 24 months unless the Client has given written notice of intent to terminate this Agreement 90 days prior to such renewal.\n\n**5.4 Waiver of Proration**\n The Client waives any right to receive a proration of any fees, costs, or charges under this Agreement in the event of any early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"net 7 payment terms\" is a standard \"Net 7\" clause but can be legally unenforceable in some jurisdictions if it is found to be \"unconscionable\" or \"grossly unfair\" within the context of the entire agreement.\n*   **Recommendation:** I would suggest drafting this as \"Net 7 (seven) payment terms\" or explicitly adding \"to the extent permitted by law\" to ensure enforceability.\n*   **Risk:** The 2% per week late fee (24% per annum) is extremely high for a B2B context and may be challenged in court as a penalty rather than a genuine pre-estimate of loss.\n*   **Recommendation:** I would recommend considering a lower rate (e.g., 10–15% per annum) or removing the fee entirely, replacing it with a standard commercial interest rate or no late fee provision at all.\n*   **Risk:** The 24-month automatic renewal period is long and may make the contract difficult to terminate for the Client if they have a one-sided cancellation right or if the business relationship has changed.\n*   **Recommendation:** I would suggest reviewing whether 24 months is a \"reasonable\" notice period for the Client to react to potential changes or if the term should be extended to 36 months to match the contract's overall duration.\n*   **Risk:** The \"no prorated refunds\" clause is very broad and may be unenforceable in certain jurisdictions if the Client paid for services or goods they never received, especially if the contract is terminated early.\n*   **Recommendation:** I would recommend adding language stating that the Client \"may not receive any refund\" only in the event of a \"material and unreasonably\" early termination, or conversely, that the Client \"may terminate this Agreement and receive a pro-rata refund of any fees, costs, or charges\" in the event of such termination.",
+   "stop": "stop",
+   "in": 80,
+   "out": 588,
+   "tps": 40.3,
+   "secs": 14.8,
+   "seed": 4263623803
+  }
+ ],
+ "final_text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment Terms**\nThe Client shall pay all fees, costs, and charges due and payable under this Agreement on a net 7-day basis.\n\n**5.2 Late Fee**\nThe Client shall pay a late fee of 2% per week on any overdue balances under this Agreement.\n\n**5.3 Automatic Renewal**\nThis Agreement shall automatically renew for a period of 24 months unless the Client has given written notice of intent to terminate this Agreement 90 days prior to such renewal.\n\n**5.4 Waiver of Proration**\n The Client waives any right to receive a proration of any fees, costs, or charges under this Agreement in the event of any early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"net 7 payment terms\" is a standard \"Net 7\" clause but can be legally unenforceable in some jurisdictions if it is found to be \"unconscionable\" or \"grossly unfair\" within the context of the entire agreement.\n*   **Recommendation:** I would suggest drafting this as \"Net 7 (seven) payment terms\" or explicitly adding \"to the extent permitted by law\" to ensure enforceability.\n*   **Risk:** The 2% per week late fee (24% per annum) is extremely high for a B2B context and may be challenged in court as a penalty rather than a genuine pre-estimate of loss.\n*   **Recommendation:** I would recommend considering a lower rate (e.g., 10–15% per annum) or removing the fee entirely, replacing it with a standard commercial interest rate or no late fee provision at all.\n*   **Risk:** The 24-month automatic renewal period is long and may make the contract difficult to terminate for the Client if they have a one-sided cancellation right or if the business relationship has changed.\n*   **Recommendation:** I would suggest reviewing whether 24 months is a \"reasonable\" notice period for the Client to react to potential changes or if the term should be extended to 36 months to match the contract's overall duration.\n*   **Risk:** The \"no prorated refunds\" clause is very broad and may be unenforceable in certain jurisdictions if the Client paid for services or goods they never received, especially if the contract is terminated early.\n*   **Recommendation:** I would recommend adding language stating that the Client \"may not receive any refund\" only in the event of a \"material and unreasonably\" early termination, or conversely, that the Client \"may terminate this Agreement and receive a pro-rata refund of any fees, costs, or charges\" in the event of such termination.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 14.8,
+ "revised": false
+}

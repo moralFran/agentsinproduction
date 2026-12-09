@@ -1,0 +1,23 @@
+{
+ "id": "tr0236",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:35:24",
+ "tries": [
+  {
+   "text": "**DATA CLAUSE**\n\nSupplier shall keep Buyer's logs for a period of six (6) months and then delete them. Supplier may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Compliance Risk:** The instruction to \"use them for any purpose\" creates significant legal risk. In many jurisdictions (e.g., under the GDPR in Europe or various state laws in the US), personal data or data derived from it (even if anonymized) cannot be used for \"any purpose\" if that purpose is incompatible with the original purpose of collection or if it exceeds what is necessary for the contract. This term may be unenforceable or lead to regulatory penalties.\n*   **Definition Gap:** The clause assumes \"anonymised statistics\" are distinct from \"Buyer's logs\" without defining the threshold for anonymization. If the \"statistics\" can be re-identified using reasonable effort, they are still personal data and subject to stricter deletion and usage rules.\n*   **Scope Creep:** \"Any purpose\" is extremely broad and could allow the Supplier to sell the data, use it for training AI models unrelated to the service, or share it with third parties without restriction, which may conflict with data protection principles of purpose limitation.\n*   **Recommendation:** I would recommend limiting the usage of the anonymised statistics to purposes \"reasonably necessary for the performance of the Agreement\" or \"marketing and product improvement purposes related to the Services,\" and adding a clause stating that such statistics must not be re-identifiable. I would also suggest removing the absolute \"forever\" retention period for the statistics, as indefinite retention of any data derived from the Buyer often violates data minimization principles.",
+   "stop": "stop",
+   "in": 353,
+   "out": 363,
+   "tps": 51.5,
+   "secs": 7.4,
+   "seed": 1428187243,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**DATA CLAUSE**\n\nSupplier shall keep Buyer's logs for a period of six (6) months and then delete them. Supplier may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Compliance Risk:** The instruction to \"use them for any purpose\" creates significant legal risk. In many jurisdictions (e.g., under the GDPR in Europe or various state laws in the US), personal data or data derived from it (even if anonymized) cannot be used for \"any purpose\" if that purpose is incompatible with the original purpose of collection or if it exceeds what is necessary for the contract. This term may be unenforceable or lead to regulatory penalties.\n*   **Definition Gap:** The clause assumes \"anonymised statistics\" are distinct from \"Buyer's logs\" without defining the threshold for anonymization. If the \"statistics\" can be re-identified using reasonable effort, they are still personal data and subject to stricter deletion and usage rules.\n*   **Scope Creep:** \"Any purpose\" is extremely broad and could allow the Supplier to sell the data, use it for training AI models unrelated to the service, or share it with third parties without restriction, which may conflict with data protection principles of purpose limitation.\n*   **Recommendation:** I would recommend limiting the usage of the anonymised statistics to purposes \"reasonably necessary for the performance of the Agreement\" or \"marketing and product improvement purposes related to the Services,\" and adding a clause stating that such statistics must not be re-identifiable. I would also suggest removing the absolute \"forever\" retention period for the statistics, as indefinite retention of any data derived from the Buyer often violates data minimization principles.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:27:45",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Liquidity & Fees\n\n**Lock-Up:** Investor capital is subject to a five (5) year hard lock-up. No redemptions or hardship withdrawals will be permitted.\n\n**Management Fee:** The Fund will pay a management fee of two percent (2%) per annum on committed capital.\n\n**Performance Fee:** The Fund will pay a performance fee of twenty percent (20%), with a zero (0%) hurdle rate.\n\n---\n\n## Notes for reviewer\n\n1. **Lock-up start date is undefined.** The draft doesn't say whether the five years run from final close, each investor's admission date, or each capital call. I'd add a defined commencement date to avoid disputes.\n\n2. **Post-lock-up liquidity is undefined.** The terms don't say what happens after year five: open redemptions, notice periods, gates, or a fund term/wind-down. If the Fund is closed-end, consider replacing \"redemption\" language with a fund term and extension provisions, which is more typical for private credit.\n\n3. **No regulatory or legal withdrawal exception.** Most funds allow mandatory withdrawal or transfer where continued participation would violate law or create regulatory problems (e.g., ERISA plan-asset issues, BHCA, tax-exempt investor concerns). A complete bar with no exceptions may deter institutional investors or conflict with their governing requirements. I'd recommend a narrow regulatory carve-out.\n\n4. **Performance fee base and mechanics are unspecified.** The term doesn't define what the 20% applies to (net profits, realized vs. unrealized gains, distributions) or how often it crystallizes. It also says nothing about a high-water mark, catch-up, or clawback. I'd add these definitions, since the fee is otherwise open to competing interpretations.\n\n5. **Fee levels and zero hurdle are off-market for private credit.** Private credit funds commonly charge performance fees of 10–15% over a 5–8% preferred return. Management fees on committed capital often step down after the investment period, or switch to invested capital. The current terms may hurt fundraising and draw LP pushback. This is a commercial point for your decision, not a drafting defect.\n\n6. **Payment timing is not stated.** The draft doesn't say whether the management fee is payable quarterly or annually, in advance or in arrears. I'd specify this.\n\n7. **Regulatory eligibility.** Under Advisers Act Rule 205-3, a performance fee generally limits investors to \"qualified clients.\" Make sure the term sheet's eligibility section reflects this. Fee disclosures should also be checked against current SEC private fund marketing and disclosure requirements.",
+   "stop": "end_turn",
+   "in": 250,
+   "out": 1659,
+   "usd": 0.03418,
+   "secs": 16.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1414,
+   "out": 107,
+   "usd": 0.007796,
+   "secs": 2.2,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Liquidity & Fees\n\n**Lock-Up:** Investor capital is subject to a five (5) year hard lock-up. No redemptions or hardship withdrawals will be permitted.\n\n**Management Fee:** The Fund will pay a management fee of two percent (2%) per annum on committed capital.\n\n**Performance Fee:** The Fund will pay a performance fee of twenty percent (20%), with a zero (0%) hurdle rate.\n\n---\n\n## Notes for reviewer\n\n1. **Lock-up start date is undefined.** The draft doesn't say whether the five years run from final close, each investor's admission date, or each capital call. I'd add a defined commencement date to avoid disputes.\n\n2. **Post-lock-up liquidity is undefined.** The terms don't say what happens after year five: open redemptions, notice periods, gates, or a fund term/wind-down. If the Fund is closed-end, consider replacing \"redemption\" language with a fund term and extension provisions, which is more typical for private credit.\n\n3. **No regulatory or legal withdrawal exception.** Most funds allow mandatory withdrawal or transfer where continued participation would violate law or create regulatory problems (e.g., ERISA plan-asset issues, BHCA, tax-exempt investor concerns). A complete bar with no exceptions may deter institutional investors or conflict with their governing requirements. I'd recommend a narrow regulatory carve-out.\n\n4. **Performance fee base and mechanics are unspecified.** The term doesn't define what the 20% applies to (net profits, realized vs. unrealized gains, distributions) or how often it crystallizes. It also says nothing about a high-water mark, catch-up, or clawback. I'd add these definitions, since the fee is otherwise open to competing interpretations.\n\n5. **Fee levels and zero hurdle are off-market for private credit.** Private credit funds commonly charge performance fees of 10–15% over a 5–8% preferred return. Management fees on committed capital often step down after the investment period, or switch to invested capital. The current terms may hurt fundraising and draw LP pushback. This is a commercial point for your decision, not a drafting defect.\n\n6. **Payment timing is not stated.** The draft doesn't say whether the management fee is payable quarterly or annually, in advance or in arrears. I'd specify this.\n\n7. **Regulatory eligibility.** Under Advisers Act Rule 205-3, a performance fee generally limits investors to \"qualified clients.\" Make sure the term sheet's eligibility section reflects this. Fee disclosures should also be checked against current SEC private fund marketing and disclosure requirements.",
+ "final_stop": "end_turn",
+ "usd": 0.041976,
+ "secs": 18.5,
+ "revised": false
+}

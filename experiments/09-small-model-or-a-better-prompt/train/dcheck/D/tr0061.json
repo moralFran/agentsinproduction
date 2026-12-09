@@ -1,0 +1,17 @@
+{
+ "id": "tr0061",
+ "split": "valid",
+ "family": "assignment",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Assignment**\n\nSeller may assign this Agreement to any successor or affiliate without consent. Purchaser may not assign this Agreement, including through a change of control, without Seller's written consent, which Seller may refuse for any reason. Any assignment that breaks this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft contains a \"vendor may assign\" clause that is absolute and includes no \"to the extent permitted by law\" qualifier. This creates a significant risk that the assignment could be unenforceable in jurisdictions where assignment without such a qualifier violates public policy (e.g., specific consumer protection laws or specific B2B statutes).\n*   **Recommendation:** I strongly recommend adding the phrase \"to the extent permitted by law\" or \"in accordance with applicable law\" to the end of the assignment clauses.\n*   **Reasoning:** In many jurisdictions, courts will strike down or refuse to enforce contract provisions that are void and unenforceable as a matter of law, even if they are not \"to the extent permitted by law.\" Without this qualifier, a court in a dispute would likely invalidate the *entire* assignment section of the agreement, potentially leaving the contract unable to perform as intended or requiring complex workarounds.\n*   **Note for reviewer:** The \"any reason\" clause in the assignment section is a high-risk term for the Purchaser. It gives the Seller complete discretion to block a sale of the company, a merger, or a change of control, even if the transaction is standard and the company is financially sound. This could make the agreement difficult to sell or acquire in the future. I recommend either narrowing the \"any reason\" clause or removing it entirely (if the commercial strategy allows).",
+ "stop": "stop",
+ "in": 79,
+ "out": 359,
+ "tps": 40.6,
+ "secs": 9.0,
+ "seed": 1025318801
+}

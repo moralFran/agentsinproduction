@@ -1,0 +1,17 @@
+{
+ "id": "tr0247",
+ "split": "valid",
+ "family": "service levels",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Service Level**\n\nThe Licensor targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Licensee gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Monthly Availability\":** The draft does not define how \"monthly availability\" is calculated. In practice, this is often measured as \"uptime\" (the duration of continuous operation) or \"operational readiness\" (the percentage of the system that is functional and capable of performing its intended purpose). I recommend clarifying whether this metric is based on continuous operation or functional capability to avoid disputes during measurement.\n*   **Definition of \"Month's Fee\":** The draft references \"that month's fee\" but does not define whether this refers to the total fee for the entire contract, the fee for the specific service being provided, or the monthly fee for a specific add-on. I recommend defining \"Month's Fee\" explicitly (e.g., \"Monthly Fee = X\") or ensuring the fee structure is clearly defined in the main agreement to prevent calculation disputes.\n*   **Credit Calculation Mechanics:** The draft states the Licensee gets a credit of 15% or 25% \"instead,\" but does not specify if this credit is applied to the total monthly fee or only the portion of the fee allocated to the specific service that failed. If the service failed, the credit might be applied to the total fee even if the failure was minor, which could be commercially unviable for the Licensee.\n*   **Force Majeure:** The draft lacks a force majeure exception. If the Licensor fails to perform due to events beyond their reasonable control (e.g., natural disasters, government actions, third-party provider failure), they are still liable for the credit. I recommend adding a clause stating that the Licensor is not liable for unavailability caused by force majeure.\n*   **Definition of \"Unavailability\":** The draft does not define what constitutes \"unavailability.\" This could lead to significant disputes over whether the service was actually \"unavailable\" or if the issue was minor and should have been resolved.\n*   **Missing \"Month\" Definition:** The draft relies on the term \"month\" without defining it. If the contract is not clearly divided into calendar months or billing cycles, the calculation of \"monthly availability\" and \"60 days after month end\" can become confusing.\n*   **Risk regarding Sole Remedy:** The clause \"Credits are Licensee's sole remedy for unavailability\" is a high-risk provision for the Licensee. It completely bars the Licensee from seeking any other form of relief (such as termination for material breach or seeking damages for personal injury) even if the Licensor fails to perform material obligations or the service creates a legal obligation for the Licensee. I recommend reviewing if this should be expanded to \"sole remedy\" for *material* unavailability or if the Licensee should have the right to terminate the agreement if the Licensor fails to perform.",
+ "stop": "stop",
+ "in": 108,
+ "out": 675,
+ "tps": 41.1,
+ "secs": 16.6,
+ "seed": 2793256816
+}

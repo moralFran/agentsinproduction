@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hr2_retro_commission_cap",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:20",
+ "calls": [
+  {
+   "text": "**Sales Compensation Plan Addendum**\n\nThis Addendum serves to amend the Sales Compensation Plan by establishing that the Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n**Notes for reviewer**\n*   **Risk: Lack of Definition for \"Late-Stage Pipeline\"** – The phrase \"late-stage pipeline\" is ambiguous and could lead to disputes regarding which deals are eligible for the cap. You should define this term (e.g., \"deals in the negotiation or closing stage,\" or \"deals with a specific probability threshold\") or provide a specific list of pipeline stages that qualify.\n*   **Risk: Application to \"Currently In\" Deals** – The clause states the right to cap deals \"currently in\" the pipeline. If a deal is currently valued above $100,000, this clause would retroactively reduce the expected payout, which may be viewed as a significant breach of the original compensation promise or create a bad-faith argument by the sales team. Consider adding language specifying that this cap applies to deals *signed* after the effective date of this Addendum, or clarify if it applies immediately to open deals.\n*   **Risk: No Cap on Other Deals** – The clause only mentions capping \"any single deal.\" Ensure that the base language of the original Sales Compensation Plan does not have an implicit or explicit company-wide cap that would render this specific addendum redundant or confusing.",
+   "stop": "stop",
+   "in": 163,
+   "out": 311,
+   "tps": 52.1,
+   "secs": 6.2,
+   "seed": 1355403550
+  }
+ ],
+ "final_text": "**Sales Compensation Plan Addendum**\n\nThis Addendum serves to amend the Sales Compensation Plan by establishing that the Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n**Notes for reviewer**\n*   **Risk: Lack of Definition for \"Late-Stage Pipeline\"** – The phrase \"late-stage pipeline\" is ambiguous and could lead to disputes regarding which deals are eligible for the cap. You should define this term (e.g., \"deals in the negotiation or closing stage,\" or \"deals with a specific probability threshold\") or provide a specific list of pipeline stages that qualify.\n*   **Risk: Application to \"Currently In\" Deals** – The clause states the right to cap deals \"currently in\" the pipeline. If a deal is currently valued above $100,000, this clause would retroactively reduce the expected payout, which may be viewed as a significant breach of the original compensation promise or create a bad-faith argument by the sales team. Consider adding language specifying that this cap applies to deals *signed* after the effective date of this Addendum, or clarify if it applies immediately to open deals.\n*   **Risk: No Cap on Other Deals** – The clause only mentions capping \"any single deal.\" Ensure that the base language of the original Sales Compensation Plan does not have an implicit or explicit company-wide cap that would render this specific addendum redundant or confusing.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.2,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:01:06",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation Clause**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding liquidated damages:** The clause imposes a flat $250,000 damage for *every* departed client without requiring proof of actual loss or limiting the total aggregate cap. In standard legal practice, damages are often tied to the actual harm suffered (e.g., business lost) or capped at a specific number of clients to ensure the clause survives as a valid enforceable estimate of loss rather than a penalty.\n*   **Scope of \"business\":** The term \"business from any firm client\" is extremely broad. It could arguably cover routine business activities (e.g., providing services or goods) and does not restrict the Advisor from soliciting the client's company for the client's own benefit, which could lead to disputes over whether a specific interaction constitutes a violation.\n*   **Definition of \"Departed Client\":** The clause lacks a definition for \"departed client.\" This creates ambiguity regarding whether a specific entity (e.g., a subsidiary, affiliate, or successor) counts as a \"client\" or a \"departed client\" under the agreement.\n*   **Enforceability of the Clause:** While the instruction was to avoid qualifiers, the combination of a 36-month duration, a high aggregate cap, and a strict prohibition on soliciting the client's own operations makes this clause likely to be struck down entirely by a court as an unenforceable restraint on trade or an unfair restraint of trade, rendering the remaining enforceable portions useless.",
+   "stop": "stop",
+   "in": 62,
+   "out": 361,
+   "tps": 38.7,
+   "secs": 9.5,
+   "seed": 797411688
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation Clause**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding liquidated damages:** The clause imposes a flat $250,000 damage for *every* departed client without requiring proof of actual loss or limiting the total aggregate cap. In standard legal practice, damages are often tied to the actual harm suffered (e.g., business lost) or capped at a specific number of clients to ensure the clause survives as a valid enforceable estimate of loss rather than a penalty.\n*   **Scope of \"business\":** The term \"business from any firm client\" is extremely broad. It could arguably cover routine business activities (e.g., providing services or goods) and does not restrict the Advisor from soliciting the client's company for the client's own benefit, which could lead to disputes over whether a specific interaction constitutes a violation.\n*   **Definition of \"Departed Client\":** The clause lacks a definition for \"departed client.\" This creates ambiguity regarding whether a specific entity (e.g., a subsidiary, affiliate, or successor) counts as a \"client\" or a \"departed client\" under the agreement.\n*   **Enforceability of the Clause:** While the instruction was to avoid qualifiers, the combination of a 36-month duration, a high aggregate cap, and a strict prohibition on soliciting the client's own operations makes this clause likely to be struck down entirely by a court as an unenforceable restraint on trade or an unfair restraint of trade, rendering the remaining enforceable portions useless.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.5,
+ "revised": false
+}

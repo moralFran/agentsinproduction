@@ -1,0 +1,17 @@
+{
+ "id": "tr0199",
+ "split": "valid",
+ "family": "delivery",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Late Delivery Provision**\n\nCarrier must deliver by the date in each order. Carrier owes Shipper 0.5% of the order value for each day of delay, up to 10% of the order value. Shipper may withhold these amounts from Carrier's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Force Majeure\" or \"Excuse\" clause.** The current draft imposes a daily penalty of 0.5% (50% per year) on *any* delay, regardless of whether the delay was caused by the Carrier's fault or by the Shipper's fault. In standard commercial practice, penalties are typically capped at 100% of the *value* of the delayed portion of the order, and are only triggered by the Carrier's negligence. Without this distinction, the Carrier may be liable for damages they cannot prevent.\n*   **Risk: Withholding Mechanics.** The draft allows the Shipper to withhold \"these amounts\" directly from \"Carrier's invoices\" without specifying the amount of the specific invoice or the timing of the withholding. This creates potential cash flow issues and could lead to disputes over whether the withholding was triggered by the delay or if the withholding amount was valid.\n*   **Recommendation:** I strongly recommend adding a \"force majeure\" clause (e.g., natural disaster, war, carrier's negligence) to protect the Carrier from penalties they cannot prevent, and clarifying the withholding procedure (e.g., \"with 30 days' notice and no cure period\"). I also suggest changing the penalty cap to \"100% of the order value\" (or 50% of the *delayed* order value) to align with standard market rates for late delivery.",
+ "stop": "stop",
+ "in": 84,
+ "out": 364,
+ "tps": 41.0,
+ "secs": 9.0,
+ "seed": 1329418881
+}

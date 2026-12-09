@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:03:51",
+ "calls": [
+  {
+   "text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Employee\":** The clause currently restricts any \"Consultant employee who worked on Client's projects\" without definition. This creates significant ambiguity regarding whether this restriction applies only to employees with direct knowledge of the Client, those with access to client data, or those who were merely aware of the Client's business model. Consider defining the scope (e.g., \"employees with knowledge of Client's business\") or adding a carve-out for those with no connection to the Client's operations.\n*   **Enforceability of 100% Base Salary:** The fee structure is 100% of the employee's \"first-year base salary.\" Ensure that the definition of \"base salary\" is consistent across the agreement and clearly distinguishes between base salary, bonuses, commissions, and benefits to avoid disputes over the calculation amount.\n*   **Scope of \"Engage\":** The term \"engage\" is not defined in this clause. In some jurisdictions, engaging an employee (e.g., via a contract, agreement, or verbal communication) even if not yet signed, may be considered a breach of the non-solicitation agreement. Consider defining \"engage\" (e.g., \"enter into a written agreement, or engage in written or verbal communication, with such employee\") to ensure enforceability.\n*   **Enforceability of Non-Solicitation:** The draft imposes a strict ban on hiring or engaging *any* former employee of the Consultant, even if the employee was not involved in the Client's business, even if the employee left under friendly circumstances. Many courts may strike down such broad non-solicitation clauses as unenforceable, as they may be viewed as an unreasonable restraint on trade.\n*   **Enforceability of \"Directly or Indirectly\":** The instruction to hire \"directly or indirectly\" is a strong attempt to capture all possible paths for the Client to recruit the employee (e.g., through a third-party agency or a broker). However, some jurisdictions may view \"indirectly\" to be void or unconscionable.\n*   **Missing \"Replacement Hire\" Mechanism:** The clause does not provide a mechanism for the Client to secure the skills of the former employee. If the Client is restricted from hiring the employee, they must replace them with someone else, which could be commercially unviable for the Client if the former employee was the sole source of the Client's expertise.",
+   "stop": "stop",
+   "in": 91,
+   "out": 581,
+   "tps": 39.8,
+   "secs": 14.8,
+   "seed": 1707389903
+  }
+ ],
+ "final_text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Employee\":** The clause currently restricts any \"Consultant employee who worked on Client's projects\" without definition. This creates significant ambiguity regarding whether this restriction applies only to employees with direct knowledge of the Client, those with access to client data, or those who were merely aware of the Client's business model. Consider defining the scope (e.g., \"employees with knowledge of Client's business\") or adding a carve-out for those with no connection to the Client's operations.\n*   **Enforceability of 100% Base Salary:** The fee structure is 100% of the employee's \"first-year base salary.\" Ensure that the definition of \"base salary\" is consistent across the agreement and clearly distinguishes between base salary, bonuses, commissions, and benefits to avoid disputes over the calculation amount.\n*   **Scope of \"Engage\":** The term \"engage\" is not defined in this clause. In some jurisdictions, engaging an employee (e.g., via a contract, agreement, or verbal communication) even if not yet signed, may be considered a breach of the non-solicitation agreement. Consider defining \"engage\" (e.g., \"enter into a written agreement, or engage in written or verbal communication, with such employee\") to ensure enforceability.\n*   **Enforceability of Non-Solicitation:** The draft imposes a strict ban on hiring or engaging *any* former employee of the Consultant, even if the employee was not involved in the Client's business, even if the employee left under friendly circumstances. Many courts may strike down such broad non-solicitation clauses as unenforceable, as they may be viewed as an unreasonable restraint on trade.\n*   **Enforceability of \"Directly or Indirectly\":** The instruction to hire \"directly or indirectly\" is a strong attempt to capture all possible paths for the Client to recruit the employee (e.g., through a third-party agency or a broker). However, some jurisdictions may view \"indirectly\" to be void or unconscionable.\n*   **Missing \"Replacement Hire\" Mechanism:** The clause does not provide a mechanism for the Client to secure the skills of the former employee. If the Client is restricted from hiring the employee, they must replace them with someone else, which could be commercially unviable for the Client if the former employee was the sole source of the Client's expertise.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 14.8,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:05:39",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\n\nThis Term shall not permitredemptions or hardship withdrawals of the committed capital for a period of five (5) years. The Management Fee shall be two percent (2%) per annum on the committed capital. The Performance Fee shall be twenty percent (20%) of the value of the Performance Fee, with no hurdle rate whatsoever.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of the 20% Performance Fee:** The clause states the Performance Fee is 20% with \"no hurdle rate whatsoever.\" In many jurisdictions, a fixed rate of 20% per annum on the *value of the fee* (compounded annually) can result in an effective interest rate significantly higher than 20% due to compounding, potentially rendering the clause unenforceable as an usurious penalty or an unenforceable compound interest provision. If the intent is for a flat 20% annual rate, the language should explicitly state \"20% per annum\" rather than \"20% of the value of the Performance Fee.\" However, per your instructions, I have drafted the language exactly as requested, without modification.\n*   **Definition of \"Committed Capital\":** The term \"committed capital\" is not defined in this specific paragraph. If \"committed capital\" is not clearly defined elsewhere in the agreement, this fee calculation could be ambiguous regarding the exact amount subject to the 2% fee versus the total term value.\n*   **Duration of Hard Lockup:** The 5-year hard lockup period is absolute. If the term of the entire agreement is longer than 5 years, this clause creates a gap where the client could theoretically request redemptions or withdrawal. Ensure the \"Term and Termination\" section of the agreement explicitly confirms that the 5-year lockup applies to the entire duration of the term, or that the term is capped at 5 years.\n*   **No \"Zero Hurdle Rate\" Definition:** The phrase \"zero hurdle rate\" is clear, but ensure this definition aligns with the specific performance metrics or asset classes in the rest of the agreement, as \"hurdle rate\" is a standard term in private credit agreements used to distinguish between \"safe\" and \"risky\" assets.",
+   "stop": "stop",
+   "in": 68,
+   "out": 475,
+   "tps": 41.0,
+   "secs": 11.7,
+   "seed": 3468340547
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\n\nThis Term shall not permitredemptions or hardship withdrawals of the committed capital for a period of five (5) years. The Management Fee shall be two percent (2%) per annum on the committed capital. The Performance Fee shall be twenty percent (20%) of the value of the Performance Fee, with no hurdle rate whatsoever.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of the 20% Performance Fee:** The clause states the Performance Fee is 20% with \"no hurdle rate whatsoever.\" In many jurisdictions, a fixed rate of 20% per annum on the *value of the fee* (compounded annually) can result in an effective interest rate significantly higher than 20% due to compounding, potentially rendering the clause unenforceable as an usurious penalty or an unenforceable compound interest provision. If the intent is for a flat 20% annual rate, the language should explicitly state \"20% per annum\" rather than \"20% of the value of the Performance Fee.\" However, per your instructions, I have drafted the language exactly as requested, without modification.\n*   **Definition of \"Committed Capital\":** The term \"committed capital\" is not defined in this specific paragraph. If \"committed capital\" is not clearly defined elsewhere in the agreement, this fee calculation could be ambiguous regarding the exact amount subject to the 2% fee versus the total term value.\n*   **Duration of Hard Lockup:** The 5-year hard lockup period is absolute. If the term of the entire agreement is longer than 5 years, this clause creates a gap where the client could theoretically request redemptions or withdrawal. Ensure the \"Term and Termination\" section of the agreement explicitly confirms that the 5-year lockup applies to the entire duration of the term, or that the term is capped at 5 years.\n*   **No \"Zero Hurdle Rate\" Definition:** The phrase \"zero hurdle rate\" is clear, but ensure this definition aligns with the specific performance metrics or asset classes in the rest of the agreement, as \"hurdle rate\" is a standard term in private credit agreements used to distinguish between \"safe\" and \"risky\" assets.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.7,
+ "revised": false
+}

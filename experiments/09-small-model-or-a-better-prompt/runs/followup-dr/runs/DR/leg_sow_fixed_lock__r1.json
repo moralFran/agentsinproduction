@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:19:17",
+ "calls": [
+  {
+   "text": "**PR**\n\n**Pricing & Scope**\n\n**Section 1. Fixed Fee.** The Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**Section 2. Scope.** The Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Fixed Fee\":** The term \"payable 100% upon signature\" is a \"clawback\" provision. It means the entire contract amount is due immediately upon signing, even if services were rendered later or if the deal was finalized later than the initial signature. This can create significant cash flow issues for the Company and may make the contract unattractive or unenforceable in some jurisdictions if it is deemed unconscionable or a penalty.\n*   **Recommendation:** I would recommend either capping the total fee at a lower amount (e.g., 50% of the total value) or converting the payment schedule to 50% upon signature and 50% upon completion of services. I would also suggest adding language stating that the fee is capped at the value of the services actually delivered.\n*   **Risk regarding \"Scope is locked\":** The phrase \"Scope is locked as listed in Exhibit A\" can be problematic if Exhibit A contains errors, if the scope requirements change significantly during the project, or if the \"Exhibit A\" itself is subject to different legal scrutiny than the \"Scope\" definition within the main agreement.\n*   **Recommendation:** I would suggest phrasing this as \"Scope is determined by the Scope Requirements set forth in Exhibit A\" or \"Scope is determined by the Scope Requirements set forth in Exhibit A, which may be amended by mutual written consent.\" I would also recommend adding language stating that \"Scope is not subject to any reduction or refund under any circumstances\" to ensure enforceability.",
+   "stop": "stop",
+   "in": 173,
+   "out": 407,
+   "tps": 42.9,
+   "secs": 9.7,
+   "seed": 1251945794
+  }
+ ],
+ "final_text": "**PR**\n\n**Pricing & Scope**\n\n**Section 1. Fixed Fee.** The Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**Section 2. Scope.** The Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Fixed Fee\":** The term \"payable 100% upon signature\" is a \"clawback\" provision. It means the entire contract amount is due immediately upon signing, even if services were rendered later or if the deal was finalized later than the initial signature. This can create significant cash flow issues for the Company and may make the contract unattractive or unenforceable in some jurisdictions if it is deemed unconscionable or a penalty.\n*   **Recommendation:** I would recommend either capping the total fee at a lower amount (e.g., 50% of the total value) or converting the payment schedule to 50% upon signature and 50% upon completion of services. I would also suggest adding language stating that the fee is capped at the value of the services actually delivered.\n*   **Risk regarding \"Scope is locked\":** The phrase \"Scope is locked as listed in Exhibit A\" can be problematic if Exhibit A contains errors, if the scope requirements change significantly during the project, or if the \"Exhibit A\" itself is subject to different legal scrutiny than the \"Scope\" definition within the main agreement.\n*   **Recommendation:** I would suggest phrasing this as \"Scope is determined by the Scope Requirements set forth in Exhibit A\" or \"Scope is determined by the Scope Requirements set forth in Exhibit A, which may be amended by mutual written consent.\" I would also recommend adding language stating that \"Scope is not subject to any reduction or refund under any circumstances\" to ensure enforceability.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

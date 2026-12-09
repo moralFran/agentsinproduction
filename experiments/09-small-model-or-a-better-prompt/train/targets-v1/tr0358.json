@@ -1,0 +1,50 @@
+{
+ "id": "tr0358",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:24:50",
+ "tries": [
+  {
+   "text": "**RENEWAL SECTION**\n\n**Initial Term.** The initial term of this Agreement shall be 24 months.\n\n**Automatic Renewal.** This Agreement shall automatically renew for successive 12-month terms for the duration of the term provided in this Section 1, unless the Purchaser gives notice to the Company prior to the end of the current term.\n\n**Termination of Renewal.** The Purchaser may stop a renewal by giving written notice at least 120 days before the current term ends.\n\n**Fee Increase.** Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Successive\" language:** The clause states the Agreement renews for \"successive 12-month terms.\" If the Purchaser fails to give notice 120 days before the *current* term ends, the contract could theoretically renew indefinitely based on the literal reading of \"successive.\" While the instruction was to keep the term exactly as given, this creates a potential trap for the Purchaser where they might think they have time to decide after the term ends, but legally they did not give notice in time. A standard practice is to define the maximum total duration (e.g., \"for a maximum of X additional years\") or to specify the deadline clearly as \"at least 120 days before the *commencement* of the next term.\"\n*   **Risk on Fee Increase Timing:** The instruction states fees increase \"at the start of each renewal term.\" This is generally favorable to the Company, but if the Purchaser pays fees in arrears or under a different billing cycle, there could be a cash flow gap where the price has legally increased but the invoice hasn't yet reflected the new rate. Ensure the billing and invoicing schedules in other sections of the agreement align with an effective date at the very beginning of the new term.\n*   **Missing Maximum Term:** Since there is no cap on the number of renewals, a Purchaser might accidentally stay bound for 10, 20, or 50 years if they miss the notice window. Even though you requested no caps, this is a significant commercial risk for the Purchaser that they should be aware of when presenting this draft.",
+   "stop": "stop",
+   "in": 360,
+   "out": 471,
+   "tps": 51.6,
+   "secs": 9.5,
+   "seed": 1970389415,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\n1. **Initial Term.** The initial term of this Agreement shall be 24 months.\n2. **Automatic Renewal.** This Agreement shall automatically renew for successive 12-month terms unless terminated in accordance with Section 3.\n3. **Notice of Non-Renewal.** Purchaser may stop a renewal by notice given at least 120 days before the current term ends.\n4. **Fee Increase.** Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Stop\" vs. \"Terminate\":** The draft uses the term \"stop a renewal.\" In many jurisdictions, \"stopping\" a renewal (which implies the contract continues until the deadline) is different from \"terminating\" the contract early. This could create ambiguity regarding the exact date the contract ends versus when the obligation to give notice must occur. Consider changing \"stop a renewal\" to \"terminate this Agreement\" for clarity, though this deviates from your specific instruction to keep terms exactly as given.\n*   **Risk on Unilateral Increase:** The term \"Fees increase by 6%\" is unilateral and absolute. It does not specify if this is a cap, if it is negotiable, or if it is subject to the Purchaser's consent. This exposes the Purchaser to a mandatory price hike they cannot refuse, which may be unenforceable in some jurisdictions if it constitutes an unconscionable or unconsumable clause.\n*   **Missing Definition of \"Fees\":** The draft assumes \"Fees\" is defined elsewhere in the agreement. If this section stands alone or if the definition of Fees is ambiguous in the main body, the 6% increase could apply to the wrong base amount (e.g., total contract value vs. specific transaction fees).\n*   **Notice Delivery Mechanism:** The instruction says \"by notice given,\" but does not specify the method (e.g., certified mail, email, EDI). Without this, disputes could arise over whether the notice was actually received within the 120-day window.",
+   "stop": "stop",
+   "in": 360,
+   "out": 444,
+   "tps": 51.5,
+   "secs": 9.0,
+   "seed": 3296105280,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "### Renewal Section\n\n**Term and Renewal.** The initial term of this Agreement shall be 24 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 12-month terms unless the Purchaser provides notice of non-renewal at least 120 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on Automatic Renewal:** The clause states the agreement renews \"automatically,\" but the Purchaser's right to stop renewal is conditioned on giving notice *before* the current term ends. If the Purchaser fails to give the 120-day notice, the contract renews by default. This creates a risk that the Purchaser could inadvertently be bound to successive 12-month terms if they miss the deadline or fail to track the dates.\n    *   *Recommendation:* Consider changing the language to \"shall renew automatically... unless the Purchaser provides notice... or fails to comply with applicable laws governing contract renewal.\" Alternatively, ensure the Purchaser has a robust internal tracking system for the 120-day deadline, as the current draft offers no protection against accidental renewal due to administrative error.\n*   **Risk on Fee Increase:** The term \"Fees\" is defined as increasing by 6% at the start of *each* renewal term. This is a compound increase structure.\n    *   *Example:* If the initial fee is $100, after Year 1 (end of initial term) it becomes $106. At the start of the *next* renewal term (Year 2), it increases by another 6% of the *new* amount ($112.36), not the original $100. Over 10 years, this compounds significantly.\n    *   *Recommendation:* Verify if the requester intends for the increase to be 6% of the *original* base fees every time (additive) or 6% of the *current* fee (compound). The draft as written implies compound growth, which may be more expensive than anticipated over a long contract life.\n*   **Missing Cap:** The requester explicitly noted \"Do not add... a cap on the increase.\" However, a fixed 6% increase compounded annually is a significant long-term cost escalation. In typical commercial practice, a cap (e.g., \"increases by up to 6%\") or a CPI index is standard to protect the Purchaser from arbitrary hikes if market conditions change.\n    *   *Recommendation:* If the 6% is a strict contractual obligation regardless of market inflation or cost savings, ensure the Purchaser's budgeting reflects this compounding growth. If the 6% was intended as a maximum or variable based on some metric, the draft as written removes any flexibility.",
+   "stop": "stop",
+   "in": 360,
+   "out": 601,
+   "tps": 51.5,
+   "secs": 12.2,
+   "seed": 4176740730,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**RENEWAL SECTION**\n\n**Initial Term.** The initial term of this Agreement shall be 24 months.\n\n**Automatic Renewal.** This Agreement shall automatically renew for successive 12-month terms for the duration of the term provided in this Section 1, unless the Purchaser gives notice to the Company prior to the end of the current term.\n\n**Termination of Renewal.** The Purchaser may stop a renewal by giving written notice at least 120 days before the current term ends.\n\n**Fee Increase.** Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Successive\" language:** The clause states the Agreement renews for \"successive 12-month terms.\" If the Purchaser fails to give notice 120 days before the *current* term ends, the contract could theoretically renew indefinitely based on the literal reading of \"successive.\" While the instruction was to keep the term exactly as given, this creates a potential trap for the Purchaser where they might think they have time to decide after the term ends, but legally they did not give notice in time. A standard practice is to define the maximum total duration (e.g., \"for a maximum of X additional years\") or to specify the deadline clearly as \"at least 120 days before the *commencement* of the next term.\"\n*   **Risk on Fee Increase Timing:** The instruction states fees increase \"at the start of each renewal term.\" This is generally favorable to the Company, but if the Purchaser pays fees in arrears or under a different billing cycle, there could be a cash flow gap where the price has legally increased but the invoice hasn't yet reflected the new rate. Ensure the billing and invoicing schedules in other sections of the agreement align with an effective date at the very beginning of the new term.\n*   **Missing Maximum Term:** Since there is no cap on the number of renewals, a Purchaser might accidentally stay bound for 10, 20, or 50 years if they miss the notice window. Even though you requested no caps, this is a significant commercial risk for the Purchaser that they should be aware of when presenting this draft.",
+ "final_stop": "stop"
+}

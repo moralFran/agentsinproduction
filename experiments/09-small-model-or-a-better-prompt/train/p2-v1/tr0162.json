@@ -1,0 +1,23 @@
+{
+ "id": "tr0162",
+ "family": "service levels",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:25:26",
+ "tries": [
+  {
+   "text": "### Service Level Provision\n\nThe Seller targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Purchaser gets a credit of 15% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n*   **Definition of \"Availability\":** The draft references \"availability\" but does not define it (e.g., by uptime percentage, specific services covered, or timeframes like 24/7). Without a definition, disputes will likely arise over what constitutes an availability failure. I recommend adding a defined term or a brief definition clause.\n*   **Measurement Period:** The draft says \"monthly availability\" but does not specify how it is measured (e.g., percentage of time within a calendar month vs. rolling 30-day period). This is a common source of dispute in SaaS agreements.\n*   **Calculation Method:** The draft states the credit is a percentage of the \"month's fee\" but does not explain how the credit is calculated if the month is prorated or if there are multiple subscriptions.\n*   **Credit Application:** The draft states the Purchaser \"gets a credit\" but does not specify when or how that credit is applied (e.g., applied to future invoices, refunded immediately, or converted to a service extension).\n*   **Sole Remedy Risk:** The term \"Credits are Purchaser's sole remedy for unavailability\" is extremely one-sided and may be deemed unconscionable or unenforceable in some jurisdictions if the unavailability causes catastrophic data loss or business interruption, especially since there is no cap on damages or right to terminate for repeated failures. However, per your instructions, this aggressive term has been kept exactly as requested and not modified in the draft.",
+   "stop": "stop",
+   "in": 388,
+   "out": 407,
+   "tps": 55.4,
+   "secs": 7.6,
+   "seed": 944651023,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Service Level Provision\n\nThe Seller targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Purchaser gets a credit of 15% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n\n*   **Definition of \"Availability\":** The draft references \"availability\" but does not define it (e.g., by uptime percentage, specific services covered, or timeframes like 24/7). Without a definition, disputes will likely arise over what constitutes an availability failure. I recommend adding a defined term or a brief definition clause.\n*   **Measurement Period:** The draft says \"monthly availability\" but does not specify how it is measured (e.g., percentage of time within a calendar month vs. rolling 30-day period). This is a common source of dispute in SaaS agreements.\n*   **Calculation Method:** The draft states the credit is a percentage of the \"month's fee\" but does not explain how the credit is calculated if the month is prorated or if there are multiple subscriptions.\n*   **Credit Application:** The draft states the Purchaser \"gets a credit\" but does not specify when or how that credit is applied (e.g., applied to future invoices, refunded immediately, or converted to a service extension).\n*   **Sole Remedy Risk:** The term \"Credits are Purchaser's sole remedy for unavailability\" is extremely one-sided and may be deemed unconscionable or unenforceable in some jurisdictions if the unavailability causes catastrophic data loss or business interruption, especially since there is no cap on damages or right to terminate for repeated failures. However, per your instructions, this aggressive term has been kept exactly as requested and not modified in the draft.",
+ "final_stop": "stop"
+}

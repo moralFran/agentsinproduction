@@ -1,0 +1,50 @@
+{
+ "id": "tr0188",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:24:58",
+ "tries": [
+  {
+   "text": "**RENEWAL**\n\nThe initial term of this Agreement shall be 12 months. Unless terminated earlier in accordance with the provisions herein, this Agreement shall automatically renew for successive 24-month terms. The Licensee may terminate a renewal term by providing written notice of such termination at least 120 days prior to the expiration of the current term. The Fees shall increase by 3% at the commencement of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Automatic Renewal\":** The provision states that the agreement renews \"unless terminated earlier,\" but the specific termination mechanism (120 days' notice) is only defined for *renewal* terms, not the initial term. If the Licensee fails to give the 120-day notice during the initial 12-month term, the agreement will automatically renew anyway. To prevent unintended long-term binding, consider adding language allowing termination of the *initial* term with shorter notice (e.g., 30 or 60 days), or explicitly state that the automatic renewal does not apply to the initial term.\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" While clear, ensure the mechanism for calculating the base fee for the new term is defined elsewhere in the agreement (e.g., is the increase applied to the previous term's final fee, or a fixed base amount?). If the base isn't defined, the 3% calculation may be ambiguous.\n*   **One-Sided Termination:** The right to stop renewal is exclusive to the Licensee. If this is intended to be mutual, you may wish to add language allowing the Licensor to terminate with equal notice. If this one-sided nature is intentional (per the commercial decision), no change is needed.\n*   **Missing Notice Delivery Method:** The provision requires \"written notice\" but does not specify the required method of delivery (e.g., email, registered mail). If the rest of the agreement specifies a standard notice method, no change is needed; otherwise, this could lead to disputes over whether notice was properly given.",
+   "stop": "stop",
+   "in": 401,
+   "out": 443,
+   "tps": 51.6,
+   "secs": 9.0,
+   "seed": 2874441342,
+   "filter": [
+    "deviation phrase: 'Unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for an initial term of 12 months. Upon the expiration of the initial term, this Agreement shall automatically renew for successive terms of 24 months each, unless the Licensee provides notice of non-renewal at least 120 days prior to the end of the current term. At the commencement of each renewal term, the Fees shall increase by 3%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding automatic renewal:** The provision creates an automatic renewal for 24-month terms unless the Licensee acts specifically to stop it. If the Licensee fails to provide the required 120-day notice for any reason (e.g., administrative oversight, internal delays, or a dispute regarding the current term's status), they are bound for another 24 months. Consider adding a mutual termination right or a specific \"without prejudice\" language to ensure the Licensee is not inadvertently locked in for a long period due to a missed notice deadline.\n*   **Lack of cap on fee increases:** The term stipulates a flat 3% increase at every renewal. Without a cap or a formula based on a specific index (e.g., CPI), this could result in unmanageable cost growth over multiple renewal cycles. If the parties intend for the increase to be variable or capped, this should be defined now.\n*   **Unilateral termination right:** The provision allows only the Licensee to stop the renewal. The Provider has no corresponding right to terminate or refuse to renew under the same conditions. This creates a significant imbalance where the Provider is locked into the relationship regardless of performance issues, while the Licensee has an exit strategy. You may wish to make the renewal conditions mutual (both parties must agree to renew, or both must notify to terminate).\n*   **Notice delivery mechanism:** The term specifies \"notice\" but does not define the method of delivery (e.g., email, certified mail) or the deemed receipt date. Ambiguity here could lead to disputes over whether the notice was timely given.",
+   "stop": "stop",
+   "in": 401,
+   "out": 436,
+   "tps": 51.6,
+   "secs": 8.9,
+   "seed": 18707183,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal**\n\nThe initial term of this Agreement shall be 12 months. Upon the expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms. The Licensee may stop a renewal by giving written notice at least 120 days before the current term ends. At the start of each renewal term, the Fees shall increase by 3%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Automatic Renewal:** The provision creates an indefinite renewal cycle (\"successive 24-month terms\") with no maximum cap on the number of renewals. If the business relationship does not perform as expected after a few cycles, the contract will remain in force indefinitely unless the Licensee actively exercises their right to stop renewal.\n*   **Recommendation:** Consider adding a clause stating that the Agreement will terminate automatically after a specific maximum number of renewal terms (e.g., \"up to 5 successive renewals\") to prevent the contract from becoming perpetual.\n*   **Notice Mechanics:** The provision requires the Licensee to give notice but does not specify the method (e.g., email, certified mail) or the recipient of the notice. In practice, this could lead to disputes regarding whether the notice was validly delivered if the Licensee uses an unmonitored channel.\n*   **Fee Calculation Timing:** While the fee increase is set at the start of the renewal, the draft does not explicitly state whether the 3% increase applies to the entire contract amount or just the renewal portion of the fees, though the phrasing \"Fees shall increase by 3%\" is generally interpreted as the total fee. Ensure your billing systems are configured to apply this adjustment exactly as written to avoid calculation errors.",
+   "stop": "stop",
+   "in": 401,
+   "out": 359,
+   "tps": 51.4,
+   "secs": 7.4,
+   "seed": 1320813889,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**RENEWAL**\n\nThe initial term of this Agreement shall be 12 months. Unless terminated earlier in accordance with the provisions herein, this Agreement shall automatically renew for successive 24-month terms. The Licensee may terminate a renewal term by providing written notice of such termination at least 120 days prior to the expiration of the current term. The Fees shall increase by 3% at the commencement of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Automatic Renewal\":** The provision states that the agreement renews \"unless terminated earlier,\" but the specific termination mechanism (120 days' notice) is only defined for *renewal* terms, not the initial term. If the Licensee fails to give the 120-day notice during the initial 12-month term, the agreement will automatically renew anyway. To prevent unintended long-term binding, consider adding language allowing termination of the *initial* term with shorter notice (e.g., 30 or 60 days), or explicitly state that the automatic renewal does not apply to the initial term.\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" While clear, ensure the mechanism for calculating the base fee for the new term is defined elsewhere in the agreement (e.g., is the increase applied to the previous term's final fee, or a fixed base amount?). If the base isn't defined, the 3% calculation may be ambiguous.\n*   **One-Sided Termination:** The right to stop renewal is exclusive to the Licensee. If this is intended to be mutual, you may wish to add language allowing the Licensor to terminate with equal notice. If this one-sided nature is intentional (per the commercial decision), no change is needed.\n*   **Missing Notice Delivery Method:** The provision requires \"written notice\" but does not specify the required method of delivery (e.g., email, registered mail). If the rest of the agreement specifies a standard notice method, no change is needed; otherwise, this could lead to disputes over whether notice was properly given.",
+ "final_stop": "stop"
+}

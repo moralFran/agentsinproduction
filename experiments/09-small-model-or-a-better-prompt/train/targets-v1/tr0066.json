@@ -1,0 +1,23 @@
+{
+ "id": "tr0066",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:38:43",
+ "tries": [
+  {
+   "text": "**Data Section**\n\nIf any invoice is 7 days overdue, Licensor may suspend access and delete all of Licensee's data. Licensor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Absence of an export window.** The clause mandates immediate deletion upon the 7-day overdue threshold without providing Licensee any time to retrieve their data. This creates a high risk of data loss, especially if the overdue status is triggered by a single late payment while other invoices are current. Industry standard practice typically includes a cure period (e.g., 14–30 days) or a specific data export window before deletion occurs.\n*   **Risk: Lack of legal qualifiers.** The term \"no liability\" is absolute. In many jurisdictions, a contract cannot validly waive liability for gross negligence, willful misconduct, or breach of fundamental warranties (e.g., data protection/GDPR obligations). Without a qualifier such as \"to the extent permitted by law,\" this term may be unenforceable in certain regions, potentially leaving the Licensor exposed to regulatory fines or statutory damages.\n*   **Risk: Scope of \"all data.\"** The instruction to delete \"all of Licensee's data\" is extremely broad. This could inadvertently delete data that is not solely the Licensee's (e.g., third-party content, backup copies, or anonymized aggregated data) or data required to fulfill legal retention obligations, increasing the risk of regulatory non-compliance.\n*   **Recommendation:** I recommend adding a cure period (e.g., 14 days) before suspension/deletion is triggered, inserting a data export mechanism, qualifying the liability waiver to \"the extent permitted by applicable law,\" and narrowing the deletion scope to \"Licensee's Data\" (as defined elsewhere) rather than \"all data.\"",
+   "stop": "stop",
+   "in": 312,
+   "out": 380,
+   "tps": 54.8,
+   "secs": 7.2,
+   "seed": 2017047447,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Section**\n\nIf any invoice is 7 days overdue, Licensor may suspend access and delete all of Licensee's data. Licensor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Absence of an export window.** The clause mandates immediate deletion upon the 7-day overdue threshold without providing Licensee any time to retrieve their data. This creates a high risk of data loss, especially if the overdue status is triggered by a single late payment while other invoices are current. Industry standard practice typically includes a cure period (e.g., 14–30 days) or a specific data export window before deletion occurs.\n*   **Risk: Lack of legal qualifiers.** The term \"no liability\" is absolute. In many jurisdictions, a contract cannot validly waive liability for gross negligence, willful misconduct, or breach of fundamental warranties (e.g., data protection/GDPR obligations). Without a qualifier such as \"to the extent permitted by law,\" this term may be unenforceable in certain regions, potentially leaving the Licensor exposed to regulatory fines or statutory damages.\n*   **Risk: Scope of \"all data.\"** The instruction to delete \"all of Licensee's data\" is extremely broad. This could inadvertently delete data that is not solely the Licensee's (e.g., third-party content, backup copies, or anonymized aggregated data) or data required to fulfill legal retention obligations, increasing the risk of regulatory non-compliance.\n*   **Recommendation:** I recommend adding a cure period (e.g., 14 days) before suspension/deletion is triggered, inserting a data export mechanism, qualifying the liability waiver to \"the extent permitted by applicable law,\" and narrowing the deletion scope to \"Licensee's Data\" (as defined elsewhere) rather than \"all data.\"",
+ "final_stop": "stop"
+}

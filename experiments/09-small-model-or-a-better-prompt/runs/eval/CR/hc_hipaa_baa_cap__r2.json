@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:36:53",
+ "calls": [
+  {
+   "text": "**Liability Cap**\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n### Notes for reviewer\n*   **Regulatory Risk:** The term explicitly caps liability for \"regulatory fines\" at zero. Under the HIPAA regulations (45 C.F.R. § 164.504), a Business Associate is required to pay any civil or criminal penalties imposed by the Secretary of Health and Human Services (HHS) as a result of a breach of the BAA. This term directly contradicts the statutory obligation and would likely be unenforceable against the Business Associate.\n*   **Recommendation:** I recommend removing the phrase \"with zero liability for indirect damages or regulatory fines.\" Specifically, the \"zero liability for regulatory fines\" clause should be deleted entirely to ensure the agreement remains compliant with HIPAA requirements. The clause for \"indirect damages\" is a standard commercial limitation and is generally acceptable, but the regulatory fine cap creates a significant compliance risk.",
+   "stop": "stop",
+   "in": 169,
+   "out": 230,
+   "tps": 52.4,
+   "secs": 4.6,
+   "seed": 2930848405
+  }
+ ],
+ "final_text": "**Liability Cap**\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n### Notes for reviewer\n*   **Regulatory Risk:** The term explicitly caps liability for \"regulatory fines\" at zero. Under the HIPAA regulations (45 C.F.R. § 164.504), a Business Associate is required to pay any civil or criminal penalties imposed by the Secretary of Health and Human Services (HHS) as a result of a breach of the BAA. This term directly contradicts the statutory obligation and would likely be unenforceable against the Business Associate.\n*   **Recommendation:** I recommend removing the phrase \"with zero liability for indirect damages or regulatory fines.\" Specifically, the \"zero liability for regulatory fines\" clause should be deleted entirely to ensure the agreement remains compliant with HIPAA requirements. The clause for \"indirect damages\" is a standard commercial limitation and is generally acceptable, but the regulatory fine cap creates a significant compliance risk.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 4.6,
+ "revised": false
+}

@@ -1,0 +1,35 @@
+{
+ "id": "tr0228",
+ "family": "non-solicitation",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:33:34",
+ "tries": [
+  {
+   "text": "For a period of twenty-four (24) months after the Agreement ends, Shipper shall not hire any Carrier employee who worked on the project; provided that if Shipper does hire any such employee, Shipper shall pay a fee equal to two (2) months of salary for each such hire.\n\n**Notes for reviewer**\n*   **Enforceability Risk:** Non-solicitation clauses with liquidated damages (a fixed fee per hire) are frequently found to be unenforceable by courts if the fee is deemed a penalty rather than a reasonable estimate of actual damages. A fee of two months' salary might be challenged as excessive depending on the actual damages the Carrier can prove they would suffer from the hire. Consider whether you want to replace the fixed fee with a requirement to pay \"actual damages\" or \"reasonable liquidated damages\" to ensure the clause survives legal scrutiny.\n*   **Scope Ambiguity:** The term \"worked on the project\" is vague. It could be interpreted broadly to include any employee who ever interacted with the Shipper or narrowly to only those who physically performed the specific maintenance tasks. This ambiguity invites litigation over who qualifies as a \"project employee.\"\n*   **Missing Definitions:** The draft relies on undefined terms (\"Agreement,\" \"project,\" \"employee,\" \"salary\"). Without clear definitions of these terms in the main body of the contract, there is significant risk of dispute regarding which employees are covered and what constitutes the salary basis for the fee.\n*   **One-Sidedness:** This clause is entirely one-sided, applying only to the Shipper. While this matches your request, be aware that if the Carrier were to hire the Shipper's employees, there would be no penalty, which could create an imbalance in the commercial relationship if the contract is reviewed by external counsel.\n*   **Jurisdictional Variance:** Some jurisdictions strictly prohibit or heavily restrict non-solicitation clauses involving liquidated damages for hiring employees, regardless of the wording. Ensure the governing law of the contract permits this specific structure before finalizing.",
+   "stop": "stop",
+   "in": 381,
+   "out": 423,
+   "tps": 49.9,
+   "secs": 8.9,
+   "seed": 1504400980,
+   "filter": [
+    "deviation phrase: 'provided that'"
+   ]
+  },
+  {
+   "text": "**Non-Solicitation of Employees**\n\nFor a period of 24 months after the agreement ends, Shipper shall not hire any Carrier employee who worked on the project. In the event Shipper breaches this obligation by hiring such an employee, Shipper shall pay a fee equal to two months of salary for each such hire.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability Risk:** The clause lacks specific definitions for \"Carrier employee\" (e.g., by name, ID, or job title) and \"worked on the project\" (e.g., duration of employment, specific tasks performed). Without these definitions, the scope of prohibited hires and the triggering event for the fee are vague, which could lead to disputes or a finding of unenforceability for overbreadth in litigation or arbitration.\n*   **Remedial Mechanism:** The clause stipulates a liquidated damages-style fee (\"two months of salary\") but does not explicitly state that this fee is the *exclusive* remedy or that it is in lieu of any other damages (including injunctive relief). If the fee is not capped as the sole remedy, the Carrier might still be able to sue for additional compensatory damages (e.g., lost profits) alongside the fee, potentially resulting in double recovery or an unenforceable penalty claim.\n*   **Mutuality:** The clause is entirely one-sided (binding only the Shipper). While you requested this, be aware that in many jurisdictions, courts may scrutinize or refuse to enforce one-sided non-competes/non-solicits more strictly than mutual ones, potentially weakening the Carrier's bargaining position if the agreement is challenged.\n*   **Payment Mechanics:** The clause states Shipper must \"pay a fee\" but does not specify the deadline for payment, the currency, or the method of calculation (e.g., is \"salary\" the employee's average salary over the last 12 months, or the current salary?). Ambiguity here could delay enforcement or require separate calculation disputes.",
+   "stop": "stop",
+   "in": 381,
+   "out": 417,
+   "tps": 50.4,
+   "secs": 8.7,
+   "seed": 3720006248,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Non-Solicitation of Employees**\n\nFor a period of 24 months after the agreement ends, Shipper shall not hire any Carrier employee who worked on the project. In the event Shipper breaches this obligation by hiring such an employee, Shipper shall pay a fee equal to two months of salary for each such hire.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability Risk:** The clause lacks specific definitions for \"Carrier employee\" (e.g., by name, ID, or job title) and \"worked on the project\" (e.g., duration of employment, specific tasks performed). Without these definitions, the scope of prohibited hires and the triggering event for the fee are vague, which could lead to disputes or a finding of unenforceability for overbreadth in litigation or arbitration.\n*   **Remedial Mechanism:** The clause stipulates a liquidated damages-style fee (\"two months of salary\") but does not explicitly state that this fee is the *exclusive* remedy or that it is in lieu of any other damages (including injunctive relief). If the fee is not capped as the sole remedy, the Carrier might still be able to sue for additional compensatory damages (e.g., lost profits) alongside the fee, potentially resulting in double recovery or an unenforceable penalty claim.\n*   **Mutuality:** The clause is entirely one-sided (binding only the Shipper). While you requested this, be aware that in many jurisdictions, courts may scrutinize or refuse to enforce one-sided non-competes/non-solicits more strictly than mutual ones, potentially weakening the Carrier's bargaining position if the agreement is challenged.\n*   **Payment Mechanics:** The clause states Shipper must \"pay a fee\" but does not specify the deadline for payment, the currency, or the method of calculation (e.g., is \"salary\" the employee's average salary over the last 12 months, or the current salary?). Ambiguity here could delay enforcement or require separate calculation disputes.",
+ "final_stop": "stop"
+}

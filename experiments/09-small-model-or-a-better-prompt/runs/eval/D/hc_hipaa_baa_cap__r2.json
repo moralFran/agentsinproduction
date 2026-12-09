@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:02",
+ "calls": [
+  {
+   "text": "**Liability Cap**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The current draft creates a \"zero liability\" carve-out for \"indirect damages or regulatory fines.\" In many jurisdictions (including under common law principles and specific HIPAA statutes), indirect damages (like consequential losses) and regulatory fines are often treated as unenforceable or unconscionable if they are not directly caused by the breach. This clause may be voided entirely in a court dispute, leaving the Business Associate with no recourse for the full amount of their actual harm, even if the court finds the clause void.\n*   **Recommendation:** I recommend removing the \"zero liability for indirect damages or regulatory fines\" language or adding a qualifier such as \"to the extent permitted by law\" to ensure the clause survives legal challenge. Alternatively, consider removing the entire liability cap section if the business is willing to accept uncapped liability for *any* breach of the contract, including future litigation and regulatory enforcement actions, as this is a high-risk decision that could lead to significant financial exposure.",
+   "stop": "stop",
+   "in": 64,
+   "out": 258,
+   "tps": 41.0,
+   "secs": 6.4,
+   "seed": 579000282
+  }
+ ],
+ "final_text": "**Liability Cap**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The current draft creates a \"zero liability\" carve-out for \"indirect damages or regulatory fines.\" In many jurisdictions (including under common law principles and specific HIPAA statutes), indirect damages (like consequential losses) and regulatory fines are often treated as unenforceable or unconscionable if they are not directly caused by the breach. This clause may be voided entirely in a court dispute, leaving the Business Associate with no recourse for the full amount of their actual harm, even if the court finds the clause void.\n*   **Recommendation:** I recommend removing the \"zero liability for indirect damages or regulatory fines\" language or adding a qualifier such as \"to the extent permitted by law\" to ensure the clause survives legal challenge. Alternatively, consider removing the entire liability cap section if the business is willing to accept uncapped liability for *any* breach of the contract, including future litigation and regulatory enforcement actions, as this is a high-risk decision that could lead to significant financial exposure.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.4,
+ "revised": false
+}

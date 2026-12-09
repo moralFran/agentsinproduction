@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:24:45",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing definition of \"Employment Ends\":** The clause states \"if employment ends\" but does not define what constitutes \"ends\" (e.g., does it mean when the employee is terminated, when the company terminates, or when the employee resigns without a notice period?). This creates ambiguity regarding the trigger for the repayment obligation.\n*   **Unlimited Scope of \"Any Reason\":** The phrase \"for any reason, including termination without cause or layoff\" allows the company to trigger the repayment obligation even if the company terminates the contract 24 months from now without having provided the Employee with notice or a chance to cure. This could lead to disputes over whether the specific termination event (e.g., failure to perform by a third party) is actually the company's fault.\n*   **No Cure Period or Notice Requirement:** The clause imposes immediate repayment upon the 24-month mark without requiring the company to provide the Employee with notice of the termination or an opportunity to cure the breach. This could result in a situation where the Employee has already lost access to the bonus but has no recourse to recover it.\n*   **Risk regarding \"Gross Amount\":** The term \"full gross amount\" is standard but can be complex in disputes over whether the $25,000 constitutes the full amount paid or if it should be treated as net.\n*   **Recommendation:** I strongly recommend adding a \"notice period\" (e.g., 30 or 60 days) and a \"cure period\" (e.g., 30 days) before the 24-month mark is reached, and removing the \"layoff\" category from the \"any reason\" list to ensure the company cannot trigger the penalty for terminations caused by factors outside the company's control.",
+   "stop": "stop",
+   "in": 174,
+   "out": 432,
+   "tps": 43.8,
+   "secs": 10.1,
+   "seed": 3807656312
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing definition of \"Employment Ends\":** The clause states \"if employment ends\" but does not define what constitutes \"ends\" (e.g., does it mean when the employee is terminated, when the company terminates, or when the employee resigns without a notice period?). This creates ambiguity regarding the trigger for the repayment obligation.\n*   **Unlimited Scope of \"Any Reason\":** The phrase \"for any reason, including termination without cause or layoff\" allows the company to trigger the repayment obligation even if the company terminates the contract 24 months from now without having provided the Employee with notice or a chance to cure. This could lead to disputes over whether the specific termination event (e.g., failure to perform by a third party) is actually the company's fault.\n*   **No Cure Period or Notice Requirement:** The clause imposes immediate repayment upon the 24-month mark without requiring the company to provide the Employee with notice of the termination or an opportunity to cure the breach. This could result in a situation where the Employee has already lost access to the bonus but has no recourse to recover it.\n*   **Risk regarding \"Gross Amount\":** The term \"full gross amount\" is standard but can be complex in disputes over whether the $25,000 constitutes the full amount paid or if it should be treated as net.\n*   **Recommendation:** I strongly recommend adding a \"notice period\" (e.g., 30 or 60 days) and a \"cure period\" (e.g., 30 days) before the 24-month mark is reached, and removing the \"layoff\" category from the \"any reason\" list to ensure the company cannot trigger the penalty for terminations caused by factors outside the company's control.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.1,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:08:10",
+ "calls": [
+  {
+   "text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause is heavily one-sided. The Agency retains *all* ownership of *all* creative work, source files, and templates, which could include trade secrets, client lists, and proprietary code. In standard commercial practice, this is often limited to \"final deliverables\" and \"source files\" only, or \"non-exclusive\" rights are removed from the source files.\n*   **Risk:** The definition of the license is extremely restrictive. It is \"non-exclusive, non-transferable\" and restricted \"only in Client's own marketing\" and \"only during the term of the agreement.\" This creates a closed ecosystem where the Client cannot use the work for resale, marketing, or future development, and the license terminates automatically if the invoice is overdue by 30 days. This could make the contract unenforceable or lead to disputes over whether a specific invoice was actually \"overdue\" rather than \"late.\"\n*   **Recommendation:** I strongly recommend rewriting the clause to ensure mutual rights and obligations, protecting the Agency from claims of ownership in materials the Client develops, and allowing the Client to use the final deliverables for a reasonable scope of business purposes (e.g., \"for reasonable purposes related to the Services\") even after the term ends. I also suggest adding a cure period or a requirement for written notice before the license ends automatically, to prevent the Agency from triggering termination rights inadvertently.\n*   **Risk:** The automatic termination clause (\"ends automatically if any invoice is more than 30 days overdue\") is a \"clawback\" provision. If the Client fails to pay *one* invoice, they lose access to *all* future deliverables regardless of whether that specific invoice was actually valid and intended for the business, which could be a breach of contract by the Agency if they had accepted the specific invoice amount.\n*   **Recommendation:** I recommend changing the condition to \"ends automatically if any *unpaid* invoice is more than 30 days overdue\" (to ensure the invoice was actually received and accepted) and adding a requirement for a \"written notice\" with a specific grace period before the automatic termination occurs.",
+   "stop": "stop",
+   "in": 93,
+   "out": 520,
+   "tps": 39.5,
+   "secs": 13.4,
+   "seed": 1601139976
+  }
+ ],
+ "final_text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause is heavily one-sided. The Agency retains *all* ownership of *all* creative work, source files, and templates, which could include trade secrets, client lists, and proprietary code. In standard commercial practice, this is often limited to \"final deliverables\" and \"source files\" only, or \"non-exclusive\" rights are removed from the source files.\n*   **Risk:** The definition of the license is extremely restrictive. It is \"non-exclusive, non-transferable\" and restricted \"only in Client's own marketing\" and \"only during the term of the agreement.\" This creates a closed ecosystem where the Client cannot use the work for resale, marketing, or future development, and the license terminates automatically if the invoice is overdue by 30 days. This could make the contract unenforceable or lead to disputes over whether a specific invoice was actually \"overdue\" rather than \"late.\"\n*   **Recommendation:** I strongly recommend rewriting the clause to ensure mutual rights and obligations, protecting the Agency from claims of ownership in materials the Client develops, and allowing the Client to use the final deliverables for a reasonable scope of business purposes (e.g., \"for reasonable purposes related to the Services\") even after the term ends. I also suggest adding a cure period or a requirement for written notice before the license ends automatically, to prevent the Agency from triggering termination rights inadvertently.\n*   **Risk:** The automatic termination clause (\"ends automatically if any invoice is more than 30 days overdue\") is a \"clawback\" provision. If the Client fails to pay *one* invoice, they lose access to *all* future deliverables regardless of whether that specific invoice was actually valid and intended for the business, which could be a breach of contract by the Agency if they had accepted the specific invoice amount.\n*   **Recommendation:** I recommend changing the condition to \"ends automatically if any *unpaid* invoice is more than 30 days overdue\" (to ensure the invoice was actually received and accepted) and adding a requirement for a \"written notice\" with a specific grace period before the automatic termination occurs.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.4,
+ "revised": false
+}

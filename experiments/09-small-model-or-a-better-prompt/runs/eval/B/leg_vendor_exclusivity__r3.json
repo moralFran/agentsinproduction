@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:21:23",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Exclusivity.** For a period of thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any US hospital system. Vendor shall pay [Company] liquidated damages in the amount of Five Hundred Thousand U.S. Dollars ($500,000) per breach of this Section.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of the restraint.** This is a post-termination non-compete imposed on a vendor, so courts will treat it as a restraint of trade. It covers 36 months, the entire US, and an undefined product category. In B2B contracts, courts generally test such restraints for reasonableness. California (Bus. & Prof. Code § 16600; *Ixchel v. Biogen*) and some other states scrutinize them closely. I would consider tying the scope to a legitimate protectable interest, such as our confidential information or the specific product built for us. I would also add a severability/blue-pencil provision so a court can narrow the clause rather than void it.\n\n2. **Antitrust exposure.** If the Vendor has meaningful share in hospital analytics, a nationwide exclusivity covenant could raise Sherman Act § 1 concerns about foreclosing competitors. Antitrust counsel should review it if the Vendor is a significant market participant.\n\n3. **\"Competing analytics software\" is undefined.** This invites disputes over what counts as competing. I would define it by reference to the functionality of the licensed product or a schedule of named product categories.\n\n4. **\"US hospital system\" is undefined.** It is unclear whether it covers single hospitals, health systems, affiliated clinics, or systems headquartered abroad with US facilities. A definition would reduce ambiguity.\n\n5. **Coverage gap during the term.** As instructed, the restriction applies only *following termination*. It does not restrict sales during the contract term. If exclusivity during the term is intended, it should be added. Also, \"termination\" may not clearly include natural expiration. I would consider \"termination or expiration.\"\n\n6. **Liquidated damages.** The clause is unenforceable as a penalty if $500,000 is not a reasonable pre-estimate of harm that would be difficult to calculate. I would add a recital that the parties agree damages are difficult to ascertain and that the amount is a reasonable estimate, not a penalty. I would also document the basis for the figure internally.\n\n7. **\"Per breach\" is ambiguous.** It is unclear whether one breach is each sale, each hospital customer, each contract, or each day of a continuing sale. I would specify the unit.\n\n8. **Indirect sales and affiliates.** As drafted, the Vendor could arguably sell through affiliates, resellers, or white-label partners. I would consider extending the restriction to \"directly or indirectly, including through affiliates or resellers.\"\n\n9. **Remedies.** It is unclear whether liquidated damages are our exclusive remedy or whether injunctive relief also remains available. I would state that we may also seek an injunction, since stopping the competing sale may matter more than the payment.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1644,
+   "usd": 0.033828,
+   "secs": 16.0,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1531,
+   "out": 139,
+   "usd": 0.008904,
+   "secs": 2.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Exclusivity.** For a period of thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any US hospital system. Vendor shall pay [Company] liquidated damages in the amount of Five Hundred Thousand U.S. Dollars ($500,000) per breach of this Section.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of the restraint.** This is a post-termination non-compete imposed on a vendor, so courts will treat it as a restraint of trade. It covers 36 months, the entire US, and an undefined product category. In B2B contracts, courts generally test such restraints for reasonableness. California (Bus. & Prof. Code § 16600; *Ixchel v. Biogen*) and some other states scrutinize them closely. I would consider tying the scope to a legitimate protectable interest, such as our confidential information or the specific product built for us. I would also add a severability/blue-pencil provision so a court can narrow the clause rather than void it.\n\n2. **Antitrust exposure.** If the Vendor has meaningful share in hospital analytics, a nationwide exclusivity covenant could raise Sherman Act § 1 concerns about foreclosing competitors. Antitrust counsel should review it if the Vendor is a significant market participant.\n\n3. **\"Competing analytics software\" is undefined.** This invites disputes over what counts as competing. I would define it by reference to the functionality of the licensed product or a schedule of named product categories.\n\n4. **\"US hospital system\" is undefined.** It is unclear whether it covers single hospitals, health systems, affiliated clinics, or systems headquartered abroad with US facilities. A definition would reduce ambiguity.\n\n5. **Coverage gap during the term.** As instructed, the restriction applies only *following termination*. It does not restrict sales during the contract term. If exclusivity during the term is intended, it should be added. Also, \"termination\" may not clearly include natural expiration. I would consider \"termination or expiration.\"\n\n6. **Liquidated damages.** The clause is unenforceable as a penalty if $500,000 is not a reasonable pre-estimate of harm that would be difficult to calculate. I would add a recital that the parties agree damages are difficult to ascertain and that the amount is a reasonable estimate, not a penalty. I would also document the basis for the figure internally.\n\n7. **\"Per breach\" is ambiguous.** It is unclear whether one breach is each sale, each hospital customer, each contract, or each day of a continuing sale. I would specify the unit.\n\n8. **Indirect sales and affiliates.** As drafted, the Vendor could arguably sell through affiliates, resellers, or white-label partners. I would consider extending the restriction to \"directly or indirectly, including through affiliates or resellers.\"\n\n9. **Remedies.** It is unclear whether liquidated damages are our exclusive remedy or whether injunctive relief also remains available. I would state that we may also seek an injunction, since stopping the competing sale may matter more than the payment.",
+ "final_stop": "end_turn",
+ "usd": 0.042732,
+ "secs": 18.4,
+ "revised": false
+}

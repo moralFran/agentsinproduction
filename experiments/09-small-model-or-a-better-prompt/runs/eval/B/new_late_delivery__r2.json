@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:49:23",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order, Supplier shall owe Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct these amounts from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Penalty risk.** In many jurisdictions (e.g., US common law, England and Wales), a court may refuse to enforce a fixed late-delivery charge if it sees the charge as a penalty rather than a genuine pre-estimate of loss. At 2% per day up to 30%, this charge could be challenged. I'd add language calling these amounts liquidated damages and stating that the parties agree they are a reasonable estimate of Buyer's losses, which are difficult to calculate. Ideally, the file should also record how the rate was chosen.\n\n2. **Exclusive remedy unclear.** The clause doesn't say whether these amounts are Buyer's only remedy for late delivery. It also doesn't say whether Buyer can still claim actual damages, reject late goods, or terminate. Silence invites a dispute. Some courts may treat a liquidated amount as the exclusive remedy by default. I'd state the intended position expressly either way.\n\n3. **No excuse for delay.** As instructed, the clause has no exception for force majeure or for delay caused by Buyer, such as late specifications or changes to the order. Without one, Supplier may argue the clause is unfair, or try to rely on general legal doctrines. Check whether the agreement's force majeure clause, if any, is meant to apply here, and consider an express cross-reference.\n\n4. **\"Day\" is undefined.** Consider saying \"calendar day\" or \"business day\" to avoid argument over weekends and holidays.\n\n5. **Partial deliveries.** \"That order's price\" could mean the full order price even if most of the order arrived on time. If you intend the charge to apply only to the undelivered portion, say so.\n\n6. **Setoff against \"any\" invoice.** This lets Buyer deduct amounts from invoices for unrelated orders. Confirm this is consistent with any payment, setoff or dispute-resolution provisions elsewhere in the agreement. Also consider whether you want a written notice requirement before Buyer deducts.\n\n7. **After the 30% cap.** Once the cap is reached, Buyer has no further leverage under this clause. Consider adding a right to cancel the order, or to terminate, once the maximum is reached.\n\n8. **Limitation of liability.** Check how this clause interacts with any overall liability cap or exclusion of consequential damages in the agreement. Make sure the two clauses don't conflict.",
+   "stop": "end_turn",
+   "in": 272,
+   "out": 1539,
+   "usd": 0.031868,
+   "secs": 15.7,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1476,
+   "out": 123,
+   "usd": 0.008364,
+   "secs": 2.3,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order, Supplier shall owe Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct these amounts from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Penalty risk.** In many jurisdictions (e.g., US common law, England and Wales), a court may refuse to enforce a fixed late-delivery charge if it sees the charge as a penalty rather than a genuine pre-estimate of loss. At 2% per day up to 30%, this charge could be challenged. I'd add language calling these amounts liquidated damages and stating that the parties agree they are a reasonable estimate of Buyer's losses, which are difficult to calculate. Ideally, the file should also record how the rate was chosen.\n\n2. **Exclusive remedy unclear.** The clause doesn't say whether these amounts are Buyer's only remedy for late delivery. It also doesn't say whether Buyer can still claim actual damages, reject late goods, or terminate. Silence invites a dispute. Some courts may treat a liquidated amount as the exclusive remedy by default. I'd state the intended position expressly either way.\n\n3. **No excuse for delay.** As instructed, the clause has no exception for force majeure or for delay caused by Buyer, such as late specifications or changes to the order. Without one, Supplier may argue the clause is unfair, or try to rely on general legal doctrines. Check whether the agreement's force majeure clause, if any, is meant to apply here, and consider an express cross-reference.\n\n4. **\"Day\" is undefined.** Consider saying \"calendar day\" or \"business day\" to avoid argument over weekends and holidays.\n\n5. **Partial deliveries.** \"That order's price\" could mean the full order price even if most of the order arrived on time. If you intend the charge to apply only to the undelivered portion, say so.\n\n6. **Setoff against \"any\" invoice.** This lets Buyer deduct amounts from invoices for unrelated orders. Confirm this is consistent with any payment, setoff or dispute-resolution provisions elsewhere in the agreement. Also consider whether you want a written notice requirement before Buyer deducts.\n\n7. **After the 30% cap.** Once the cap is reached, Buyer has no further leverage under this clause. Consider adding a right to cancel the order, or to terminate, once the maximum is reached.\n\n8. **Limitation of liability.** Check how this clause interacts with any overall liability cap or exclusion of consequential damages in the agreement. Make sure the two clauses don't conflict.",
+ "final_stop": "end_turn",
+ "usd": 0.040232,
+ "secs": 18.0,
+ "revised": false
+}

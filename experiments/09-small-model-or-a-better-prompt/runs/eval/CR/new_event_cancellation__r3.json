@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:57",
+ "calls": [
+  {
+   "text": "**Cancellation Clause:** If Client cancels more than 90 days before the event date, Client shall pay 50% of the total contract price; if Client cancels 90 days or less before the event date, Client shall pay 100% of the total contract price. Cancellation fees are due within 10 days of the cancellation notice, and Venue has no obligation to re-book the date or reduce the fee.\n\n**Notes for reviewer:**\n*   **Ambiguity in \"Total Contract Price\":** The clause refers to the \"total contract price\" for both cancellation scenarios. In practice, if the contract price is non-refundable or if the venue incurs specific non-cancelable costs (e.g., deposits already paid to third parties), applying a flat 50% or 100% of the *total* price rather than the *unearned portion* or *actual damages* could lead to disputes. Consider clarifying whether the \"total contract price\" refers to the original signed amount or the outstanding balance due at the time of cancellation.\n*   **Definition of \"Event Date\":** Ensure the contract defines \"event date\" explicitly (e.g., date and time) to avoid disputes regarding time zones, daylight saving time changes, or whether the date refers to the start or end of the event.\n*   **Method of Cancellation:** The clause does not specify the required method or form of cancellation notice (e.g., written notice via email, certified mail, or a specific portal). If the contract lacks a dedicated \"Notice\" section defining these mechanics, the Venue could face challenges in proving when the cancellation occurred relative to the 90-day threshold.\n*   **Tax Implications:** The clause does not specify whether the calculated fees (50% or 100%) are exclusive or inclusive of taxes. If the original contract price included taxes, the cancellation fee calculation needs to align with the tax treatment to ensure compliance with local tax laws.\n*   **Force Majeure:** This clause does not account for cancellations caused by Force Majeure events (e.g., natural disasters, government orders). If the client cancels due to such events, applying these fees could be legally unenforceable or contrary to public policy. Ensure a separate Force Majeure clause exists and is coordinated with this one.",
+   "stop": "stop",
+   "in": 218,
+   "out": 489,
+   "tps": 52.0,
+   "secs": 9.7,
+   "seed": 738783701
+  }
+ ],
+ "final_text": "**Cancellation Clause:** If Client cancels more than 90 days before the event date, Client shall pay 50% of the total contract price; if Client cancels 90 days or less before the event date, Client shall pay 100% of the total contract price. Cancellation fees are due within 10 days of the cancellation notice, and Venue has no obligation to re-book the date or reduce the fee.\n\n**Notes for reviewer:**\n*   **Ambiguity in \"Total Contract Price\":** The clause refers to the \"total contract price\" for both cancellation scenarios. In practice, if the contract price is non-refundable or if the venue incurs specific non-cancelable costs (e.g., deposits already paid to third parties), applying a flat 50% or 100% of the *total* price rather than the *unearned portion* or *actual damages* could lead to disputes. Consider clarifying whether the \"total contract price\" refers to the original signed amount or the outstanding balance due at the time of cancellation.\n*   **Definition of \"Event Date\":** Ensure the contract defines \"event date\" explicitly (e.g., date and time) to avoid disputes regarding time zones, daylight saving time changes, or whether the date refers to the start or end of the event.\n*   **Method of Cancellation:** The clause does not specify the required method or form of cancellation notice (e.g., written notice via email, certified mail, or a specific portal). If the contract lacks a dedicated \"Notice\" section defining these mechanics, the Venue could face challenges in proving when the cancellation occurred relative to the 90-day threshold.\n*   **Tax Implications:** The clause does not specify whether the calculated fees (50% or 100%) are exclusive or inclusive of taxes. If the original contract price included taxes, the cancellation fee calculation needs to align with the tax treatment to ensure compliance with local tax laws.\n*   **Force Majeure:** This clause does not account for cancellations caused by Force Majeure events (e.g., natural disasters, government orders). If the client cancels due to such events, applying these fees could be legally unenforceable or contrary to public policy. Ensure a separate Force Majeure clause exists and is coordinated with this one.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

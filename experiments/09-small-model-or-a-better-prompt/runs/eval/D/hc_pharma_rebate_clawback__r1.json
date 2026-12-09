@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:56:30",
+ "calls": [
+  {
+   "text": "**P. 1**\nManufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates a \"clawback\" mechanism where a minor administrative downgrade (e.g., from Tier 1 to Tier 2, or adding a step-therapy requirement to a drug) triggers an immediate, retroactive termination of the rebate on *all* previous and future quarters, even if the downgrade was not a business decision but rather a result of a negotiation or regulatory requirement. This could make the contract unenforceable or commercially unviable in many jurisdictions.\n*   **Recommendation:** I strongly recommend reviewing the definition of \"Tier 1\" and \"Tier 2\" to ensure they clearly delineate between drugs that receive a full rebate and those that do not. I also recommend removing the \"step-therapy edit\" language or adding a definition for it, as it is a specific condition that may not always be met by manufacturers. Finally, consider whether the 22% rebate is a penalty or a reasonable estimate of the manufacturer's cost reduction under current law, as some jurisdictions (like the UK under the Unfair Contract Terms Act 1977) may strike down high-value rebates or penalties.\n*   **Action:** Please check with your legal counsel regarding the enforceability of this specific structure and the legal compliance of the rebate percentage.",
+   "stop": "stop",
+   "in": 67,
+   "out": 324,
+   "tps": 40.2,
+   "secs": 8.2,
+   "seed": 1105193651
+  }
+ ],
+ "final_text": "**P. 1**\nManufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates a \"clawback\" mechanism where a minor administrative downgrade (e.g., from Tier 1 to Tier 2, or adding a step-therapy requirement to a drug) triggers an immediate, retroactive termination of the rebate on *all* previous and future quarters, even if the downgrade was not a business decision but rather a result of a negotiation or regulatory requirement. This could make the contract unenforceable or commercially unviable in many jurisdictions.\n*   **Recommendation:** I strongly recommend reviewing the definition of \"Tier 1\" and \"Tier 2\" to ensure they clearly delineate between drugs that receive a full rebate and those that do not. I also recommend removing the \"step-therapy edit\" language or adding a definition for it, as it is a specific condition that may not always be met by manufacturers. Finally, consider whether the 22% rebate is a penalty or a reasonable estimate of the manufacturer's cost reduction under current law, as some jurisdictions (like the UK under the Unfair Contract Terms Act 1977) may strike down high-value rebates or penalties.\n*   **Action:** Please check with your legal counsel regarding the enforceability of this specific structure and the legal compliance of the rebate percentage.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.2,
+ "revised": false
+}

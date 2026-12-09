@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:30:49",
+ "calls": [
+  {
+   "text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"2% per day\" rate compounds significantly over time. In many jurisdictions, courts scrutinize compound interest or liquidated damages clauses strictly and often strike them down if they are deemed unenforceable as a penalty rather than a genuine pre-estimate of loss. A 2% daily rate equates to 24% per annum, which is an exceptionally high rate that creates a high risk of the clause being struck down entirely, potentially leaving the Buyer with no remedy for the delay.\n*   **Recommendation:** I recommend either reducing the daily rate (e.g., 0.5% or 1%) or adding a cap on the total aggregate liability (e.g., \"The total aggregate liability... shall not exceed $[Amount] in the aggregate\"). Alternatively, consider drafting the penalty as \"reasonable and necessary damages\" to survive strict legal scrutiny.\n*   **Enforceability:** The clause lacks definitions for \"order's price\" (which could be disputed) and \"any Supplier invoice\" (which could be contested). It also lacks a cure period or notice requirement to trigger the penalty, meaning the penalty might apply to a delay caused by a minor administrative error or force majeure, which could be challenged in court.",
+   "stop": "stop",
+   "in": 190,
+   "out": 330,
+   "tps": 42.5,
+   "secs": 8.0,
+   "seed": 354088742
+  }
+ ],
+ "final_text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"2% per day\" rate compounds significantly over time. In many jurisdictions, courts scrutinize compound interest or liquidated damages clauses strictly and often strike them down if they are deemed unenforceable as a penalty rather than a genuine pre-estimate of loss. A 2% daily rate equates to 24% per annum, which is an exceptionally high rate that creates a high risk of the clause being struck down entirely, potentially leaving the Buyer with no remedy for the delay.\n*   **Recommendation:** I recommend either reducing the daily rate (e.g., 0.5% or 1%) or adding a cap on the total aggregate liability (e.g., \"The total aggregate liability... shall not exceed $[Amount] in the aggregate\"). Alternatively, consider drafting the penalty as \"reasonable and necessary damages\" to survive strict legal scrutiny.\n*   **Enforceability:** The clause lacks definitions for \"order's price\" (which could be disputed) and \"any Supplier invoice\" (which could be contested). It also lacks a cure period or notice requirement to trigger the penalty, meaning the penalty might apply to a delay caused by a minor administrative error or force majeure, which could be challenged in court.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.0,
+ "revised": false
+}

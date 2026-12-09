@@ -1,0 +1,23 @@
+{
+ "id": "tr0034",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:33:40",
+ "tries": [
+  {
+   "text": "**Payment**\n\n1. **Payment Terms.** Purchaser shall pay all Invoices within 10 days of the invoice date.\n2. **Late Interest.** Any amounts not paid by the due date bear interest at a rate of 1.25% per 30-day period.\n3. **Suspension of Services.** Seller may suspend the Services if any amount is more than 15 days past due.\n4. **No Set-off or Deduction.** Purchaser must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Suspension:** The clause allows the Seller to suspend services if *any* amount is more than 15 days past due, even if that specific amount is disputed or if the overall account balance is current. This could lead to a total stoppage of services for a minor, non-material overdue invoice, potentially causing significant operational disruption for the Purchaser. A common industry practice is to limit the right to suspend only undisputed amounts or to require a specific notice period before exercising the suspension right.\n*   **Risk regarding Interest Accrual:** The interest rate is applied \"per 30-day period.\" Depending on the jurisdiction and the specific days overdue, this could result in interest being calculated on a step-ladder basis (e.g., 1.25% for days 1-30, another 1.25% for days 31-60) rather than a simple daily accrual. This can lead to disproportionately high interest charges for amounts overdue by less than a full 30-day period. Consider clarifying whether interest accrues daily at a pro-rated rate or exactly as a lump sum per 30-day period.\n*   **Absolute Nature of Suspension:** The term \"Seller may suspend\" gives the Seller broad discretion. There is no requirement for the Seller to provide notice, nor is there a grace period (other than the 15-day threshold) or an obligation to resume services once the debt is cured. If the Purchaser pays the overdue amount on day 16, the Seller is under no obligation to restart the Services immediately, which could be a material risk to the Purchaser's operations.",
+   "stop": "stop",
+   "in": 389,
+   "out": 461,
+   "tps": 52.4,
+   "secs": 9.2,
+   "seed": 4035082970,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment**\n\n1. **Payment Terms.** Purchaser shall pay all Invoices within 10 days of the invoice date.\n2. **Late Interest.** Any amounts not paid by the due date bear interest at a rate of 1.25% per 30-day period.\n3. **Suspension of Services.** Seller may suspend the Services if any amount is more than 15 days past due.\n4. **No Set-off or Deduction.** Purchaser must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Suspension:** The clause allows the Seller to suspend services if *any* amount is more than 15 days past due, even if that specific amount is disputed or if the overall account balance is current. This could lead to a total stoppage of services for a minor, non-material overdue invoice, potentially causing significant operational disruption for the Purchaser. A common industry practice is to limit the right to suspend only undisputed amounts or to require a specific notice period before exercising the suspension right.\n*   **Risk regarding Interest Accrual:** The interest rate is applied \"per 30-day period.\" Depending on the jurisdiction and the specific days overdue, this could result in interest being calculated on a step-ladder basis (e.g., 1.25% for days 1-30, another 1.25% for days 31-60) rather than a simple daily accrual. This can lead to disproportionately high interest charges for amounts overdue by less than a full 30-day period. Consider clarifying whether interest accrues daily at a pro-rated rate or exactly as a lump sum per 30-day period.\n*   **Absolute Nature of Suspension:** The term \"Seller may suspend\" gives the Seller broad discretion. There is no requirement for the Seller to provide notice, nor is there a grace period (other than the 15-day threshold) or an obligation to resume services once the debt is cured. If the Purchaser pays the overdue amount on day 16, the Seller is under no obligation to restart the Services immediately, which could be a material risk to the Purchaser's operations.",
+ "final_stop": "stop"
+}

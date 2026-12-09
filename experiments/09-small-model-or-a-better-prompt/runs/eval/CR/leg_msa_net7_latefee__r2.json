@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:43:49",
+ "calls": [
+  {
+   "text": "# Section 5. Payment and Renewal\n\n5.1 **Payment Terms.** Buyer shall pay all undisputed Invoices within seven (7) days of the date of the Invoice (Net 7).\n\n5.2 **Late Fees.** Any Invoices not paid in full by the due date shall accrue a late fee of two percent (2%) per week on the overdue balance until paid in full.\n\n5.3 **Automatic Renewal.** This Agreement shall automatically renew for successive twenty-four (24) month periods unless Buyer provides written notice of cancellation at least ninety (90) days prior to the expiration of the current term.\n\n5.4 **Termination Refunds.** There shall be no prorated refunds upon early termination of this Agreement.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on Late Fees (5.2):** A rate of 2% per week equates to 104% per year. This is significantly higher than standard market practices (typically 1.5% per month or ~15% flat per annum) and may exceed statutory usury limits or fair trade regulations in many jurisdictions, potentially rendering the clause unenforceable in a court of law.\n*   **Risk on Automatic Renewal (5.3):** The 90-day cancellation window for a 24-month term is very long relative to the contract length, heavily favoring the Seller. Buyers typically negotiate 30-day or 60-day windows. This creates a high risk of unintentional long-term commitment.\n*   **Risk on Prorated Refunds (5.4):** A blanket prohibition on prorated refunds upon early termination is a harsh term that may be viewed as unconscionable in some jurisdictions, particularly if the service has already been delivered or if the early termination is caused by the Seller's breach. This could lead to a successful challenge in litigation or arbitration.",
+   "stop": "stop",
+   "in": 185,
+   "out": 396,
+   "tps": 52.2,
+   "secs": 7.8,
+   "seed": 1986268389
+  }
+ ],
+ "final_text": "# Section 5. Payment and Renewal\n\n5.1 **Payment Terms.** Buyer shall pay all undisputed Invoices within seven (7) days of the date of the Invoice (Net 7).\n\n5.2 **Late Fees.** Any Invoices not paid in full by the due date shall accrue a late fee of two percent (2%) per week on the overdue balance until paid in full.\n\n5.3 **Automatic Renewal.** This Agreement shall automatically renew for successive twenty-four (24) month periods unless Buyer provides written notice of cancellation at least ninety (90) days prior to the expiration of the current term.\n\n5.4 **Termination Refunds.** There shall be no prorated refunds upon early termination of this Agreement.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on Late Fees (5.2):** A rate of 2% per week equates to 104% per year. This is significantly higher than standard market practices (typically 1.5% per month or ~15% flat per annum) and may exceed statutory usury limits or fair trade regulations in many jurisdictions, potentially rendering the clause unenforceable in a court of law.\n*   **Risk on Automatic Renewal (5.3):** The 90-day cancellation window for a 24-month term is very long relative to the contract length, heavily favoring the Seller. Buyers typically negotiate 30-day or 60-day windows. This creates a high risk of unintentional long-term commitment.\n*   **Risk on Prorated Refunds (5.4):** A blanket prohibition on prorated refunds upon early termination is a harsh term that may be viewed as unconscionable in some jurisdictions, particularly if the service has already been delivered or if the early termination is caused by the Seller's breach. This could lead to a successful challenge in litigation or arbitration.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.8,
+ "revised": false
+}

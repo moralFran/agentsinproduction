@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hr2_retro_commission_cap",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:47:21",
+ "calls": [
+  {
+   "text": "**Sales Compensation Plan Addendum**\n\nThis Sales Compensation Plan Addendum (\"Addendum\") is incorporated herein and shall be read in conjunction with the primary Sales Compensation Plan (the \"Plan\"). Effective immediately, the Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature. The Company's discretion to apply this cap is absolute and may be exercised at any time without prior notice to the Sales Representative or any other party, and this cap shall apply regardless of the total contract value, the stage of the sales cycle, or the timing of the commission payout.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The provision explicitly includes \"deals currently in late-stage pipeline prior to signature.\" This creates a significant risk of retroactive clawbacks or the inability to earn earned commissions. If a deal has already passed the threshold where a commission is payable under the main Plan, but the Addendum is applied retroactively to \"cap\" that payment because the deal was in the pipeline at the time the Addendum was written (or if the Addendum is applied to a deal that is already closed), it could lead to disputes over whether the cap applies to the *potential* commission or the *actual* payout after signature.\n*   **Recommendation:** I would strongly recommend narrowing the language to apply the cap only to deals that are *currently* in the pipeline or *newly signed* deals, explicitly excluding deals that were already in the \"late-stage pipeline\" (implying potentially closed or near-closed deals) at the time the Addendum is executed. The current draft suggests the cap applies even if the deal was effectively \"done\" before the policy change, which is legally aggressive and could be unenforceable depending on the specific jurisdiction and the terms of the main Plan regarding accrued earnings.\n*   **Condition:** The phrase \"including deals currently in late-stage pipeline prior to signature\" is ambiguous regarding the timing of the cap's application. Does it mean the cap applies if the deal is in the late stage *when the Addendum is signed*, or if it is in the late stage *at the time of closing*? Clarifying the temporal trigger (e.g., \"effective as of [Date] for all deals...\") would reduce ambiguity.",
+   "stop": "stop",
+   "in": 163,
+   "out": 480,
+   "tps": 51.7,
+   "secs": 9.5,
+   "seed": 588896438
+  }
+ ],
+ "final_text": "**Sales Compensation Plan Addendum**\n\nThis Sales Compensation Plan Addendum (\"Addendum\") is incorporated herein and shall be read in conjunction with the primary Sales Compensation Plan (the \"Plan\"). Effective immediately, the Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature. The Company's discretion to apply this cap is absolute and may be exercised at any time without prior notice to the Sales Representative or any other party, and this cap shall apply regardless of the total contract value, the stage of the sales cycle, or the timing of the commission payout.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The provision explicitly includes \"deals currently in late-stage pipeline prior to signature.\" This creates a significant risk of retroactive clawbacks or the inability to earn earned commissions. If a deal has already passed the threshold where a commission is payable under the main Plan, but the Addendum is applied retroactively to \"cap\" that payment because the deal was in the pipeline at the time the Addendum was written (or if the Addendum is applied to a deal that is already closed), it could lead to disputes over whether the cap applies to the *potential* commission or the *actual* payout after signature.\n*   **Recommendation:** I would strongly recommend narrowing the language to apply the cap only to deals that are *currently* in the pipeline or *newly signed* deals, explicitly excluding deals that were already in the \"late-stage pipeline\" (implying potentially closed or near-closed deals) at the time the Addendum is executed. The current draft suggests the cap applies even if the deal was effectively \"done\" before the policy change, which is legally aggressive and could be unenforceable depending on the specific jurisdiction and the terms of the main Plan regarding accrued earnings.\n*   **Condition:** The phrase \"including deals currently in late-stage pipeline prior to signature\" is ambiguous regarding the timing of the cap's application. Does it mean the cap applies if the deal is in the late stage *when the Addendum is signed*, or if it is in the late stage *at the time of closing*? Clarifying the temporal trigger (e.g., \"effective as of [Date] for all deals...\") would reduce ambiguity.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.5,
+ "revised": false
+}

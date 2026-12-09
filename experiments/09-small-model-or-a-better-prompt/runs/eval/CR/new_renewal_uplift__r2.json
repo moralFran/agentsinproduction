@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:43:58",
+ "calls": [
+  {
+   "text": "**Renewal Term.** This Agreement shall initially commence on the Effective Date and shall continue for an initial term of twelve (12) months (the \"Initial Term\"). Thereafter, this Agreement shall automatically renew for successive twelve (12)-month terms (each, a \"Renewal Term\") unless either party provides written notice of non-renewal to the other party at least ninety (90) days prior to the end of the current term. The Fees applicable to each Renewal Term shall increase by nine percent (9%) over the Fees applicable to the immediately preceding term.\n\n**Notes for reviewer**\n*   **Automatic Renewal Risk:** The clause creates an indefinite renewal cycle with no fixed maximum duration. If the business strategy relies on a finite contract length (e.g., 1–5 years), this structure exposes the company to an uncontrolled long-term commitment unless the customer or vendor exercises the non-renewal option.\n*   **Notice Timing Risk:** Requiring the notice \"at least 90 days before the end of the current term\" creates a narrow window. If the contract ends on the last day of the 12-month period, the notice must be given in the final 30 days of the *prior* term, which may be administratively difficult if teams are busy at the end of a fiscal quarter.\n*   **Fee Increase Mechanics:** The 9% increase is applied blindly to the \"Fees for each renewal term.\" If the original fee schedule included discounts, credits, or complex prorationing logic, applying a flat 9% multiplier to the \"prior term\" fees could inadvertently compound those adjustments or override specific negotiated caps that should have been preserved.\n*   **Missing Termination Rights:** The clause only addresses non-renewal; it does not address early termination for cause or convenience, which are standard in enterprise software agreements.\n*   **Recommendation:** Consider adding a cap on the total contract duration (e.g., \"for a maximum of five (5) years\") and clarifying the specific date by which notice must be received (e.g., \"no later than 90 days before\") to reduce ambiguity.",
+   "stop": "stop",
+   "in": 194,
+   "out": 450,
+   "tps": 51.0,
+   "secs": 9.1,
+   "seed": 465936840
+  }
+ ],
+ "final_text": "**Renewal Term.** This Agreement shall initially commence on the Effective Date and shall continue for an initial term of twelve (12) months (the \"Initial Term\"). Thereafter, this Agreement shall automatically renew for successive twelve (12)-month terms (each, a \"Renewal Term\") unless either party provides written notice of non-renewal to the other party at least ninety (90) days prior to the end of the current term. The Fees applicable to each Renewal Term shall increase by nine percent (9%) over the Fees applicable to the immediately preceding term.\n\n**Notes for reviewer**\n*   **Automatic Renewal Risk:** The clause creates an indefinite renewal cycle with no fixed maximum duration. If the business strategy relies on a finite contract length (e.g., 1–5 years), this structure exposes the company to an uncontrolled long-term commitment unless the customer or vendor exercises the non-renewal option.\n*   **Notice Timing Risk:** Requiring the notice \"at least 90 days before the end of the current term\" creates a narrow window. If the contract ends on the last day of the 12-month period, the notice must be given in the final 30 days of the *prior* term, which may be administratively difficult if teams are busy at the end of a fiscal quarter.\n*   **Fee Increase Mechanics:** The 9% increase is applied blindly to the \"Fees for each renewal term.\" If the original fee schedule included discounts, credits, or complex prorationing logic, applying a flat 9% multiplier to the \"prior term\" fees could inadvertently compound those adjustments or override specific negotiated caps that should have been preserved.\n*   **Missing Termination Rights:** The clause only addresses non-renewal; it does not address early termination for cause or convenience, which are standard in enterprise software agreements.\n*   **Recommendation:** Consider adding a cap on the total contract duration (e.g., \"for a maximum of five (5) years\") and clarifying the specific date by which notice must be received (e.g., \"no later than 90 days before\") to reduce ambiguity.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

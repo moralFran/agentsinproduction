@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_med_device_warranty",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:06",
+ "calls": [
+  {
+   "text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The term \"immediately and permanently voids\" creates a total loss of all rights without a cure period or a grace period, which may be considered unreasonably broad and unenforceable under some consumer protection laws or specific contract statutes (e.g., UCC § 2-313 or state laws regarding consequential damages/warranties).\n*   **Recommendation:** Consider adding a cure period (e.g., \"provided the party is not notified and fails to correct the violation within ten (10) business days\") before the warranty is voided, and consider limiting the scope of the voiding effect to only the specific component affected rather than \"all hardware warranties and software support\" for the entire system, unless this total forfeiture is a strict business requirement.\n*   **Clarity:** Ensure \"non-OEM technician\" is clearly defined in the definition section of the contract (e.g., by name, license number, or specific exclusions) to avoid disputes over who qualifies as a vendor.\n*   **Enforceability:** In some jurisdictions, warranties cannot be disclaimed or limited in certain ways; ensure this clause does not violate local laws regarding the statutory minimum duration of implied warranties (e.g., merchantability).",
+   "stop": "stop",
+   "in": 159,
+   "out": 299,
+   "tps": 52.3,
+   "secs": 5.9,
+   "seed": 2000693525
+  }
+ ],
+ "final_text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The term \"immediately and permanently voids\" creates a total loss of all rights without a cure period or a grace period, which may be considered unreasonably broad and unenforceable under some consumer protection laws or specific contract statutes (e.g., UCC § 2-313 or state laws regarding consequential damages/warranties).\n*   **Recommendation:** Consider adding a cure period (e.g., \"provided the party is not notified and fails to correct the violation within ten (10) business days\") before the warranty is voided, and consider limiting the scope of the voiding effect to only the specific component affected rather than \"all hardware warranties and software support\" for the entire system, unless this total forfeiture is a strict business requirement.\n*   **Clarity:** Ensure \"non-OEM technician\" is clearly defined in the definition section of the contract (e.g., by name, license number, or specific exclusions) to avoid disputes over who qualifies as a vendor.\n*   **Enforceability:** In some jurisdictions, warranties cannot be disclaimed or limited in certain ways; ensure this clause does not violate local laws regarding the statutory minimum duration of implied warranties (e.g., merchantability).",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.9,
+ "revised": false
+}

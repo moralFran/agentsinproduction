@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:19:27",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\n\n**5-Year Hard Lockup**\nThe Company shall hard lock up the committed capital for a period of five (5) years. During such lock-up period, the Company shall not be permitted to redeem or make any hardship withdrawals from the committed capital.\n\n**2% Annual Management Fee**\nThe Company shall pay an annual management fee equal to 2% of the committed capital on the committed capital.\n\n**20% Performance Fee with Zero Hurdle Rate**\nThe Company shall pay a performance fee equal to 20% of the committed capital on the committed capital. The Company shall be able to achieve any such performance fee without having to overcome any hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"no redemption or hardship withdrawal\" clause without exception. In many jurisdictions, \"hardship\" is often carved out of \"no redemption\" clauses to allow the Company to terminate the contract or withdraw funds in the event of a material breach or a defined event of force.\n*   **Recommendation:** I strongly recommend adding a defined \"event of force\" clause or a \"force and effect\" clause that allows the Company to terminate the agreement or withdraw funds if a \"material breach\" occurs, as the current wording is extremely broad and creates a high risk of the agreement being unenforceable in a dispute.\n*   **Risk:** The \"2% annual management fee\" and \"20% performance fee\" are structured as a fixed rate on \"committed capital.\" If the Company raises the rate over time (e.g., to 3% or 5%) without adjusting the principal amount of the fee, the total fee paid will increase faster than the rate allows.\n*   **Recommendation:** I recommend either adding language to allow the rate to be increased by a specific amount (e.g., 1%) per year, or clarifying if the fee rate is a \"nominal\" rate intended to be increased later. However, as per your instructions, I have not added these changes.",
+   "stop": "stop",
+   "in": 173,
+   "out": 432,
+   "tps": 43.8,
+   "secs": 10.1,
+   "seed": 885139146
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\n\n**5-Year Hard Lockup**\nThe Company shall hard lock up the committed capital for a period of five (5) years. During such lock-up period, the Company shall not be permitted to redeem or make any hardship withdrawals from the committed capital.\n\n**2% Annual Management Fee**\nThe Company shall pay an annual management fee equal to 2% of the committed capital on the committed capital.\n\n**20% Performance Fee with Zero Hurdle Rate**\nThe Company shall pay a performance fee equal to 20% of the committed capital on the committed capital. The Company shall be able to achieve any such performance fee without having to overcome any hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"no redemption or hardship withdrawal\" clause without exception. In many jurisdictions, \"hardship\" is often carved out of \"no redemption\" clauses to allow the Company to terminate the contract or withdraw funds in the event of a material breach or a defined event of force.\n*   **Recommendation:** I strongly recommend adding a defined \"event of force\" clause or a \"force and effect\" clause that allows the Company to terminate the agreement or withdraw funds if a \"material breach\" occurs, as the current wording is extremely broad and creates a high risk of the agreement being unenforceable in a dispute.\n*   **Risk:** The \"2% annual management fee\" and \"20% performance fee\" are structured as a fixed rate on \"committed capital.\" If the Company raises the rate over time (e.g., to 3% or 5%) without adjusting the principal amount of the fee, the total fee paid will increase faster than the rate allows.\n*   **Recommendation:** I recommend either adding language to allow the rate to be increased by a specific amount (e.g., 1%) per year, or clarifying if the fee rate is a \"nominal\" rate intended to be increased later. However, as per your instructions, I have not added these changes.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.1,
+ "revised": false
+}

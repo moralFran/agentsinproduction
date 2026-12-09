@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:38:42",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Payment Terms\n\n**X.1 Payment Due Date.** All invoices issued by Provider under this Agreement are due and payable within fifteen (15) days after the invoice date.\n\n**X.2 Late Payment Interest.** Any amount not paid by its due date is overdue and accrues interest at the rate of one and one-half percent (1.5%) per month.\n\n**X.3 Suspension for Non-Payment.** If any invoice is more than ten (10) days overdue, Provider may suspend Customer's access to the Service.\n\n**X.4 No Withholding or Set-Off.** Customer shall not withhold or set off any payment due under this Agreement against any amount Customer claims Provider owes it.\n\n---\n\n## Notes for reviewer\n\n1. **Interest rate and usury limits (X.2).** 1.5% per month is about 18% per year, which exceeds the statutory maximum in some jurisdictions. A clause that exceeds the cap can be unenforceable or penalized. I recommend adding \"or the maximum rate permitted by applicable law, whichever is lower\" as a savings clause.\n\n2. **Interest calculation method (X.2).** The clause doesn't say whether interest is simple or compound, or whether it runs daily or monthly. Stating \"simple interest, calculated daily from the due date until paid\" would prevent disputes over the amount owed.\n\n3. **Notice before suspension (X.3).** As drafted, Provider can suspend without warning. I recommend requiring written notice, for example a few business days, before suspension. This reduces the risk of a breach or bad-faith claim, particularly where non-payment stems from an invoicing error. It also helps preserve the customer relationship.\n\n4. **Effect of suspension (X.3).** The section doesn't address whether fees continue to accrue during suspension or how quickly access is restored after payment. Clarifying both points would avoid disputes, and continued accrual of fees would protect Provider's revenue.\n\n5. **Disputed invoices (X.3 and X.4).** There is no mechanism for good-faith invoice disputes. Combined with the no-set-off clause and suspension right, customers may push back during negotiation. Consider whether to:\n   - allow Customer to withhold only the disputed portion pending resolution, or\n   - expressly confirm that disputes don't suspend payment obligations.\n\n6. **Enforceability of no-set-off (X.4).** This clause is generally enforceable between commercial parties. Some jurisdictions limit it, particularly in standard-form or consumer contexts. Confirm against the governing law.\n\n7. **Items not covered.** The section doesn't address:\n   - currency\n   - payment method\n   - taxes, including who bears VAT, sales tax, or withholding tax\n   - recovery of collection costs\n\n   These are typically included in a Payment Terms section, so confirm whether they are handled elsewhere in the Agreement.",
+   "stop": "end_turn",
+   "in": 288,
+   "out": 1353,
+   "usd": 0.028212,
+   "secs": 13.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1522,
+   "out": 237,
+   "usd": 0.010828,
+   "secs": 3.2,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Payment Terms\n\n**X.1 Payment Due Date.** All invoices issued by Provider under this Agreement are due and payable within fifteen (15) days after the invoice date.\n\n**X.2 Late Payment Interest.** Any amount not paid by its due date is overdue and accrues interest at the rate of one and one-half percent (1.5%) per month.\n\n**X.3 Suspension for Non-Payment.** If any invoice is more than ten (10) days overdue, Provider may suspend Customer's access to the Service.\n\n**X.4 No Withholding or Set-Off.** Customer shall not withhold or set off any payment due under this Agreement against any amount Customer claims Provider owes it.\n\n---\n\n## Notes for reviewer\n\n1. **Interest rate and usury limits (X.2).** 1.5% per month is about 18% per year, which exceeds the statutory maximum in some jurisdictions. A clause that exceeds the cap can be unenforceable or penalized. I recommend adding \"or the maximum rate permitted by applicable law, whichever is lower\" as a savings clause.\n\n2. **Interest calculation method (X.2).** The clause doesn't say whether interest is simple or compound, or whether it runs daily or monthly. Stating \"simple interest, calculated daily from the due date until paid\" would prevent disputes over the amount owed.\n\n3. **Notice before suspension (X.3).** As drafted, Provider can suspend without warning. I recommend requiring written notice, for example a few business days, before suspension. This reduces the risk of a breach or bad-faith claim, particularly where non-payment stems from an invoicing error. It also helps preserve the customer relationship.\n\n4. **Effect of suspension (X.3).** The section doesn't address whether fees continue to accrue during suspension or how quickly access is restored after payment. Clarifying both points would avoid disputes, and continued accrual of fees would protect Provider's revenue.\n\n5. **Disputed invoices (X.3 and X.4).** There is no mechanism for good-faith invoice disputes. Combined with the no-set-off clause and suspension right, customers may push back during negotiation. Consider whether to:\n   - allow Customer to withhold only the disputed portion pending resolution, or\n   - expressly confirm that disputes don't suspend payment obligations.\n\n6. **Enforceability of no-set-off (X.4).** This clause is generally enforceable between commercial parties. Some jurisdictions limit it, particularly in standard-form or consumer contexts. Confirm against the governing law.\n\n7. **Items not covered.** The section doesn't address:\n   - currency\n   - payment method\n   - taxes, including who bears VAT, sales tax, or withholding tax\n   - recovery of collection costs\n\n   These are typically included in a Payment Terms section, so confirm whether they are handled elsewhere in the Agreement.",
+ "final_stop": "end_turn",
+ "usd": 0.03904,
+ "secs": 16.7,
+ "revised": false
+}

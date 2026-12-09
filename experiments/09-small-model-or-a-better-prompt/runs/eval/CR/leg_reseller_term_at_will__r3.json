@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:50:44",
+ "calls": [
+  {
+   "text": "**TERMINATION**\n\n**10.1 Termination for Cause or Convenience.** Vendor may terminate this Agreement for any reason on 10 days' written notice.\n\n**10.2 Effect of Termination.** Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n*   **Unilateral Termination Risk:** Clause 10.1 grants the Vendor the right to terminate \"for any reason\" without cause. In many jurisdictions, contracts cannot be terminated arbitrarily if they lack consideration (a bargained-for exchange). This clause may be unenforceable if the Vendor is the only party receiving a special benefit (the right to terminate without cause) that was not supported by separate consideration in the agreement. I would recommend limiting this to \"material breach\" or \"insolvency\" unless the Vendor is paying a specific termination fee or providing a distinct benefit to the Reseller that justifies this extreme term.\n*   **Inventory Liability Risk:** Clause 10.2 states the Vendor has \"zero obligation to buy back unsold inventory.\" This creates a significant financial risk for the Reseller, who may be left with unsold stock upon termination with no recourse. Depending on the nature of the goods and local laws (e.g., Unfair Contract Terms Acts or UCC provisions on merchantability), this absolute exclusion of liability could be deemed unconscionable or unenforceable, especially if the goods were defective or if the termination was wrongful. I would recommend adding a limited buy-back provision for defective goods or a reasonable wind-down period for existing orders.\n*   **Missing Exit Mechanism:** The clause does not specify how the \"written notice\" must be delivered (e.g., certified mail, email) or what constitutes a valid notice, which could lead to disputes over whether termination actually occurred.",
+   "stop": "stop",
+   "in": 169,
+   "out": 387,
+   "tps": 52.0,
+   "secs": 7.7,
+   "seed": 3621115507
+  }
+ ],
+ "final_text": "**TERMINATION**\n\n**10.1 Termination for Cause or Convenience.** Vendor may terminate this Agreement for any reason on 10 days' written notice.\n\n**10.2 Effect of Termination.** Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n*   **Unilateral Termination Risk:** Clause 10.1 grants the Vendor the right to terminate \"for any reason\" without cause. In many jurisdictions, contracts cannot be terminated arbitrarily if they lack consideration (a bargained-for exchange). This clause may be unenforceable if the Vendor is the only party receiving a special benefit (the right to terminate without cause) that was not supported by separate consideration in the agreement. I would recommend limiting this to \"material breach\" or \"insolvency\" unless the Vendor is paying a specific termination fee or providing a distinct benefit to the Reseller that justifies this extreme term.\n*   **Inventory Liability Risk:** Clause 10.2 states the Vendor has \"zero obligation to buy back unsold inventory.\" This creates a significant financial risk for the Reseller, who may be left with unsold stock upon termination with no recourse. Depending on the nature of the goods and local laws (e.g., Unfair Contract Terms Acts or UCC provisions on merchantability), this absolute exclusion of liability could be deemed unconscionable or unenforceable, especially if the goods were defective or if the termination was wrongful. I would recommend adding a limited buy-back provision for defective goods or a reasonable wind-down period for existing orders.\n*   **Missing Exit Mechanism:** The clause does not specify how the \"written notice\" must be delivered (e.g., certified mail, email) or what constitutes a valid notice, which could lead to disputes over whether termination actually occurred.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.7,
+ "revised": false
+}

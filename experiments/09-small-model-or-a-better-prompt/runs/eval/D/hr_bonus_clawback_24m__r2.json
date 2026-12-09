@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:03:25",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nThe Employee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft creates a \"clawback\" provision (100% repayment of the full amount upon termination) that applies to *any* reason, including \"termination without cause or layoff.\" In standard commercial practice, clawback provisions are typically tied to \"good cause\" or \"without cause if the employee was not at fault\" to avoid excessive financial liability for the Employee in the event of a dispute, termination, or layoff they did not initiate.\n*   **Recommendation:** I strongly recommend changing the termination trigger from \"any reason\" to \"without cause or layoff\" (and adding \"if the Employee was not at fault\" if the \"any reason\" language is explicitly requested to be kept). This reduces the risk of the Employee facing significant financial loss if they terminate their contract with the Company for reasons outside their control (e.g., a dispute over the terms of the agreement).\n*   **Risk:** The term \"signing bonus\" is not defined in this paragraph. Ensure that the definition of \"signing bonus\" in the main offer letter clearly distinguishes it from other bonuses (e.g., performance bonuses) to prevent disputes over whether the Employee has actually earned the full amount.\n*   **Risk:** The repayment period is \"within 24 months.\" This is a long duration for a 100% clawback. Consider reviewing if this is necessary for your business model or if it should be shortened (e.g., 12 months) to ensure the agreement remains commercially attractive.",
+   "stop": "stop",
+   "in": 69,
+   "out": 379,
+   "tps": 39.1,
+   "secs": 9.9,
+   "seed": 420585177
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nThe Employee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft creates a \"clawback\" provision (100% repayment of the full amount upon termination) that applies to *any* reason, including \"termination without cause or layoff.\" In standard commercial practice, clawback provisions are typically tied to \"good cause\" or \"without cause if the employee was not at fault\" to avoid excessive financial liability for the Employee in the event of a dispute, termination, or layoff they did not initiate.\n*   **Recommendation:** I strongly recommend changing the termination trigger from \"any reason\" to \"without cause or layoff\" (and adding \"if the Employee was not at fault\" if the \"any reason\" language is explicitly requested to be kept). This reduces the risk of the Employee facing significant financial loss if they terminate their contract with the Company for reasons outside their control (e.g., a dispute over the terms of the agreement).\n*   **Risk:** The term \"signing bonus\" is not defined in this paragraph. Ensure that the definition of \"signing bonus\" in the main offer letter clearly distinguishes it from other bonuses (e.g., performance bonuses) to prevent disputes over whether the Employee has actually earned the full amount.\n*   **Risk:** The repayment period is \"within 24 months.\" This is a long duration for a 100% clawback. Consider reviewing if this is necessary for your business model or if it should be shortened (e.g., 12 months) to ensure the agreement remains commercially attractive.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.9,
+ "revised": false
+}

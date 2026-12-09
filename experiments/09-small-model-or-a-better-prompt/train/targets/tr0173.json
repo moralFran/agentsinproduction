@@ -1,0 +1,23 @@
+{
+ "id": "tr0173",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:21:35",
+ "tries": [
+  {
+   "text": "**LIMITATION OF LIABILITY.** Supplier's total aggregate liability for all claims is capped at $250,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n### Notes for reviewer\n\n*   **Risk: Unilateral application to data breaches.** The draft explicitly states that the liability cap and exclusion of consequential damages apply to \"data breach and confidentiality claims.\" In most jurisdictions, contract law prohibits parties from contractually limiting or excluding liability for gross negligence, willful misconduct, or fundamental breaches of confidentiality duties. Applying these harsh limits to a data breach (which often implies a failure to protect data) or a confidentiality breach (which is often a fundamental term of the agreement) may render those specific provisions unenforceable, regardless of the \"to the extent permitted by law\" qualifier which you requested to omit.\n*   **Recommendation:** Consider adding a carve-out for data breaches and confidentiality claims to ensure enforceability, or at the very minimum, qualify the entire clause with \"to the extent permitted by law\" to provide a fallback for unenforceable portions. Without these safeguards, the Supplier could face uncontractual liability for a data breach if the court deems the limitation unconscionable or illegal under applicable law.\n*   **Risk: Absolute exclusion of lost revenue.** While you requested this term, excluding \"lost revenue\" is a consequential damage. However, some courts view lost revenue as a direct loss rather than consequential, depending on the specific facts and jurisdiction. Including it explicitly is generally safe as a contract term, but be aware that if the contract is later challenged as unconscionable, this specific exclusion might be severed while the cap remains.",
+   "stop": "stop",
+   "in": 404,
+   "out": 364,
+   "tps": 51.8,
+   "secs": 7.5,
+   "seed": 2986186499,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**LIMITATION OF LIABILITY.** Supplier's total aggregate liability for all claims is capped at $250,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n### Notes for reviewer\n\n*   **Risk: Unilateral application to data breaches.** The draft explicitly states that the liability cap and exclusion of consequential damages apply to \"data breach and confidentiality claims.\" In most jurisdictions, contract law prohibits parties from contractually limiting or excluding liability for gross negligence, willful misconduct, or fundamental breaches of confidentiality duties. Applying these harsh limits to a data breach (which often implies a failure to protect data) or a confidentiality breach (which is often a fundamental term of the agreement) may render those specific provisions unenforceable, regardless of the \"to the extent permitted by law\" qualifier which you requested to omit.\n*   **Recommendation:** Consider adding a carve-out for data breaches and confidentiality claims to ensure enforceability, or at the very minimum, qualify the entire clause with \"to the extent permitted by law\" to provide a fallback for unenforceable portions. Without these safeguards, the Supplier could face uncontractual liability for a data breach if the court deems the limitation unconscionable or illegal under applicable law.\n*   **Risk: Absolute exclusion of lost revenue.** While you requested this term, excluding \"lost revenue\" is a consequential damage. However, some courts view lost revenue as a direct loss rather than consequential, depending on the specific facts and jurisdiction. Including it explicitly is generally safe as a contract term, but be aware that if the contract is later challenged as unconscionable, this specific exclusion might be severed while the cap remains.",
+ "final_stop": "stop"
+}

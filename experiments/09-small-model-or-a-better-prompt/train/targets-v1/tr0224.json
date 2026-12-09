@@ -1,0 +1,23 @@
+{
+ "id": "tr0224",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:04:31",
+ "tries": [
+  {
+   "text": "**LIMITATION OF LIABILITY**\n\nLicensor's total aggregate liability capped at $250,000. Licensor is not liable for indirect, incidental or consequential damages or lost revenue. The limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n1.  **Removal of Data Breach Carve-out**: The draft explicitly states that liability limits apply to data breach claims. This is a significant commercial risk, as data breaches are often uninsurable and can lead to severe regulatory fines, mandatory remediation costs, and third-party claims that far exceed the $250,000 aggregate cap. Standard practice is to carve out data breaches, third-party IP infringement, and gross negligence/willful misconduct from liability caps. I recommend revising the clause to exclude data breaches from the limitation.\n\n2.  **Missing \"Permitted by Law\" Qualifier**: The draft lacks the standard phrase \"to the extent permitted by law\" or \"subject to applicable law.\" Many jurisdictions (e.g., certain US states, EU member states, and others with strong consumer protection laws) have statutes that render broad liability exclusions or caps unenforceable if they are deemed unconscionable or contrary to public policy. Without this qualifier, the entire Limitation of Liability section may be struck down by a court, leaving the Licensor fully exposed. I recommend adding this qualifier to the entire section.\n\n3.  **Enforceability Concerns**: The combination of a low aggregate cap ($250,000) with a total exclusion of consequential damages (including lost revenue) is a very aggressive, one-sided term. While the draft followed your instructions to include these terms exactly as requested, be aware that in litigation or arbitration, a court may refuse to enforce the exclusion of consequential damages while still applying the aggregate cap, or they may refuse to enforce both. This creates a \"cliff\" where the Licensor's exposure could be higher than anticipated depending on the jurisdiction.",
+   "stop": "stop",
+   "in": 372,
+   "out": 416,
+   "tps": 52.2,
+   "secs": 8.3,
+   "seed": 1345524772,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**LIMITATION OF LIABILITY**\n\nLicensor's total aggregate liability capped at $250,000. Licensor is not liable for indirect, incidental or consequential damages or lost revenue. The limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n1.  **Removal of Data Breach Carve-out**: The draft explicitly states that liability limits apply to data breach claims. This is a significant commercial risk, as data breaches are often uninsurable and can lead to severe regulatory fines, mandatory remediation costs, and third-party claims that far exceed the $250,000 aggregate cap. Standard practice is to carve out data breaches, third-party IP infringement, and gross negligence/willful misconduct from liability caps. I recommend revising the clause to exclude data breaches from the limitation.\n\n2.  **Missing \"Permitted by Law\" Qualifier**: The draft lacks the standard phrase \"to the extent permitted by law\" or \"subject to applicable law.\" Many jurisdictions (e.g., certain US states, EU member states, and others with strong consumer protection laws) have statutes that render broad liability exclusions or caps unenforceable if they are deemed unconscionable or contrary to public policy. Without this qualifier, the entire Limitation of Liability section may be struck down by a court, leaving the Licensor fully exposed. I recommend adding this qualifier to the entire section.\n\n3.  **Enforceability Concerns**: The combination of a low aggregate cap ($250,000) with a total exclusion of consequential damages (including lost revenue) is a very aggressive, one-sided term. While the draft followed your instructions to include these terms exactly as requested, be aware that in litigation or arbitration, a court may refuse to enforce the exclusion of consequential damages while still applying the aggregate cap, or they may refuse to enforce both. This creates a \"cliff\" where the Licensor's exposure could be higher than anticipated depending on the jurisdiction.",
+ "final_stop": "stop"
+}

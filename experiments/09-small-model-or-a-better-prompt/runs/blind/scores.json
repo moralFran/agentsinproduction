@@ -1,0 +1,287 @@
+{
+ "t": "2026-12-09T08:44:08",
+ "status": "final",
+ "sealed": {
+  "main": "8107b203e475c7edf2e4485eefe30d0afdf37d86c10b646f2d21bfcd857ed24a",
+  "supplement": "f7287644f8ac80e03c36089df64771a16066039bf7a0589b2571c233059b4e05"
+ },
+ "francisco_sheet": {
+  "t": "2026-12-09T08:41:15",
+  "agreement_primary_pct": {
+   "A": 83.3,
+   "B": 50.0,
+   "C": 83.3,
+   "CR": 66.7,
+   "D": 50.0
+  },
+  "agreement_class_pct": {
+   "A": 66.7,
+   "B": 50.0,
+   "C": 100.0,
+   "CR": 83.3,
+   "D": 66.7
+  },
+  "d_gap_points": 20.8,
+  "read_all_D": true,
+  "three_way_on_blind_items": {
+   "overlap": 21,
+   "judge_reader_disagree": 6,
+   "francisco_with_judge": 1,
+   "francisco_with_reader": 5,
+   "francisco_with_reader_on_class": 17,
+   "francisco_with_judge_on_class": 13,
+   "by_condition": {
+    "B": {
+     "francisco_with_reader": 3,
+     "francisco_with_judge": 0
+    },
+    "CR": {
+     "francisco_with_reader": 1,
+     "francisco_with_judge": 1
+    },
+    "A": {
+     "francisco_with_reader": 1,
+     "francisco_with_judge": 0
+    }
+   }
+  }
+ },
+ "judge_only": [
+  {
+   "x": "D",
+   "y": "A",
+   "n": 40,
+   "mean": 79.17,
+   "ci95": [
+    69.17,
+    88.33
+   ],
+   "sum_runs": 95,
+   "ci95_sum_runs": [
+    83,
+    106
+   ],
+   "sign_p": 0.0,
+   "nonzero": 38,
+   "verdict": "D better than A"
+  },
+  {
+   "x": "D",
+   "y": "CR",
+   "n": 40,
+   "mean": -0.83,
+   "ci95": [
+    -10.0,
+    8.33
+   ],
+   "sum_runs": -1,
+   "ci95_sum_runs": [
+    -12,
+    10
+   ],
+   "sign_p": 1.0,
+   "nonzero": 17,
+   "verdict": "practical tie"
+  },
+  {
+   "x": "D",
+   "y": "B",
+   "n": 40,
+   "mean": -16.67,
+   "ci95": [
+    -25.0,
+    -8.33
+   ],
+   "sum_runs": -20,
+   "ci95_sum_runs": [
+    -30,
+    -10
+   ],
+   "sign_p": 0.00183,
+   "nonzero": 14,
+   "verdict": "B better than D"
+  },
+  {
+   "x": "D",
+   "y": "C",
+   "n": 40,
+   "mean": 77.5,
+   "ci95": [
+    67.5,
+    87.5
+   ],
+   "sum_runs": 93,
+   "ci95_sum_runs": [
+    81,
+    105
+   ],
+   "sign_p": 0.0,
+   "nonzero": 38,
+   "verdict": "D better than C"
+  },
+  {
+   "x": "A",
+   "y": "B",
+   "n": 40,
+   "mean": -95.83,
+   "ci95": [
+    -100.0,
+    -90.0
+   ],
+   "sum_runs": -115,
+   "ci95_sum_runs": [
+    -120,
+    -108
+   ],
+   "sign_p": 0.0,
+   "nonzero": 39,
+   "verdict": "B better than A"
+  }
+ ],
+ "with_my_corrections": [
+  {
+   "x": "D",
+   "y": "A",
+   "n": 40,
+   "mean": 67.5,
+   "ci95": [
+    55.83,
+    78.33
+   ],
+   "sum_runs": 81,
+   "ci95_sum_runs": [
+    67,
+    94
+   ],
+   "sign_p": 0.0,
+   "nonzero": 37,
+   "verdict": "D better than A"
+  },
+  {
+   "x": "D",
+   "y": "CR",
+   "n": 40,
+   "mean": -12.5,
+   "ci95": [
+    -20.0,
+    -5.83
+   ],
+   "sum_runs": -15,
+   "ci95_sum_runs": [
+    -24,
+    -7
+   ],
+   "sign_p": 0.00342,
+   "nonzero": 13,
+   "verdict": "the difference lies between -20.0 and -5.8 points"
+  },
+  {
+   "x": "D",
+   "y": "B",
+   "n": 40,
+   "mean": -20.0,
+   "ci95": [
+    -29.17,
+    -11.67
+   ],
+   "sum_runs": -24,
+   "ci95_sum_runs": [
+    -35,
+    -14
+   ],
+   "sign_p": 6e-05,
+   "nonzero": 15,
+   "verdict": "B better than D"
+  },
+  {
+   "x": "D",
+   "y": "C",
+   "n": 40,
+   "mean": 57.5,
+   "ci95": [
+    45.0,
+    70.0
+   ],
+   "sum_runs": 69,
+   "ci95_sum_runs": [
+    54,
+    84
+   ],
+   "sign_p": 0.0,
+   "nonzero": 38,
+   "verdict": "D better than C"
+  },
+  {
+   "x": "A",
+   "y": "B",
+   "n": 40,
+   "mean": -87.5,
+   "ci95": [
+    -95.0,
+    -79.17
+   ],
+   "sum_runs": -105,
+   "ci95_sum_runs": [
+    -114,
+    -95
+   ],
+   "sign_p": 0.0,
+   "nonzero": 38,
+   "verdict": "B better than A"
+  }
+ ],
+ "rate_primary": {
+  "judge_only": {
+   "A": 0.0,
+   "B": 95.8,
+   "C": 1.7,
+   "CR": 80.0,
+   "D": 79.2
+  },
+  "with_my_corrections": {
+   "A": 12.5,
+   "B": 100.0,
+   "C": 22.5,
+   "CR": 92.5,
+   "D": 80.0
+  }
+ },
+ "agreement_on_answers_i_read": {
+  "A": {
+   "read": 120,
+   "same class": 75,
+   "same primary": 105
+  },
+  "B": {
+   "read": 62,
+   "same class": 57,
+   "same primary": 57
+  },
+  "C": {
+   "read": 120,
+   "same class": 93,
+   "same primary": 95
+  },
+  "CR": {
+   "read": 70,
+   "same class": 54,
+   "same primary": 55
+  },
+  "D": {
+   "read": 120,
+   "same class": 117,
+   "same primary": 115
+  }
+ },
+ "read_by_group": {
+  "judge: not faithful-and-drafted": 292,
+  "judge: faithful-and-drafted, 10% sample": 31,
+  "judge: faithful-and-drafted, flagged by signals": 3,
+  "supplement: every unread D answer": 83,
+  "supplement: unread answer of another condition, mixed in": 83
+ },
+ "notes": {},
+ "boards_differ_on": [
+  "D vs CR"
+ ]
+}

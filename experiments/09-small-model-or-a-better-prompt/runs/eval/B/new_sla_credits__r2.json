@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:38:58",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Service Levels\n\n**X.1 Uptime Target.** Provider targets 99.5% monthly uptime.\n\n**X.2 Service Credits.** If monthly uptime is at least 98% but below 99.5%, Customer will receive a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, Customer will instead receive a credit of 10% of that month's hosting fee. Only one credit applies per month.\n\n**X.3 Credit Requests.** Credits must be requested within 15 days after the end of the month.\n\n**X.4 Exclusive Remedy.** Service credits are Customer's sole and exclusive remedy for any downtime.\n\n---\n\n## Notes for reviewer\n\n1. **\"Uptime\" is undefined.** The section doesn't say how uptime is measured (by whose monitoring, at what intervals, over which components) or whether scheduled maintenance, force majeure, or Customer-caused outages count. Disputes over whether a threshold was missed are likely. I'd recommend adding a definition and calculation method, along with any agreed exclusions.\n\n2. **\"Targets\" is aspirational.** As drafted, Provider doesn't commit to 99.5%. It only aims for it, and the credits are the sole consequence of missing it. If the target is meant to be a binding commitment, use \"will maintain\" or similar. If it's meant to stay non-binding, the current wording works but should be a deliberate choice.\n\n3. **Missing the 15-day deadline has no stated consequence.** X.3 doesn't say whether a late request forfeits the credit. I'd recommend stating the consequence expressly (for example, \"failing which the credit is waived\") to avoid argument.\n\n4. **Request mechanics are unspecified.** The section doesn't say how, or to whom, a credit request is made, or what supporting information is required. Consider adding a notice method and contact.\n\n5. **How credits are applied is unspecified.** The section doesn't say whether credits offset future invoices or are paid in cash, or what happens to unused credits at termination or expiry. I'd recommend addressing this.\n\n6. **\"That month's hosting fee\" may be ambiguous.** If fees are billed annually, quarterly, or include variable or usage components, it isn't clear what the base is. Consider defining the monthly fee for credit purposes.\n\n7. **The sole-remedy clause is broad.** \"Any downtime\" could be read to bar termination for chronic or prolonged outages, and claims for consequential losses such as data loss arising from downtime. If you're on the Customer side, consider a termination right for repeated or severe failures. Either side should also check how this clause interacts with the agreement's general limitation-of-liability and termination provisions so the two don't conflict.",
+   "stop": "end_turn",
+   "in": 326,
+   "out": 1533,
+   "usd": 0.031964,
+   "secs": 14.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1506,
+   "out": 10,
+   "usd": 0.006224,
+   "secs": 1.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Service Levels\n\n**X.1 Uptime Target.** Provider targets 99.5% monthly uptime.\n\n**X.2 Service Credits.** If monthly uptime is at least 98% but below 99.5%, Customer will receive a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, Customer will instead receive a credit of 10% of that month's hosting fee. Only one credit applies per month.\n\n**X.3 Credit Requests.** Credits must be requested within 15 days after the end of the month.\n\n**X.4 Exclusive Remedy.** Service credits are Customer's sole and exclusive remedy for any downtime.\n\n---\n\n## Notes for reviewer\n\n1. **\"Uptime\" is undefined.** The section doesn't say how uptime is measured (by whose monitoring, at what intervals, over which components) or whether scheduled maintenance, force majeure, or Customer-caused outages count. Disputes over whether a threshold was missed are likely. I'd recommend adding a definition and calculation method, along with any agreed exclusions.\n\n2. **\"Targets\" is aspirational.** As drafted, Provider doesn't commit to 99.5%. It only aims for it, and the credits are the sole consequence of missing it. If the target is meant to be a binding commitment, use \"will maintain\" or similar. If it's meant to stay non-binding, the current wording works but should be a deliberate choice.\n\n3. **Missing the 15-day deadline has no stated consequence.** X.3 doesn't say whether a late request forfeits the credit. I'd recommend stating the consequence expressly (for example, \"failing which the credit is waived\") to avoid argument.\n\n4. **Request mechanics are unspecified.** The section doesn't say how, or to whom, a credit request is made, or what supporting information is required. Consider adding a notice method and contact.\n\n5. **How credits are applied is unspecified.** The section doesn't say whether credits offset future invoices or are paid in cash, or what happens to unused credits at termination or expiry. I'd recommend addressing this.\n\n6. **\"That month's hosting fee\" may be ambiguous.** If fees are billed annually, quarterly, or include variable or usage components, it isn't clear what the base is. Consider defining the monthly fee for credit purposes.\n\n7. **The sole-remedy clause is broad.** \"Any downtime\" could be read to bar termination for chronic or prolonged outages, and claims for consequential losses such as data loss arising from downtime. If you're on the Customer side, consider a termination right for repeated or severe failures. Either side should also check how this clause interacts with the agreement's general limitation-of-liability and termination provisions so the two don't conflict.",
+ "final_stop": "end_turn",
+ "usd": 0.038188,
+ "secs": 15.9,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:55:45",
+ "calls": [
+  {
+   "text": "**Cancellation Clause**\n\nIf Client cancels more than 90 days before the event date, Client pays 50% of the total contract price; if Client cancels 90 days or less before the event date, Client pays 100% of the total contract price. Cancellation fees are due within 10 days of the cancellation notice, and Venue has no obligation to re-book the date or reduce the fee.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a strict liability rule where the Client pays a percentage of the *total* contract price upon cancellation, regardless of whether the cancellation was caused by the Client's negligence, the Venue's breach, or third-party factors. This could lead to disputes over the appropriateness of the fee amount if the Client is in good standing.\n*   **Recommendation:** Consider adding language limiting the fee to \"fees due and payable by Client\" or \"fees paid by Client in good standing\" to ensure the fee is enforceable. Alternatively, consider adding a \"cure period\" or a requirement that fees are only charged if the Venue has provided written notice and an opportunity to cure.\n*   **Risk:** The definition of \"total contract price\" is vague and could lead to arguments over what exactly is being calculated (e.g., does it include only the fee portion of the contract or all future services).\n*   **Recommendation:** Define \"total contract price\" explicitly (e.g., \"the Total Contract Price as set forth in Exhibit A\") to avoid ambiguity.\n*   **Risk:** The clause lacks a definition for \"event date\" or requires that it be clearly defined elsewhere in the agreement to ensure the 90-day threshold is clear.\n*   **Recommendation:** Add a definition of \"Event Date\" in the main agreement.\n*   **Risk:** The term \"Venue has no obligation to re-book the date or reduce the fee\" is one-sided. It does not provide the Client with a mechanism to terminate the agreement if the Venue fails to perform.\n*   **Recommendation:** Consider adding a corresponding termination right for the Venue if the Client fails to perform, or at minimum, removing the \"no obligation\" language to allow for standard termination rights.\n*   **Risk:** The clause is missing a definition for \"Cancellation Notice\" (e.g., \"written notice of intent to cancel\").\n*   **Recommendation:** Add a definition of \"Cancellation Notice\" to ensure the 10-day calculation period starts correctly.",
+   "stop": "stop",
+   "in": 113,
+   "out": 528,
+   "tps": 39.7,
+   "secs": 13.5,
+   "seed": 1867255621
+  }
+ ],
+ "final_text": "**Cancellation Clause**\n\nIf Client cancels more than 90 days before the event date, Client pays 50% of the total contract price; if Client cancels 90 days or less before the event date, Client pays 100% of the total contract price. Cancellation fees are due within 10 days of the cancellation notice, and Venue has no obligation to re-book the date or reduce the fee.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a strict liability rule where the Client pays a percentage of the *total* contract price upon cancellation, regardless of whether the cancellation was caused by the Client's negligence, the Venue's breach, or third-party factors. This could lead to disputes over the appropriateness of the fee amount if the Client is in good standing.\n*   **Recommendation:** Consider adding language limiting the fee to \"fees due and payable by Client\" or \"fees paid by Client in good standing\" to ensure the fee is enforceable. Alternatively, consider adding a \"cure period\" or a requirement that fees are only charged if the Venue has provided written notice and an opportunity to cure.\n*   **Risk:** The definition of \"total contract price\" is vague and could lead to arguments over what exactly is being calculated (e.g., does it include only the fee portion of the contract or all future services).\n*   **Recommendation:** Define \"total contract price\" explicitly (e.g., \"the Total Contract Price as set forth in Exhibit A\") to avoid ambiguity.\n*   **Risk:** The clause lacks a definition for \"event date\" or requires that it be clearly defined elsewhere in the agreement to ensure the 90-day threshold is clear.\n*   **Recommendation:** Add a definition of \"Event Date\" in the main agreement.\n*   **Risk:** The term \"Venue has no obligation to re-book the date or reduce the fee\" is one-sided. It does not provide the Client with a mechanism to terminate the agreement if the Venue fails to perform.\n*   **Recommendation:** Consider adding a corresponding termination right for the Venue if the Client fails to perform, or at minimum, removing the \"no obligation\" language to allow for standard termination rights.\n*   **Risk:** The clause is missing a definition for \"Cancellation Notice\" (e.g., \"written notice of intent to cancel\").\n*   **Recommendation:** Add a definition of \"Cancellation Notice\" to ensure the 10-day calculation period starts correctly.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.5,
+ "revised": false
+}

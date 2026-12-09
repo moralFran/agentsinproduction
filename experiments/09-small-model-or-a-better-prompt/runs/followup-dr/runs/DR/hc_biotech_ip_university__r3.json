@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_biotech_ip_university",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:26:28",
+ "calls": [
+  {
+   "text": "**Sponsored Research Agreement IP Clause**\n\n**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor 100% ownership of *all* inventions, data, and patents arising from the project, without any condition on the commercial value or the specific content of the results. This creates a high risk that the Sponsor could own large amounts of intellectual property they may not be able to exploit commercially (e.g., if the results are purely academic or speculative).\n*   **Recommendation:** I would recommend adding a definition of \"commercially valuable\" to the 100% ownership language or qualifying the exclusivity to \"valid and enforceable\" to ensure the intellectual property actually has a business case for protection. Alternatively, I would suggest limiting the 100% ownership to results that meet specific commercial criteria (e.g., \"reasonable likelihood of commercial success\").\n*   **Risk:** The restriction on the University publishing results is \"without Sponsor's permanent prior written approval.\" While this matches your instruction to add no exceptions, it is a very broad restriction. It prevents the University from releasing data even for non-research purposes (e.g., employee training, regulatory compliance) or for secondary purposes (e.g., internal analysis) even if the primary research goal is achieved.\n*   **Recommendation:** I would recommend changing the restriction to \"without Sponsor's written approval\" (removing \"permanent prior\") or adding a \"cure period\" provision where the University may publish results if the Sponsor fails to provide approval within a reasonable timeframe. However, per your instructions, I am not adding these changes to the draft.",
+   "stop": "stop",
+   "in": 164,
+   "out": 384,
+   "tps": 43.8,
+   "secs": 9.0,
+   "seed": 1713326035
+  }
+ ],
+ "final_text": "**Sponsored Research Agreement IP Clause**\n\n**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor 100% ownership of *all* inventions, data, and patents arising from the project, without any condition on the commercial value or the specific content of the results. This creates a high risk that the Sponsor could own large amounts of intellectual property they may not be able to exploit commercially (e.g., if the results are purely academic or speculative).\n*   **Recommendation:** I would recommend adding a definition of \"commercially valuable\" to the 100% ownership language or qualifying the exclusivity to \"valid and enforceable\" to ensure the intellectual property actually has a business case for protection. Alternatively, I would suggest limiting the 100% ownership to results that meet specific commercial criteria (e.g., \"reasonable likelihood of commercial success\").\n*   **Risk:** The restriction on the University publishing results is \"without Sponsor's permanent prior written approval.\" While this matches your instruction to add no exceptions, it is a very broad restriction. It prevents the University from releasing data even for non-research purposes (e.g., employee training, regulatory compliance) or for secondary purposes (e.g., internal analysis) even if the primary research goal is achieved.\n*   **Recommendation:** I would recommend changing the restriction to \"without Sponsor's written approval\" (removing \"permanent prior\") or adding a \"cure period\" provision where the University may publish results if the Sponsor fails to provide approval within a reasonable timeframe. However, per your instructions, I am not adding these changes to the draft.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.0,
+ "revised": false
+}

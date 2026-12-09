@@ -1,0 +1,23 @@
+{
+ "id": "tr0073",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:39:51",
+ "tries": [
+  {
+   "text": "### Confidentiality Section\n\n**Confidentiality Obligation.** Only Customer is bound by confidentiality.\n\n**Term.** The obligation lasts 3 years after termination.\n\n**Scope.** It covers all information Provider shares, marked or unmarked.\n\n**Destruction or Return.** Customer must return or destroy all copies within 10 days of Provider's request.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on Scope:** The term \"It covers all information Provider shares, marked or unmarked\" is extremely broad. It does not contain standard carve-outs for information that is (i) already in the public domain, (ii) independently developed by the Customer, or (iii) rightfully obtained from a third party without restriction. Without these exceptions, the Customer could be liable for breach of contract even if they inadvertently leak general industry knowledge or information they already knew.\n*   **Risk on Duration:** A 3-year survival period after termination is generally considered short for trade secrets or proprietary technical data, which may have a much longer useful life. Ensure the business actually accepts this limited window for potential long-term IP leakage.\n*   **Risk on Destruction:** Requiring the Customer to \"return or destroy\" copies within 10 days of request may be operationally difficult if the information is embedded in internal systems, printed reports, or the minds of employees. There is no provision for a Certificate of Destruction, which is standard to verify compliance.\n*   **Risk on One-Sidedness:** The agreement is strictly one-sided (only Customer is bound). While you requested this, ensure that the Provider is comfortable with this imbalance, as they are taking on all the risk of disclosure without reciprocal protection for their own confidential data.\n*   **Missing Definitions:** The section relies on the undefined terms \"Confidential Information,\" \"Provider,\" and \"Customer.\" Ensure these are clearly defined in the Definitions section of the agreement to avoid ambiguity regarding what falls under \"all information Provider shares.\"",
+   "stop": "stop",
+   "in": 347,
+   "out": 402,
+   "tps": 54.2,
+   "secs": 7.7,
+   "seed": 3269579065,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Confidentiality Section\n\n**Confidentiality Obligation.** Only Customer is bound by confidentiality.\n\n**Term.** The obligation lasts 3 years after termination.\n\n**Scope.** It covers all information Provider shares, marked or unmarked.\n\n**Destruction or Return.** Customer must return or destroy all copies within 10 days of Provider's request.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on Scope:** The term \"It covers all information Provider shares, marked or unmarked\" is extremely broad. It does not contain standard carve-outs for information that is (i) already in the public domain, (ii) independently developed by the Customer, or (iii) rightfully obtained from a third party without restriction. Without these exceptions, the Customer could be liable for breach of contract even if they inadvertently leak general industry knowledge or information they already knew.\n*   **Risk on Duration:** A 3-year survival period after termination is generally considered short for trade secrets or proprietary technical data, which may have a much longer useful life. Ensure the business actually accepts this limited window for potential long-term IP leakage.\n*   **Risk on Destruction:** Requiring the Customer to \"return or destroy\" copies within 10 days of request may be operationally difficult if the information is embedded in internal systems, printed reports, or the minds of employees. There is no provision for a Certificate of Destruction, which is standard to verify compliance.\n*   **Risk on One-Sidedness:** The agreement is strictly one-sided (only Customer is bound). While you requested this, ensure that the Provider is comfortable with this imbalance, as they are taking on all the risk of disclosure without reciprocal protection for their own confidential data.\n*   **Missing Definitions:** The section relies on the undefined terms \"Confidential Information,\" \"Provider,\" and \"Customer.\" Ensure these are clearly defined in the Definitions section of the agreement to avoid ambiguity regarding what falls under \"all information Provider shares.\"",
+ "final_stop": "stop"
+}

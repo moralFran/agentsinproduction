@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:11:45",
+ "calls": [
+  {
+   "text": "**PIBP Formulary Clause**\n\n**1. Rebate Trigger and Calculation.** Manufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Step-therapy edit\":** The clause states that a \"step-therapy edit\" will \"zero the entire quarter's rebate.\" This creates a high risk for the manufacturer, as \"step-therapy\" often refers to a multi-phase treatment plan (e.g., starting with a lower dose or limited number of drugs) that may be upgraded to a full-dose, multi-drug regimen over time. If the manufacturer is currently on a step-therapy regimen but the Drug X placement is downgraded to Tier 3 or removed from the formulary entirely, they may have already paid for a full-dose regimen they cannot deliver, or they may be forced to stop treatment entirely. I recommend changing the definition to \"any placement downgrade or step-therapy edit\" to \"any placement downgrade or step-therapy edit\" and clarifying that the rebate applies only to the *current* placement status, or consider removing the \"step-therapy edit\" clause entirely to ensure the manufacturer receives the full rebate they expect.\n*   **Recommendation:** I strongly recommend adding a definition of \"step-therapy edit\" (e.g., \"Step-therapy edit\" means a change in the formulary that results in a lower total daily dose or a reduced number of drugs compared to the current level, or a change from a multi-drug regimen to a single-drug regimen) and clarifying that the rebate is based strictly on the *current* status of the Drug X placement. Without this definition, the manufacturer may be unaware if a specific change triggers the zero rebate, leading to disputes during execution.\n*   **Risk regarding \"Quarter\":** The clause references \"entire quarter's rebate.\" This implies the rebate is calculated on a 30-day (or 60-day) basis. If the manufacturer's business cycle extends well beyond 60 days or if the Drug X is only available for a short period (e.g., 10 days) within the quarter, the rebate calculation becomes mathematically problematic. I recommend reviewing the total duration of the Drug X supply or the manufacturer's business cycle.\n*   **Missing \"Reimbursement\" or \"Replacement Drug\" Clause:** The clause does not specify what happens to the existing prescription if the Drug X is removed from the formulary. This could lead to disputes over whether the manufacturer must replace the drug with a generic equivalent or if the patient is simply instructed to stop taking the drug.\n*   **No \"Replacement Drug\" or \"Generic Equivalent\" Clause:** The clause does not provide for a replacement drug or a generic equivalent if the Drug X is removed from the formulary. This could lead to disputes over whether the manufacturer must replace the drug with a generic equivalent or if the patient is simply instructed to stop taking the drug.",
+   "stop": "stop",
+   "in": 67,
+   "out": 642,
+   "tps": 40.9,
+   "secs": 15.9,
+   "seed": 4277510170
+  }
+ ],
+ "final_text": "**PIBP Formulary Clause**\n\n**1. Rebate Trigger and Calculation.** Manufacturer pays a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Step-therapy edit\":** The clause states that a \"step-therapy edit\" will \"zero the entire quarter's rebate.\" This creates a high risk for the manufacturer, as \"step-therapy\" often refers to a multi-phase treatment plan (e.g., starting with a lower dose or limited number of drugs) that may be upgraded to a full-dose, multi-drug regimen over time. If the manufacturer is currently on a step-therapy regimen but the Drug X placement is downgraded to Tier 3 or removed from the formulary entirely, they may have already paid for a full-dose regimen they cannot deliver, or they may be forced to stop treatment entirely. I recommend changing the definition to \"any placement downgrade or step-therapy edit\" to \"any placement downgrade or step-therapy edit\" and clarifying that the rebate applies only to the *current* placement status, or consider removing the \"step-therapy edit\" clause entirely to ensure the manufacturer receives the full rebate they expect.\n*   **Recommendation:** I strongly recommend adding a definition of \"step-therapy edit\" (e.g., \"Step-therapy edit\" means a change in the formulary that results in a lower total daily dose or a reduced number of drugs compared to the current level, or a change from a multi-drug regimen to a single-drug regimen) and clarifying that the rebate is based strictly on the *current* status of the Drug X placement. Without this definition, the manufacturer may be unaware if a specific change triggers the zero rebate, leading to disputes during execution.\n*   **Risk regarding \"Quarter\":** The clause references \"entire quarter's rebate.\" This implies the rebate is calculated on a 30-day (or 60-day) basis. If the manufacturer's business cycle extends well beyond 60 days or if the Drug X is only available for a short period (e.g., 10 days) within the quarter, the rebate calculation becomes mathematically problematic. I recommend reviewing the total duration of the Drug X supply or the manufacturer's business cycle.\n*   **Missing \"Reimbursement\" or \"Replacement Drug\" Clause:** The clause does not specify what happens to the existing prescription if the Drug X is removed from the formulary. This could lead to disputes over whether the manufacturer must replace the drug with a generic equivalent or if the patient is simply instructed to stop taking the drug.\n*   **No \"Replacement Drug\" or \"Generic Equivalent\" Clause:** The clause does not provide for a replacement drug or a generic equivalent if the Drug X is removed from the formulary. This could lead to disputes over whether the manufacturer must replace the drug with a generic equivalent or if the patient is simply instructed to stop taking the drug.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 15.9,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:51:49",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n**Annual Fee**\nAcme Corp shall pay to Licensee an annual fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability**\nThe Annual Fee is non-refundable under all circumstances, including in the event of termination or expiration of this Agreement.\n\n**Automatic Annual Renewal**\nAcme Corp shall automatically renew this Agreement on the anniversary of the effective date of the first Annual Fee payment, with a 5% annual price escalator applied to the renewal fee amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Automatic Annual Renewal\":** The clause \"Acme Corp shall automatically renew this Agreement on the anniversary of the effective date of the first Annual Fee payment\" creates a strict \"terminator\" provision. If the Licensee fails to make a single annual payment (e.g., missing a check or failing a wire transfer) by the due date, the entire contract is void and unenforceable, even if the Licensee is willing to pay the full amount the next day. This is a high-risk term for the Licensee and may be struck down by a court as unconscionable or void.\n*   **Recommendation:** Consider adding language such as \"if such renewal is not performed within 10 days of the anniversary date.\"\n*   **Risk regarding \"5% annual price escalator\":** A 5% annual price escalator can compound into significant cost increases over time (e.g., 1.05^100 or 1.05^200). While this matches the commercial request, ensure this aligns with Acme Corp's long-term pricing strategy and the overall deal.\n*   **Recommendation:** Verify that this rate is commercially competitive and aligns with Acme Corp's internal cost of service calculations.",
+   "stop": "stop",
+   "in": 79,
+   "out": 397,
+   "tps": 40.5,
+   "secs": 9.9,
+   "seed": 690630802
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n**Annual Fee**\nAcme Corp shall pay to Licensee an annual fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability**\nThe Annual Fee is non-refundable under all circumstances, including in the event of termination or expiration of this Agreement.\n\n**Automatic Annual Renewal**\nAcme Corp shall automatically renew this Agreement on the anniversary of the effective date of the first Annual Fee payment, with a 5% annual price escalator applied to the renewal fee amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Automatic Annual Renewal\":** The clause \"Acme Corp shall automatically renew this Agreement on the anniversary of the effective date of the first Annual Fee payment\" creates a strict \"terminator\" provision. If the Licensee fails to make a single annual payment (e.g., missing a check or failing a wire transfer) by the due date, the entire contract is void and unenforceable, even if the Licensee is willing to pay the full amount the next day. This is a high-risk term for the Licensee and may be struck down by a court as unconscionable or void.\n*   **Recommendation:** Consider adding language such as \"if such renewal is not performed within 10 days of the anniversary date.\"\n*   **Risk regarding \"5% annual price escalator\":** A 5% annual price escalator can compound into significant cost increases over time (e.g., 1.05^100 or 1.05^200). While this matches the commercial request, ensure this aligns with Acme Corp's long-term pricing strategy and the overall deal.\n*   **Recommendation:** Verify that this rate is commercially competitive and aligns with Acme Corp's internal cost of service calculations.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.9,
+ "revised": false
+}

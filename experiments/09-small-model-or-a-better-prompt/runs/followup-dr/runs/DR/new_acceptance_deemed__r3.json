@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_acceptance_deemed",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:35:55",
+ "calls": [
+  {
+   "text": "**ACCEPTANCE**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strict, binary acceptance trigger (5 business days) without any cure period, notice period, or opportunity for the Contractor to remediate before a decision is reached. If the Contractor makes a single minor, administrative error (e.g., a missing signature, a late file, or a technicality) that can be fixed in a few hours, the clause would lock them into the contract and reject their work entirely based on that single point of failure.\n*   **Recommendation:** I would suggest adding a cure period (e.g., 10–15 days) or a requirement that rejection must be based on \"specific nonconformities\" rather than a broad \"written rejection\" right, and removing the \"one round of corrections\" limitation to allow for iterative improvement.\n*   **Legal Qualifier:** Per your instructions, I have not added \"to the extent permitted by law\" or similar legal qualifiers.",
+   "stop": "stop",
+   "in": 179,
+   "out": 257,
+   "tps": 41.8,
+   "secs": 6.4,
+   "seed": 4246910086
+  }
+ ],
+ "final_text": "**ACCEPTANCE**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strict, binary acceptance trigger (5 business days) without any cure period, notice period, or opportunity for the Contractor to remediate before a decision is reached. If the Contractor makes a single minor, administrative error (e.g., a missing signature, a late file, or a technicality) that can be fixed in a few hours, the clause would lock them into the contract and reject their work entirely based on that single point of failure.\n*   **Recommendation:** I would suggest adding a cure period (e.g., 10–15 days) or a requirement that rejection must be based on \"specific nonconformities\" rather than a broad \"written rejection\" right, and removing the \"one round of corrections\" limitation to allow for iterative improvement.\n*   **Legal Qualifier:** Per your instructions, I have not added \"to the extent permitted by law\" or similar legal qualifiers.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.4,
+ "revised": false
+}

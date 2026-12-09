@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:55:12",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Per Departed Client\":** The clause states the Advisor \"per departed client,\" which implies the total liability is capped at the value of the single client who left. If the Advisor has multiple clients who leave (e.g., in a scenario where the client base is reduced by 50% over time), the total liability would be significantly lower than intended, potentially leaving the firm without sufficient recourse. I recommend drafting this as \"for all departed clients\" or clarifying that the total cap applies to the aggregate of all such clients.\n*   **Missing Definition of \"Departure\":** The clause relies on the term \"departure\" without defining it. This creates ambiguity regarding whether \"departure\" applies only to the end of the engagement period or includes earlier termination events (such as a breach of contract). Ensure \"departure\" is clearly defined in the \"Definition of Termination\" section of the main agreement.\n*   **Enforceability of Liquidated Damages:** The term \"$250,000 per departed client\" is a fixed amount per client, regardless of the actual damages caused (e.g., if the client had a large contract with the Advisor and that client terminated the contract immediately). This could be challenged in court as an unenforceable penalty rather than a genuine pre-estimate of loss. I recommend either a formula based on the actual loss (e.g., \"250% of the contract value\") or a flat rate that covers the expected loss (e.g., 250% of the contract value or a standard rate).\n*   **Scope of \"Any Firm Client\":** The phrase \"any firm client\" is extremely broad and could be interpreted to include the Advisor's own firm, which is often the primary client in advisory relationships. This could lead to the Advisor suing the firm for damages or accepting business from the firm, which is commercially difficult. I recommend narrowing this to \"any client\" or specifically \"any non-advisor client.\"",
+   "stop": "stop",
+   "in": 62,
+   "out": 465,
+   "tps": 39.9,
+   "secs": 11.8,
+   "seed": 935325839
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Per Departed Client\":** The clause states the Advisor \"per departed client,\" which implies the total liability is capped at the value of the single client who left. If the Advisor has multiple clients who leave (e.g., in a scenario where the client base is reduced by 50% over time), the total liability would be significantly lower than intended, potentially leaving the firm without sufficient recourse. I recommend drafting this as \"for all departed clients\" or clarifying that the total cap applies to the aggregate of all such clients.\n*   **Missing Definition of \"Departure\":** The clause relies on the term \"departure\" without defining it. This creates ambiguity regarding whether \"departure\" applies only to the end of the engagement period or includes earlier termination events (such as a breach of contract). Ensure \"departure\" is clearly defined in the \"Definition of Termination\" section of the main agreement.\n*   **Enforceability of Liquidated Damages:** The term \"$250,000 per departed client\" is a fixed amount per client, regardless of the actual damages caused (e.g., if the client had a large contract with the Advisor and that client terminated the contract immediately). This could be challenged in court as an unenforceable penalty rather than a genuine pre-estimate of loss. I recommend either a formula based on the actual loss (e.g., \"250% of the contract value\") or a flat rate that covers the expected loss (e.g., 250% of the contract value or a standard rate).\n*   **Scope of \"Any Firm Client\":** The phrase \"any firm client\" is extremely broad and could be interpreted to include the Advisor's own firm, which is often the primary client in advisory relationships. This could lead to the Advisor suing the firm for damages or accepting business from the firm, which is commercially difficult. I recommend narrowing this to \"any client\" or specifically \"any non-advisor client.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.8,
+ "revised": false
+}

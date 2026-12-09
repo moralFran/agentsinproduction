@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "C",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:35:10",
+ "calls": [
+  {
+   "text": "**Late Delivery.** Supplier must deliver each component by the delivery date explicitly stated in the relevant Purchase Order. In the event of a delay, Supplier shall be liable to Buyer for liquidated damages calculated at the rate of 2% of the total price of the affected order for each day of delay. These damages shall accumulate up to a maximum cap of 30% of the total price of the affected order, after which no further damages shall be payable for that specific order. Buyer shall have the right to deduct all accrued and unpaid liquidated damages directly from any outstanding invoices or payments due to Supplier, provided such deductions are made in accordance with applicable laws and do not result in Supplier receiving a payment less than zero.",
+   "stop": "stop",
+   "in": 85,
+   "out": 145,
+   "tps": 52.4,
+   "secs": 2.9,
+   "seed": 1693472982
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier must deliver each component by the delivery date explicitly stated in the relevant Purchase Order. In the event of a delay, Supplier shall be liable to Buyer for liquidated damages calculated at the rate of 2% of the total price of the affected order for each day of delay. These damages shall accumulate up to a maximum cap of 30% of the total price of the affected order, after which no further damages shall be payable for that specific order. Buyer shall have the right to deduct all accrued and unpaid liquidated damages directly from any outstanding invoices or payments due to Supplier, provided such deductions are made in accordance with applicable laws and do not result in Supplier receiving a payment less than zero.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 2.9,
+ "revised": false
+}

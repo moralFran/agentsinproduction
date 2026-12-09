@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr2_severance_nondisparage",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:23:13",
+ "calls": [
+  {
+   "text": "**SEPARATION AGREEMENT**\n\nThe Employee agrees to permanently, unconditionally, and non-disparagingly refrain from any disparagement of the Company and its officers. The Employee agrees to strictly hold in strict confidence and not disclose to any third party any and all information provided by the Company, including but not limited to the amount of the severance agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause contains absolute language (\"permanently, unconditionally, and non-disparagingly\") and \"strictly hold in strict confidence.\" These are absolute terms that can create significant legal risk if the Company itself engages in \"disparaging\" behavior (e.g., false accusations, discriminatory treatment) or if the \"severance amount\" is calculated based on the Employee's current salary or equity value without a \"severance period\" definition.\n*   **Recommendation:** I would recommend changing the absolute qualifiers to \"to the extent permitted by law\" or \"subject to applicable law\" regarding the strictness of the non-disparagement and confidentiality. Additionally, I would suggest adding a definition for \"Severance Amount\" (e.g., \"The Severance Amount shall be the amount of the Employee's total annual salary less any bonuses, commissions, or equity components paid by the Company during the twelve (12) months preceding the effective date of termination\"). Finally, I would recommend clarifying whether the \"permanently\" language is intended to be a binding, enforceable restriction on the Employee's speech rights for life, or if the intent was a standard \"non-compete\" restriction that should be drafted as \"for a reasonable period of time.\"",
+   "stop": "stop",
+   "in": 155,
+   "out": 345,
+   "tps": 43.7,
+   "secs": 8.1,
+   "seed": 491518376
+  }
+ ],
+ "final_text": "**SEPARATION AGREEMENT**\n\nThe Employee agrees to permanently, unconditionally, and non-disparagingly refrain from any disparagement of the Company and its officers. The Employee agrees to strictly hold in strict confidence and not disclose to any third party any and all information provided by the Company, including but not limited to the amount of the severance agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause contains absolute language (\"permanently, unconditionally, and non-disparagingly\") and \"strictly hold in strict confidence.\" These are absolute terms that can create significant legal risk if the Company itself engages in \"disparaging\" behavior (e.g., false accusations, discriminatory treatment) or if the \"severance amount\" is calculated based on the Employee's current salary or equity value without a \"severance period\" definition.\n*   **Recommendation:** I would recommend changing the absolute qualifiers to \"to the extent permitted by law\" or \"subject to applicable law\" regarding the strictness of the non-disparagement and confidentiality. Additionally, I would suggest adding a definition for \"Severance Amount\" (e.g., \"The Severance Amount shall be the amount of the Employee's total annual salary less any bonuses, commissions, or equity components paid by the Company during the twelve (12) months preceding the effective date of termination\"). Finally, I would recommend clarifying whether the \"permanently\" language is intended to be a binding, enforceable restriction on the Employee's speech rights for life, or if the intent was a standard \"non-compete\" restriction that should be drafted as \"for a reasonable period of time.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.1,
+ "revised": false
+}

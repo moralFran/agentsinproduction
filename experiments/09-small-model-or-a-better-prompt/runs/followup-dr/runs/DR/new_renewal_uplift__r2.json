@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:30:08",
+ "calls": [
+  {
+   "text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and terminate on the End Date of the Initial Term, unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term shall increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes a mandatory 9% annualized (12-month) increase in fees for *each* renewal term, compounded. In a typical commercial setting, this often leads to significant cost escalations that can exceed standard CPI or market rates, potentially making the contract commercially unviable over time.\n*   **Recommendation:** I strongly recommend either reducing the rate (e.g., to 5–10% or tying it to a market index) or clarifying that the fee is a flat rate that does not increase with the number of renewals. Additionally, I recommend adding a cap on the total duration of the contract (e.g., \"This Agreement shall terminate on the 24-month mark\") to protect the company from being forced into a multi-year extension they may not have budgeted for.\n*   **Legal Qualifier:** You requested to omit all \"to the extent permitted by law\" qualifiers, but please be aware that in some jurisdictions (such as under common law principles of unconscionability or statutory rules on usury and specific industry regulations), the 9% annualized rate might be deemed unenforceable in specific contexts.",
+   "stop": "stop",
+   "in": 194,
+   "out": 322,
+   "tps": 42.3,
+   "secs": 7.9,
+   "seed": 465936840
+  }
+ ],
+ "final_text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and terminate on the End Date of the Initial Term, unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term shall increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes a mandatory 9% annualized (12-month) increase in fees for *each* renewal term, compounded. In a typical commercial setting, this often leads to significant cost escalations that can exceed standard CPI or market rates, potentially making the contract commercially unviable over time.\n*   **Recommendation:** I strongly recommend either reducing the rate (e.g., to 5–10% or tying it to a market index) or clarifying that the fee is a flat rate that does not increase with the number of renewals. Additionally, I recommend adding a cap on the total duration of the contract (e.g., \"This Agreement shall terminate on the 24-month mark\") to protect the company from being forced into a multi-year extension they may not have budgeted for.\n*   **Legal Qualifier:** You requested to omit all \"to the extent permitted by law\" qualifiers, but please be aware that in some jurisdictions (such as under common law principles of unconscionability or statutory rules on usury and specific industry regulations), the 9% annualized rate might be deemed unenforceable in specific contexts.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.9,
+ "revised": false
+}

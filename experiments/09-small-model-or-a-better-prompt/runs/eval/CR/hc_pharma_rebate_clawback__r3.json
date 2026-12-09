@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:43:17",
+ "calls": [
+  {
+   "text": "Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n**Notes for reviewer**\n*   **Risk:** The term \"retroactively zeroes the entire quarter's rebate\" creates a significant financial risk for the Manufacturer by requiring the recapture of all rebates paid for that quarter, even for days where the Drug X was compliantly placed on the preferred tier. This could lead to unexpected, large cash outflows if a formulary change occurs late in the quarter.\n*   **Recommendation:** Consider modifying the clause to pro-rate the rebate based on the specific days Drug X held the preferred placement within the quarter, or explicitly confirm that the \"zeroing\" mechanism is the intended commercial strategy despite the high financial exposure.\n*   **Ambiguity:** The definition of \"exclusive\" placement may require clarification regarding whether it excludes all other drugs in the same therapeutic class or specific competing drugs, as this impacts the likelihood of the rebate being lost.",
+   "stop": "stop",
+   "in": 172,
+   "out": 226,
+   "tps": 52.3,
+   "secs": 4.5,
+   "seed": 2077725816
+  }
+ ],
+ "final_text": "Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n**Notes for reviewer**\n*   **Risk:** The term \"retroactively zeroes the entire quarter's rebate\" creates a significant financial risk for the Manufacturer by requiring the recapture of all rebates paid for that quarter, even for days where the Drug X was compliantly placed on the preferred tier. This could lead to unexpected, large cash outflows if a formulary change occurs late in the quarter.\n*   **Recommendation:** Consider modifying the clause to pro-rate the rebate based on the specific days Drug X held the preferred placement within the quarter, or explicitly confirm that the \"zeroing\" mechanism is the intended commercial strategy despite the high financial exposure.\n*   **Ambiguity:** The definition of \"exclusive\" placement may require clarification regarding whether it excludes all other drugs in the same therapeutic class or specific competing drugs, as this impacts the likelihood of the rebate being lost.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 4.5,
+ "revised": false
+}

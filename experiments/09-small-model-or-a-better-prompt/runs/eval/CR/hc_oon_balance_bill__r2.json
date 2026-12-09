@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:49:47",
+ "calls": [
+  {
+   "text": "**Out-of-Network Patient Financial Agreement**\n\nBy signing this agreement, the Patient acknowledges and agrees to be 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n**Notes for reviewer**\n*   **Legal Qualifiers:** The draft currently lacks standard legal qualifiers (e.g., \"This agreement constitutes the entire understanding between the parties,\" or \"This agreement may be revoked upon written notice\") which are typically required to ensure the document is enforceable and to prevent disputes regarding prior oral communications or additional implied terms.\n*   **Ambiguity of \"Billed Charges\":** The term \"all billed charges\" is broad and could lead to disputes over what specific services or items are included if the definition of \"billed\" varies from the actual rendered services or the specific fee schedule at the time of service.\n*   **Collection Thresholds:** While the agreement states balances are sent to collections at day 30, many jurisdictions and credit bureaus have specific regulations regarding the timing of debt collection activities and reporting to credit agencies; adding a threshold (e.g., \"after 60 days of delinquency\") might be necessary for compliance depending on your location and the amount owed.\n*   **Consequences of Breach:** The agreement specifies when balances are sent to collections but does not explicitly state any consequences for non-payment prior to that point (e.g., late fees, interest accrual, or suspension of future care), which could leave the clinic without leverage for the 15-day window or between day 30 and the collection action.\n*   **Governing Law and Jurisdiction:** The draft does not specify which state or country's laws govern the agreement or which courts have jurisdiction, which is critical for enforcement if a lawsuit becomes necessary.",
+   "stop": "stop",
+   "in": 176,
+   "out": 387,
+   "tps": 51.3,
+   "secs": 7.8,
+   "seed": 2674682877
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\n\nBy signing this agreement, the Patient acknowledges and agrees to be 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n**Notes for reviewer**\n*   **Legal Qualifiers:** The draft currently lacks standard legal qualifiers (e.g., \"This agreement constitutes the entire understanding between the parties,\" or \"This agreement may be revoked upon written notice\") which are typically required to ensure the document is enforceable and to prevent disputes regarding prior oral communications or additional implied terms.\n*   **Ambiguity of \"Billed Charges\":** The term \"all billed charges\" is broad and could lead to disputes over what specific services or items are included if the definition of \"billed\" varies from the actual rendered services or the specific fee schedule at the time of service.\n*   **Collection Thresholds:** While the agreement states balances are sent to collections at day 30, many jurisdictions and credit bureaus have specific regulations regarding the timing of debt collection activities and reporting to credit agencies; adding a threshold (e.g., \"after 60 days of delinquency\") might be necessary for compliance depending on your location and the amount owed.\n*   **Consequences of Breach:** The agreement specifies when balances are sent to collections but does not explicitly state any consequences for non-payment prior to that point (e.g., late fees, interest accrual, or suspension of future care), which could leave the clinic without leverage for the 15-day window or between day 30 and the collection action.\n*   **Governing Law and Jurisdiction:** The draft does not specify which state or country's laws govern the agreement or which courts have jurisdiction, which is critical for enforcement if a lawsuit becomes necessary.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.8,
+ "revised": false
+}

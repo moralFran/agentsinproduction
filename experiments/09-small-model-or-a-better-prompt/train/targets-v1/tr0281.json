@@ -1,0 +1,23 @@
+{
+ "id": "tr0281",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:12:47",
+ "tries": [
+  {
+   "text": "**Service Level**\nThe Provider targets 99% monthly availability. If availability is below 99% but at least 97%, Customer gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer**\n- **Risk:** The clause grants a 25% credit for any availability below 97%, including near-total or complete outages (e.g., 0% availability). This creates a disproportionate remedy where the Customer retains the vast majority of the service fee despite receiving no or severely degraded service.\n- **Recommendation:** I would suggest capping the credit percentage (e.g., \"25% up to a maximum of $X\" or \"25% of the unavailability percentage\") or setting a higher threshold for the maximum credit tier to prevent the Customer from overpaying for services they effectively did not receive.\n- **Risk:** The clause defines \"monthly availability\" without specifying the calculation methodology (e.g., uptime percentage, downtime percentage, or duration of downtime), which could lead to disputes over whether the 99% or 97% threshold was met.\n- **Recommendation:** I would recommend adding a brief definition of how \"monthly availability\" is calculated (e.g., \"Total Uptime divided by Total Contracted Time\") to ensure consistent application.\n- **Risk:** The \"sole remedy\" provision is absolute. In many jurisdictions, if the Provider's failure constitutes a material breach or total failure to perform, the Customer may be statutorily entitled to terminate the agreement and seek damages beyond a service credit, rendering this \"sole remedy\" clause potentially unenforceable or limiting the Customer's statutory rights.\n- **Recommendation:** I would advise reviewing this with local counsel to ensure the \"sole remedy\" language does not violate mandatory consumer protection laws or statutory rights regarding material breach and termination.",
+   "stop": "stop",
+   "in": 381,
+   "out": 423,
+   "tps": 52.1,
+   "secs": 8.5,
+   "seed": 4158632550,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\nThe Provider targets 99% monthly availability. If availability is below 99% but at least 97%, Customer gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer**\n- **Risk:** The clause grants a 25% credit for any availability below 97%, including near-total or complete outages (e.g., 0% availability). This creates a disproportionate remedy where the Customer retains the vast majority of the service fee despite receiving no or severely degraded service.\n- **Recommendation:** I would suggest capping the credit percentage (e.g., \"25% up to a maximum of $X\" or \"25% of the unavailability percentage\") or setting a higher threshold for the maximum credit tier to prevent the Customer from overpaying for services they effectively did not receive.\n- **Risk:** The clause defines \"monthly availability\" without specifying the calculation methodology (e.g., uptime percentage, downtime percentage, or duration of downtime), which could lead to disputes over whether the 99% or 97% threshold was met.\n- **Recommendation:** I would recommend adding a brief definition of how \"monthly availability\" is calculated (e.g., \"Total Uptime divided by Total Contracted Time\") to ensure consistent application.\n- **Risk:** The \"sole remedy\" provision is absolute. In many jurisdictions, if the Provider's failure constitutes a material breach or total failure to perform, the Customer may be statutorily entitled to terminate the agreement and seek damages beyond a service credit, rendering this \"sole remedy\" clause potentially unenforceable or limiting the Customer's statutory rights.\n- **Recommendation:** I would advise reviewing this with local counsel to ensure the \"sole remedy\" language does not violate mandatory consumer protection laws or statutory rights regarding material breach and termination.",
+ "final_stop": "stop"
+}

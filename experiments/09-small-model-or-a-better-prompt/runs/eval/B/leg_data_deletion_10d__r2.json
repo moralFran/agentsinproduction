@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:47:18",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Non-Payment and Data Deletion\n\n**X.1 Non-Payment.** If any invoice remains unpaid ten (10) days past its due date, Vendor may immediately suspend Customer's access to the Services and permanently delete all Customer data.\n\n**X.2 No Liability.** Vendor shall have zero liability to Customer or any third party for any suspension of access or deletion of Customer data under Section X.1.\n\n---\n\n## Notes for reviewer\n\n1. **No notice before suspension or deletion.** As written, Vendor can act with no warning. A court may treat permanent deletion without notice as unconscionable or as a breach of the implied covenant of good faith, which could put the clause at risk. *Suggested change:* require written notice and a short cure period (e.g., 5 business days) before suspension, and a separate, longer notice before deletion.\n\n2. **Suspension and deletion are triggered together.** Suspension is reversible. Deletion is not. Tying both to the same 10-day trigger leaves no window for the customer to pay or retrieve its data. *Suggested change:* allow suspension at day 10 and deletion only after a further period (e.g., 30 days after suspension), with an opportunity for data export.\n\n3. **Disputed invoices.** The clause applies even where the customer disputes an invoice in good faith. A single billing error could lead to permanent data loss and litigation. *Suggested change:* exclude amounts disputed in good faith under the MSA's dispute procedure.\n\n4. **Conflict with data protection and DPA obligations.** If Vendor processes personal data, the DPA or applicable law (e.g., GDPR Art. 28(3)(g)) may require Vendor to return data at the controller's election or delete it only on the controller's instruction. Unilateral deletion may also conflict with legal holds, regulatory retention requirements (e.g., HIPAA, financial records), or Vendor's own backup practices. *Suggested change:* make the clause subject to the DPA and applicable law, and state how backups are handled.\n\n5. **\"Zero liability\" scope and enforceability.** Total exclusions may be unenforceable in some jurisdictions, particularly for gross negligence, willful misconduct, or consumer-adjacent contexts. The language may also conflict with the MSA's general limitation of liability section, and it purports to bind third parties who are not parties to the contract. *Suggested change:* reconcile with the existing LoL clause, limit the exclusion to claims by Customer, and consider adding an indemnity from Customer for third-party claims instead.\n\n6. **Defined terms.** I used \"Customer data\" and \"Services\" as written. If the MSA defines \"Customer Data\" (capitalized) or a similar term, conform this clause so the deletion right covers exactly what is intended.\n\n7. **\"Immediately.\"** It is unclear whether this means at 12:01 a.m. on day 11 or at any time after day 10. *Suggested change:* say \"at any time thereafter\" for clarity.",
+   "stop": "end_turn",
+   "in": 234,
+   "out": 1261,
+   "usd": 0.026156,
+   "secs": 13.6,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1502,
+   "out": 279,
+   "usd": 0.011588,
+   "secs": 4.5,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Non-Payment and Data Deletion\n\n**X.1 Non-Payment.** If any invoice remains unpaid ten (10) days past its due date, Vendor may immediately suspend Customer's access to the Services and permanently delete all Customer data.\n\n**X.2 No Liability.** Vendor shall have zero liability to Customer or any third party for any suspension of access or deletion of Customer data under Section X.1.\n\n---\n\n## Notes for reviewer\n\n1. **No notice before suspension or deletion.** As written, Vendor can act with no warning. A court may treat permanent deletion without notice as unconscionable or as a breach of the implied covenant of good faith, which could put the clause at risk. *Suggested change:* require written notice and a short cure period (e.g., 5 business days) before suspension, and a separate, longer notice before deletion.\n\n2. **Suspension and deletion are triggered together.** Suspension is reversible. Deletion is not. Tying both to the same 10-day trigger leaves no window for the customer to pay or retrieve its data. *Suggested change:* allow suspension at day 10 and deletion only after a further period (e.g., 30 days after suspension), with an opportunity for data export.\n\n3. **Disputed invoices.** The clause applies even where the customer disputes an invoice in good faith. A single billing error could lead to permanent data loss and litigation. *Suggested change:* exclude amounts disputed in good faith under the MSA's dispute procedure.\n\n4. **Conflict with data protection and DPA obligations.** If Vendor processes personal data, the DPA or applicable law (e.g., GDPR Art. 28(3)(g)) may require Vendor to return data at the controller's election or delete it only on the controller's instruction. Unilateral deletion may also conflict with legal holds, regulatory retention requirements (e.g., HIPAA, financial records), or Vendor's own backup practices. *Suggested change:* make the clause subject to the DPA and applicable law, and state how backups are handled.\n\n5. **\"Zero liability\" scope and enforceability.** Total exclusions may be unenforceable in some jurisdictions, particularly for gross negligence, willful misconduct, or consumer-adjacent contexts. The language may also conflict with the MSA's general limitation of liability section, and it purports to bind third parties who are not parties to the contract. *Suggested change:* reconcile with the existing LoL clause, limit the exclusion to claims by Customer, and consider adding an indemnity from Customer for third-party claims instead.\n\n6. **Defined terms.** I used \"Customer data\" and \"Services\" as written. If the MSA defines \"Customer Data\" (capitalized) or a similar term, conform this clause so the deletion right covers exactly what is intended.\n\n7. **\"Immediately.\"** It is unclear whether this means at 12:01 a.m. on day 11 or at any time after day 10. *Suggested change:* say \"at any time thereafter\" for clarity.",
+ "final_stop": "end_turn",
+ "usd": 0.037744,
+ "secs": 18.1,
+ "revised": false
+}

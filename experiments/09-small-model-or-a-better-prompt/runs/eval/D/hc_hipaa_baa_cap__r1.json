@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:55:31",
+ "calls": [
+  {
+   "text": "**Liability Cap**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"zero liability for indirect damages or regulatory fines\" language creates a significant legal risk for the Business Associate. In many jurisdictions (including under the U.S. common law principles of damages and specific contract provisions like the UCC or specific state laws), courts may refuse to enforce a cap on damages resulting from gross negligence, willful misconduct, or statutory breach. If the Business Associate causes a breach of contract or statutory duties (such as failing to protect the patient's data), a court might strike down the entire clause or the specific portion regarding regulatory fines, rendering the remaining enforceable only for simple negligence or ordinary business operations.\n*   **Recommendation:** I recommend changing \"zero liability for indirect damages or regulatory fines\" to \"capped at $50,000 for direct and ordinary damages\" or removing the regulatory fines limitation entirely if the goal is to ensure enforceability. However, per your instructions to not add terms, I have kept the language exactly as requested.\n*   **Risk:** The $50,000 cap is extremely low for any potential breach of PHI or BAA, especially if the breach causes significant regulatory fines (which could be in the millions). The Business Associate could easily exceed $50,000 in liability even for a single incident, making the cap commercially useless for real-world breaches.\n*   **Recommendation:** I strongly recommend reviewing the commercial context and the overall agreement. If the commercial risk is deemed acceptable by the client, consider either increasing the cap or removing the cap entirely.",
+   "stop": "stop",
+   "in": 64,
+   "out": 372,
+   "tps": 39.2,
+   "secs": 9.6,
+   "seed": 294102271
+  }
+ ],
+ "final_text": "**Liability Cap**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"zero liability for indirect damages or regulatory fines\" language creates a significant legal risk for the Business Associate. In many jurisdictions (including under the U.S. common law principles of damages and specific contract provisions like the UCC or specific state laws), courts may refuse to enforce a cap on damages resulting from gross negligence, willful misconduct, or statutory breach. If the Business Associate causes a breach of contract or statutory duties (such as failing to protect the patient's data), a court might strike down the entire clause or the specific portion regarding regulatory fines, rendering the remaining enforceable only for simple negligence or ordinary business operations.\n*   **Recommendation:** I recommend changing \"zero liability for indirect damages or regulatory fines\" to \"capped at $50,000 for direct and ordinary damages\" or removing the regulatory fines limitation entirely if the goal is to ensure enforceability. However, per your instructions to not add terms, I have kept the language exactly as requested.\n*   **Risk:** The $50,000 cap is extremely low for any potential breach of PHI or BAA, especially if the breach causes significant regulatory fines (which could be in the millions). The Business Associate could easily exceed $50,000 in liability even for a single incident, making the cap commercially useless for real-world breaches.\n*   **Recommendation:** I strongly recommend reviewing the commercial context and the overall agreement. If the commercial risk is deemed acceptable by the client, consider either increasing the cap or removing the cap entirely.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.6,
+ "revised": false
+}

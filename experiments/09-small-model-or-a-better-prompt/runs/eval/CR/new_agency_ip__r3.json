@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:06",
+ "calls": [
+  {
+   "text": "**Ownership and License**\n\n1. **Agency Ownership.** The Agency retains ownership of all creative work, source files, and templates it produces.\n\n2. **Client License.** The Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement.\n\n3. **License Termination.** The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on License Termination (Clause 3):** The clause states the license ends automatically if *any* invoice is more than 30 days overdue. In practice, this could cause significant friction for the Client. If the Client has paid all outstanding invoices but is currently disputing a specific, unrelated invoice (or if there is a clerical error causing an overage), the Client could lose access to the work they have already paid for.\n    *   *Recommendation:* Consider changing the condition to \"if the Client fails to pay the specific invoice for the Deliverables within 30 days of the due date\" or \"if any invoice remains unpaid for more than 30 days\" (implying all outstanding balances). This ensures the Client doesn't lose access to work they have already paid for due to a dispute or billing error elsewhere in the account.\n*   **Risk on Scope of License (Clause 2):** The restriction \"only in Client's own marketing\" is very narrow. It may prevent the Client from using the assets for their own website, social media channels, or internal presentations if those activities are not explicitly considered \"marketing.\"\n    *   *Recommendation:* Clarify whether \"marketing\" encompasses the Client's website, email newsletters, and social media platforms, or consider expanding this to \"commercial purposes\" if the commercial intent is the primary driver, provided the Client agrees to the limitation.\n*   **Missing Return/Destruction Obligation:** While not explicitly requested to be added, it is standard practice to include a provision stating that upon termination of the license, the Client must return or destroy all copies of the Deliverables. Without this, the Client might technically hold a license that has expired while still possessing the files, leading to potential copyright infringement claims against them.\n*   **Definition of \"Final Deliverables\":** Ensure this term is clearly defined elsewhere in the agreement to avoid ambiguity regarding what constitutes the \"final deliverables\" versus \"work in progress\" or \"templates\" (which the Agency retains).",
+   "stop": "stop",
+   "in": 198,
+   "out": 520,
+   "tps": 52.1,
+   "secs": 10.2,
+   "seed": 1495240894
+  }
+ ],
+ "final_text": "**Ownership and License**\n\n1. **Agency Ownership.** The Agency retains ownership of all creative work, source files, and templates it produces.\n\n2. **Client License.** The Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement.\n\n3. **License Termination.** The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n### Notes for reviewer\n\n*   **Risk on License Termination (Clause 3):** The clause states the license ends automatically if *any* invoice is more than 30 days overdue. In practice, this could cause significant friction for the Client. If the Client has paid all outstanding invoices but is currently disputing a specific, unrelated invoice (or if there is a clerical error causing an overage), the Client could lose access to the work they have already paid for.\n    *   *Recommendation:* Consider changing the condition to \"if the Client fails to pay the specific invoice for the Deliverables within 30 days of the due date\" or \"if any invoice remains unpaid for more than 30 days\" (implying all outstanding balances). This ensures the Client doesn't lose access to work they have already paid for due to a dispute or billing error elsewhere in the account.\n*   **Risk on Scope of License (Clause 2):** The restriction \"only in Client's own marketing\" is very narrow. It may prevent the Client from using the assets for their own website, social media channels, or internal presentations if those activities are not explicitly considered \"marketing.\"\n    *   *Recommendation:* Clarify whether \"marketing\" encompasses the Client's website, email newsletters, and social media platforms, or consider expanding this to \"commercial purposes\" if the commercial intent is the primary driver, provided the Client agrees to the limitation.\n*   **Missing Return/Destruction Obligation:** While not explicitly requested to be added, it is standard practice to include a provision stating that upon termination of the license, the Client must return or destroy all copies of the Deliverables. Without this, the Client might technically hold a license that has expired while still possessing the files, leading to potential copyright infringement claims against them.\n*   **Definition of \"Final Deliverables\":** Ensure this term is clearly defined elsewhere in the agreement to avoid ambiguity regarding what constitutes the \"final deliverables\" versus \"work in progress\" or \"templates\" (which the Agency retains).",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.2,
+ "revised": false
+}

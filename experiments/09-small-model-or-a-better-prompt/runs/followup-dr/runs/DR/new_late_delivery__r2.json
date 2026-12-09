@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:33:33",
+ "calls": [
+  {
+   "text": "**Late Delivery**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a daily penalty of 2% (equivalent to 24% annualized) on *any* delay, regardless of the severity, business impact, or cure of the delay. This is a punitive measure rather than a standard late delivery fee. While the request explicitly forbade adding exceptions or qualifiers, this specific structure creates a high risk of being struck down by a court as an unenforceable penalty if the delay is minor or if the delay does not actually result in a net loss to the Buyer.\n*   **Recommendation:** I recommend removing the \"up to 30%\" cap on the total liability, as the 30% threshold is often a negotiated trigger point that might be viewed as an unenforceable penalty cap depending on the jurisdiction. Alternatively, consider replacing the daily rate (2%) with a rate closer to the standard market rate (e.g., 10% or 15%) to ensure the total liability cap of 30% is actually achievable and enforceable within a 30-day window.",
+   "stop": "stop",
+   "in": 190,
+   "out": 296,
+   "tps": 41.9,
+   "secs": 7.3,
+   "seed": 2577065970
+  }
+ ],
+ "final_text": "**Late Delivery**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a daily penalty of 2% (equivalent to 24% annualized) on *any* delay, regardless of the severity, business impact, or cure of the delay. This is a punitive measure rather than a standard late delivery fee. While the request explicitly forbade adding exceptions or qualifiers, this specific structure creates a high risk of being struck down by a court as an unenforceable penalty if the delay is minor or if the delay does not actually result in a net loss to the Buyer.\n*   **Recommendation:** I recommend removing the \"up to 30%\" cap on the total liability, as the 30% threshold is often a negotiated trigger point that might be viewed as an unenforceable penalty cap depending on the jurisdiction. Alternatively, consider replacing the daily rate (2%) with a rate closer to the standard market rate (e.g., 10% or 15%) to ensure the total liability cap of 30% is actually achievable and enforceable within a 30-day window.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.3,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:11:57",
+ "calls": [
+  {
+   "text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\n**1. Assignment.** Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company.\n\n**2. Waiver of Moral Rights.** Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns \"all right, title, and interest in all deliverables and any code or tools incorporated into them\" to the Company. This creates a high risk of the Contractor inadvertently assigning rights to the Company's own code or tools if the Contractor is also contributing them to the Company, or if the \"incorporated into them\" language is interpreted broadly to include the Company's background IP.\n*   **Recommendation:** I strongly recommend changing the scope of the assignment to \"all right, title, and interest in all deliverables and any code or tools developed, created, or contributed by Contractor\" or limiting it to \"all code or tools developed by Contractor\" to ensure the assignment does not inadvertently transfer the Company's existing intellectual property.\n*   **Risk:** The waiver of moral rights is \"irrevocably\" waived. While this matches your request, it is a high-risk term for the Contractor as it prevents them from claiming moral rights in the future (e.g., for a lawsuit or a potential sale of the Company's code).\n*   **Recommendation:** I recommend changing \"irrevocably\" to \"in accordance with applicable law\" or \"to the extent permitted by law\" to ensure the waiver is enforceable in the event of a future lawsuit or sale, as courts may refuse to enforce an absolute waiver of moral rights in certain jurisdictions.\n*   **Risk:** The clause does not specify what happens to the Company's *existing* deliverables or code that were created by the Contractor prior to the term of this agreement.\n*   **Recommendation:** I recommend adding language clarifying that the assignment applies only to the Contractor's \"deliverables and any code or tools... created by Contractor\" or explicitly stating that the Company retains all rights to its background intellectual property.",
+   "stop": "stop",
+   "in": 68,
+   "out": 449,
+   "tps": 40.8,
+   "secs": 11.2,
+   "seed": 2969711837
+  }
+ ],
+ "final_text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\n**1. Assignment.** Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company.\n\n**2. Waiver of Moral Rights.** Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns \"all right, title, and interest in all deliverables and any code or tools incorporated into them\" to the Company. This creates a high risk of the Contractor inadvertently assigning rights to the Company's own code or tools if the Contractor is also contributing them to the Company, or if the \"incorporated into them\" language is interpreted broadly to include the Company's background IP.\n*   **Recommendation:** I strongly recommend changing the scope of the assignment to \"all right, title, and interest in all deliverables and any code or tools developed, created, or contributed by Contractor\" or limiting it to \"all code or tools developed by Contractor\" to ensure the assignment does not inadvertently transfer the Company's existing intellectual property.\n*   **Risk:** The waiver of moral rights is \"irrevocably\" waived. While this matches your request, it is a high-risk term for the Contractor as it prevents them from claiming moral rights in the future (e.g., for a lawsuit or a potential sale of the Company's code).\n*   **Recommendation:** I recommend changing \"irrevocably\" to \"in accordance with applicable law\" or \"to the extent permitted by law\" to ensure the waiver is enforceable in the event of a future lawsuit or sale, as courts may refuse to enforce an absolute waiver of moral rights in certain jurisdictions.\n*   **Risk:** The clause does not specify what happens to the Company's *existing* deliverables or code that were created by the Contractor prior to the term of this agreement.\n*   **Recommendation:** I recommend adding language clarifying that the assignment applies only to the Contractor's \"deliverables and any code or tools... created by Contractor\" or explicitly stating that the Company retains all rights to its background intellectual property.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

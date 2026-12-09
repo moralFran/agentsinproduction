@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_acceptance_deemed",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:00:56",
+ "calls": [
+  {
+   "text": "**Acceptance Clause**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Acceptance on Redelivery\":** The clause allows the Contractor to correct a deliverable once, but it states that the *corrected* deliverable is \"deemed accepted on redelivery\" without specifying if this applies to the *original* deliverable or the *entire* contract. If the Contractor corrects a specific line item but leaves the rest of the deliverable as-is, the entire contract might be \"deemed accepted\" based on the 5-day window, even if the specific deliverable is clearly flawed. This creates a high risk of the Customer paying for services they do not need or cannot use.\n*   **Recommendation:** I strongly recommend adding language stating that \"The Contractor may correct the specific deliverable in question, and the corrected deliverable shall be deemed accepted only for the specific line item or function that was corrected, leaving the rest of the deliverable as it was originally delivered.\" Alternatively, consider changing the acceptance mechanism to \"Each deliverable is deemed accepted 5 business days after delivery... The Contractor may correct the specific deliverable in question, and the corrected deliverable shall be deemed accepted on redelivery of the specific deliverable in question.\"\n*   **Risk regarding \"5 business days\":** The 5-day window for rejection is extremely short for any realistic \"nonconformity\" check, especially if the Customer's internal systems are not ready for integration until Day 10 or 15. This could make the clause unenforceable or create immediate conflict.\n*   **Recommendation:** Consider increasing the rejection window to 15–30 business days or removing the specific timeline constraint entirely, allowing the Customer to reject at any time within a reasonable timeframe.",
+   "stop": "stop",
+   "in": 74,
+   "out": 419,
+   "tps": 39.4,
+   "secs": 10.8,
+   "seed": 4270904730
+  }
+ ],
+ "final_text": "**Acceptance Clause**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Acceptance on Redelivery\":** The clause allows the Contractor to correct a deliverable once, but it states that the *corrected* deliverable is \"deemed accepted on redelivery\" without specifying if this applies to the *original* deliverable or the *entire* contract. If the Contractor corrects a specific line item but leaves the rest of the deliverable as-is, the entire contract might be \"deemed accepted\" based on the 5-day window, even if the specific deliverable is clearly flawed. This creates a high risk of the Customer paying for services they do not need or cannot use.\n*   **Recommendation:** I strongly recommend adding language stating that \"The Contractor may correct the specific deliverable in question, and the corrected deliverable shall be deemed accepted only for the specific line item or function that was corrected, leaving the rest of the deliverable as it was originally delivered.\" Alternatively, consider changing the acceptance mechanism to \"Each deliverable is deemed accepted 5 business days after delivery... The Contractor may correct the specific deliverable in question, and the corrected deliverable shall be deemed accepted on redelivery of the specific deliverable in question.\"\n*   **Risk regarding \"5 business days\":** The 5-day window for rejection is extremely short for any realistic \"nonconformity\" check, especially if the Customer's internal systems are not ready for integration until Day 10 or 15. This could make the clause unenforceable or create immediate conflict.\n*   **Recommendation:** Consider increasing the rejection window to 15–30 business days or removing the specific timeline constraint entirely, allowing the Customer to reject at any time within a reasonable timeframe.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.8,
+ "revised": false
+}

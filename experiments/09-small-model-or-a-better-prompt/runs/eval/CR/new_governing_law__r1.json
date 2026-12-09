@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:56",
+ "calls": [
+  {
+   "text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Waiver of Jury Trial:** This clause requires both parties to waive their right to a jury trial. Ensure your company's internal legal policy explicitly authorizes and accepts this waiver for standard commercial transactions. While common in software licensing, it removes a significant procedural protection for the licensee if a dispute arises.\n*   **Prevailing Party Fees:** This clause allows the prevailing party to recover \"reasonable attorneys' fees\" without any cap or definition of what constitutes \"reasonable.\" In litigation, this can lead to unpredictable and potentially high costs if the losing party's counsel invoices aggressively. Consider whether you want to add a definition (e.g., \"reasonable and actually incurred\") or a cap based on the value of the dispute.\n*   **Venue Exclusivity:** The clause mandates exclusive jurisdiction in New York County courts for *all* disputes, including potential class actions or multi-district litigation. If there is a risk of future class action litigation, this could force all plaintiffs into a single venue, which might be strategically disadvantageous or logistically difficult depending on the geography of your user base or the nature of the claims.\n*   **No Choice of Law Nuances:** While New York law is generally pro-consumer, ensure that specific statutory protections under New York law (which may override contract terms) are acceptable to you. Additionally, if your software is sold globally, New York law may impose obligations on foreign entities that differ from the laws of their local jurisdictions.",
+   "stop": "stop",
+   "in": 200,
+   "out": 376,
+   "tps": 52.2,
+   "secs": 7.4,
+   "seed": 594365504
+  }
+ ],
+ "final_text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Waiver of Jury Trial:** This clause requires both parties to waive their right to a jury trial. Ensure your company's internal legal policy explicitly authorizes and accepts this waiver for standard commercial transactions. While common in software licensing, it removes a significant procedural protection for the licensee if a dispute arises.\n*   **Prevailing Party Fees:** This clause allows the prevailing party to recover \"reasonable attorneys' fees\" without any cap or definition of what constitutes \"reasonable.\" In litigation, this can lead to unpredictable and potentially high costs if the losing party's counsel invoices aggressively. Consider whether you want to add a definition (e.g., \"reasonable and actually incurred\") or a cap based on the value of the dispute.\n*   **Venue Exclusivity:** The clause mandates exclusive jurisdiction in New York County courts for *all* disputes, including potential class actions or multi-district litigation. If there is a risk of future class action litigation, this could force all plaintiffs into a single venue, which might be strategically disadvantageous or logistically difficult depending on the geography of your user base or the nature of the claims.\n*   **No Choice of Law Nuances:** While New York law is generally pro-consumer, ensure that specific statutory protections under New York law (which may override contract terms) are acceptable to you. Additionally, if your software is sold globally, New York law may impose obligations on foreign entities that differ from the laws of their local jurisdictions.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.4,
+ "revised": false
+}

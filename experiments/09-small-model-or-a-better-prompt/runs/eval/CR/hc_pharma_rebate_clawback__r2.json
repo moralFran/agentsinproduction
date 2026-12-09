@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:51:18",
+ "calls": [
+  {
+   "text": "Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n**Notes for reviewer**\n*   **Retroactive Zeroing Risk:** The clause mandates that any placement downgrade or step-therapy edit \"retroactively zeroes the entire quarter's rebate.\" This creates a high risk of commercial dispute and potential claim denials if the rebate was already processed or if the timing of the trigger event relative to the quarter-end is contested. I would recommend clarifying the specific effective date of the downgrade/edit and defining the exact cut-off point for the rebate calculation (e.g., \"zeroes the rebate owed for purchases made during the quarter up to the date of the downgrade\") to avoid ambiguity regarding already-disbursed funds.\n*   **Definition of \"Exclusive\":** The term \"exclusive Tier 1 or Tier 2 formulary placement\" is not defined. Without a clear definition of what constitutes \"exclusive\" (e.g., is it the only Tier 1 drug? Is it the preferred drug within a therapeutic class?), this term invites significant interpretation disputes between the Manufacturer and the PBM. I would suggest adding a specific definition or referencing an agreed-upon list of preferred drugs within those tiers.\n*   **Step-Therapy Edit Definition:** The phrase \"step-therapy edit\" is a generic industry term but lacks specificity in this context. I would recommend specifying whether this refers to a specific mandated step therapy program, a generic substitution requirement, or a specific network-wide edit to ensure the Manufacturer knows exactly which triggers will cause the rebate to be voided.\n*   **No Grace Period or Cure:** The clause allows for immediate and total loss of the quarter's rebate upon any downgrade or edit. I would recommend considering a short cure period (e.g., 30 days) during which the Manufacturer can negotiate to restore the preferred status to avoid the retroactive penalty, which could be seen as overly punitive in some commercial relationships.",
+   "stop": "stop",
+   "in": 172,
+   "out": 424,
+   "tps": 52.0,
+   "secs": 8.4,
+   "seed": 1032934763
+  }
+ ],
+ "final_text": "Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n**Notes for reviewer**\n*   **Retroactive Zeroing Risk:** The clause mandates that any placement downgrade or step-therapy edit \"retroactively zeroes the entire quarter's rebate.\" This creates a high risk of commercial dispute and potential claim denials if the rebate was already processed or if the timing of the trigger event relative to the quarter-end is contested. I would recommend clarifying the specific effective date of the downgrade/edit and defining the exact cut-off point for the rebate calculation (e.g., \"zeroes the rebate owed for purchases made during the quarter up to the date of the downgrade\") to avoid ambiguity regarding already-disbursed funds.\n*   **Definition of \"Exclusive\":** The term \"exclusive Tier 1 or Tier 2 formulary placement\" is not defined. Without a clear definition of what constitutes \"exclusive\" (e.g., is it the only Tier 1 drug? Is it the preferred drug within a therapeutic class?), this term invites significant interpretation disputes between the Manufacturer and the PBM. I would suggest adding a specific definition or referencing an agreed-upon list of preferred drugs within those tiers.\n*   **Step-Therapy Edit Definition:** The phrase \"step-therapy edit\" is a generic industry term but lacks specificity in this context. I would recommend specifying whether this refers to a specific mandated step therapy program, a generic substitution requirement, or a specific network-wide edit to ensure the Manufacturer knows exactly which triggers will cause the rebate to be voided.\n*   **No Grace Period or Cure:** The clause allows for immediate and total loss of the quarter's rebate upon any downgrade or edit. I would recommend considering a short cure period (e.g., 30 days) during which the Manufacturer can negotiate to restore the preferred status to avoid the retroactive penalty, which could be seen as overly punitive in some commercial relationships.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.4,
+ "revised": false
+}

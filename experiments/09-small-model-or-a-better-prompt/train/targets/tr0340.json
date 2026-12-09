@@ -1,0 +1,23 @@
+{
+ "id": "tr0340",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:55:11",
+ "tries": [
+  {
+   "text": "**Payment Terms**\n\n1. **Payment Timing.** Purchaser shall pay all Invoices within 10 days of the invoice date.\n2. **Late Payment Interest.** Any amount not paid by the due date shall bear interest at the rate of 1.25% per 30-day period until paid in full.\n3. **Suspension of Services.** Seller may suspend the Services if any amount is more than 20 days past due.\n4. **No Set-Off or Deduction.** Purchaser must pay all amounts due without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension vs. Termination:** The provision grants the Seller the right to *suspend* services after 20 days of non-payment but does not address *termination* of the agreement. If a payment remains outstanding beyond a certain threshold (e.g., 30 days or a specific number of suspended days), the Seller may need an explicit right to terminate the agreement to avoid indefinite suspension or breach of contract by the Seller.\n*   **Interest Calculation Mechanics:** The term \"per 30-day period\" can create ambiguity regarding how interest accrues on amounts unpaid for less than a full 30-day period (e.g., does it accrue daily at a pro-rated rate, or is it compounded only at the end of the 30-day block?). While I have drafted it exactly as requested, consider clarifying if the interest accrues daily or is calculated in lump sums.\n*   **Scope of Suspension:** The clause allows suspension if *any* amount is more than 20 days past due. This is a very broad power that could affect services unrelated to the specific overdue invoice. Depending on the nature of the services, you may want to consider limiting the suspension to the specific service module related to the overdue debt, though this contradicts the instruction to keep terms exactly as given.\n*   **Risk of One-Sidedness:** The draft makes the suspension right one-sided (Seller only) and the payment obligation strict (Purchaser only). While this matches the request, ensure that the commercial value of the Seller's right to suspend outweighs the reputational or operational risk of suspending services for a single late payment, which could be disputed.",
+   "stop": "stop",
+   "in": 420,
+   "out": 473,
+   "tps": 50.3,
+   "secs": 9.9,
+   "seed": 3580524667,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment Terms**\n\n1. **Payment Timing.** Purchaser shall pay all Invoices within 10 days of the invoice date.\n2. **Late Payment Interest.** Any amount not paid by the due date shall bear interest at the rate of 1.25% per 30-day period until paid in full.\n3. **Suspension of Services.** Seller may suspend the Services if any amount is more than 20 days past due.\n4. **No Set-Off or Deduction.** Purchaser must pay all amounts due without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension vs. Termination:** The provision grants the Seller the right to *suspend* services after 20 days of non-payment but does not address *termination* of the agreement. If a payment remains outstanding beyond a certain threshold (e.g., 30 days or a specific number of suspended days), the Seller may need an explicit right to terminate the agreement to avoid indefinite suspension or breach of contract by the Seller.\n*   **Interest Calculation Mechanics:** The term \"per 30-day period\" can create ambiguity regarding how interest accrues on amounts unpaid for less than a full 30-day period (e.g., does it accrue daily at a pro-rated rate, or is it compounded only at the end of the 30-day block?). While I have drafted it exactly as requested, consider clarifying if the interest accrues daily or is calculated in lump sums.\n*   **Scope of Suspension:** The clause allows suspension if *any* amount is more than 20 days past due. This is a very broad power that could affect services unrelated to the specific overdue invoice. Depending on the nature of the services, you may want to consider limiting the suspension to the specific service module related to the overdue debt, though this contradicts the instruction to keep terms exactly as given.\n*   **Risk of One-Sidedness:** The draft makes the suspension right one-sided (Seller only) and the payment obligation strict (Purchaser only). While this matches the request, ensure that the commercial value of the Seller's right to suspend outweighs the reputational or operational risk of suspending services for a single late payment, which could be disputed.",
+ "final_stop": "stop"
+}

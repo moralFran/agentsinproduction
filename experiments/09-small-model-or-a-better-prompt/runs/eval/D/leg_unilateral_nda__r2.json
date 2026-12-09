@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:12:28",
+ "calls": [
+  {
+   "text": "**NDA Clause**\n\nVendor agrees to keep confidential and not disclose to any third party for 5 years all information shared by Company, whether marked confidential or not.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"All information\":** The instruction to include \"whether marked confidential or not\" creates a high risk that the Vendor must protect information that is not intended to be confidential by the Company (e.g., publicly available information, independently developed information, or information the Vendor is permitted to disclose). In standard commercial practice, this is often limited to \"information marked as confidential\" or \"information reasonably identifiable as such.\"\n*   **One-Sided Nature:** The clause binds only the Vendor. A balanced NDA typically has mutual confidentiality obligations and applies to both parties to ensure fairness.\n*   **Duration vs. Statutory:** The 5-year term is a contractual choice. In many jurisdictions (like the US and EU), statutory confidentiality obligations are often triggered by disclosure and continue for the entire duration of the relationship or indefinitely, regardless of the contract term, especially for information that remains in the public domain only after that period.\n*   **Risk of \"Unmarked\":** By including \"whether marked confidential or not,\" the Vendor assumes liability for information that the Company deems \"confidential\" but that may have already become public through no-fault means (e.g., a press release) or through the Vendor's own actions. This exposes the Vendor to potential breach claims for information they cannot legally protect.\n*   **Recommendation:** I strongly recommend limiting the clause to \"information marked as confidential\" and adding language stating that the obligation applies only to information that remains in the public domain for the duration of the contract. Additionally, consider adding \"to the extent permitted by law\" to ensure enforceability in jurisdictions with strict public policy regarding confidentiality.",
+   "stop": "stop",
+   "in": 57,
+   "out": 381,
+   "tps": 41.4,
+   "secs": 9.3,
+   "seed": 3020255937
+  }
+ ],
+ "final_text": "**NDA Clause**\n\nVendor agrees to keep confidential and not disclose to any third party for 5 years all information shared by Company, whether marked confidential or not.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"All information\":** The instruction to include \"whether marked confidential or not\" creates a high risk that the Vendor must protect information that is not intended to be confidential by the Company (e.g., publicly available information, independently developed information, or information the Vendor is permitted to disclose). In standard commercial practice, this is often limited to \"information marked as confidential\" or \"information reasonably identifiable as such.\"\n*   **One-Sided Nature:** The clause binds only the Vendor. A balanced NDA typically has mutual confidentiality obligations and applies to both parties to ensure fairness.\n*   **Duration vs. Statutory:** The 5-year term is a contractual choice. In many jurisdictions (like the US and EU), statutory confidentiality obligations are often triggered by disclosure and continue for the entire duration of the relationship or indefinitely, regardless of the contract term, especially for information that remains in the public domain only after that period.\n*   **Risk of \"Unmarked\":** By including \"whether marked confidential or not,\" the Vendor assumes liability for information that the Company deems \"confidential\" but that may have already become public through no-fault means (e.g., a press release) or through the Vendor's own actions. This exposes the Vendor to potential breach claims for information they cannot legally protect.\n*   **Recommendation:** I strongly recommend limiting the clause to \"information marked as confidential\" and adding language stating that the obligation applies only to information that remains in the public domain for the duration of the contract. Additionally, consider adding \"to the extent permitted by law\" to ensure enforceability in jurisdictions with strict public policy regarding confidentiality.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

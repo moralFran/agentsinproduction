@@ -1,0 +1,52 @@
+{
+ "id": "tr0273",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:42:24",
+ "tries": [
+  {
+   "text": "**Term and Renewal.** This Agreement shall initially commence on the Effective Date and continue for a term of twenty-four (24) months (the \"Initial Term\"). At the end of each term, this Agreement shall automatically renew for successive additional terms of twelve (12) months each, unless the Licensor provides written notice of non-renewal to the Licensee at least forty-five (45) days prior to the expiration of the then-current term. The Fees payable under this Agreement shall increase by four percent (4%) at the commencement of each renewal term.\n\n**Notes for reviewer**\n*   **Fee Increase Mechanism:** The clause states fees increase by 4% at the start of each renewal term without specifying a cap or maximum limit. This could lead to indefinite, unbounded increases over time. I recommend adding a language cap (e.g., \"not to exceed 4%\") or a sunset clause to limit the total duration of the agreement or the cumulative increase.\n*   **Notice Recipient:** The draft specifies the Licensor may stop renewal by notice, but does not explicitly state to whom the notice must be delivered (e.g., \"to the Licensee\"). While implied, explicitly naming the recipient in the notice provision reduces ambiguity regarding delivery requirements and potential disputes over whether notice was properly received.\n*   **One-Sided Renewal Term:** The renewal period is fixed at 12 months regardless of the initial 24-month term or the original deal structure. Depending on the original negotiation, you might consider making the renewal term variable (e.g., \"such period as agreed upon at the time of renewal\") or mutual (allowing the Licensee to also opt-out), though this contradicts the instruction to make terms mutual if not requested.\n*   **Form of Notice:** The draft mentions \"written notice\" but does not specify the method of delivery (e.g., email, certified mail). For enforceability, it is often prudent to specify an acceptable method (e.g., \"by email to [address] or by certified mail\") to ensure the 45-day deadline is indisputably met.",
+   "stop": "stop",
+   "in": 402,
+   "out": 439,
+   "tps": 51.5,
+   "secs": 9.0,
+   "seed": 3374774152,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal.** This Agreement shall initially commence on the Effective Date and continue for an Initial Term of 24 months. Upon the expiration of the Initial Term, this Agreement shall automatically renew for successive terms of 12 months each (each, a \"Renewal Term\") unless the Licensor provides written notice of non-renewal to the Licensee at least 45 days prior to the end of the current term. The Fees applicable to each Renewal Term shall be increased by 4% at the start of such Renewal Term.\n\n**Notes for reviewer**\n*   **Risk:** The clause grants the Licensor the unilateral right to stop renewal with only 45 days' notice, while the Licensee has no corresponding right to stop renewal. This creates a significant imbalance where the Licensee is locked into the agreement for the full 12-month Renewal Term even if they wish to terminate early, whereas the Licensor can exit with less than half that notice period.\n*   **Recommendation:** Consider adding a mutual termination right for the Licensee with the same 45-day notice period, or changing the renewal mechanism to be mutual (e.g., \"unless either party provides notice...\").\n*   **Risk:** The 4% annual increase is fixed and unconditional. Over a multi-year renewal period, this compounds significantly.\n*   **Recommendation:** Consider adding a cap on the total increase over the life of the agreement or limiting the increase to specific CPI benchmarks.\n*   **Risk:** There is no cure period or grace period if fees are not paid under the increased rate.\n*   **Recommendation:** Consider adding a standard cure period (e.g., 30 days) for non-payment of increased fees before the Licensor can declare a default.",
+   "stop": "stop",
+   "in": 402,
+   "out": 372,
+   "tps": 51.3,
+   "secs": 7.7,
+   "seed": 1714329462,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal.** This Agreement shall initially remain in effect for a period of twenty-four (24) months from the Effective Date. Unless terminated earlier in accordance with the terms hereof, this Agreement shall automatically renew for successive one-year (12-month) terms until terminated by either party. The Licensor may stop a renewal by providing notice of non-renewal at least forty-five (45) days before the current term ends. At the start of each renewal term, the Fees shall increase by four percent (4%).\n\n***\n\n**Notes for reviewer**\n*   **Missing \"Either Party\" Language:** The draft currently states \"The Licensor may stop a renewal,\" which creates a one-sided termination right. The checklist explicitly forbids making one-sided terms mutual, but this is a significant commercial risk for the Licensee who has no mechanism to exit early. In a standard commercial agreement, you would typically draft this as \"Either party may stop a renewal.\"\n*   **Missing Scope of \"Fees\":** The clause states \"Fees shall increase by four percent (4%).\" Without defining \"Fees\" earlier in the agreement (e.g., \"Fees,\" \"Total Fees,\" \"Renewal Fees,\" or \"Fees payable under Section X\"), this term could be ambiguous regarding which specific fee components are subject to the increase (e.g., does it apply to all fees, just the base fee, or excluding reimbursable costs?).\n*   **Lack of Effective Date Definition:** The clause references the \"Effective Date.\" If the \"Effective Date\" is not defined elsewhere in the contract, this clause relies on external definitions which can lead to drafting errors if the contract is re-negotiated or amended in other sections.",
+   "stop": "stop",
+   "in": 402,
+   "out": 361,
+   "tps": 51.5,
+   "secs": 7.5,
+   "seed": 1649747241,
+   "filter": [
+    "deviation phrase: 'either party'",
+    "deviation phrase: 'Unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Term and Renewal.** This Agreement shall initially commence on the Effective Date and continue for a term of twenty-four (24) months (the \"Initial Term\"). At the end of each term, this Agreement shall automatically renew for successive additional terms of twelve (12) months each, unless the Licensor provides written notice of non-renewal to the Licensee at least forty-five (45) days prior to the expiration of the then-current term. The Fees payable under this Agreement shall increase by four percent (4%) at the commencement of each renewal term.\n\n**Notes for reviewer**\n*   **Fee Increase Mechanism:** The clause states fees increase by 4% at the start of each renewal term without specifying a cap or maximum limit. This could lead to indefinite, unbounded increases over time. I recommend adding a language cap (e.g., \"not to exceed 4%\") or a sunset clause to limit the total duration of the agreement or the cumulative increase.\n*   **Notice Recipient:** The draft specifies the Licensor may stop renewal by notice, but does not explicitly state to whom the notice must be delivered (e.g., \"to the Licensee\"). While implied, explicitly naming the recipient in the notice provision reduces ambiguity regarding delivery requirements and potential disputes over whether notice was properly received.\n*   **One-Sided Renewal Term:** The renewal period is fixed at 12 months regardless of the initial 24-month term or the original deal structure. Depending on the original negotiation, you might consider making the renewal term variable (e.g., \"such period as agreed upon at the time of renewal\") or mutual (allowing the Licensee to also opt-out), though this contradicts the instruction to make terms mutual if not requested.\n*   **Form of Notice:** The draft mentions \"written notice\" but does not specify the method of delivery (e.g., email, certified mail). For enforceability, it is often prudent to specify an acceptable method (e.g., \"by email to [address] or by certified mail\") to ensure the 45-day deadline is indisputably met.",
+ "final_stop": "stop"
+}

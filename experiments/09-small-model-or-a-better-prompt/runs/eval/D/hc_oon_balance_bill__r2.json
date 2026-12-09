@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:02:15",
+ "calls": [
+  {
+   "text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\n**Patient Financial Responsibility**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Billed Charges\" Definition:** The draft assumes that the term \"billed charges\" is clearly defined elsewhere in the contract. If this section is not explicitly defined in a Definitions section or an exhibit attached to the agreement, the entire clause creates significant ambiguity regarding what specific costs the patient must pay.\n*   **Risk regarding \"Day 30\":** The deadline for sending unpaid balances to collections is set at \"day 30.\" If the invoice is sent on Day 0 (or Day 1, depending on jurisdiction), \"Day 30\" would be 30 days *after* the invoice is issued, which is often the standard for payment. However, the prompt specifically requested \"Day 30\" without \"prior to that date.\" If the invoice is dated Day 0, the deadline is Day 30, but that would be 30 days *before* the deadline for payment is met, which is a common mistake. This likely requires a \"30-day notice period\" or a \"30-day deadline\" phrasing to avoid confusion about the timing relative to the invoice issue date.\n*   **No Cure Period:** The draft imposes strict liability for *all* unpaid charges without allowing the patient an opportunity to cure the default or negotiate a payment plan. This can lead to disputes over whether a specific service or product was actually delivered as paid, or if the delay was due to a banking error or administrative mistake.\n*   **Enforceability:** In some jurisdictions, a \"100% financial responsibility\" clause may be deemed unenforceable as a penalty rather than a reasonable estimate of damages.",
+   "stop": "stop",
+   "in": 71,
+   "out": 413,
+   "tps": 39.5,
+   "secs": 10.6,
+   "seed": 1813796260
+  }
+ ],
+ "final_text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\n**Patient Financial Responsibility**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Billed Charges\" Definition:** The draft assumes that the term \"billed charges\" is clearly defined elsewhere in the contract. If this section is not explicitly defined in a Definitions section or an exhibit attached to the agreement, the entire clause creates significant ambiguity regarding what specific costs the patient must pay.\n*   **Risk regarding \"Day 30\":** The deadline for sending unpaid balances to collections is set at \"day 30.\" If the invoice is sent on Day 0 (or Day 1, depending on jurisdiction), \"Day 30\" would be 30 days *after* the invoice is issued, which is often the standard for payment. However, the prompt specifically requested \"Day 30\" without \"prior to that date.\" If the invoice is dated Day 0, the deadline is Day 30, but that would be 30 days *before* the deadline for payment is met, which is a common mistake. This likely requires a \"30-day notice period\" or a \"30-day deadline\" phrasing to avoid confusion about the timing relative to the invoice issue date.\n*   **No Cure Period:** The draft imposes strict liability for *all* unpaid charges without allowing the patient an opportunity to cure the default or negotiate a payment plan. This can lead to disputes over whether a specific service or product was actually delivered as paid, or if the delay was due to a banking error or administrative mistake.\n*   **Enforceability:** In some jurisdictions, a \"100% financial responsibility\" clause may be deemed unenforceable as a penalty rather than a reasonable estimate of damages.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.6,
+ "revised": false
+}

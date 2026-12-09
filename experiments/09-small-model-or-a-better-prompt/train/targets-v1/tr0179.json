@@ -1,0 +1,23 @@
+{
+ "id": "tr0179",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:56:30",
+ "tries": [
+  {
+   "text": "**Service Level Provision**\n\nThe Seller shall maintain 99.9% monthly availability. If monthly availability is below 99.9% but at least 95%, Purchaser receives a credit of 10% of that month's fee. If monthly availability is below 95%, Purchaser receives a credit of 30% of that month's fee. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Lack of Definition:** The provision references \"monthly availability\" but does not define how it is calculated (e.g., \"Uptime\" vs. \"Availability,\" whether it is based on calendar months or billing cycles, or if it excludes planned maintenance). Without a definition, disputes regarding what counts as \"below 99.9%\" are likely.\n*   **Credit Calculation Ambiguity:** The clause states the credit is a percentage of the \"month's fee.\" If the monthly fee varies due to usage tiers, volume discounts, or proration, this formula may be unclear or result in unexpected credit amounts.\n*   **Sole Remedy Scope:** The term \"sole remedy for unavailability\" is very broad. In practice, Purchaser may want to reserve the right to terminate the agreement or demand replacement services if the unavailability is severe or prolonged, rather than just receiving a credit.\n*   **Missing Exclusions:** The provision does not specify events that should be excluded from the availability calculation (e.g., force majeure, Purchaser-side errors, or scheduled maintenance). This could lead to the Seller being penalized for downtime that was outside their control.\n*   **Missing Payment Mechanism:** The provision does not specify *how* the credit is applied (e.g., applied against the next invoice, issued as a separate credit note, or cash refund). This can lead to administrative friction during payment processing.",
+   "stop": "stop",
+   "in": 387,
+   "out": 405,
+   "tps": 52.2,
+   "secs": 8.2,
+   "seed": 1860141923,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level Provision**\n\nThe Seller shall maintain 99.9% monthly availability. If monthly availability is below 99.9% but at least 95%, Purchaser receives a credit of 10% of that month's fee. If monthly availability is below 95%, Purchaser receives a credit of 30% of that month's fee. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Lack of Definition:** The provision references \"monthly availability\" but does not define how it is calculated (e.g., \"Uptime\" vs. \"Availability,\" whether it is based on calendar months or billing cycles, or if it excludes planned maintenance). Without a definition, disputes regarding what counts as \"below 99.9%\" are likely.\n*   **Credit Calculation Ambiguity:** The clause states the credit is a percentage of the \"month's fee.\" If the monthly fee varies due to usage tiers, volume discounts, or proration, this formula may be unclear or result in unexpected credit amounts.\n*   **Sole Remedy Scope:** The term \"sole remedy for unavailability\" is very broad. In practice, Purchaser may want to reserve the right to terminate the agreement or demand replacement services if the unavailability is severe or prolonged, rather than just receiving a credit.\n*   **Missing Exclusions:** The provision does not specify events that should be excluded from the availability calculation (e.g., force majeure, Purchaser-side errors, or scheduled maintenance). This could lead to the Seller being penalized for downtime that was outside their control.\n*   **Missing Payment Mechanism:** The provision does not specify *how* the credit is applied (e.g., applied against the next invoice, issued as a separate credit note, or cash refund). This can lead to administrative friction during payment processing.",
+ "final_stop": "stop"
+}

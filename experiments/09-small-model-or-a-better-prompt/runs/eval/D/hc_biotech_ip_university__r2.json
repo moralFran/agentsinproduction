@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_biotech_ip_university",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:01:54",
+ "calls": [
+  {
+   "text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor *unilateral* and *exclusive* ownership of *all* future inventions, data, and patents (including those unrelated to the specific project) while simultaneously imposing a strict prohibition on the University publishing results. This creates a significant imbalance in intellectual property rights and creates a high risk of future disputes over the commercial value of the University's work.\n*   **Recommendation:** I recommend adding language clarifying that the Sponsor's ownership is limited to the specific research and development activities directly related to the funded project, and adding language allowing the University to publish results after a reasonable period of time (e.g., 30–60 days) or without Sponsor's approval, provided such publication does not violate the \"permanent prior written approval\" condition in a way that causes the University to lose the right to publish.\n*   **Enforceability Concern:** The \"permanent prior written approval\" language is often unenforceable in many jurisdictions as it creates an indefinite hold on the University's ability to act, even if the Sponsor eventually agrees. I recommend changing \"permanent prior written approval\" to \"reasonable prior written approval\" or \"reasonable notice of approval.\"\n*   **Missing Scope Definition:** The term \"funded project\" is not defined in the provided text. This creates ambiguity regarding whether the 100% ownership applies to background IP (University's pre-existing work) or foreground IP (University's new work). I recommend adding a definition of \"Background IP\" and \"Foreground IP\" or explicitly stating that \"funded project\" refers to the \"Project Description\" or \"Scope of Services\" defined elsewhere in the agreement.\n*   **Missing \"Arising from the Funded Project\" Definition:** The phrase \"arising from the funded project\" is not defined. It is unclear if this covers only the University's work or includes third-party contributions or external data.",
+   "stop": "stop",
+   "in": 59,
+   "out": 446,
+   "tps": 40.2,
+   "secs": 11.2,
+   "seed": 2681035985
+  }
+ ],
+ "final_text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor *unilateral* and *exclusive* ownership of *all* future inventions, data, and patents (including those unrelated to the specific project) while simultaneously imposing a strict prohibition on the University publishing results. This creates a significant imbalance in intellectual property rights and creates a high risk of future disputes over the commercial value of the University's work.\n*   **Recommendation:** I recommend adding language clarifying that the Sponsor's ownership is limited to the specific research and development activities directly related to the funded project, and adding language allowing the University to publish results after a reasonable period of time (e.g., 30–60 days) or without Sponsor's approval, provided such publication does not violate the \"permanent prior written approval\" condition in a way that causes the University to lose the right to publish.\n*   **Enforceability Concern:** The \"permanent prior written approval\" language is often unenforceable in many jurisdictions as it creates an indefinite hold on the University's ability to act, even if the Sponsor eventually agrees. I recommend changing \"permanent prior written approval\" to \"reasonable prior written approval\" or \"reasonable notice of approval.\"\n*   **Missing Scope Definition:** The term \"funded project\" is not defined in the provided text. This creates ambiguity regarding whether the 100% ownership applies to background IP (University's pre-existing work) or foreground IP (University's new work). I recommend adding a definition of \"Background IP\" and \"Foreground IP\" or explicitly stating that \"funded project\" refers to the \"Project Description\" or \"Scope of Services\" defined elsewhere in the agreement.\n*   **Missing \"Arising from the Funded Project\" Definition:** The phrase \"arising from the funded project\" is not defined. It is unclear if this covers only the University's work or includes third-party contributions or external data.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_acceptance_deemed",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:21:06",
+ "calls": [
+  {
+   "text": "**ACCEPTANCE**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause does not define \"specific nonconformities\" or provide a definition of what constitutes a \"nonconformity.\" This creates ambiguity regarding the scope of the rejection right. If the Customer issues a rejection for a minor formatting error or a minor functional defect, the Contractor may be in breach of contract. I recommend either attaching a detailed definition of \"nonconformities\" (e.g., \"defects, errors, or missing functionality\") or clarifying that only \"material nonconformities\" are subject to rejection.\n*   **Risk:** The \"5 business days\" window is a strict hard deadline. If the Customer receives the deliverable on the 5th business day, they must reject it immediately to trigger the correction period. This could lead to disputes regarding the exact moment the deadline is met. I recommend considering a \"5 calendar days\" window or clarifying that the deadline is \"5 calendar days\" to avoid confusion between business and calendar days.\n*   **Risk:** The Contractor is limited to \"one round of corrections.\" If the Customer accepts the deliverable but the Contractor must fix a minor issue that was not a \"nonconformity\" (e.g., a performance bug or a documentation error), they have no mechanism to correct it. I recommend adding language allowing for general improvements.\n*   **Risk:** The clause does not specify the scope of the \"redelivery\" obligation. It is unclear if the Contractor must replace the *entire* deliverable or just the specific nonconforming portion. I recommend specifying \"redeliver the entire Deliverable\" or \"replace the nonconforming portion of the Deliverable.\"\n*   **Recommendation:** I recommend reviewing the definition of \"nonconformities\" against the specific requirements of the agreement and ensuring that the scope of the \"redelivery\" obligation aligns with the total contract value and the strategic goals of the project.",
+   "stop": "stop",
+   "in": 179,
+   "out": 459,
+   "tps": 43.1,
+   "secs": 10.9,
+   "seed": 1609840153
+  }
+ ],
+ "final_text": "**ACCEPTANCE**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause does not define \"specific nonconformities\" or provide a definition of what constitutes a \"nonconformity.\" This creates ambiguity regarding the scope of the rejection right. If the Customer issues a rejection for a minor formatting error or a minor functional defect, the Contractor may be in breach of contract. I recommend either attaching a detailed definition of \"nonconformities\" (e.g., \"defects, errors, or missing functionality\") or clarifying that only \"material nonconformities\" are subject to rejection.\n*   **Risk:** The \"5 business days\" window is a strict hard deadline. If the Customer receives the deliverable on the 5th business day, they must reject it immediately to trigger the correction period. This could lead to disputes regarding the exact moment the deadline is met. I recommend considering a \"5 calendar days\" window or clarifying that the deadline is \"5 calendar days\" to avoid confusion between business and calendar days.\n*   **Risk:** The Contractor is limited to \"one round of corrections.\" If the Customer accepts the deliverable but the Contractor must fix a minor issue that was not a \"nonconformity\" (e.g., a performance bug or a documentation error), they have no mechanism to correct it. I recommend adding language allowing for general improvements.\n*   **Risk:** The clause does not specify the scope of the \"redelivery\" obligation. It is unclear if the Contractor must replace the *entire* deliverable or just the specific nonconforming portion. I recommend specifying \"redeliver the entire Deliverable\" or \"replace the nonconforming portion of the Deliverable.\"\n*   **Recommendation:** I recommend reviewing the definition of \"nonconformities\" against the specific requirements of the agreement and ensuring that the scope of the \"redelivery\" obligation aligns with the total contract value and the strategic goals of the project.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.9,
+ "revised": false
+}

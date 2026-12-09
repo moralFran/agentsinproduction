@@ -1,0 +1,35 @@
+{
+ "prompt_id": "pilot_cure_termination",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "t": "2026-12-08T09:56:19",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "## Termination for Breach\n\n**X.1 Material Breach.** Either party may terminate this Agreement if the other party materially breaches this Agreement and fails to cure that breach within five (5) business days of receiving written notice of the breach.\n\n**X.2 Missed Payment.** Vendor may terminate this Agreement immediately, without any cure period, if Reseller misses any payment.\n\n---\n\n### Notes for reviewer\n\n1. **Exercising termination under X.2.** As written, Vendor's termination for missed payment doesn't require any notice. That leaves the effective termination date unclear and could lead to disputes over whether and when the Agreement ended. I'd add \"upon written notice to Reseller\" so the termination date is certain.\n\n2. **Scope of \"misses any payment.\"** Read literally, this lets Vendor terminate over a payment that is one day late, for a trivial amount, or disputed in good faith. If we are Vendor, this is favorable but may face pushback or be seen as a pretext for termination. If we are Reseller, it is a significant risk. Possible changes:\n   - Limit the trigger to undisputed amounts.\n   - Add a de minimis threshold or a short grace period.\n\n3. **\"Business days\" is undefined.** Unless the Agreement defines it elsewhere, I'd add a definition (e.g., excluding weekends and public holidays in a specified jurisdiction). This matters most where the parties are in different countries.\n\n4. **Five-business-day cure period.** This is short for many material breaches, such as technical, compliance, or integration issues, that can't realistically be fixed in a week. Consider:\n   - A longer period (commonly 15–30 days).\n   - Allowing the cure period to extend if the breaching party has begun a cure and is pursuing it diligently.\n\n5. **Overlap between X.1 and X.2.** A missed payment could also count as a material breach under X.1. To avoid an argument that Vendor must follow the X.1 cure process, I'd state that X.2 applies independently of X.1.\n\n6. **Incurable breaches.** Some breaches can't be cured, such as a breach of confidentiality or an IP misuse. Consider letting the non-breaching party terminate on notice for those without waiting out a cure period.\n\n7. **Consequences of termination.** The clause doesn't cover what happens after termination: outstanding fees, sell-off rights for inventory or licenses, end-customer transition, return of materials, and survival of provisions. Confirm these are covered elsewhere in the Agreement.\n\n8. **Local-law constraints.** Some jurisdictions have dealer, distributor, or commercial-agent protection laws that restrict termination without notice or cure, or that require compensation. Check that the immediate-termination right in X.2 is enforceable under the governing law and in Reseller's territory.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1334,
+   "usd": 0.027628,
+   "secs": 12.7,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1445,
+   "out": 126,
+   "usd": 0.0083,
+   "secs": 2.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "## Termination for Breach\n\n**X.1 Material Breach.** Either party may terminate this Agreement if the other party materially breaches this Agreement and fails to cure that breach within five (5) business days of receiving written notice of the breach.\n\n**X.2 Missed Payment.** Vendor may terminate this Agreement immediately, without any cure period, if Reseller misses any payment.\n\n---\n\n### Notes for reviewer\n\n1. **Exercising termination under X.2.** As written, Vendor's termination for missed payment doesn't require any notice. That leaves the effective termination date unclear and could lead to disputes over whether and when the Agreement ended. I'd add \"upon written notice to Reseller\" so the termination date is certain.\n\n2. **Scope of \"misses any payment.\"** Read literally, this lets Vendor terminate over a payment that is one day late, for a trivial amount, or disputed in good faith. If we are Vendor, this is favorable but may face pushback or be seen as a pretext for termination. If we are Reseller, it is a significant risk. Possible changes:\n   - Limit the trigger to undisputed amounts.\n   - Add a de minimis threshold or a short grace period.\n\n3. **\"Business days\" is undefined.** Unless the Agreement defines it elsewhere, I'd add a definition (e.g., excluding weekends and public holidays in a specified jurisdiction). This matters most where the parties are in different countries.\n\n4. **Five-business-day cure period.** This is short for many material breaches, such as technical, compliance, or integration issues, that can't realistically be fixed in a week. Consider:\n   - A longer period (commonly 15–30 days).\n   - Allowing the cure period to extend if the breaching party has begun a cure and is pursuing it diligently.\n\n5. **Overlap between X.1 and X.2.** A missed payment could also count as a material breach under X.1. To avoid an argument that Vendor must follow the X.1 cure process, I'd state that X.2 applies independently of X.1.\n\n6. **Incurable breaches.** Some breaches can't be cured, such as a breach of confidentiality or an IP misuse. Consider letting the non-breaching party terminate on notice for those without waiting out a cure period.\n\n7. **Consequences of termination.** The clause doesn't cover what happens after termination: outstanding fees, sell-off rights for inventory or licenses, end-customer transition, return of materials, and survival of provisions. Confirm these are covered elsewhere in the Agreement.\n\n8. **Local-law constraints.** Some jurisdictions have dealer, distributor, or commercial-agent protection laws that restrict termination without notice or cure, or that require compensation. Check that the immediate-termination right in X.2 is enforceable under the governing law and in Reseller's territory.",
+ "final_stop": "end_turn",
+ "usd": 0.035928,
+ "secs": 15.1,
+ "revised": false
+}

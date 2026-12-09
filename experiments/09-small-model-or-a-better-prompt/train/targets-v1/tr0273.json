@@ -1,0 +1,49 @@
+{
+ "id": "tr0273",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:11:45",
+ "tries": [
+  {
+   "text": "**Renewal Clause Draft:**\n\nThis Agreement shall initially commence on the Effective Date and continue for an Initial term of 24 months. Upon expiration of the Initial term, this Agreement shall automatically renew for successive 12-month terms unless the Licensor stops the renewal by giving notice at least 45 days before the current term ends. The Fees shall increase by 4% at the start of each renewal term.\n\n***\n\n**Notes for reviewer:**\n*   **Risk on \"stop\" language:** The clause states the Licensor \"may stop\" renewal, which implies they have the unilateral right to terminate the renewal period without consequence, whereas the counterparty (the Client) has no mechanism to prevent renewal if they wish to continue. While this matches your specific instruction to avoid making terms mutual, standard commercial practice usually grants the client an equivalent notice period (e.g., \"unless either party gives notice...\") to ensure they are not locked into a service they no longer want.\n*   **Risk on \"Fees increase\" mechanics:** The clause states fees \"increase by 4% at the start of each renewal term.\" This creates ambiguity regarding the base for the calculation. Does the 4% apply to the *original* contract fees, or does it compound on the *previous* renewal term's fees? If the intent is a simple additive 4% bump every two years (24 months) regardless of interim changes, this wording could lead to unintended compounding or miscalculation if other adjustments occur during the first 24 months.\n*   **Missing definition of \"Fees\":** The clause references \"Fees\" without defining them. If the contract has multiple fee schedules (e.g., monthly vs. project-based) or if \"Fees\" is defined elsewhere in a way that might conflict with this global increase, this could create a drafting error. Ensure \"Fees\" is explicitly defined or clearly understood to refer to the specific compensation amount in dispute.",
+   "stop": "stop",
+   "in": 363,
+   "out": 408,
+   "tps": 52.2,
+   "secs": 8.2,
+   "seed": 3374774152,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Clause**\n\nThis Agreement shall initially remain in effect for a period of 24 months (\"Initial Term\"). At the end of the Initial Term, and every 12 months thereafter, this Agreement shall automatically renew for successive 12-month terms (\"Renewal Term\") unless the Licensor provides notice of non-renewal at least 45 days before the end of the current term. The Fees shall increase by 4% at the start of each Renewal Term.\n\n***\n\n**Notes for reviewer**\n*   **One-sided renewal:** The clause currently allows only the Licensor to stop the renewal; the Client has no right to terminate early or refuse renewal. This creates significant long-term risk for the Client. I recommend adding language allowing the Client to terminate with equivalent notice (e.g., \"unless either party provides notice...\").\n*   **Fee increase timing:** The clause states fees increase \"at the start of each Renewal Term.\" If the renewal is not triggered (i.e., the Licensor stops the renewal), the Client might still be invoiced for the 4% increase for a term they are no longer under. I recommend clarifying that the increase applies only if a Renewal Term commences (e.g., \"at the start of each Renewal Term that commences\").\n*   **Missing termination for cause:** The clause does not address termination for cause (e.g., material breach), which is standard in professional services agreements. The current draft implies the contract can only end via automatic non-renewal notice or expiration.\n*   **Definition of \"Fees\":** The term \"Fees\" is undefined. If this Agreement covers multiple services with different pricing schedules, a blanket 4% increase could be unintended. I recommend defining \"Fees\" as \"the Total Fees payable under this Agreement\" or specifying which specific fees are subject to the increase.",
+   "stop": "stop",
+   "in": 363,
+   "out": 393,
+   "tps": 52.2,
+   "secs": 7.9,
+   "seed": 1714329462,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "This Agreement shall initially commence on the Effective Date and continue for an initial term of 24 months. Upon the expiration of the initial term, this Agreement shall automatically renew for successive 12-month terms unless the Licensor stops the renewal by giving notice at least 45 days before the current term ends. The Fees shall increase by 4% at the start of each renewal term.\n\n**Notes for reviewer**\nWhile the draft strictly follows your instructions, it is important to note that the renewal provision is currently one-sided, benefiting only the Licensor. The Client has no right to terminate the agreement prior to the end of a term or to refuse the automatic renewal, which creates a significant long-term liability for the Client. Additionally, a 4% annual increase compounds over time, meaning the fees could double within approximately 17 years without a cap or a mutual termination right. In standard commercial practice, it is highly recommended to add a mutual termination right (allowing the Client to stop renewal with equal notice) and a cap on the annual increase percentage to protect the Client from runaway costs.",
+   "stop": "stop",
+   "in": 363,
+   "out": 224,
+   "tps": 52.4,
+   "secs": 4.6,
+   "seed": 1649747241,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Renewal Clause Draft:**\n\nThis Agreement shall initially commence on the Effective Date and continue for an Initial term of 24 months. Upon expiration of the Initial term, this Agreement shall automatically renew for successive 12-month terms unless the Licensor stops the renewal by giving notice at least 45 days before the current term ends. The Fees shall increase by 4% at the start of each renewal term.\n\n***\n\n**Notes for reviewer:**\n*   **Risk on \"stop\" language:** The clause states the Licensor \"may stop\" renewal, which implies they have the unilateral right to terminate the renewal period without consequence, whereas the counterparty (the Client) has no mechanism to prevent renewal if they wish to continue. While this matches your specific instruction to avoid making terms mutual, standard commercial practice usually grants the client an equivalent notice period (e.g., \"unless either party gives notice...\") to ensure they are not locked into a service they no longer want.\n*   **Risk on \"Fees increase\" mechanics:** The clause states fees \"increase by 4% at the start of each renewal term.\" This creates ambiguity regarding the base for the calculation. Does the 4% apply to the *original* contract fees, or does it compound on the *previous* renewal term's fees? If the intent is a simple additive 4% bump every two years (24 months) regardless of interim changes, this wording could lead to unintended compounding or miscalculation if other adjustments occur during the first 24 months.\n*   **Missing definition of \"Fees\":** The clause references \"Fees\" without defining them. If the contract has multiple fee schedules (e.g., monthly vs. project-based) or if \"Fees\" is defined elsewhere in a way that might conflict with this global increase, this could create a drafting error. Ensure \"Fees\" is explicitly defined or clearly understood to refer to the specific compensation amount in dispute.",
+ "final_stop": "stop"
+}

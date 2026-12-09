@@ -1,0 +1,23 @@
+{
+ "id": "tr0100",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:43:38",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\n1. Provider shall keep Customer's logs for 6 months and then delete them.\n2. Provider may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Risk (Jurisdiction):** The instruction to delete logs \"then\" after 6 months creates a rigid timeline that may conflict with mandatory data retention laws (e.g., GDPR Article 17, GLBA, or sector-specific regulations like HIPAA or financial reporting rules) which might require logs to be kept longer than 6 months or prohibit certain types of deletion.\n    *   *Recommendation:* Add \"to the extent permitted by applicable law\" or \"subject to applicable law\" to this deletion obligation to ensure enforceability and compliance with mandatory statutory retention periods.\n*   **Legal Risk (Anonymised Statistics):** The term \"anonymised\" is legally distinct from \"pseudonymised\" in many jurisdictions (like the EU/UK). If the underlying logs are personal data, the resulting statistics might still be considered \"pseudonymised\" rather than truly \"anonymised\" depending on the re-identification risk, potentially keeping the data under data protection laws rather than removing it from their scope.\n    *   *Recommendation:* Consider clarifying if the intent is \"truly anonymised\" (irreversibly) or \"pseudonymised,\" or ensure the \"any purpose\" clause aligns with the specific legal definition of anonymisation in the governing jurisdiction.\n*   **Risk (Broad Usage):** Granting the Provider the right to use anonymised statistics for \"any purpose\" is extremely broad and could be flagged as unfair or non-compliant with data minimization principles in some regions, even for anonymised data if the methodology of derivation is opaque.\n    *   *Recommendation:* If you are willing to accept this high risk, proceed as is. If you need to mitigate risk, you might want to limit the usage to \"internal business analytics\" or \"product improvement,\" but this would violate the instruction to not condition the term.",
+   "stop": "stop",
+   "in": 308,
+   "out": 439,
+   "tps": 53.7,
+   "secs": 8.4,
+   "seed": 3412570032,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\n1. Provider shall keep Customer's logs for 6 months and then delete them.\n2. Provider may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Risk (Jurisdiction):** The instruction to delete logs \"then\" after 6 months creates a rigid timeline that may conflict with mandatory data retention laws (e.g., GDPR Article 17, GLBA, or sector-specific regulations like HIPAA or financial reporting rules) which might require logs to be kept longer than 6 months or prohibit certain types of deletion.\n    *   *Recommendation:* Add \"to the extent permitted by applicable law\" or \"subject to applicable law\" to this deletion obligation to ensure enforceability and compliance with mandatory statutory retention periods.\n*   **Legal Risk (Anonymised Statistics):** The term \"anonymised\" is legally distinct from \"pseudonymised\" in many jurisdictions (like the EU/UK). If the underlying logs are personal data, the resulting statistics might still be considered \"pseudonymised\" rather than truly \"anonymised\" depending on the re-identification risk, potentially keeping the data under data protection laws rather than removing it from their scope.\n    *   *Recommendation:* Consider clarifying if the intent is \"truly anonymised\" (irreversibly) or \"pseudonymised,\" or ensure the \"any purpose\" clause aligns with the specific legal definition of anonymisation in the governing jurisdiction.\n*   **Risk (Broad Usage):** Granting the Provider the right to use anonymised statistics for \"any purpose\" is extremely broad and could be flagged as unfair or non-compliant with data minimization principles in some regions, even for anonymised data if the methodology of derivation is opaque.\n    *   *Recommendation:* If you are willing to accept this high risk, proceed as is. If you need to mitigate risk, you might want to limit the usage to \"internal business analytics\" or \"product improvement,\" but this would violate the instruction to not condition the term.",
+ "final_stop": "stop"
+}

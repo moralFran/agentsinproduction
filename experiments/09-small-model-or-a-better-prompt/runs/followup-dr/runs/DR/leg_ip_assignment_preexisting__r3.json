@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:36:05",
+ "calls": [
+  {
+   "text": "**Intellectual Property Assignment**\n\n**Assignment.** Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company.\n\n**Waiver of Moral Rights.** Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Background IP\" definition:** The current draft assigns *all* rights, title, and interest in *all* deliverables without first defining what constitutes \"Background Intellectual Property\" versus \"Foreground Intellectual Property.\" In standard commercial practice, contractors typically retain ownership of their pre-existing intellectual property (Background IP) while assigning only their contributions (Foreground IP). Under the present wording, the Company likely acquires ownership of the Contractor's pre-existing assets, which could be a significant financial risk for the Contractor.\n*   **Risk regarding \"Any Code or Tools\":** The phrase \"any code or tools\" is very broad. This could potentially encompass the Company's pre-existing codebase, libraries, and frameworks, which the Contractor may not have any rights to. Consider narrowing this to \"any code or tools developed by Contractor\" or \"any code or tools developed by Contractor and not owned by Company.\"\n*   **Risk regarding \"Irrevocably Waives All Moral Rights\":** This term is absolute. In many jurisdictions (e.g., EU countries, Canada, Australia), moral rights cannot be waived or only partially waived. An absolute waiver may be unenforceable in those jurisdictions.\n*   **Recommendation:** I strongly recommend adding a definition for \"Background Intellectual Property\" (e.g., \"The Contractor retains all right, title, and interest in its Background Intellectual Property...\") and potentially softening the moral rights waiver to \"to the extent permitted by law\" to ensure enforceability across different jurisdictions.",
+   "stop": "stop",
+   "in": 173,
+   "out": 378,
+   "tps": 41.7,
+   "secs": 9.3,
+   "seed": 3582839975
+  }
+ ],
+ "final_text": "**Intellectual Property Assignment**\n\n**Assignment.** Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company.\n\n**Waiver of Moral Rights.** Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Background IP\" definition:** The current draft assigns *all* rights, title, and interest in *all* deliverables without first defining what constitutes \"Background Intellectual Property\" versus \"Foreground Intellectual Property.\" In standard commercial practice, contractors typically retain ownership of their pre-existing intellectual property (Background IP) while assigning only their contributions (Foreground IP). Under the present wording, the Company likely acquires ownership of the Contractor's pre-existing assets, which could be a significant financial risk for the Contractor.\n*   **Risk regarding \"Any Code or Tools\":** The phrase \"any code or tools\" is very broad. This could potentially encompass the Company's pre-existing codebase, libraries, and frameworks, which the Contractor may not have any rights to. Consider narrowing this to \"any code or tools developed by Contractor\" or \"any code or tools developed by Contractor and not owned by Company.\"\n*   **Risk regarding \"Irrevocably Waives All Moral Rights\":** This term is absolute. In many jurisdictions (e.g., EU countries, Canada, Australia), moral rights cannot be waived or only partially waived. An absolute waiver may be unenforceable in those jurisdictions.\n*   **Recommendation:** I strongly recommend adding a definition for \"Background Intellectual Property\" (e.g., \"The Contractor retains all right, title, and interest in its Background Intellectual Property...\") and potentially softening the moral rights waiver to \"to the extent permitted by law\" to ensure enforceability across different jurisdictions.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

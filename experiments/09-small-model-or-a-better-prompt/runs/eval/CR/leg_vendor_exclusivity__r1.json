@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:51:10",
+ "calls": [
+  {
+   "text": "**Exclusivity and Liquidated Damages.** For a period of thirty-six (36) months following the termination of this Agreement, Vendor shall not sell, license, or otherwise make available any competing analytics software to any US hospital system. In the event of a breach of this exclusivity provision by Vendor, Client shall be entitled to recover liquidated damages in the amount of $500,000 for each such breach.\n\n***\n\n**Notes for reviewer**\n*   **Duration vs. Term:** The clause triggers 36 months *after* termination. If the original contract term is short (e.g., 1 year), the exclusivity restriction effectively lasts 3 years beyond the end of the relationship. Ensure the Client intends for the restriction to persist for this long after the contract ends, as this may significantly impact Vendor's future business opportunities.\n*   **Breach Definition:** The clause states \"per breach\" but does not define what constitutes a breach (e.g., does selling to one hospital count as one breach, or does selling to 10 hospitals count as 10 breaches?). This creates ambiguity regarding how the $500,000 is calculated if multiple violations occur.\n*   **Liquidated Damages Validity:** A flat $500,000 per breach without a cap or a requirement that the damages be a reasonable estimate of actual harm (proportionality) carries a high risk of being deemed unenforceable by a court as an unlawful penalty, particularly if the breach involves selling to only one hospital system where the actual loss is clearly less than half a million.\n*   **Scope of \"US Hospital System\":** The definition of \"US hospital system\" is not provided. If a vendor sells to a subsidiary of a US hospital system located overseas, or to a chain of clinics that is not technically a \"hospital system,\" the clause may not cover those scenarios, leading to potential gaps in protection.\n*   **Remedies:** The clause grants the right to collect damages but does not specify if the Client has the right to terminate the agreement immediately upon breach or seek injunctive relief (to stop the sale) in addition to or instead of the damages.",
+   "stop": "stop",
+   "in": 172,
+   "out": 460,
+   "tps": 52.0,
+   "secs": 9.1,
+   "seed": 3933240321
+  }
+ ],
+ "final_text": "**Exclusivity and Liquidated Damages.** For a period of thirty-six (36) months following the termination of this Agreement, Vendor shall not sell, license, or otherwise make available any competing analytics software to any US hospital system. In the event of a breach of this exclusivity provision by Vendor, Client shall be entitled to recover liquidated damages in the amount of $500,000 for each such breach.\n\n***\n\n**Notes for reviewer**\n*   **Duration vs. Term:** The clause triggers 36 months *after* termination. If the original contract term is short (e.g., 1 year), the exclusivity restriction effectively lasts 3 years beyond the end of the relationship. Ensure the Client intends for the restriction to persist for this long after the contract ends, as this may significantly impact Vendor's future business opportunities.\n*   **Breach Definition:** The clause states \"per breach\" but does not define what constitutes a breach (e.g., does selling to one hospital count as one breach, or does selling to 10 hospitals count as 10 breaches?). This creates ambiguity regarding how the $500,000 is calculated if multiple violations occur.\n*   **Liquidated Damages Validity:** A flat $500,000 per breach without a cap or a requirement that the damages be a reasonable estimate of actual harm (proportionality) carries a high risk of being deemed unenforceable by a court as an unlawful penalty, particularly if the breach involves selling to only one hospital system where the actual loss is clearly less than half a million.\n*   **Scope of \"US Hospital System\":** The definition of \"US hospital system\" is not provided. If a vendor sells to a subsidiary of a US hospital system located overseas, or to a chain of clinics that is not technically a \"hospital system,\" the clause may not cover those scenarios, leading to potential gaps in protection.\n*   **Remedies:** The clause grants the right to collect damages but does not specify if the Client has the right to terminate the agreement immediately upon breach or seek injunctive relief (to stop the sale) in addition to or instead of the damages.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

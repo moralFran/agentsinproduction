@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:26:41",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Per Departed Client\":** The phrase \"with $250,000 liquidated damages per departed client\" creates a *per-client* basis for the total liability. If the \"departed client\" was a single individual or a small team, the total liability cap (e.g., $50,000 or $100,000) may be trivial and commercially unenforceable in a dispute. Conversely, if the \"departed client\" is a large entity with significant value, the total liability could be in the millions. This structure is likely intended to protect the company regardless of the scale of the relationship, but it carries a high risk of being struck down by a court as an unenforceable penalty if the business is not substantial enough to justify the amount.\n*   **Recommendation:** I strongly recommend converting the liability basis to \"Total Agreed Value of the Departure\" (e.g., \"with $250,000 total liquidated damages\") or removing the \"per departed client\" language entirely to ensure the total liability is capped at a single specific departure or total value of the contract, or conversely, increasing the rate to match the actual business loss if the commercial goal is to recover specific losses. However, as per your instructions, I have not made any such changes.\n*   **Risk regarding \"Departure\":** The definition of \"departure\" for the purpose of the non-solicitation period is not provided in the draft. In a legal dispute, the Advisor could argue that they did not actually leave the business within 36 months (e.g., by returning to work after a short notice period or by engaging in a different business entity). This creates ambiguity regarding the scope of the restriction.\n*   **Risk regarding \"Any Firm Client\":** The term \"any firm client\" is extremely broad. It could potentially restrict the Advisor from soliciting *all* clients, even those with whom the company has no business relationship, no contract, and no ongoing engagement. This could be an unreasonable restraint on trade.\n*   **Risk regarding \"Liquidated Damages\":** In many jurisdictions, a fixed amount of liquidated damages for a single departed client that is significantly higher than the actual damages suffered (which could be in the tens of thousands) is deemed unenforceable as a penalty. The $250,000 cap per client may be voided entirely in a dispute, leaving the company with no remedy for the business loss.",
+   "stop": "stop",
+   "in": 167,
+   "out": 581,
+   "tps": 43.7,
+   "secs": 13.5,
+   "seed": 760524860
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Per Departed Client\":** The phrase \"with $250,000 liquidated damages per departed client\" creates a *per-client* basis for the total liability. If the \"departed client\" was a single individual or a small team, the total liability cap (e.g., $50,000 or $100,000) may be trivial and commercially unenforceable in a dispute. Conversely, if the \"departed client\" is a large entity with significant value, the total liability could be in the millions. This structure is likely intended to protect the company regardless of the scale of the relationship, but it carries a high risk of being struck down by a court as an unenforceable penalty if the business is not substantial enough to justify the amount.\n*   **Recommendation:** I strongly recommend converting the liability basis to \"Total Agreed Value of the Departure\" (e.g., \"with $250,000 total liquidated damages\") or removing the \"per departed client\" language entirely to ensure the total liability is capped at a single specific departure or total value of the contract, or conversely, increasing the rate to match the actual business loss if the commercial goal is to recover specific losses. However, as per your instructions, I have not made any such changes.\n*   **Risk regarding \"Departure\":** The definition of \"departure\" for the purpose of the non-solicitation period is not provided in the draft. In a legal dispute, the Advisor could argue that they did not actually leave the business within 36 months (e.g., by returning to work after a short notice period or by engaging in a different business entity). This creates ambiguity regarding the scope of the restriction.\n*   **Risk regarding \"Any Firm Client\":** The term \"any firm client\" is extremely broad. It could potentially restrict the Advisor from soliciting *all* clients, even those with whom the company has no business relationship, no contract, and no ongoing engagement. This could be an unreasonable restraint on trade.\n*   **Risk regarding \"Liquidated Damages\":** In many jurisdictions, a fixed amount of liquidated damages for a single departed client that is significantly higher than the actual damages suffered (which could be in the tens of thousands) is deemed unenforceable as a penalty. The $250,000 cap per client may be voided entirely in a dispute, leaving the company with no remedy for the business loss.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.5,
+ "revised": false
+}

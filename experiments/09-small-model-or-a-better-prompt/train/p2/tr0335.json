@@ -1,0 +1,23 @@
+{
+ "id": "tr0335",
+ "family": "delivery",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:43:31",
+ "tries": [
+  {
+   "text": "**Late Delivery**\n\nSupplier shall deliver the Equipment by the date specified in each Order. If Supplier fails to deliver the Equipment by such date, Supplier shall owe Buyer a Late Delivery Fee equal to 1% of the Order Value for each day of delay, up to a maximum total of 15% of the Order Value. Buyer may withhold these Late Delivery Fees from amounts due to Supplier under any unpaid invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Double Recovery:** The clause allows Buyer to withhold fees from *unpaid* invoices. If the Supplier has already been paid in full (e.g., via a wire transfer) and then fails to deliver, the Buyer may have no mechanism to collect the Late Delivery Fee unless there is a separate right to claim damages or a specific escrow arrangement.\n*   **Ambiguity on \"Order Value\":** The term \"Order Value\" is not defined within this section or the rest of the agreement. If this is a standard defined term elsewhere in the contract, no change is needed. If not, the definition should be added to the Definitions section to ensure the 1% and 15% calculations are based on the same figure (e.g., total contract value vs. value of the specific late order).\n*   **Cumulative Calculation Clarity:** While the math is clear (1% per day capped at 15%), ensure the drafting logic aligns with your internal accounting systems. Some systems calculate the cap as a separate line item, while others calculate the percentage dynamically (e.g., 1% on day 1, 1% on day 2... until 15 days). The current language (\"for each day... up to\") generally supports the dynamic calculation, but verify this matches your finance team's expectation.\n*   **Missing Definition of \"Delay\":** The clause assumes \"delay\" is simply the number of days past the delivery date. It does not address what happens if the delivery date itself is impossible to meet due to Buyer's actions or Force Majeure (though you requested no Force Majeure). Consider if a definition of \"Delay Period\" is needed in the Definitions section to avoid disputes over whether the clock starts at the missed date or the date the Supplier notifies the Buyer they cannot meet the date.",
+   "stop": "stop",
+   "in": 371,
+   "out": 475,
+   "tps": 53.3,
+   "secs": 9.2,
+   "seed": 3870362054,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Late Delivery**\n\nSupplier shall deliver the Equipment by the date specified in each Order. If Supplier fails to deliver the Equipment by such date, Supplier shall owe Buyer a Late Delivery Fee equal to 1% of the Order Value for each day of delay, up to a maximum total of 15% of the Order Value. Buyer may withhold these Late Delivery Fees from amounts due to Supplier under any unpaid invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Double Recovery:** The clause allows Buyer to withhold fees from *unpaid* invoices. If the Supplier has already been paid in full (e.g., via a wire transfer) and then fails to deliver, the Buyer may have no mechanism to collect the Late Delivery Fee unless there is a separate right to claim damages or a specific escrow arrangement.\n*   **Ambiguity on \"Order Value\":** The term \"Order Value\" is not defined within this section or the rest of the agreement. If this is a standard defined term elsewhere in the contract, no change is needed. If not, the definition should be added to the Definitions section to ensure the 1% and 15% calculations are based on the same figure (e.g., total contract value vs. value of the specific late order).\n*   **Cumulative Calculation Clarity:** While the math is clear (1% per day capped at 15%), ensure the drafting logic aligns with your internal accounting systems. Some systems calculate the cap as a separate line item, while others calculate the percentage dynamically (e.g., 1% on day 1, 1% on day 2... until 15 days). The current language (\"for each day... up to\") generally supports the dynamic calculation, but verify this matches your finance team's expectation.\n*   **Missing Definition of \"Delay\":** The clause assumes \"delay\" is simply the number of days past the delivery date. It does not address what happens if the delivery date itself is impossible to meet due to Buyer's actions or Force Majeure (though you requested no Force Majeure). Consider if a definition of \"Delay Period\" is needed in the Definitions section to avoid disputes over whether the clock starts at the missed date or the date the Supplier notifies the Buyer they cannot meet the date.",
+ "final_stop": "stop"
+}

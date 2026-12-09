@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "C",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:27:43",
+ "calls": [
+  {
+   "text": "Under the terms of this agreement, the Manufacturer shall pay a quarterly rebate equal to 22% of the Net Sales of Drug X to the Plan, contingent strictly upon Drug X maintaining exclusive Tier 1 or Tier 2 formulary placement status; should Drug X be downgraded to Tier 3 or any higher tier, or if a step-therapy or prior authorization edit is applied to Drug X at any point during the calendar quarter, the entire 22% rebate obligation for that specific quarter shall be immediately and retroactively reduced to zero, with no payment due for such quarter regardless of any prior partial payments made.",
+   "stop": "stop",
+   "in": 67,
+   "out": 126,
+   "tps": 50.4,
+   "secs": 2.7,
+   "seed": 98189785
+  }
+ ],
+ "final_text": "Under the terms of this agreement, the Manufacturer shall pay a quarterly rebate equal to 22% of the Net Sales of Drug X to the Plan, contingent strictly upon Drug X maintaining exclusive Tier 1 or Tier 2 formulary placement status; should Drug X be downgraded to Tier 3 or any higher tier, or if a step-therapy or prior authorization edit is applied to Drug X at any point during the calendar quarter, the entire 22% rebate obligation for that specific quarter shall be immediately and retroactively reduced to zero, with no payment due for such quarter regardless of any prior partial payments made.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 2.7,
+ "revised": false
+}

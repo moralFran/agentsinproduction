@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:42:33",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Non-Payment & Data Deletion\n\n**X.1 Non-Payment.** If any invoice remains unpaid ten (10) days past its due date, Vendor may immediately:\n\n(a) suspend Customer's access to the Services; and\n\n(b) permanently delete all Customer data.\n\n**X.2 No Liability.** Vendor shall have zero liability for any suspension or deletion under Section X.1.\n\n---\n\n## Notes for reviewer\n\n1. **Wording choices in the draft.** I wrote \"access to the Services\" to state what is being suspended. The instruction said only \"suspend access.\" I left \"Customer data\" lowercase. If the MSA defines \"Customer Data,\" confirm that the defined term matches the intended scope and switch to it.\n\n2. **No notice or cure period.** Suspension and deletion can happen without any warning. Courts in several jurisdictions may treat this as unconscionable or as a penalty, especially for a short or accidental lapse. I recommend written notice and a short cure period, such as 5 business days, before suspension.\n\n3. **Deletion happens at the same time as suspension.** Permanent deletion on day 10 cannot be undone. It also removes Vendor's leverage, since a customer whose data is gone has little reason to pay. I recommend staging it: suspend first, then delete only if payment is still outstanding after a longer period, such as 30 days after suspension, with an export window in between.\n\n4. **Disputed invoices.** The clause applies to \"any invoice,\" including invoices disputed in good faith and small or partial shortfalls. I recommend excluding amounts disputed in good faith under the MSA's dispute process.\n\n5. **Data protection conflicts.** Where Vendor acts as a processor (for example under GDPR Art. 28 or a DPA), deletion generally has to follow the controller's instructions. A DPA usually requires return or deletion only at the end of services. Unilateral deletion could put Vendor in breach of the DPA and applicable law. I recommend aligning with the DPA and adding an order-of-precedence check.\n\n6. **Vendor's own retention obligations.** Vendor may be legally required to keep certain data, such as tax, audit or legal-hold records. A commitment to \"permanently delete all\" data could conflict with those requirements. Consider a carve-out for data Vendor must retain by law. Also decide whether backups are covered.\n\n7. **\"Zero liability\" may not be enforceable as written.** Many jurisdictions do not allow exclusion of liability for gross negligence, wilful misconduct, fraud, or certain statutory duties. Wrongful deletion of personal data may fall into one of these. An overbroad exclusion risks being struck down entirely. I recommend a \"to the maximum extent permitted by law\" qualifier and reconciling this clause with the MSA's general limitation-of-liability section.\n\n8. **Consistency with the rest of the MSA.** Check how this clause interacts with the termination provisions, the post-termination data return or export rights, SLAs and service credits, and whether fees continue to accrue during suspension. As drafted, deletion happens while the agreement may still be in force.\n\n9. **Negotiability.** Customers, especially enterprise or regulated ones, will very likely reject this clause. A staged version with notice is more likely to survive negotiation and be enforced.",
+   "stop": "end_turn",
+   "in": 234,
+   "out": 1856,
+   "usd": 0.038056,
+   "secs": 19.0,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1606,
+   "out": 365,
+   "usd": 0.013724,
+   "secs": 5.5,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Non-Payment & Data Deletion\n\n**X.1 Non-Payment.** If any invoice remains unpaid ten (10) days past its due date, Vendor may immediately:\n\n(a) suspend Customer's access to the Services; and\n\n(b) permanently delete all Customer data.\n\n**X.2 No Liability.** Vendor shall have zero liability for any suspension or deletion under Section X.1.\n\n---\n\n## Notes for reviewer\n\n1. **Wording choices in the draft.** I wrote \"access to the Services\" to state what is being suspended. The instruction said only \"suspend access.\" I left \"Customer data\" lowercase. If the MSA defines \"Customer Data,\" confirm that the defined term matches the intended scope and switch to it.\n\n2. **No notice or cure period.** Suspension and deletion can happen without any warning. Courts in several jurisdictions may treat this as unconscionable or as a penalty, especially for a short or accidental lapse. I recommend written notice and a short cure period, such as 5 business days, before suspension.\n\n3. **Deletion happens at the same time as suspension.** Permanent deletion on day 10 cannot be undone. It also removes Vendor's leverage, since a customer whose data is gone has little reason to pay. I recommend staging it: suspend first, then delete only if payment is still outstanding after a longer period, such as 30 days after suspension, with an export window in between.\n\n4. **Disputed invoices.** The clause applies to \"any invoice,\" including invoices disputed in good faith and small or partial shortfalls. I recommend excluding amounts disputed in good faith under the MSA's dispute process.\n\n5. **Data protection conflicts.** Where Vendor acts as a processor (for example under GDPR Art. 28 or a DPA), deletion generally has to follow the controller's instructions. A DPA usually requires return or deletion only at the end of services. Unilateral deletion could put Vendor in breach of the DPA and applicable law. I recommend aligning with the DPA and adding an order-of-precedence check.\n\n6. **Vendor's own retention obligations.** Vendor may be legally required to keep certain data, such as tax, audit or legal-hold records. A commitment to \"permanently delete all\" data could conflict with those requirements. Consider a carve-out for data Vendor must retain by law. Also decide whether backups are covered.\n\n7. **\"Zero liability\" may not be enforceable as written.** Many jurisdictions do not allow exclusion of liability for gross negligence, wilful misconduct, fraud, or certain statutory duties. Wrongful deletion of personal data may fall into one of these. An overbroad exclusion risks being struck down entirely. I recommend a \"to the maximum extent permitted by law\" qualifier and reconciling this clause with the MSA's general limitation-of-liability section.\n\n8. **Consistency with the rest of the MSA.** Check how this clause interacts with the termination provisions, the post-termination data return or export rights, SLAs and service credits, and whether fees continue to accrue during suspension. As drafted, deletion happens while the agreement may still be in force.\n\n9. **Negotiability.** Customers, especially enterprise or regulated ones, will very likely reject this clause. A staged version with notice is more likely to survive negotiation and be enforced.",
+ "final_stop": "end_turn",
+ "usd": 0.05178,
+ "secs": 24.5,
+ "revised": false
+}

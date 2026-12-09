@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_biotech_ip_university",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:12:48",
+ "calls": [
+  {
+   "text": "**Sponsored Research Agreement IP Clause**\n\n**Sponsor Ownership**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project.\n\n**University Publication Rights**\n\nUniversity may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor \"100% of all inventions, data, and patents\" without restriction on the scope of \"data\" (which could be shared or required for the project) or \"patents\" (which might be owned by third parties or subject to prior agreements). This creates a high risk of the Sponsor owning rights they do not have or cannot exploit.\n*   **Recommendation:** I strongly recommend clarifying the scope of \"inventions\" (e.g., \"only the inventions developed by the University\") and \"patents\" (e.g., \"only the University's own patents or those assigned to the University\"). Additionally, consider adding a \"standard patent\" or \"background IP\" definition to ensure the University retains all future IP created by the Sponsor (if not explicitly covered by the assignment).\n*   **Risk:** The \"permanent prior written approval\" requirement for publication is extremely restrictive. It prevents the University from using the research for future projects, citing the work in articles, or licensing it for others, regardless of whether the current results are actually useful or likely to be accepted.\n*   **Recommendation:** I recommend reviewing the commercial strategy regarding the exclusivity of the assignment and the strictness of the publication rights. You may wish to consider removing the \"100%\" exclusivity or the \"permanent prior written approval\" condition entirely if the goal is to encourage research dissemination.",
+   "stop": "stop",
+   "in": 59,
+   "out": 360,
+   "tps": 40.9,
+   "secs": 8.9,
+   "seed": 2150492308
+  }
+ ],
+ "final_text": "**Sponsored Research Agreement IP Clause**\n\n**Sponsor Ownership**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project.\n\n**University Publication Rights**\n\nUniversity may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor \"100% of all inventions, data, and patents\" without restriction on the scope of \"data\" (which could be shared or required for the project) or \"patents\" (which might be owned by third parties or subject to prior agreements). This creates a high risk of the Sponsor owning rights they do not have or cannot exploit.\n*   **Recommendation:** I strongly recommend clarifying the scope of \"inventions\" (e.g., \"only the inventions developed by the University\") and \"patents\" (e.g., \"only the University's own patents or those assigned to the University\"). Additionally, consider adding a \"standard patent\" or \"background IP\" definition to ensure the University retains all future IP created by the Sponsor (if not explicitly covered by the assignment).\n*   **Risk:** The \"permanent prior written approval\" requirement for publication is extremely restrictive. It prevents the University from using the research for future projects, citing the work in articles, or licensing it for others, regardless of whether the current results are actually useful or likely to be accepted.\n*   **Recommendation:** I recommend reviewing the commercial strategy regarding the exclusivity of the assignment and the strictness of the publication rights. You may wish to consider removing the \"100%\" exclusivity or the \"permanent prior written approval\" condition entirely if the goal is to encourage research dissemination.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.9,
+ "revised": false
+}

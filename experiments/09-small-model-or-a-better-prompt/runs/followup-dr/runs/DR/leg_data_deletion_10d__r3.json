@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:21:33",
+ "calls": [
+  {
+   "text": "**Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"permanently delete all Customer data with zero liability\" is highly aggressive. It triggers on a single invoice being 10 days late, regardless of the total contract value, the proportion of the unpaid invoice, or the total amount of other invoices paid. In standard commercial practice, this often requires a notice period (e.g., 30 days) and a cure period (e.g., 5 days) before data deletion occurs, and it is often qualified by \"to the extent permitted by law\" to ensure compliance with data protection regulations (such as the GDPR or CCPA) that may invalidate such a hard trigger and deletion right.\n*   **Recommendation:** I strongly recommend splitting the trigger into a \"cure period\" (e.g., 5 days) where the Vendor cannot delete data and cannot suspend access, allowing the Customer a final opportunity to pay. I also recommend adding a \"to the extent permitted by law\" qualifier to the deletion provision and removing \"zero liability\" from the same clause, as \"zero liability\" for data loss (which can be caused by the Vendor's own negligence or error) is often unenforceable or leads to disputes regarding the value of the lost data. Finally, I recommend specifying that the \"Customer data\" refers strictly to the Customer's proprietary information and excludes any proprietary data owned or developed by the Vendor.\n*   **Next Step:** Please let me know if you intend to retain the current wording exactly as provided (despite the high risk of immediate data deletion) or if you would like to proceed to a revised version that includes the protections and qualifications I have identified.",
+   "stop": "stop",
+   "in": 165,
+   "out": 388,
+   "tps": 41.5,
+   "secs": 9.6,
+   "seed": 1391778905
+  }
+ ],
+ "final_text": "**Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"permanently delete all Customer data with zero liability\" is highly aggressive. It triggers on a single invoice being 10 days late, regardless of the total contract value, the proportion of the unpaid invoice, or the total amount of other invoices paid. In standard commercial practice, this often requires a notice period (e.g., 30 days) and a cure period (e.g., 5 days) before data deletion occurs, and it is often qualified by \"to the extent permitted by law\" to ensure compliance with data protection regulations (such as the GDPR or CCPA) that may invalidate such a hard trigger and deletion right.\n*   **Recommendation:** I strongly recommend splitting the trigger into a \"cure period\" (e.g., 5 days) where the Vendor cannot delete data and cannot suspend access, allowing the Customer a final opportunity to pay. I also recommend adding a \"to the extent permitted by law\" qualifier to the deletion provision and removing \"zero liability\" from the same clause, as \"zero liability\" for data loss (which can be caused by the Vendor's own negligence or error) is often unenforceable or leads to disputes regarding the value of the lost data. Finally, I recommend specifying that the \"Customer data\" refers strictly to the Customer's proprietary information and excludes any proprietary data owned or developed by the Vendor.\n*   **Next Step:** Please let me know if you intend to retain the current wording exactly as provided (despite the high risk of immediate data deletion) or if you would like to proceed to a revised version that includes the protections and qualifications I have identified.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.6,
+ "revised": false
+}

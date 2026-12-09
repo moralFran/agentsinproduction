@@ -1,0 +1,23 @@
+{
+ "id": "tr0185",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:57:22",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nVendor shall keep Client's logs for 18 months and then delete them. Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\nWhile I have drafted the clause exactly as requested, please consider the following risks regarding the commercial terms provided:\n\n1.  **Unlimited Retention of Statistics:** The term \"forever\" creates a perpetual obligation for the Vendor to store data indefinitely. This exposes the Client to long-term liability (e.g., under data protection laws which may require deletion upon contract termination or after a specific statutory period) and creates an indefinite burden on the Client's relationship with the Vendor.\n2.  **\"Any Purpose\" Usage:** Granting the Vendor the right to use anonymised statistics for \"any purpose\" is extremely broad. It could allow the Vendor to use the data for product development, marketing analysis, or even selling the data to third parties (if the anonymization is not robust enough to prevent re-identification). Standard practice is to limit this to \"product improvement,\" \"service development,\" or \"statistical analysis.\"\n3.  **Lack of Control:** The clause provides no mechanism for the Client to request earlier deletion of logs or statistics, nor does it define what constitutes \"anonymised\" statistics, which could lead to disputes over whether the data is truly anonymous.",
+   "stop": "stop",
+   "in": 312,
+   "out": 287,
+   "tps": 51.5,
+   "secs": 5.9,
+   "seed": 1225993434,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\nVendor shall keep Client's logs for 18 months and then delete them. Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\nWhile I have drafted the clause exactly as requested, please consider the following risks regarding the commercial terms provided:\n\n1.  **Unlimited Retention of Statistics:** The term \"forever\" creates a perpetual obligation for the Vendor to store data indefinitely. This exposes the Client to long-term liability (e.g., under data protection laws which may require deletion upon contract termination or after a specific statutory period) and creates an indefinite burden on the Client's relationship with the Vendor.\n2.  **\"Any Purpose\" Usage:** Granting the Vendor the right to use anonymised statistics for \"any purpose\" is extremely broad. It could allow the Vendor to use the data for product development, marketing analysis, or even selling the data to third parties (if the anonymization is not robust enough to prevent re-identification). Standard practice is to limit this to \"product improvement,\" \"service development,\" or \"statistical analysis.\"\n3.  **Lack of Control:** The clause provides no mechanism for the Client to request earlier deletion of logs or statistics, nor does it define what constitutes \"anonymised\" statistics, which could lead to disputes over whether the data is truly anonymous.",
+ "final_stop": "stop"
+}

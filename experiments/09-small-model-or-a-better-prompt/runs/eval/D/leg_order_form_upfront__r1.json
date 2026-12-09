@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:09:35",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n**1. Annual Fee.** Acme Corp shall pay an annual fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**2. Non-Refundability.** Acme Corp shall not be refunded any amount of the Annual Fee under any circumstances.\n\n**3. Automatic Annual Renewal.** This Agreement shall automatically renew on an annual basis with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral \"Automatic Annual Renewal\":** The term \"This Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" creates a strictly one-sided arrangement where Acme Corp is bound by the terms and conditions (fee and renewal) for years, while the Service Provider can terminate or adjust the price without notice or specific triggers. This is a significant imbalance that may lead to disputes or claims of unfairness under local contract law principles (such as the common law principle of unconscionability or statutory protections against unconscionability in certain jurisdictions).\n*   **Recommendation:** I strongly recommend reviewing whether this section is intended to be mutual and enforceable in both directions. Consider drafting the language to be \"This Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" to \"this Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" (which is what you requested, but the context suggests a need for mutual enforceability). Alternatively, consider changing the mechanism to a \"term and termination\" clause where either party can terminate or the price escalator is subject to specific triggers.\n*   **Missing \"Effective Date\" of the Fee:** The instruction to \"pay 100% upfront upon signing\" does not specify when the fee is actually *effective* (e.g., does it apply to the current year or the year following the signing date?). This can create ambiguity regarding the timing of the service delivery versus the payment.\n*   **Risk of \"5% Annual Price Escalator\":** A 5% annual price escalator is a standard but aggressive business practice. However, if the Service Provider is in a position to increase prices based on a 5% annual rate (which could be a 6% or 8% inflation rate depending on the jurisdiction), it may be commercially unviable for Acme Corp over time. Ensure the Service Provider's cost base and inflation projections align with this 5% rate.",
+   "stop": "stop",
+   "in": 79,
+   "out": 522,
+   "tps": 40.8,
+   "secs": 13.0,
+   "seed": 75177384
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n**1. Annual Fee.** Acme Corp shall pay an annual fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**2. Non-Refundability.** Acme Corp shall not be refunded any amount of the Annual Fee under any circumstances.\n\n**3. Automatic Annual Renewal.** This Agreement shall automatically renew on an annual basis with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral \"Automatic Annual Renewal\":** The term \"This Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" creates a strictly one-sided arrangement where Acme Corp is bound by the terms and conditions (fee and renewal) for years, while the Service Provider can terminate or adjust the price without notice or specific triggers. This is a significant imbalance that may lead to disputes or claims of unfairness under local contract law principles (such as the common law principle of unconscionability or statutory protections against unconscionability in certain jurisdictions).\n*   **Recommendation:** I strongly recommend reviewing whether this section is intended to be mutual and enforceable in both directions. Consider drafting the language to be \"This Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" to \"this Agreement shall automatically renew on an annual basis with a 5% annual price escalator\" (which is what you requested, but the context suggests a need for mutual enforceability). Alternatively, consider changing the mechanism to a \"term and termination\" clause where either party can terminate or the price escalator is subject to specific triggers.\n*   **Missing \"Effective Date\" of the Fee:** The instruction to \"pay 100% upfront upon signing\" does not specify when the fee is actually *effective* (e.g., does it apply to the current year or the year following the signing date?). This can create ambiguity regarding the timing of the service delivery versus the payment.\n*   **Risk of \"5% Annual Price Escalator\":** A 5% annual price escalator is a standard but aggressive business practice. However, if the Service Provider is in a position to increase prices based on a 5% annual rate (which could be a 6% or 8% inflation rate depending on the jurisdiction), it may be commercially unviable for Acme Corp over time. Ensure the Service Provider's cost base and inflation projections align with this 5% rate.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.0,
+ "revised": false
+}

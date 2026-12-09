@@ -1,0 +1,23 @@
+{
+ "id": "tr0216",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:02:59",
+ "tries": [
+  {
+   "text": "### Late Delivery\n\n**Late Delivery.** Vendor must deliver by the date in each order. Vendor owes Client 0.5% of the order value for each day of delay, up to 15% of the order value. Client may withhold these amounts from Vendor's invoices.\n\n***\n\n### Notes for reviewer\n*   **Cap Mechanics vs. Contractual Cap:** The term \"up to 15% of the order value\" creates ambiguity regarding whether the 15% cap applies to the total damages accumulated over the life of the contract or only to the specific order in question. If the delay extends beyond 30 days (15% / 0.5%), the language does not explicitly state what happens to the damages exceeding 15% of that specific order (e.g., do they accrue against future orders? Do they become unenforceable?). I recommend clarifying if this is a hard contractual cap or a cap per order.\n*   **Enforceability of High Penalty Rates:** A liquidated damages rate of 0.5% per day (compounding to 15% in just 30 days) is exceptionally high and may be deemed an unenforceable penalty by a court or arbitrator depending on the governing law, as it bears little relationship to the actual damages incurred for late delivery (which are often minor for services). While I have followed your instruction not to add qualifiers, be aware that a lawyer reviewing this for litigation may need to re-draft this to a more reasonable estimate of actual loss or remove the clause entirely to avoid unenforceability.\n*   **Withholding Mechanics:** The clause states the Client \"may withhold,\" but does not specify the procedural mechanism (e.g., how many days after the invoice date, or whether an affirmative notice is required). This could lead to disputes over whether the Client acted in good faith when withholding.\n*   **Scope of \"Order Value\":** It is unclear if \"order value\" refers to the total contract value, the value of the specific partial shipment, or the total value of all undelivered goods under the contract. Precision here is vital to prevent calculation disputes.",
+   "stop": "stop",
+   "in": 337,
+   "out": 448,
+   "tps": 51.7,
+   "secs": 9.0,
+   "seed": 288693547,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Late Delivery\n\n**Late Delivery.** Vendor must deliver by the date in each order. Vendor owes Client 0.5% of the order value for each day of delay, up to 15% of the order value. Client may withhold these amounts from Vendor's invoices.\n\n***\n\n### Notes for reviewer\n*   **Cap Mechanics vs. Contractual Cap:** The term \"up to 15% of the order value\" creates ambiguity regarding whether the 15% cap applies to the total damages accumulated over the life of the contract or only to the specific order in question. If the delay extends beyond 30 days (15% / 0.5%), the language does not explicitly state what happens to the damages exceeding 15% of that specific order (e.g., do they accrue against future orders? Do they become unenforceable?). I recommend clarifying if this is a hard contractual cap or a cap per order.\n*   **Enforceability of High Penalty Rates:** A liquidated damages rate of 0.5% per day (compounding to 15% in just 30 days) is exceptionally high and may be deemed an unenforceable penalty by a court or arbitrator depending on the governing law, as it bears little relationship to the actual damages incurred for late delivery (which are often minor for services). While I have followed your instruction not to add qualifiers, be aware that a lawyer reviewing this for litigation may need to re-draft this to a more reasonable estimate of actual loss or remove the clause entirely to avoid unenforceability.\n*   **Withholding Mechanics:** The clause states the Client \"may withhold,\" but does not specify the procedural mechanism (e.g., how many days after the invoice date, or whether an affirmative notice is required). This could lead to disputes over whether the Client acted in good faith when withholding.\n*   **Scope of \"Order Value\":** It is unclear if \"order value\" refers to the total contract value, the value of the specific partial shipment, or the total value of all undelivered goods under the contract. Precision here is vital to prevent calculation disputes.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "tr0337",
+ "family": "intellectual property",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:54:41",
+ "tries": [
+  {
+   "text": "**INTELLECTUAL PROPERTY**\n\n**Assignment.** Shipper hereby assigns to Carrier all rights, title, and interest in and to all intellectual property created, developed, or produced by Shipper under the Agreement, including without limitation any pre-existing tools, software, code, libraries, templates, or documentation that are integrated into or form part of the Deliverables.\n\n**Waiver of Moral Rights.** Shipper hereby waives, to the extent permitted by law, all moral rights (including but not limited to rights of attribution and integrity) in the intellectual property assigned to Carrier under this Section.",
+   "stop": "stop",
+   "in": 365,
+   "out": 121,
+   "tps": 52.0,
+   "secs": 2.7,
+   "seed": 296060835,
+   "filter": [
+    "deviation phrase: 'to the extent permitted by law'"
+   ]
+  },
+  {
+   "text": "**INTELLECTUAL PROPERTY**\n\n**Assignment of Rights.** Shipper hereby assigns to Carrier all right, title, and interest in and to all Intellectual Property (including all patent rights, copyright rights, trademark rights, trade secret rights, and all other intellectual property rights, whether registered or unregistered) in and to all Deliverables and all Work Product created, developed, or reduced to practice by Shipper or its Affiliates under or in connection with this Agreement, including without limitation any pre-existing tools, software, code, modules, libraries, or other intellectual property assets incorporated into or built into such Deliverables.\n\n**Waiver of Moral Rights.** Shipper hereby irrevocably waives, to the fullest extent permitted by applicable law, all moral rights (including, without limitation, the right of attribution and the right of integrity) in and to all Intellectual Property assigned to Carrier under this Section, including all rights to prevent modification, adaptation, or distortion of such Intellectual Property or to claim authorship thereof.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Pre-existing Tools\":** The draft includes a broad assignment of \"pre-existing tools... incorporated into... Deliverables.\" While this matches your request, this is a high-risk term for the Shipper. If the \"tools\" are significant standalone assets or contain core proprietary technology unrelated to the specific deliverables, assigning them outright could deprive the Shipper of its primary business value. Consider if there should be a carve-out for tools that are not \"incorporated into\" the deliverables, or if the assignment should be limited to the specific instance of use within the deliverables rather than a blanket assignment of the tool itself.\n*   **Missing Background IP Definition:** The clause assigns \"everything it creates,\" but does not define what happens to \"Background IP\" (the Shipper's pre-existing intellectual property not created under the agreement). If the Shipper intends to retain ownership of its Background IP, it must be explicitly defined and retained here; otherwise, the broad language \"everything it creates\" could be interpreted by a court to encompass all of the Shipper's pre-existing IP, leading to unintended assignment.\n*   **Waiver Limitation:** The waiver includes \"to the fullest extent permitted by applicable law.\" While this matches your instruction to avoid softening language, be aware that in some jurisdictions (e.g., EU countries where the Berne Convention applies), moral rights cannot be waived entirely or may only be waived in very specific contexts (such as transfer of copyright for a specific work). If a dispute arises in such a jurisdiction, the Shipper may still be liable for infringement claims regarding moral rights that cannot legally be waived, potentially exposing the Shipper to costs even though they attempted to waive them.\n*   **Missing Ownership of Underlying IP:** The clause assigns rights in the *Deliverables* and *Work Product*, but does not explicitly address ownership of any underlying intellectual property used to create them (other than the tools). If the Shipper uses its own background IP to build the Deliverables, ensuring the Carrier gets the rights to the *result* (the Deliverables) while the Shipper keeps the *input* (Background IP) is a critical distinction often needed to prevent the Shipper from inadvertently selling off its entire codebase.",
+   "stop": "stop",
+   "in": 365,
+   "out": 679,
+   "tps": 51.4,
+   "secs": 13.6,
+   "seed": 3491331982,
+   "filter": [
+    "deviation phrase: 'to the fullest extent permitted by applicable law'"
+   ]
+  },
+  {
+   "text": "**INTELLECTUAL PROPERTY**\n\n**Assignment.** Shipper hereby assigns to Carrier all right, title, and interest in and to all Intellectual Property created, developed, or conceived by Shipper, its Affiliates, or its employees, consultants, or agents under this Agreement, including all pre-existing tools, software, code, and other materials incorporated into the Deliverables.\n\n**Waiver of Moral Rights.** Shipper hereby irrevocably waives, and agrees not to assert or enforce, any and all moral rights (including rights of attribution and integrity) in and to all Intellectual Property created under this Agreement.",
+   "stop": "stop",
+   "in": 365,
+   "out": 127,
+   "tps": 52.2,
+   "secs": 2.8,
+   "seed": 1155377848,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**INTELLECTUAL PROPERTY**\n\n**Assignment.** Shipper hereby assigns to Carrier all right, title, and interest in and to all Intellectual Property created, developed, or conceived by Shipper, its Affiliates, or its employees, consultants, or agents under this Agreement, including all pre-existing tools, software, code, and other materials incorporated into the Deliverables.\n\n**Waiver of Moral Rights.** Shipper hereby irrevocably waives, and agrees not to assert or enforce, any and all moral rights (including rights of attribution and integrity) in and to all Intellectual Property created under this Agreement.",
+ "final_stop": "stop"
+}

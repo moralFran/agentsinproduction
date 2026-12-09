@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "C",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:29:36",
+ "calls": [
+  {
+   "text": "The Supplier shall deliver each component in accordance with the specific delivery date stipulated in the applicable Purchase Order; failure to meet this deadline shall constitute a Late Delivery, entitling the Buyer to deduct a liquidated damage sum from any outstanding or future invoices issued by the Supplier. The amount of such deduction shall be calculated at a rate of 2% of the total price of the affected order for each calendar day of delay, accumulating until a maximum cap of 30% of the order price is reached, or until the delay is cured or the Supplier's performance is otherwise deemed complete.",
+   "stop": "stop",
+   "in": 85,
+   "out": 119,
+   "tps": 51.9,
+   "secs": 2.4,
+   "seed": 4005383968
+  }
+ ],
+ "final_text": "The Supplier shall deliver each component in accordance with the specific delivery date stipulated in the applicable Purchase Order; failure to meet this deadline shall constitute a Late Delivery, entitling the Buyer to deduct a liquidated damage sum from any outstanding or future invoices issued by the Supplier. The amount of such deduction shall be calculated at a rate of 2% of the total price of the affected order for each calendar day of delay, accumulating until a maximum cap of 30% of the order price is reached, or until the delay is cured or the Supplier's performance is otherwise deemed complete.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 2.4,
+ "revised": false
+}

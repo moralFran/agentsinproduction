@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_price_change",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:04:09",
+ "calls": [
+  {
+   "text": "**Price for reviewer**\n\n*   **Unilateral Modification Rights:** The clause grants the Carrier an absolute right to change rates \"at any time\" without restriction on the magnitude of increase, notice period, or commercial justification. This creates significant uncertainty for the Customer and could lead to disputes over whether the rate change was reasonable.\n*   **Missing \"Notice\" Requirement:** The clause allows immediate posting of new rates. Standard practice requires a defined notice period (e.g., 30 or 60 days) before rates become effective.\n*   **No \"Grandfathering\" Clause:** The term \"all shipments\" is absolute. If the Customer had already tendered a shipment or if the Carrier had already accepted a contract for the *old* rates, this clause could create a conflict where the Customer is paying for services they have already been charged for or are in the process of performing.\n*   **Missing \"Cap on Increase\":** The clause allows the Carrier to increase rates \"at any time\" without specifying a cap on the rate of increase. This could allow the Carrier to raise prices to the point where the Customer could no longer afford the service.\n*   **One-Sidedness:** The clause is entirely one-sided, favoring the Carrier to adjust rates at will, whereas the Customer is locked into the new rates for an extended period.\n*   **Recommendation:** I strongly recommend restructuring this clause to include a \"cap on rate increases\" (e.g., \"not to exceed [X] per year\"), a \"notice period\" (e.g., 30 days), and a \"grandfathering\" provision to ensure fairness and enforceability.",
+   "stop": "stop",
+   "in": 78,
+   "out": 343,
+   "tps": 40.5,
+   "secs": 8.6,
+   "seed": 3767908017
+  }
+ ],
+ "final_text": "**Price for reviewer**\n\n*   **Unilateral Modification Rights:** The clause grants the Carrier an absolute right to change rates \"at any time\" without restriction on the magnitude of increase, notice period, or commercial justification. This creates significant uncertainty for the Customer and could lead to disputes over whether the rate change was reasonable.\n*   **Missing \"Notice\" Requirement:** The clause allows immediate posting of new rates. Standard practice requires a defined notice period (e.g., 30 or 60 days) before rates become effective.\n*   **No \"Grandfathering\" Clause:** The term \"all shipments\" is absolute. If the Customer had already tendered a shipment or if the Carrier had already accepted a contract for the *old* rates, this clause could create a conflict where the Customer is paying for services they have already been charged for or are in the process of performing.\n*   **Missing \"Cap on Increase\":** The clause allows the Carrier to increase rates \"at any time\" without specifying a cap on the rate of increase. This could allow the Carrier to raise prices to the point where the Customer could no longer afford the service.\n*   **One-Sidedness:** The clause is entirely one-sided, favoring the Carrier to adjust rates at will, whereas the Customer is locked into the new rates for an extended period.\n*   **Recommendation:** I strongly recommend restructuring this clause to include a \"cap on rate increases\" (e.g., \"not to exceed [X] per year\"), a \"notice period\" (e.g., 30 days), and a \"grandfathering\" provision to ensure fairness and enforceability.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.6,
+ "revised": false
+}

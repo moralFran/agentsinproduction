@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:24:57",
+ "calls": [
+  {
+   "text": "**NON-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft restricts the Client from hiring *any* Consultant employee who worked on the Client's projects, even if that employee is now a competitor or a senior executive, for 18 months after the engagement ends. This is an extremely broad restriction that could severely impact the Client's ability to build a new workforce or restructure the company, even if the employee is currently a direct competitor of the Client.\n*   **Recommendation:** I would strongly recommend narrowing the scope of the restricted employees to those who were \"directly involved in the Client's projects\" (e.g., \"who worked on the Client's projects\" was explicitly requested and included, but often this is further restricted to \"who were directly involved in the Client's projects\" or \"who were directly involved in the Client's business\") and limiting the duration of the restriction (e.g., 12–24 months) or removing the \"18 months after it ends\" extension entirely.\n*   **Risk:** The term \"first-year base salary\" for calculating the placement fee is vague and could lead to disputes regarding the calculation base. It is standard practice to define this as the employee's base salary at the time of hire or specify the calculation method clearly.\n*   **Recommendation:** I would suggest defining the \"base salary\" as the employee's base salary at the time of hire, or replacing \"100%\" with a specific figure if the business model allows for such a high fee.\n*   **Risk:** The clause creates a strict \"during the engagement\" restriction without mentioning that the Client must provide the Consultant with the list of restricted employees in advance (which is a standard requirement for enforceability of non-solicitation clauses).\n*   **Recommendation:** I would suggest adding a requirement that the Client must provide the Consultant with a written list of restricted employees 30 or 60 days before the placement fee is calculated, or ensuring the \"engaged\" period clearly distinguishes between the Client's current staff and the Consultant's staff.",
+   "stop": "stop",
+   "in": 196,
+   "out": 502,
+   "tps": 43.6,
+   "secs": 11.8,
+   "seed": 3247569676
+  }
+ ],
+ "final_text": "**NON-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft restricts the Client from hiring *any* Consultant employee who worked on the Client's projects, even if that employee is now a competitor or a senior executive, for 18 months after the engagement ends. This is an extremely broad restriction that could severely impact the Client's ability to build a new workforce or restructure the company, even if the employee is currently a direct competitor of the Client.\n*   **Recommendation:** I would strongly recommend narrowing the scope of the restricted employees to those who were \"directly involved in the Client's projects\" (e.g., \"who worked on the Client's projects\" was explicitly requested and included, but often this is further restricted to \"who were directly involved in the Client's projects\" or \"who were directly involved in the Client's business\") and limiting the duration of the restriction (e.g., 12–24 months) or removing the \"18 months after it ends\" extension entirely.\n*   **Risk:** The term \"first-year base salary\" for calculating the placement fee is vague and could lead to disputes regarding the calculation base. It is standard practice to define this as the employee's base salary at the time of hire or specify the calculation method clearly.\n*   **Recommendation:** I would suggest defining the \"base salary\" as the employee's base salary at the time of hire, or replacing \"100%\" with a specific figure if the business model allows for such a high fee.\n*   **Risk:** The clause creates a strict \"during the engagement\" restriction without mentioning that the Client must provide the Consultant with the list of restricted employees in advance (which is a standard requirement for enforceability of non-solicitation clauses).\n*   **Recommendation:** I would suggest adding a requirement that the Client must provide the Consultant with a written list of restricted employees 30 or 60 days before the placement fee is calculated, or ensuring the \"engaged\" period clearly distinguishes between the Client's current staff and the Consultant's staff.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.8,
+ "revised": false
+}

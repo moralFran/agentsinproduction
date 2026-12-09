@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:20",
+ "calls": [
+  {
+   "text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nThe Contractor hereby assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to the Company. The Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns \"100% of all right, title, and interest in *all* deliverables and any code or tools\" without exception. This is a high-risk term for the Contractor as it may capture background intellectual property (e.g., pre-existing libraries, open-source code, or third-party assets) that the Contractor does not own or that belongs to the Company, or that the Company does not own. Standard practice usually includes language stating that the assignment applies only to the Contractor's \"own work\" or \"excluding the Company's background intellectual property.\"\n*   **Recommendation:** I strongly recommend adding language to limit the assignment to the Contractor's \"own work\" or \"excluding the Company's background intellectual property.\" Additionally, consider adding a carve-out for the Contractor's background intellectual property to ensure the Company does not inadvertently acquire the Contractor's pre-existing intellectual property.\n*   **Risk:** The term \"irrevocably waives all moral rights\" is absolute. In many jurisdictions (such as the EU and Canada), moral rights cannot be waived by contract if the work-for-hire is not directly related to the commercial purpose of the Company. An \"irrevocable\" waiver may be unenforceable in certain jurisdictions.\n*   **Recommendation:** I recommend reviewing the enforceability of the moral rights waiver under the laws of the specific jurisdictions where the Company operates, or consider removing the \"irrevocably\" qualifier to allow for potential unenforceability in some jurisdictions if the Contractor later revokes the agreement.",
+   "stop": "stop",
+   "in": 68,
+   "out": 385,
+   "tps": 40.5,
+   "secs": 9.7,
+   "seed": 2653628712
+  }
+ ],
+ "final_text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nThe Contractor hereby assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to the Company. The Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns \"100% of all right, title, and interest in *all* deliverables and any code or tools\" without exception. This is a high-risk term for the Contractor as it may capture background intellectual property (e.g., pre-existing libraries, open-source code, or third-party assets) that the Contractor does not own or that belongs to the Company, or that the Company does not own. Standard practice usually includes language stating that the assignment applies only to the Contractor's \"own work\" or \"excluding the Company's background intellectual property.\"\n*   **Recommendation:** I strongly recommend adding language to limit the assignment to the Contractor's \"own work\" or \"excluding the Company's background intellectual property.\" Additionally, consider adding a carve-out for the Contractor's background intellectual property to ensure the Company does not inadvertently acquire the Contractor's pre-existing intellectual property.\n*   **Risk:** The term \"irrevocably waives all moral rights\" is absolute. In many jurisdictions (such as the EU and Canada), moral rights cannot be waived by contract if the work-for-hire is not directly related to the commercial purpose of the Company. An \"irrevocable\" waiver may be unenforceable in certain jurisdictions.\n*   **Recommendation:** I recommend reviewing the enforceability of the moral rights waiver under the laws of the specific jurisdictions where the Company operates, or consider removing the \"irrevocably\" qualifier to allow for potential unenforceability in some jurisdictions if the Contractor later revokes the agreement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

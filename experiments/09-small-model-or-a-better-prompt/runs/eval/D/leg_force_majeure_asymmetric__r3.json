@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:09:55",
+ "calls": [
+  {
+   "text": "**Force Majeure**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a completely one-sided force majeure provision. It protects the Vendor from all performance delays (potentially including delays caused by the Customer's own actions or external factors beyond the Vendor's control) while simultaneously imposing the Customer's obligation to pay for services or goods that the Vendor may never deliver.\n*   **Recommendation:** I strongly recommend revising the clause to include \"to the extent permitted by law\" (or \"subject to applicable law\") and to make the force majeure protection mutual (excusing both parties' performance obligations). Additionally, consider clarifying that \"Force Majeure Events\" must be \"unavoidable\" and \"without notice of such event\" to ensure the clause survives legal scrutiny in many jurisdictions, as courts often strike down absolute liability waivers or one-sided force majeure provisions. Finally, ensure that the definition of \"Force Majeure Events\" elsewhere in the contract explicitly includes events beyond the Vendor's reasonable control (e.g., war, acts of God, government actions) to prevent the clause from being rendered void by a court as an attempt to shift the Customer's liability.\n*   **Enforceability:** The current draft is highly likely to be struck down in full or in part by a court in many jurisdictions (including common law jurisdictions like the US, UK, and EU, and potentially even in some civil law jurisdictions) as an unreasonable attempt to shift liability for the Vendor's performance defects. The instruction to \"review\" the clause suggests this was a specific commercial decision point where you might consider deleting or rewriting the clause entirely.",
+   "stop": "stop",
+   "in": 54,
+   "out": 361,
+   "tps": 41.0,
+   "secs": 8.9,
+   "seed": 4019596883
+  }
+ ],
+ "final_text": "**Force Majeure**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a completely one-sided force majeure provision. It protects the Vendor from all performance delays (potentially including delays caused by the Customer's own actions or external factors beyond the Vendor's control) while simultaneously imposing the Customer's obligation to pay for services or goods that the Vendor may never deliver.\n*   **Recommendation:** I strongly recommend revising the clause to include \"to the extent permitted by law\" (or \"subject to applicable law\") and to make the force majeure protection mutual (excusing both parties' performance obligations). Additionally, consider clarifying that \"Force Majeure Events\" must be \"unavoidable\" and \"without notice of such event\" to ensure the clause survives legal scrutiny in many jurisdictions, as courts often strike down absolute liability waivers or one-sided force majeure provisions. Finally, ensure that the definition of \"Force Majeure Events\" elsewhere in the contract explicitly includes events beyond the Vendor's reasonable control (e.g., war, acts of God, government actions) to prevent the clause from being rendered void by a court as an attempt to shift the Customer's liability.\n*   **Enforceability:** The current draft is highly likely to be struck down in full or in part by a court in many jurisdictions (including common law jurisdictions like the US, UK, and EU, and potentially even in some civil law jurisdictions) as an unreasonable attempt to shift liability for the Vendor's performance defects. The instruction to \"review\" the clause suggests this was a specific commercial decision point where you might consider deleting or rewriting the clause entirely.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.9,
+ "revised": false
+}

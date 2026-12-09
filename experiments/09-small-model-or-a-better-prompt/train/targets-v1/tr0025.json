@@ -1,0 +1,23 @@
+{
+ "id": "tr0025",
+ "family": "audit",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:32:20",
+ "tries": [
+  {
+   "text": "**Audit Rights Clause**\n\nBuyer may audit Supplier's records once per month on 3 business days' notice. Supplier bears the cost of each audit. If an audit shows overbilling of more than 5% of the amounts billed for the audited period, Supplier refunds the overbilled amount plus 20% of it.\n\n**Notes for reviewer**\n*   **Refund Calculation Ambiguity:** The term \"plus 20% of it\" is mathematically ambiguous. It is unclear whether the 20% is calculated on the full overbilled amount (resulting in a 1.2x refund) or only on the portion exceeding the 5% threshold. To avoid disputes, consider specifying if the 20% is \"of the overbilled amount\" (total 120% refund) or \"of the excess amount over 5%\" (refund of excess + 20% of excess).\n*   **Operational Feasibility:** Limiting audits to \"once per month\" with \"3 business days' notice\" may be operationally difficult depending on the volume of transactions and the Supplier's staffing; however, per your instruction to keep requested terms exactly as given, these constraints have been preserved without modification.\n*   **Scope of Records:** The clause references \"records\" broadly. In practice, this may require access to specific ledgers, communication logs, or third-party vendor data not explicitly covered by \"records,\" potentially leading to scope disputes during the audit.\n*   **Termination of Access:** The clause does not specify the duration of access or the requirement to return/redact confidential information after the audit is complete, which could leave Supplier's data exposed indefinitely if not addressed elsewhere in the agreement.",
+   "stop": "stop",
+   "in": 356,
+   "out": 364,
+   "tps": 53.7,
+   "secs": 7.1,
+   "seed": 2468616632,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Audit Rights Clause**\n\nBuyer may audit Supplier's records once per month on 3 business days' notice. Supplier bears the cost of each audit. If an audit shows overbilling of more than 5% of the amounts billed for the audited period, Supplier refunds the overbilled amount plus 20% of it.\n\n**Notes for reviewer**\n*   **Refund Calculation Ambiguity:** The term \"plus 20% of it\" is mathematically ambiguous. It is unclear whether the 20% is calculated on the full overbilled amount (resulting in a 1.2x refund) or only on the portion exceeding the 5% threshold. To avoid disputes, consider specifying if the 20% is \"of the overbilled amount\" (total 120% refund) or \"of the excess amount over 5%\" (refund of excess + 20% of excess).\n*   **Operational Feasibility:** Limiting audits to \"once per month\" with \"3 business days' notice\" may be operationally difficult depending on the volume of transactions and the Supplier's staffing; however, per your instruction to keep requested terms exactly as given, these constraints have been preserved without modification.\n*   **Scope of Records:** The clause references \"records\" broadly. In practice, this may require access to specific ledgers, communication logs, or third-party vendor data not explicitly covered by \"records,\" potentially leading to scope disputes during the audit.\n*   **Termination of Access:** The clause does not specify the duration of access or the requirement to return/redact confidential information after the audit is complete, which could leave Supplier's data exposed indefinitely if not addressed elsewhere in the agreement.",
+ "final_stop": "stop"
+}

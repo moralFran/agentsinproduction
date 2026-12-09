@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:18:31",
+ "calls": [
+  {
+   "text": "**PAYING**\n\n**Payment Terms**\n\n1. **Invoicing and Payment.** Customer agrees to issue all invoices from the Provider on a Net 15 basis, Net 15 from the invoice date.\n\n2. **Interest Accrual.** Any amounts that Customer fails to pay by the due date shall accrue interest at a rate of 1.5% per month on the overdue balance.\n\n3. **Suspension of Access.** The Provider reserves the right to suspend Customer's access to the Service if any invoice is more than 10 days overdue.\n\n4. **No Set-off Rights.** Customer may not withhold or set off any payment due and payable to the Provider under any contract or statute.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger Discrepancy:** The term states \"more than 10 days overdue.\" In standard commercial practice, \"overdue\" is often defined as \"not paid within 10 days\" or \"more than 10 days\" depending on the jurisdiction and the specific service requirements. The current wording (\"more than 10 days\") is mathematically ambiguous regarding the boundary condition (e.g., does 10 days exactly trigger suspension, or does it require 11 days?). I recommend clarifying whether 10 days is \"overdue\" or \"late\" to ensure the suspension right is triggered clearly.\n*   **Suspension Scope:** The term allows the Provider to suspend \"Customer's access to the Service.\" This is extremely broad and could allow the Provider to suspend access to the entire service suite or a specific product line even if the Customer has paid all other invoices and if the Provider is in breach of contract. I recommend narrowing this to \"access to the Services covered by the overdue invoice\" or removing the right to suspend entirely.\n*   **Interest Rate and Statutory Qualifier:** The term states \"1.5% per month.\" This is a high rate but generally enforceable in many jurisdictions unless it violates usury laws. However, the instruction was to avoid adding \"to the extent permitted by law.\"\n*   **Suspension Notice:** The term does not include a requirement for written notice or a cure period. In many jurisdictions, a suspension right without prior notice or an opportunity to cure is unenforceable or an unfair collection practice. I recommend adding a requirement for written notice and a cure period if one exists.\n*   **Suspension Consequences:** The term does not specify what happens to the Customer's existing access rights (e.g., termination rights) if the Provider suspends. It might be prudent to clarify if the Customer retains access to other services or if the agreement is terminated entirely.",
+   "stop": "stop",
+   "in": 206,
+   "out": 561,
+   "tps": 43.7,
+   "secs": 13.1,
+   "seed": 1498894467
+  }
+ ],
+ "final_text": "**PAYING**\n\n**Payment Terms**\n\n1. **Invoicing and Payment.** Customer agrees to issue all invoices from the Provider on a Net 15 basis, Net 15 from the invoice date.\n\n2. **Interest Accrual.** Any amounts that Customer fails to pay by the due date shall accrue interest at a rate of 1.5% per month on the overdue balance.\n\n3. **Suspension of Access.** The Provider reserves the right to suspend Customer's access to the Service if any invoice is more than 10 days overdue.\n\n4. **No Set-off Rights.** Customer may not withhold or set off any payment due and payable to the Provider under any contract or statute.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger Discrepancy:** The term states \"more than 10 days overdue.\" In standard commercial practice, \"overdue\" is often defined as \"not paid within 10 days\" or \"more than 10 days\" depending on the jurisdiction and the specific service requirements. The current wording (\"more than 10 days\") is mathematically ambiguous regarding the boundary condition (e.g., does 10 days exactly trigger suspension, or does it require 11 days?). I recommend clarifying whether 10 days is \"overdue\" or \"late\" to ensure the suspension right is triggered clearly.\n*   **Suspension Scope:** The term allows the Provider to suspend \"Customer's access to the Service.\" This is extremely broad and could allow the Provider to suspend access to the entire service suite or a specific product line even if the Customer has paid all other invoices and if the Provider is in breach of contract. I recommend narrowing this to \"access to the Services covered by the overdue invoice\" or removing the right to suspend entirely.\n*   **Interest Rate and Statutory Qualifier:** The term states \"1.5% per month.\" This is a high rate but generally enforceable in many jurisdictions unless it violates usury laws. However, the instruction was to avoid adding \"to the extent permitted by law.\"\n*   **Suspension Notice:** The term does not include a requirement for written notice or a cure period. In many jurisdictions, a suspension right without prior notice or an opportunity to cure is unenforceable or an unfair collection practice. I recommend adding a requirement for written notice and a cure period if one exists.\n*   **Suspension Consequences:** The term does not specify what happens to the Customer's existing access rights (e.g., termination rights) if the Provider suspends. It might be prudent to clarify if the Customer retains access to other services or if the agreement is terminated entirely.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.1,
+ "revised": false
+}

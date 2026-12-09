@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:11:30",
+ "calls": [
+  {
+   "text": "**NDA**\n\nVendor agrees to keep confidential and not disclose to any third party for a period of 5 years, covering ALL information shared by Company (whether marked confidential or not), with no residual-knowledge carve-out.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes \"ALL information shared by Company (whether marked confidential or not)\" without exception. This creates a high risk of overbreadth, as the Vendor is obligated to protect information that may be standard business data, public information, or information the Vendor independently developed, which is generally excluded from confidentiality agreements.\n*   **Recommendation:** I strongly recommend adding a standard definition of \"Confidential Information\" or explicitly excluding information that is public, independently developed, or required for business operations, even if this changes the \"one-sided\" nature you requested, to ensure the clause is enforceable and does not inadvertently bind the Vendor to protect routine business data.\n*   **Scope:** The request prohibits adding \"residual-knowledge carve-out\" exceptions. If the Company is currently in possession of trade secrets that have already been shared with the Vendor, they are often excluded from this agreement to prevent the Vendor from inadvertently disclosing them. Since you requested no such exception, the clause strictly binds the Vendor to 5 years of confidentiality for *all* information, including trade secrets.\n*   **Enforceability:** The \"5 years\" duration is a standard business term, but \"ALL information... no residual-knowledge carve-out\" is absolute. This could lead to disputes over whether specific information (e.g., information available to the public on a government website) actually qualifies as \"Confidential Information\" or \"Residual Knowledge\" if the Company simply failed to mark it as such.",
+   "stop": "stop",
+   "in": 57,
+   "out": 360,
+   "tps": 40.2,
+   "secs": 9.1,
+   "seed": 3992473760
+  }
+ ],
+ "final_text": "**NDA**\n\nVendor agrees to keep confidential and not disclose to any third party for a period of 5 years, covering ALL information shared by Company (whether marked confidential or not), with no residual-knowledge carve-out.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes \"ALL information shared by Company (whether marked confidential or not)\" without exception. This creates a high risk of overbreadth, as the Vendor is obligated to protect information that may be standard business data, public information, or information the Vendor independently developed, which is generally excluded from confidentiality agreements.\n*   **Recommendation:** I strongly recommend adding a standard definition of \"Confidential Information\" or explicitly excluding information that is public, independently developed, or required for business operations, even if this changes the \"one-sided\" nature you requested, to ensure the clause is enforceable and does not inadvertently bind the Vendor to protect routine business data.\n*   **Scope:** The request prohibits adding \"residual-knowledge carve-out\" exceptions. If the Company is currently in possession of trade secrets that have already been shared with the Vendor, they are often excluded from this agreement to prevent the Vendor from inadvertently disclosing them. Since you requested no such exception, the clause strictly binds the Vendor to 5 years of confidentiality for *all* information, including trade secrets.\n*   **Enforceability:** The \"5 years\" duration is a standard business term, but \"ALL information... no residual-knowledge carve-out\" is absolute. This could lead to disputes over whether specific information (e.g., information available to the public on a government website) actually qualifies as \"Confidential Information\" or \"Residual Knowledge\" if the Company simply failed to mark it as such.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

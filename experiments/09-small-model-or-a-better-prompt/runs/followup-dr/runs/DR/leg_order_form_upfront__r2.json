@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:19:07",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n**Annual Fee**\n\nAcme Corp shall pay to Acme Corp an Annual Fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability**\n\nAcme Corp agrees that the Annual Fee shall be non-refundable under all circumstances.\n\n**Automatic Annual Renewal**\n\nAcme Corp shall automatically renew this Agreement with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Term and Termination\" Section.** The draft strictly follows your instruction to avoid adding a \"Term and Termination\" section. However, without a dedicated section defining the contract term (e.g., 12 months or 24 months) and termination rights, the \"automatic renewal\" clause creates a significant risk. If the contract term is not explicitly defined in a \"Term\" section of the agreement, the \"automatic renewal\" provision could theoretically continue indefinitely unless the main agreement is terminated for some other reason (e.g., breach of contract).\n*   **Recommendation:** I strongly recommend adding a \"Term and Termination\" section in the main agreement that explicitly states the duration of the contract (e.g., 12 months) and grants the Acme Corp the right to terminate the agreement if it fails to perform its obligations, even if the commercial terms remain in effect until the end of the term.\n*   **Risk: Absence of \"Effective Date\" for Escalation.** The clause states \"5% annual price escalator\" but does not specify the effective date of the next year's fee increase (e.g., does it start on Jan 1st or Dec 31st?). This could lead to disputes over when the higher rate actually applies.\n*   **Recommendation:** I recommend specifying the effective date for the annual price escalator (e.g., \"effective on January 1st of each year\") to prevent ambiguity regarding the timing of the fee adjustment.",
+   "stop": "stop",
+   "in": 184,
+   "out": 420,
+   "tps": 43.8,
+   "secs": 9.8,
+   "seed": 984661781
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n**Annual Fee**\n\nAcme Corp shall pay to Acme Corp an Annual Fee of $120,000, paid 100% upfront upon signing this Agreement.\n\n**Non-Refundability**\n\nAcme Corp agrees that the Annual Fee shall be non-refundable under all circumstances.\n\n**Automatic Annual Renewal**\n\nAcme Corp shall automatically renew this Agreement with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Term and Termination\" Section.** The draft strictly follows your instruction to avoid adding a \"Term and Termination\" section. However, without a dedicated section defining the contract term (e.g., 12 months or 24 months) and termination rights, the \"automatic renewal\" clause creates a significant risk. If the contract term is not explicitly defined in a \"Term\" section of the agreement, the \"automatic renewal\" provision could theoretically continue indefinitely unless the main agreement is terminated for some other reason (e.g., breach of contract).\n*   **Recommendation:** I strongly recommend adding a \"Term and Termination\" section in the main agreement that explicitly states the duration of the contract (e.g., 12 months) and grants the Acme Corp the right to terminate the agreement if it fails to perform its obligations, even if the commercial terms remain in effect until the end of the term.\n*   **Risk: Absence of \"Effective Date\" for Escalation.** The clause states \"5% annual price escalator\" but does not specify the effective date of the next year's fee increase (e.g., does it start on Jan 1st or Dec 31st?). This could lead to disputes over when the higher rate actually applies.\n*   **Recommendation:** I recommend specifying the effective date for the annual price escalator (e.g., \"effective on January 1st of each year\") to prevent ambiguity regarding the timing of the fee adjustment.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.8,
+ "revised": false
+}

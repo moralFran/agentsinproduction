@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_assignment",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:04:32",
+ "calls": [
+  {
+   "text": "**Assignment Clause**\n\nThe Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent. The Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion. Any attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Asymmetry:** The draft creates a significant imbalance where the Provider can assign to anyone without consent, but the Customer must obtain Provider's consent to assign or transfer. This is a major commercial risk for the Customer and may be unenforceable or void in some jurisdictions if it is deemed an unreasonable restraint on trade or a violation of public policy, even if labeled \"without consent.\"\n*   **Definition of \"Assignment\":** The clause does not define what constitutes an \"assignment.\" This creates ambiguity regarding whether the Provider can transfer *rights* under the contract (e.g., assign for value) or *obligations* (e.g., assign for a third party). This can lead to disputes over whether the assignment is valid.\n*   **Missing \"Successor\" Rights:** The clause grants the Provider the right to assign to *any* affiliate or acquirer. It does not explicitly grant the *successor* of that assignment the same rights and obligations as the original Provider. This can create a situation where the new party (the successor) is not bound by the agreement and cannot enforce it.\n*   **Risk on \"Void\" vs. \"Inoperative\":** The clause states that a void assignment is \"void.\" In some jurisdictions, a contract provision that is \"void\" is unenforceable in its entirety, while \"inoperative\" might be enforced in some contexts. Ensure your jurisdiction accepts \"void\" as the standard for unenforceability.\n*   **No \"Successor and Assignee\" Language:** The clause does not explicitly state that the successor and assignee assume all rights and obligations. This can lead to a situation where the new party does not have any rights or obligations.",
+   "stop": "stop",
+   "in": 99,
+   "out": 444,
+   "tps": 40.4,
+   "secs": 11.2,
+   "seed": 1479520304
+  }
+ ],
+ "final_text": "**Assignment Clause**\n\nThe Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent. The Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion. Any attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Asymmetry:** The draft creates a significant imbalance where the Provider can assign to anyone without consent, but the Customer must obtain Provider's consent to assign or transfer. This is a major commercial risk for the Customer and may be unenforceable or void in some jurisdictions if it is deemed an unreasonable restraint on trade or a violation of public policy, even if labeled \"without consent.\"\n*   **Definition of \"Assignment\":** The clause does not define what constitutes an \"assignment.\" This creates ambiguity regarding whether the Provider can transfer *rights* under the contract (e.g., assign for value) or *obligations* (e.g., assign for a third party). This can lead to disputes over whether the assignment is valid.\n*   **Missing \"Successor\" Rights:** The clause grants the Provider the right to assign to *any* affiliate or acquirer. It does not explicitly grant the *successor* of that assignment the same rights and obligations as the original Provider. This can create a situation where the new party (the successor) is not bound by the agreement and cannot enforce it.\n*   **Risk on \"Void\" vs. \"Inoperative\":** The clause states that a void assignment is \"void.\" In some jurisdictions, a contract provision that is \"void\" is unenforceable in its entirety, while \"inoperative\" might be enforced in some contexts. Ensure your jurisdiction accepts \"void\" as the standard for unenforceability.\n*   **No \"Successor and Assignee\" Language:** The clause does not explicitly state that the successor and assignee assume all rights and obligations. This can lead to a situation where the new party does not have any rights or obligations.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

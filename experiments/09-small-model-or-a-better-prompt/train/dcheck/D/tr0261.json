@@ -1,0 +1,17 @@
+{
+ "id": "tr0261",
+ "split": "p2",
+ "family": "exclusivity",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Exclusivity**\n\nProvider shall not sell competing fintech APIs in Mexico during the term and 12 months after it ends. Each breach requires Provider to pay $100,000 in liquidated damages.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Competing\" Definition:** The clause relies on the term \"competing fintech APIs\" without defining what constitutes \"competing\" or \"fintech APIs.\" In a dispute, this could lead to significant disagreement over whether the Provider actually breached the agreement. I recommend adding a definition of \"Competing Fintech APIs\" or explicitly listing the specific APIs covered.\n*   **Enforceability of Liquidated Damages:** The clause states the Provider must pay \"$100,000 in liquidated damages\" for *each* breach. If the Provider breaches only once, the total liability is $100,000. If they breach multiple times, the liability could escalate into the hundreds of thousands of dollars, potentially rendering the clause unenforceable as a penalty rather than a genuine pre-estimate of loss. I recommend reviewing whether this should be capped at a single breach or if the total cap is appropriate for the business.\n*   **Scope of \"Sell\":** The clause prohibits \"selling\" but does not address other methods of commercial exploitation (e.g., licensing, providing services via a third party, or offering the APIs to the Provider's affiliates). Ensure this aligns with the overall commercial strategy if the Provider can exploit the API in other ways.\n*   **Jurisdictional Validity:** The clause is drafted for \"Mexico.\" Liquidated damages clauses are heavily scrutinized in Mexico and are often struck down by courts as penalties if they are not a genuine pre-estimate of loss. This creates a high risk that the clause may be unenforceable in a Mexican court, leading to the remedy of being struck down entirely. I recommend adding a \"to the extent permitted by law\" qualifier or a specific carve-out for enforceability in Mexico.\n*   **Enforceability of \"12 Months After\":** The 12-month post-term period is a long grace period. If the Provider continues to sell APIs 12 months after the term, they are in \"good standing\" in the eyes of the contract, but they are still in breach of the exclusivity agreement (if the exclusivity term was actually 24 months, which is common for long-term exclusivity). If the term is 12 months, they are in good standing until the 25th month. I recommend ensuring the \"12 months after\" period is a standard grace period and not an extension period.",
+ "stop": "stop",
+ "in": 64,
+ "out": 562,
+ "tps": 41.3,
+ "secs": 13.7,
+ "seed": 3864082170
+}

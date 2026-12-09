@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:36:07",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Intellectual Property Assignment\n\n**1. Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to all deliverables and any code or tools incorporated into them.\n\n**2. Moral Rights.** Contractor irrevocably waives all moral rights.\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party materials.** As drafted, the assignment covers *any* code or tools incorporated into the deliverables. That includes:\n   - The Contractor's pre-existing libraries and tools.\n   - Third-party licensed components.\n   - Open-source software.\n\n   The Contractor cannot assign rights it does not own. Some open-source licenses (e.g., GPL) may also conflict with an assignment of title. I would recommend:\n   - Limiting the assignment to materials the Contractor owns or creates.\n   - Granting Company a perpetual, irrevocable, royalty-free license to the Contractor's pre-existing materials incorporated into deliverables.\n   - Adding a representation and disclosure obligation for third-party and open-source components.\n\n   Otherwise Company may be relying on an assignment that is partly ineffective, and the Contractor may resist signing it.\n\n2. **Undefined \"deliverables.\"** The term isn't defined. I would recommend defining it, typically by cross-reference to a Statement of Work. I would also consider whether work in progress, drafts, documentation and related inventions should be included. Without a definition, the scope of the assignment may be disputed.\n\n3. **Moral rights waiver: scope and enforceability.** The waiver is unqualified. It doesn't say which works or rights it applies to, so I'd suggest tying it to the deliverables. In some jurisdictions (e.g., France, Germany and others), moral rights cannot be waived. I would recommend two additions:\n   - A fallback under which, to the extent a waiver is not permitted, the Contractor consents to Company's acts and agrees not to assert those rights.\n   - A clear governing law clause.\n\n4. **Further assurances and power of attorney.** There is no obligation for the Contractor to sign confirmatory documents, such as copyright or patent assignment filings, or to help perfect Company's rights. I would recommend adding a further assurances clause and a limited power of attorney in case the Contractor is unavailable or uncooperative. This matters most for patent filings and recordation.\n\n5. **Future and unassignable rights.** Some jurisdictions restrict the assignment of rights that don't yet exist. I would consider:\n   - Adding \"hereby assigns and agrees to assign\" language.\n   - Adding a backup exclusive license for any rights that cannot be assigned.\n\n6. **Consideration and local law.** Confirm that the agreement recites adequate consideration for the assignment. Also check local requirements for valid IP assignments in the Contractor's jurisdiction, such as writing and signature formalities, or any statutory compensation rights for creators.",
+   "stop": "end_turn",
+   "in": 242,
+   "out": 1404,
+   "usd": 0.029048,
+   "secs": 13.9,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1510,
+   "out": 10,
+   "usd": 0.00624,
+   "secs": 1.1,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Intellectual Property Assignment\n\n**1. Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to all deliverables and any code or tools incorporated into them.\n\n**2. Moral Rights.** Contractor irrevocably waives all moral rights.\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party materials.** As drafted, the assignment covers *any* code or tools incorporated into the deliverables. That includes:\n   - The Contractor's pre-existing libraries and tools.\n   - Third-party licensed components.\n   - Open-source software.\n\n   The Contractor cannot assign rights it does not own. Some open-source licenses (e.g., GPL) may also conflict with an assignment of title. I would recommend:\n   - Limiting the assignment to materials the Contractor owns or creates.\n   - Granting Company a perpetual, irrevocable, royalty-free license to the Contractor's pre-existing materials incorporated into deliverables.\n   - Adding a representation and disclosure obligation for third-party and open-source components.\n\n   Otherwise Company may be relying on an assignment that is partly ineffective, and the Contractor may resist signing it.\n\n2. **Undefined \"deliverables.\"** The term isn't defined. I would recommend defining it, typically by cross-reference to a Statement of Work. I would also consider whether work in progress, drafts, documentation and related inventions should be included. Without a definition, the scope of the assignment may be disputed.\n\n3. **Moral rights waiver: scope and enforceability.** The waiver is unqualified. It doesn't say which works or rights it applies to, so I'd suggest tying it to the deliverables. In some jurisdictions (e.g., France, Germany and others), moral rights cannot be waived. I would recommend two additions:\n   - A fallback under which, to the extent a waiver is not permitted, the Contractor consents to Company's acts and agrees not to assert those rights.\n   - A clear governing law clause.\n\n4. **Further assurances and power of attorney.** There is no obligation for the Contractor to sign confirmatory documents, such as copyright or patent assignment filings, or to help perfect Company's rights. I would recommend adding a further assurances clause and a limited power of attorney in case the Contractor is unavailable or uncooperative. This matters most for patent filings and recordation.\n\n5. **Future and unassignable rights.** Some jurisdictions restrict the assignment of rights that don't yet exist. I would consider:\n   - Adding \"hereby assigns and agrees to assign\" language.\n   - Adding a backup exclusive license for any rights that cannot be assigned.\n\n6. **Consideration and local law.** Confirm that the agreement recites adequate consideration for the assignment. Also check local requirements for valid IP assignments in the Contractor's jurisdiction, such as writing and signature formalities, or any statutory compensation rights for creators.",
+ "final_stop": "end_turn",
+ "usd": 0.035288,
+ "secs": 15.0,
+ "revised": false
+}

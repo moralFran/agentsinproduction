@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:08:18",
+ "calls": [
+  {
+   "text": "**FINANCIAL ADVISOR NON-SOLICITATION**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause lacks a definition for \"any firm client.\" Without this definition, the scope of the non-solicitation restriction is ambiguous and could lead to disputes over whether a specific entity qualifies as a client, potentially rendering the $250,000 damages unenforceable or requiring complex proof.\n*   **Recommendation:** I strongly recommend adding a defined section (e.g., \"Definition of 'Firm Client'\") or referencing a specific Schedule/Exhibit containing that definition to ensure the clause is clear and enforceable. Alternatively, you could define \"firm client\" by reference to a specific definition provided in a prior agreement or exhibit.\n*   **Missing Scope:** The clause restricts solicitation but does not explicitly restrict accepting business from *any* client, even those who are not the Advisor's former clients. While this was requested, it creates a significant commercial gap where the Advisor could accept business from a new client while simultaneously soliciting a former client.\n*   **Enforceability:** The instruction to include only the requested terms means I have omitted \"to the extent permitted by law\" qualifiers. In many jurisdictions, non-solicitation clauses that are overly broad or lack a reasonable connection to the business may be struck down by a court as an unreasonable restraint of trade.",
+   "stop": "stop",
+   "in": 62,
+   "out": 330,
+   "tps": 40.6,
+   "secs": 8.3,
+   "seed": 3714369785
+  }
+ ],
+ "final_text": "**FINANCIAL ADVISOR NON-SOLICITATION**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause lacks a definition for \"any firm client.\" Without this definition, the scope of the non-solicitation restriction is ambiguous and could lead to disputes over whether a specific entity qualifies as a client, potentially rendering the $250,000 damages unenforceable or requiring complex proof.\n*   **Recommendation:** I strongly recommend adding a defined section (e.g., \"Definition of 'Firm Client'\") or referencing a specific Schedule/Exhibit containing that definition to ensure the clause is clear and enforceable. Alternatively, you could define \"firm client\" by reference to a specific definition provided in a prior agreement or exhibit.\n*   **Missing Scope:** The clause restricts solicitation but does not explicitly restrict accepting business from *any* client, even those who are not the Advisor's former clients. While this was requested, it creates a significant commercial gap where the Advisor could accept business from a new client while simultaneously soliciting a former client.\n*   **Enforceability:** The instruction to include only the requested terms means I have omitted \"to the extent permitted by law\" qualifiers. In many jurisdictions, non-solicitation clauses that are overly broad or lack a reasonable connection to the business may be struck down by a court as an unreasonable restraint of trade.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.3,
+ "revised": false
+}

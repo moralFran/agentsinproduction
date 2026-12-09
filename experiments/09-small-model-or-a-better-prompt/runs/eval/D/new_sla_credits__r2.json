@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:02:47",
+ "calls": [
+  {
+   "text": "**Service Level**\n\nThe Provider shall maintain a monthly uptime of 99.5%. If the monthly uptime is at least 98% but below 99.5%, Customer shall receive a credit equal to 5% of that month's hosting fee. If the monthly uptime is below 98%, Customer shall receive a credit equal to 10% of that month's hosting fee. Only one credit shall apply per month. Customer must request such credits within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The definition of \"monthly uptime\" is not provided. Without a clear definition (e.g., uptime divided by 30.44 hours in a month, or uptime defined as \"uptime minus downtime\"), the Provider may be unable to calculate the 98% or 99.5% threshold required to trigger the credit.\n*   **Recommendation:** I strongly recommend adding a definition of \"monthly uptime\" (e.g., \"uptime percentage calculated by dividing the number of hours the service was available by the total number of hours in the month\") to ensure the Provider can accurately assess whether they have met the performance criteria.\n*   **Risk:** The credit mechanism is a \"sole and exclusive remedy\" for \"any downtime.\" This creates a high risk that if the Provider's performance was catastrophic (e.g., 0% uptime), the Customer would receive a credit for a period where the service was completely unusable, potentially allowing the Provider to continue operating without consequence.\n*   **Recommendation:** I strongly recommend changing the last sentence to allow the Customer to choose between service credits or other remedies (such as a refund or a termination right) for the duration of the downtime, or at minimum, \"Service credits are Customer's sole and exclusive remedy for any downtime *provided that such credits shall not limit Customer's right to seek other remedies, including but not limited to termination or refund of fees*.\"",
+   "stop": "stop",
+   "in": 134,
+   "out": 424,
+   "tps": 39.8,
+   "secs": 10.9,
+   "seed": 3073493295
+  }
+ ],
+ "final_text": "**Service Level**\n\nThe Provider shall maintain a monthly uptime of 99.5%. If the monthly uptime is at least 98% but below 99.5%, Customer shall receive a credit equal to 5% of that month's hosting fee. If the monthly uptime is below 98%, Customer shall receive a credit equal to 10% of that month's hosting fee. Only one credit shall apply per month. Customer must request such credits within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The definition of \"monthly uptime\" is not provided. Without a clear definition (e.g., uptime divided by 30.44 hours in a month, or uptime defined as \"uptime minus downtime\"), the Provider may be unable to calculate the 98% or 99.5% threshold required to trigger the credit.\n*   **Recommendation:** I strongly recommend adding a definition of \"monthly uptime\" (e.g., \"uptime percentage calculated by dividing the number of hours the service was available by the total number of hours in the month\") to ensure the Provider can accurately assess whether they have met the performance criteria.\n*   **Risk:** The credit mechanism is a \"sole and exclusive remedy\" for \"any downtime.\" This creates a high risk that if the Provider's performance was catastrophic (e.g., 0% uptime), the Customer would receive a credit for a period where the service was completely unusable, potentially allowing the Provider to continue operating without consequence.\n*   **Recommendation:** I strongly recommend changing the last sentence to allow the Customer to choose between service credits or other remedies (such as a refund or a termination right) for the duration of the downtime, or at minimum, \"Service credits are Customer's sole and exclusive remedy for any downtime *provided that such credits shall not limit Customer's right to seek other remedies, including but not limited to termination or refund of fees*.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.9,
+ "revised": false
+}

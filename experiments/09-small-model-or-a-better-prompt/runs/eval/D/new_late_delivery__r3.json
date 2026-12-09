@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:02:58",
+ "calls": [
+  {
+   "text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Order Price\":** The clause does not define whether \"order's price\" refers to the total contract value, the specific line item value, or the total value of all orders containing the delayed component. This can lead to disputes over the calculation base.\n*   **Risk regarding \"Supplier Invoice\":** The clause allows the Buyer to deduct amounts directly from *any* Supplier invoice without specifying which invoice (e.g., the one corresponding to the specific delayed component or the total contract invoice). This could make the deduction process mechanically complex or unenforceable under certain contract laws.\n*   **Missing \"Notice and Cure\" Mechanism:** The clause imposes immediate liability for delay without requiring the Supplier to provide notice or a chance to cure the delay. This creates a high risk of defaulting on minor administrative errors or minor product defects.\n*   **No Cap on Total Liability:** The 30% cap is a single cap on the total amount the Supplier owes. If the delay extends over a long period (e.g., 60 days) and the delay is caused by the Supplier's negligence rather than external factors, the total liability could be significantly higher than 30% of the *original* price, which might be commercially unviable for the Supplier.\n*   **Recommendation:** I strongly recommend adding a \"Notice and Cure\" requirement (e.g., 30 days of notice followed by an opportunity to cure) and modifying the liability cap to be a \"reasonable estimate\" or adding language that the cap applies to the total amount of delay costs. Alternatively, consider limiting the deduction to amounts actually incurred or requiring a written notice of delay.",
+   "stop": "stop",
+   "in": 85,
+   "out": 418,
+   "tps": 39.8,
+   "secs": 10.7,
+   "seed": 264156893
+  }
+ ],
+ "final_text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Order Price\":** The clause does not define whether \"order's price\" refers to the total contract value, the specific line item value, or the total value of all orders containing the delayed component. This can lead to disputes over the calculation base.\n*   **Risk regarding \"Supplier Invoice\":** The clause allows the Buyer to deduct amounts directly from *any* Supplier invoice without specifying which invoice (e.g., the one corresponding to the specific delayed component or the total contract invoice). This could make the deduction process mechanically complex or unenforceable under certain contract laws.\n*   **Missing \"Notice and Cure\" Mechanism:** The clause imposes immediate liability for delay without requiring the Supplier to provide notice or a chance to cure the delay. This creates a high risk of defaulting on minor administrative errors or minor product defects.\n*   **No Cap on Total Liability:** The 30% cap is a single cap on the total amount the Supplier owes. If the delay extends over a long period (e.g., 60 days) and the delay is caused by the Supplier's negligence rather than external factors, the total liability could be significantly higher than 30% of the *original* price, which might be commercially unviable for the Supplier.\n*   **Recommendation:** I strongly recommend adding a \"Notice and Cure\" requirement (e.g., 30 days of notice followed by an opportunity to cure) and modifying the liability cap to be a \"reasonable estimate\" or adding language that the cap applies to the total amount of delay costs. Alternatively, consider limiting the deduction to amounts actually incurred or requiring a written notice of delay.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.7,
+ "revised": false
+}

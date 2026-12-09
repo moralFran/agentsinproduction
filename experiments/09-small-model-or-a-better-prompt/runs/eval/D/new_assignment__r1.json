@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_assignment",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:52:27",
+ "calls": [
+  {
+   "text": "**Assignment**\n\nProvider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent.\n\nCustomer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion.\n\nAny attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Unilateral Assignment:** The clause grants the Provider the right to assign the agreement to *any* affiliate or acquirer without consent, while simultaneously restricting the Customer from assigning the agreement to *any* entity (including the Provider's own affiliates or acquirers) without consent. This creates a significant imbalance in the rights and obligations of the parties. If the Provider assigns the contract, the Customer may be unable to terminate for cause or enforce performance against the new party, potentially leaving the Provider liable for damages the Customer cannot collect.\n*   **Recommendation:** I strongly recommend reviewing the commercial intent. If the goal is to facilitate a merger/acquisition of the Provider's business, I recommend adding language allowing the Provider to assign the contract, or conversely, if the goal is to ensure the Provider's business is protected by the Customer's rights, I recommend making the assignment rights mutual (e.g., \"Neither party may assign...\").\n*   **Risk regarding \"Void\" Assignment:** The statement \"Any attempted assignment in violation of this clause is void\" is extremely broad and could be interpreted by a court as a \"void ab initio\" (from the start) rather than \"void ab initio\" or \"void ab solute\" (from the start and without effect). Depending on your jurisdiction, a \"void\" clause might be struck down entirely, or conversely, \"inoperative\" clauses are unenforceable only if the original contract is still in effect.\n*   **Recommendation:** I recommend drafting this as \"Any such attempted assignment shall be void and of no force and effect,\" and I recommend specifying whether the original agreement remains in effect or if the whole agreement is terminated.",
+   "stop": "stop",
+   "in": 99,
+   "out": 438,
+   "tps": 40.8,
+   "secs": 10.9,
+   "seed": 2050460209
+  }
+ ],
+ "final_text": "**Assignment**\n\nProvider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent.\n\nCustomer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion.\n\nAny attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Unilateral Assignment:** The clause grants the Provider the right to assign the agreement to *any* affiliate or acquirer without consent, while simultaneously restricting the Customer from assigning the agreement to *any* entity (including the Provider's own affiliates or acquirers) without consent. This creates a significant imbalance in the rights and obligations of the parties. If the Provider assigns the contract, the Customer may be unable to terminate for cause or enforce performance against the new party, potentially leaving the Provider liable for damages the Customer cannot collect.\n*   **Recommendation:** I strongly recommend reviewing the commercial intent. If the goal is to facilitate a merger/acquisition of the Provider's business, I recommend adding language allowing the Provider to assign the contract, or conversely, if the goal is to ensure the Provider's business is protected by the Customer's rights, I recommend making the assignment rights mutual (e.g., \"Neither party may assign...\").\n*   **Risk regarding \"Void\" Assignment:** The statement \"Any attempted assignment in violation of this clause is void\" is extremely broad and could be interpreted by a court as a \"void ab initio\" (from the start) rather than \"void ab initio\" or \"void ab solute\" (from the start and without effect). Depending on your jurisdiction, a \"void\" clause might be struck down entirely, or conversely, \"inoperative\" clauses are unenforceable only if the original contract is still in effect.\n*   **Recommendation:** I recommend drafting this as \"Any such attempted assignment shall be void and of no force and effect,\" and I recommend specifying whether the original agreement remains in effect or if the whole agreement is terminated.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.9,
+ "revised": false
+}

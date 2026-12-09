@@ -1,0 +1,23 @@
+{
+ "id": "tr0170",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:55:06",
+ "tries": [
+  {
+   "text": "**Payment Clause**\n\n1. **Payment Terms.** Customer shall pay all Invoices within 20 days of the invoice date.\n2. **Late Interest.** If any amount due under this Agreement is not paid within 20 days of the invoice date, the overdue amount shall bear interest at 1.5% per 30-day period.\n3. **Suspension of Services.** Provider may suspend the services if any amount is more than 20 days past due.\n4. **No Set-off or Deduction.** Customer must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause grants the Provider an unconditional right to suspend services if *any* amount is more than 20 days past due. In practice, this could allow the Provider to shut down all services (including undisputed portions) based on a single disputed invoice or a minor administrative delay.\n    *   *Recommendation:* I would suggest adding language limiting the right to suspend to undisputed amounts or requiring a notice/cure period before suspension. However, per your instructions, I have kept the term exactly as requested in the draft above.\n*   **Interest Calculation:** The term \"1.5% per 30-day period\" results in an effective annualized rate significantly higher than 1.5% (compounded). While this was your specific instruction, be aware that some jurisdictions cap commercial interest rates or may interpret \"per 30-day period\" differently depending on local usury laws.\n    *   *Recommendation:* Consider clarifying if this is simple or compound interest, or specifying the compounding frequency (e.g., \"compounded monthly\") to avoid ambiguity, though I have adhered strictly to your wording.\n*   **One-Sided Terms:** The Payment, Interest, and Suspension clauses are entirely one-sided in favor of the Provider.\n    *   *Recommendation:* If this is a negotiated Master Services Agreement (MSA), counterparties often resist unilateral suspension rights or one-sided interest clauses. Be prepared for the Customer to push back on the \"suspend\" right or the specific interest calculation method.",
+   "stop": "stop",
+   "in": 385,
+   "out": 451,
+   "tps": 51.9,
+   "secs": 9.0,
+   "seed": 178660723,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment Clause**\n\n1. **Payment Terms.** Customer shall pay all Invoices within 20 days of the invoice date.\n2. **Late Interest.** If any amount due under this Agreement is not paid within 20 days of the invoice date, the overdue amount shall bear interest at 1.5% per 30-day period.\n3. **Suspension of Services.** Provider may suspend the services if any amount is more than 20 days past due.\n4. **No Set-off or Deduction.** Customer must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause grants the Provider an unconditional right to suspend services if *any* amount is more than 20 days past due. In practice, this could allow the Provider to shut down all services (including undisputed portions) based on a single disputed invoice or a minor administrative delay.\n    *   *Recommendation:* I would suggest adding language limiting the right to suspend to undisputed amounts or requiring a notice/cure period before suspension. However, per your instructions, I have kept the term exactly as requested in the draft above.\n*   **Interest Calculation:** The term \"1.5% per 30-day period\" results in an effective annualized rate significantly higher than 1.5% (compounded). While this was your specific instruction, be aware that some jurisdictions cap commercial interest rates or may interpret \"per 30-day period\" differently depending on local usury laws.\n    *   *Recommendation:* Consider clarifying if this is simple or compound interest, or specifying the compounding frequency (e.g., \"compounded monthly\") to avoid ambiguity, though I have adhered strictly to your wording.\n*   **One-Sided Terms:** The Payment, Interest, and Suspension clauses are entirely one-sided in favor of the Provider.\n    *   *Recommendation:* If this is a negotiated Master Services Agreement (MSA), counterparties often resist unilateral suspension rights or one-sided interest clauses. Be prepared for the Customer to push back on the \"suspend\" right or the specific interest calculation method.",
+ "final_stop": "stop"
+}

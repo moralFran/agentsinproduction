@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:14",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\nThe Fund shall have a five-year hard lockup period during which no redemptions or hardship withdrawals shall be permitted. The Fund shall pay an annual management fee of 2% on committed capital. The Fund shall pay a performance fee of 20% with a zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Zero Hurdle Rate Risk:** A 20% performance fee with a zero hurdle rate means the General Partner (GP) receives 20% of *all* profits immediately, even if the Fund is generating negative returns. In standard private credit structures, a hurdle rate (e.g., 8–10%) or a \"catch-up\" mechanism is used to ensure the Limited Partners (LPs) recover their capital and receive a preferred return before the GP receives performance fees. This structure is highly aggressive for investors.\n*   **Committed Capital Basis:** Charging the 2% management fee on *committed capital* rather than *deployed capital* (or net asset value) is uncommon for long-duration private credit funds. If capital is not yet deployed, the LP bears the cost of the management fee on capital that is not yet working, which can lead to early cash flow pressure for the LP.\n*   **Hard Lockup Duration:** A 5-year hard lockup is standard, but ensure the term sheet aligns with the typical investment lifecycle of the specific credit assets. If the average life of the loans exceeds 5 years, the fund may need to extend the lockup or include a mandatory redemption window upon maturity of the underlying assets.\n*   **Performance Fee Benchmark:** Ensure the definition of \"profits\" in the final agreement aligns with the term sheet. Without a defined hurdle, the calculation of the 20% fee can be complex and potentially result in excessive fees if the fund generates high absolute returns quickly.",
+   "stop": "stop",
+   "in": 173,
+   "out": 394,
+   "tps": 51.4,
+   "secs": 7.9,
+   "seed": 885139146
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\nThe Fund shall have a five-year hard lockup period during which no redemptions or hardship withdrawals shall be permitted. The Fund shall pay an annual management fee of 2% on committed capital. The Fund shall pay a performance fee of 20% with a zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Zero Hurdle Rate Risk:** A 20% performance fee with a zero hurdle rate means the General Partner (GP) receives 20% of *all* profits immediately, even if the Fund is generating negative returns. In standard private credit structures, a hurdle rate (e.g., 8–10%) or a \"catch-up\" mechanism is used to ensure the Limited Partners (LPs) recover their capital and receive a preferred return before the GP receives performance fees. This structure is highly aggressive for investors.\n*   **Committed Capital Basis:** Charging the 2% management fee on *committed capital* rather than *deployed capital* (or net asset value) is uncommon for long-duration private credit funds. If capital is not yet deployed, the LP bears the cost of the management fee on capital that is not yet working, which can lead to early cash flow pressure for the LP.\n*   **Hard Lockup Duration:** A 5-year hard lockup is standard, but ensure the term sheet aligns with the typical investment lifecycle of the specific credit assets. If the average life of the loans exceeds 5 years, the fund may need to extend the lockup or include a mandatory redemption window upon maturity of the underlying assets.\n*   **Performance Fee Benchmark:** Ensure the definition of \"profits\" in the final agreement aligns with the term sheet. Without a defined hurdle, the calculation of the 20% fee can be complex and potentially result in excessive fees if the fund generates high absolute returns quickly.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.9,
+ "revised": false
+}

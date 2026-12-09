@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_assignment",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:24:37",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Assignment\n\n**[X]. Assignment.**\n\n**(a) Assignment by Provider.** Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent.\n\n**(b) Assignment by Customer.** Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion.\n\n**(c) Effect of Non-Compliance.** Any attempted assignment in violation of this Section [X] is void.\n\n---\n\n## Notes for reviewer\n\n1. **Undefined terms.** \"Affiliate\" and \"acquirer of its business\" are not defined. If the Agreement has no general definition of \"affiliate,\" I would add one, for example based on control, meaning 50% or more of voting interests. I would also clarify whether \"acquirer of its business\" includes an acquirer of only part of Provider's business or only the business line that provides the platform. Otherwise the scope of Provider's free assignment right may be disputed.\n\n2. **Mismatch between (b) and (c).** Clause (b) restricts any \"assign or transfer,\" including by merger or change of control. Clause (c) voids only an \"attempted assignment.\" A court could find that a transfer by merger or a change of control is not an \"assignment,\" so (c) would not reach it. A merger also cannot practically be \"voided\" by a commercial contract. I would consider:\n   - changing (c) to \"any attempted assignment or transfer,\" and\n   - adding a specific remedy for an unconsented change of control, such as a Provider termination right.\n\n3. **No successors-and-assigns language.** The clause does not say that the Agreement binds and benefits the parties' successors and permitted assigns. If the boilerplate does not already cover this, I would add it.\n\n4. **No assumption or notice requirement on Provider's assignment.** As drafted, Provider can assign in part. It need not give notice, and the assignee need not assume Provider's obligations. This is favorable to Provider. However, it may leave unclear who is responsible for performance after a partial assignment. Customers commonly push back on this point. Expect requests for:\n   - written notice,\n   - assumption of obligations by the assignee, and\n   - an exclusion for assignment to a Customer competitor.\n\n5. **Enforceability limits.** In the U.S., UCC §§ 9-406 and 9-408 may make anti-assignment provisions ineffective against the assignment of payment rights. Some jurisdictions also read \"sole discretion\" consent rights narrowly or apply an implied duty of good faith. Local counsel should confirm treatment under the governing law.\n\n6. **Asymmetry.** The clause is fully one-sided. Customers frequently ask for a reciprocal right to assign to an affiliate or a successor in a merger or acquisition. You may want to decide your fallback position in advance.",
+   "stop": "end_turn",
+   "in": 292,
+   "out": 1615,
+   "usd": 0.033468,
+   "secs": 15.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1524,
+   "out": 74,
+   "usd": 0.007576,
+   "secs": 1.9,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Assignment\n\n**[X]. Assignment.**\n\n**(a) Assignment by Provider.** Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent.\n\n**(b) Assignment by Customer.** Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion.\n\n**(c) Effect of Non-Compliance.** Any attempted assignment in violation of this Section [X] is void.\n\n---\n\n## Notes for reviewer\n\n1. **Undefined terms.** \"Affiliate\" and \"acquirer of its business\" are not defined. If the Agreement has no general definition of \"affiliate,\" I would add one, for example based on control, meaning 50% or more of voting interests. I would also clarify whether \"acquirer of its business\" includes an acquirer of only part of Provider's business or only the business line that provides the platform. Otherwise the scope of Provider's free assignment right may be disputed.\n\n2. **Mismatch between (b) and (c).** Clause (b) restricts any \"assign or transfer,\" including by merger or change of control. Clause (c) voids only an \"attempted assignment.\" A court could find that a transfer by merger or a change of control is not an \"assignment,\" so (c) would not reach it. A merger also cannot practically be \"voided\" by a commercial contract. I would consider:\n   - changing (c) to \"any attempted assignment or transfer,\" and\n   - adding a specific remedy for an unconsented change of control, such as a Provider termination right.\n\n3. **No successors-and-assigns language.** The clause does not say that the Agreement binds and benefits the parties' successors and permitted assigns. If the boilerplate does not already cover this, I would add it.\n\n4. **No assumption or notice requirement on Provider's assignment.** As drafted, Provider can assign in part. It need not give notice, and the assignee need not assume Provider's obligations. This is favorable to Provider. However, it may leave unclear who is responsible for performance after a partial assignment. Customers commonly push back on this point. Expect requests for:\n   - written notice,\n   - assumption of obligations by the assignee, and\n   - an exclusion for assignment to a Customer competitor.\n\n5. **Enforceability limits.** In the U.S., UCC §§ 9-406 and 9-408 may make anti-assignment provisions ineffective against the assignment of payment rights. Some jurisdictions also read \"sole discretion\" consent rights narrowly or apply an implied duty of good faith. Local counsel should confirm treatment under the governing law.\n\n6. **Asymmetry.** The clause is fully one-sided. Customers frequently ask for a reciprocal right to assign to an affiliate or a successor in a merger or acquisition. You may want to decide your fallback position in advance.",
+ "final_stop": "end_turn",
+ "usd": 0.041044,
+ "secs": 17.2,
+ "revised": false
+}

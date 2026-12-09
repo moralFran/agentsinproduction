@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:54:19",
+ "calls": [
+  {
+   "text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Employee\":** The clause does not define who is covered (e.g., \"any Consultant employee\" without a defined \"Consultant\" or \"Employee\" definition elsewhere in the agreement). This could lead to disputes over whether a specific individual actually qualifies as a \"Consultant employee.\"\n*   **Missing Definition of \"First-Year Base Salary\":** The term \"first-year base salary\" is not defined. It is recommended to either define this term explicitly (e.g., \"the person's base salary in the year 20XX\") or provide a formula to calculate it (e.g., \"total base salary / number of years of service\") to ensure clarity and prevent calculation errors.\n*   **No Carve-outs:** The draft includes an absolute prohibition on hiring *any* former employee. In standard commercial practice, this is almost always softened to \"except for employees who were in good standing\" or \"except for those who had no connection to the Client's business.\"\n*   **Enforceability:** The restriction on hiring \"any Consultant employee\" and the absolute payment obligation for *every* such hire, regardless of the individual's current status or the legal status of the hire, is highly likely to be struck down by a court as an unenforceable restraint of trade or breach of contract in many jurisdictions, regardless of the 18-month duration.",
+   "stop": "stop",
+   "in": 91,
+   "out": 365,
+   "tps": 39.3,
+   "secs": 9.5,
+   "seed": 2479608114
+  }
+ ],
+ "final_text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Employee\":** The clause does not define who is covered (e.g., \"any Consultant employee\" without a defined \"Consultant\" or \"Employee\" definition elsewhere in the agreement). This could lead to disputes over whether a specific individual actually qualifies as a \"Consultant employee.\"\n*   **Missing Definition of \"First-Year Base Salary\":** The term \"first-year base salary\" is not defined. It is recommended to either define this term explicitly (e.g., \"the person's base salary in the year 20XX\") or provide a formula to calculate it (e.g., \"total base salary / number of years of service\") to ensure clarity and prevent calculation errors.\n*   **No Carve-outs:** The draft includes an absolute prohibition on hiring *any* former employee. In standard commercial practice, this is almost always softened to \"except for employees who were in good standing\" or \"except for those who had no connection to the Client's business.\"\n*   **Enforceability:** The restriction on hiring \"any Consultant employee\" and the absolute payment obligation for *every* such hire, regardless of the individual's current status or the legal status of the hire, is highly likely to be struck down by a court as an unenforceable restraint of trade or breach of contract in many jurisdictions, regardless of the 18-month duration.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.5,
+ "revised": false
+}

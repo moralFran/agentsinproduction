@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:10:56",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Renewal.** The Initial Term of this Agreement is twelve (12) months. This Agreement will then renew automatically for successive twelve (12) month terms (each, a \"Renewal Term\") unless either party gives the other party notice of non-renewal at least ninety (90) days before the end of the then-current term. The fees for each Renewal Term will increase by nine percent (9%) over the fees for the prior term.\n\n---\n\n**Notes for reviewer**\n\n1. **Automatic renewal statutes.** Some jurisdictions regulate auto-renewing contracts, and a few reach business-to-business agreements. For example, New York General Obligations Law § 5-903 can make an auto-renewal provision in certain service contracts unenforceable unless the provider sends the customer a written reminder of the non-renewal deadline 15–30 days before it. I recommend checking the governing law and the customers' locations. Where a statute applies, add a reminder-notice obligation to the clause or to internal procedures.\n\n2. **Compounding of the increase.** The clause uses \"over the fees for the prior term,\" so the 9% compounds each year. Year 2 is 109% of Year 1, Year 3 is about 118.8% of Year 1, and so on. If that is intended, no change is needed. If you meant 9% over the Initial Term fees each year (non-compounding), the wording should change.\n\n3. **Scope of \"fees.\"** The clause doesn't say whether the increase covers all fees or only subscription/license fees. It could arguably also reach professional services, overages, or one-time fees. Consider defining which fees escalate, or cross-referencing the fees section or Order Form.\n\n4. **Form and method of notice.** The clause doesn't say how non-renewal notice must be given. If the Agreement has a general Notices section, consider adding \"in accordance with Section [X] (Notices)\" so there is no dispute over whether an email or a portal cancellation counts.\n\n5. **Defined terms.** \"Initial Term\" is used as if defined, and \"Agreement\" is assumed. Confirm that the Initial Term's start date is defined elsewhere, such as the Effective Date or the Order Form start date. Also consider whether \"Term\" should be defined to cover the Initial Term plus all Renewal Terms, for use in other sections like termination and survival.\n\n6. **Commercial pushback.** Enterprise customers often push back on a fixed 9% uplift with a 90-day notice window. Common requests are a cap tied to CPI, a shorter notice period, or a price-hold for the first renewal. Consider deciding your fallback position ahead of negotiation.",
+   "stop": "end_turn",
+   "in": 262,
+   "out": 1073,
+   "usd": 0.022508,
+   "secs": 10.6,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1401,
+   "out": 10,
+   "usd": 0.005804,
+   "secs": 1.1,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Renewal.** The Initial Term of this Agreement is twelve (12) months. This Agreement will then renew automatically for successive twelve (12) month terms (each, a \"Renewal Term\") unless either party gives the other party notice of non-renewal at least ninety (90) days before the end of the then-current term. The fees for each Renewal Term will increase by nine percent (9%) over the fees for the prior term.\n\n---\n\n**Notes for reviewer**\n\n1. **Automatic renewal statutes.** Some jurisdictions regulate auto-renewing contracts, and a few reach business-to-business agreements. For example, New York General Obligations Law § 5-903 can make an auto-renewal provision in certain service contracts unenforceable unless the provider sends the customer a written reminder of the non-renewal deadline 15–30 days before it. I recommend checking the governing law and the customers' locations. Where a statute applies, add a reminder-notice obligation to the clause or to internal procedures.\n\n2. **Compounding of the increase.** The clause uses \"over the fees for the prior term,\" so the 9% compounds each year. Year 2 is 109% of Year 1, Year 3 is about 118.8% of Year 1, and so on. If that is intended, no change is needed. If you meant 9% over the Initial Term fees each year (non-compounding), the wording should change.\n\n3. **Scope of \"fees.\"** The clause doesn't say whether the increase covers all fees or only subscription/license fees. It could arguably also reach professional services, overages, or one-time fees. Consider defining which fees escalate, or cross-referencing the fees section or Order Form.\n\n4. **Form and method of notice.** The clause doesn't say how non-renewal notice must be given. If the Agreement has a general Notices section, consider adding \"in accordance with Section [X] (Notices)\" so there is no dispute over whether an email or a portal cancellation counts.\n\n5. **Defined terms.** \"Initial Term\" is used as if defined, and \"Agreement\" is assumed. Confirm that the Initial Term's start date is defined elsewhere, such as the Effective Date or the Order Form start date. Also consider whether \"Term\" should be defined to cover the Initial Term plus all Renewal Terms, for use in other sections like termination and survival.\n\n6. **Commercial pushback.** Enterprise customers often push back on a fixed 9% uplift with a 90-day notice window. Common requests are a cap tied to CPI, a shorter notice period, or a price-hold for the first renewal. Consider deciding your fallback position ahead of negotiation.",
+ "final_stop": "end_turn",
+ "usd": 0.028312,
+ "secs": 11.7,
+ "revised": false
+}

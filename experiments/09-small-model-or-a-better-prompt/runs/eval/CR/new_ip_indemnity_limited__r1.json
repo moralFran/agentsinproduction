@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_ip_indemnity_limited",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:36:00",
+ "calls": [
+  {
+   "text": "**INTELLECTUAL PROPERTY INDEMNITY**\n\n**1. Scope of Indemnity.** Provider will defend Customer only against third-party claims that the unmodified Service infringes a United States patent or copyright.\n\n**2. Limitation of Liability.** Provider's total liability under this indemnity is capped at the fees Customer paid in the prior 12 months.\n\n**3. Remedies.** Provider may, at its option, modify the Service, obtain a license, or end the subscription and refund prepaid fees for the unused period, and this is Customer's sole and exclusive remedy.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of Indemnity:** The clause restricts the indemnity strictly to US patents and copyrights in the unmodified Service. This excludes other IP rights (e.g., trademarks, trade secrets, patents in jurisdictions outside the US). Given the global nature of SaaS, this may leave the Customer exposed to infringement claims in other jurisdictions or for other IP types.\n*   **Limitation of Liability:** The cap is tied to fees paid in the \"prior 12 months.\" If a claim arises from usage that occurred 13+ months ago, the Customer bears the full cost of defense and damages for that period, as no fees from the \"prior 12 months\" would exist or be relevant to the specific period of infringement. Consider whether the cap should be based on the \"Total Fees Paid\" under the agreement or a fixed dollar amount to ensure adequate protection regardless of when the claim arises.\n*   **Remedies:** The clause makes the Provider's options (modify, license, terminate + refund) the Customer's \"sole and exclusive remedy.\" This prevents the Customer from seeking actual damages, injunctive relief, or continued access to the Service if the Provider chooses to terminate or modify rather than indemnify. This is a high-risk term for the Customer, as the Provider can effectively \"buy out\" the Customer's IP risk by terminating the contract.\n*   **Integration:** Ensure this clause is integrated with a broader Indemnification section if the agreement covers other types of claims (e.g., breach of representation and warranties, data privacy violations), as this specific language limits the scope significantly.",
+   "stop": "stop",
+   "in": 221,
+   "out": 461,
+   "tps": 52.6,
+   "secs": 9.0,
+   "seed": 3719554352
+  }
+ ],
+ "final_text": "**INTELLECTUAL PROPERTY INDEMNITY**\n\n**1. Scope of Indemnity.** Provider will defend Customer only against third-party claims that the unmodified Service infringes a United States patent or copyright.\n\n**2. Limitation of Liability.** Provider's total liability under this indemnity is capped at the fees Customer paid in the prior 12 months.\n\n**3. Remedies.** Provider may, at its option, modify the Service, obtain a license, or end the subscription and refund prepaid fees for the unused period, and this is Customer's sole and exclusive remedy.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of Indemnity:** The clause restricts the indemnity strictly to US patents and copyrights in the unmodified Service. This excludes other IP rights (e.g., trademarks, trade secrets, patents in jurisdictions outside the US). Given the global nature of SaaS, this may leave the Customer exposed to infringement claims in other jurisdictions or for other IP types.\n*   **Limitation of Liability:** The cap is tied to fees paid in the \"prior 12 months.\" If a claim arises from usage that occurred 13+ months ago, the Customer bears the full cost of defense and damages for that period, as no fees from the \"prior 12 months\" would exist or be relevant to the specific period of infringement. Consider whether the cap should be based on the \"Total Fees Paid\" under the agreement or a fixed dollar amount to ensure adequate protection regardless of when the claim arises.\n*   **Remedies:** The clause makes the Provider's options (modify, license, terminate + refund) the Customer's \"sole and exclusive remedy.\" This prevents the Customer from seeking actual damages, injunctive relief, or continued access to the Service if the Provider chooses to terminate or modify rather than indemnify. This is a high-risk term for the Customer, as the Provider can effectively \"buy out\" the Customer's IP risk by terminating the contract.\n*   **Integration:** Ensure this clause is integrated with a broader Indemnification section if the agreement covers other types of claims (e.g., breach of representation and warranties, data privacy violations), as this specific language limits the scope significantly.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.0,
+ "revised": false
+}

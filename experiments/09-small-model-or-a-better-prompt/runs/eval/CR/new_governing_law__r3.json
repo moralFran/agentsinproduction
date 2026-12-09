@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:50:10",
+ "calls": [
+  {
+   "text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause designates New York County, New York courts for *all* disputes, including those where New York law might not be the applicable law (e.g., if the contract is found unenforceable under NY law or involves third-party claims). This creates a potential \"jurisdiction gap\" where a party might be sued in NY County courts under a legal regime they did not intend to submit to.\n*   **Recommendation:** Consider drafting the jurisdiction clause to specify that disputes shall be resolved in New York County courts *only to the extent that New York law governs this Agreement*, or alternatively, include a carve-out for claims involving non-United States persons or claims governed by a different applicable law.\n*   **Reasoning:** This ensures that if a court determines NY law does not apply (perhaps due to conflict of laws principles), the forum selection clause may be deemed unenforceable, leaving the parties without a predetermined forum.",
+   "stop": "stop",
+   "in": 200,
+   "out": 277,
+   "tps": 52.3,
+   "secs": 5.5,
+   "seed": 3609490628
+  }
+ ],
+ "final_text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause designates New York County, New York courts for *all* disputes, including those where New York law might not be the applicable law (e.g., if the contract is found unenforceable under NY law or involves third-party claims). This creates a potential \"jurisdiction gap\" where a party might be sued in NY County courts under a legal regime they did not intend to submit to.\n*   **Recommendation:** Consider drafting the jurisdiction clause to specify that disputes shall be resolved in New York County courts *only to the extent that New York law governs this Agreement*, or alternatively, include a carve-out for claims involving non-United States persons or claims governed by a different applicable law.\n*   **Reasoning:** This ensures that if a court determines NY law does not apply (perhaps due to conflict of laws principles), the forum selection clause may be deemed unenforceable, leaving the parties without a predetermined forum.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.5,
+ "revised": false
+}

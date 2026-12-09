@@ -1,0 +1,23 @@
+{
+ "id": "tr0383",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:04:19",
+ "tries": [
+  {
+   "text": "**Service Level.** Supplier shall maintain the Software with 99.95% monthly availability. If monthly availability is below 99.95% but at least 95%, Buyer shall receive a credit equal to 10% of that month's fee. If monthly availability is below 95%, Buyer shall receive a credit equal to 30% of that month's fee. Credits must be claimed within 30 days after month end. Credits are Buyer's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Risk on Sole Remedy:** The clause states credits are the \"sole remedy,\" which prevents the Buyer from seeking damages for lost data, business interruption, or consequential losses if the service failure causes severe harm. In high-stakes software agreements, this is often a deal-breaker for the Buyer; consider whether to add language allowing for termination or damages in cases of repeated or catastrophic failure, or if the Buyer needs to negotiate a higher availability target to reduce the frequency of credits.\n*   **Ambiguity in \"Monthly Availability\":** The clause assumes the calculation method for \"monthly availability\" (e.g., uptime divided by total minutes in the month) is standard industry practice (often excluding scheduled maintenance). If your operations team intends to exclude maintenance windows from the calculation, this definition should be explicitly included here or in a separate Exhibit, as the current language does not specify what constitutes \"availability.\"\n*   **Credit Application Mechanics:** The draft states the Buyer \"shall receive\" a credit but does not specify how or when that credit is applied (e.g., applied to future invoices, refunded to the Buyer, or used as a discount on the current invoice). Clarifying the mechanism could reduce administrative friction and dispute resolution later.",
+   "stop": "stop",
+   "in": 430,
+   "out": 363,
+   "tps": 50.0,
+   "secs": 7.7,
+   "seed": 1477955298,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level.** Supplier shall maintain the Software with 99.95% monthly availability. If monthly availability is below 99.95% but at least 95%, Buyer shall receive a credit equal to 10% of that month's fee. If monthly availability is below 95%, Buyer shall receive a credit equal to 30% of that month's fee. Credits must be claimed within 30 days after month end. Credits are Buyer's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Risk on Sole Remedy:** The clause states credits are the \"sole remedy,\" which prevents the Buyer from seeking damages for lost data, business interruption, or consequential losses if the service failure causes severe harm. In high-stakes software agreements, this is often a deal-breaker for the Buyer; consider whether to add language allowing for termination or damages in cases of repeated or catastrophic failure, or if the Buyer needs to negotiate a higher availability target to reduce the frequency of credits.\n*   **Ambiguity in \"Monthly Availability\":** The clause assumes the calculation method for \"monthly availability\" (e.g., uptime divided by total minutes in the month) is standard industry practice (often excluding scheduled maintenance). If your operations team intends to exclude maintenance windows from the calculation, this definition should be explicitly included here or in a separate Exhibit, as the current language does not specify what constitutes \"availability.\"\n*   **Credit Application Mechanics:** The draft states the Buyer \"shall receive\" a credit but does not specify how or when that credit is applied (e.g., applied to future invoices, refunded to the Buyer, or used as a discount on the current invoice). Clarifying the mechanism could reduce administrative friction and dispute resolution later.",
+ "final_stop": "stop"
+}

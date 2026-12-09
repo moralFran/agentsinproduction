@@ -1,0 +1,23 @@
+{
+ "id": "tr0327",
+ "family": "warranty",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:19:49",
+ "tries": [
+  {
+   "text": "**WARRANTY**\n\n**1. Warranty.** Provider warrants that the Software will materially conform to its documentation for 90 days after delivery.\n\n**2. Remedies.** Customer's only remedy for any breach of this Warranty is repair or replacement of the nonconforming item.\n\n**3. Disclaimer of Other Warranties.** All other warranties, whether express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement, are expressly disclaimed.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Permitted by Law\" Qualifier.** The draft contains an absolute disclaimer of all other warranties without qualifying it with \"to the extent permitted by law\" or \"subject to applicable law.\"\n    *   **Why:** Many jurisdictions (including those adhering to the UCC in the US or the Sale of Goods Act in the UK) mandate that certain implied warranties (like merchantability and fitness for a particular purpose) cannot be disclaimed or are limited to the duration of the express warranty. Without the qualifier, this clause may be void in many jurisdictions, rendering the entire Warranty section unenforceable and exposing the Provider to liability for all implied warranties indefinitely.\n    *   **Recommendation:** Modify Section 3 to read: \"All other warranties... are expressly disclaimed, to the extent permitted by applicable law.\"\n\n*   **Risk: Short Warranty Period vs. Implied Warranty Duration.** The express warranty is limited to 90 days.\n    *   **Why:** In many legal frameworks, if an express warranty is shorter than the duration of a statutory implied warranty, the implied warranty may still apply for the longer statutory period, or the disclaimer may be ineffective if it attempts to disclaim the implied warranty for a period longer than the express warranty.\n    *   **Recommendation:** Ensure the 90-day period is consistent with local statutory requirements for implied warranties (e.g., often 1 year or longer for software). If this is a specific commercial negotiation where the Customer accepts the 90-day term, keep as is, but be aware of potential enforceability issues.",
+   "stop": "stop",
+   "in": 336,
+   "out": 448,
+   "tps": 52.0,
+   "secs": 9.0,
+   "seed": 484157609,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**WARRANTY**\n\n**1. Warranty.** Provider warrants that the Software will materially conform to its documentation for 90 days after delivery.\n\n**2. Remedies.** Customer's only remedy for any breach of this Warranty is repair or replacement of the nonconforming item.\n\n**3. Disclaimer of Other Warranties.** All other warranties, whether express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement, are expressly disclaimed.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Permitted by Law\" Qualifier.** The draft contains an absolute disclaimer of all other warranties without qualifying it with \"to the extent permitted by law\" or \"subject to applicable law.\"\n    *   **Why:** Many jurisdictions (including those adhering to the UCC in the US or the Sale of Goods Act in the UK) mandate that certain implied warranties (like merchantability and fitness for a particular purpose) cannot be disclaimed or are limited to the duration of the express warranty. Without the qualifier, this clause may be void in many jurisdictions, rendering the entire Warranty section unenforceable and exposing the Provider to liability for all implied warranties indefinitely.\n    *   **Recommendation:** Modify Section 3 to read: \"All other warranties... are expressly disclaimed, to the extent permitted by applicable law.\"\n\n*   **Risk: Short Warranty Period vs. Implied Warranty Duration.** The express warranty is limited to 90 days.\n    *   **Why:** In many legal frameworks, if an express warranty is shorter than the duration of a statutory implied warranty, the implied warranty may still apply for the longer statutory period, or the disclaimer may be ineffective if it attempts to disclaim the implied warranty for a period longer than the express warranty.\n    *   **Recommendation:** Ensure the 90-day period is consistent with local statutory requirements for implied warranties (e.g., often 1 year or longer for software). If this is a specific commercial negotiation where the Customer accepts the 90-day term, keep as is, but be aware of potential enforceability issues.",
+ "final_stop": "stop"
+}

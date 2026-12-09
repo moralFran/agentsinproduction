@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:29",
+ "calls": [
+  {
+   "text": "**Service Level**\n\n1. **Uptime Target.** The Provider shall target a monthly uptime of 99.5%.\n2. **Service Credits.** If the monthly uptime is at least 98% but below 99.5%, the Customer shall receive a credit of 5% of that month's hosting fee. If the monthly uptime is below 98%, the credit shall be 10% of that month's hosting fee instead. Only one credit shall apply per month.\n3. **Credit Request Deadline.** Credits must be requested within 15 days after the end of the month.\n4. **Exclusive Remedy.** Service credits are the Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Sole and Exclusive Remedy\":** Clause 4 states that service credits are the *exclusive* remedy for *any* downtime. This creates a significant risk for the Customer because it prevents them from seeking other legal remedies (such as termination of the agreement, damages for lost data, or claims for consequential damages) even in cases of severe, prolonged, or negligent outages where 99.5% uptime is not met or where the 10% credit is insufficient to cover actual losses.\n    *   **Recommendation:** Consider adding language allowing for termination if uptime falls below a certain threshold (e.g., 95% or 90%) or if the Provider fails to deliver a specific number of consecutive months of service. Additionally, consider removing \"exclusive\" or adding an exception for gross negligence or willful misconduct to allow for broader claims.\n*   **Ambiguity on \"Hosting Fee\":** The credit is calculated as a percentage of \"that month's hosting fee.\" It is unclear if this refers to the fixed monthly fee, the prorated fee for the specific days of downtime, or the total amount invoiced for the month including any additional charges.\n    *   **Recommendation:** Clarify whether the credit is based on the base monthly fee or the total amount payable for the specific service month in question to avoid calculation disputes.\n*   **Credit Application Mechanics:** The draft states the Customer receives a credit but does not specify how the credit is applied (e.g., applied to future invoices, issued as a refund, or used as a discount on the next invoice).\n    *   **Recommendation:** Specify the mechanism for applying the credit to ensure the Customer can effectively utilize it (e.g., \"credited against future invoices\" or \"issued as a refund within 30 days\").",
+   "stop": "stop",
+   "in": 239,
+   "out": 537,
+   "tps": 51.9,
+   "secs": 10.6,
+   "seed": 1583665052
+  }
+ ],
+ "final_text": "**Service Level**\n\n1. **Uptime Target.** The Provider shall target a monthly uptime of 99.5%.\n2. **Service Credits.** If the monthly uptime is at least 98% but below 99.5%, the Customer shall receive a credit of 5% of that month's hosting fee. If the monthly uptime is below 98%, the credit shall be 10% of that month's hosting fee instead. Only one credit shall apply per month.\n3. **Credit Request Deadline.** Credits must be requested within 15 days after the end of the month.\n4. **Exclusive Remedy.** Service credits are the Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Sole and Exclusive Remedy\":** Clause 4 states that service credits are the *exclusive* remedy for *any* downtime. This creates a significant risk for the Customer because it prevents them from seeking other legal remedies (such as termination of the agreement, damages for lost data, or claims for consequential damages) even in cases of severe, prolonged, or negligent outages where 99.5% uptime is not met or where the 10% credit is insufficient to cover actual losses.\n    *   **Recommendation:** Consider adding language allowing for termination if uptime falls below a certain threshold (e.g., 95% or 90%) or if the Provider fails to deliver a specific number of consecutive months of service. Additionally, consider removing \"exclusive\" or adding an exception for gross negligence or willful misconduct to allow for broader claims.\n*   **Ambiguity on \"Hosting Fee\":** The credit is calculated as a percentage of \"that month's hosting fee.\" It is unclear if this refers to the fixed monthly fee, the prorated fee for the specific days of downtime, or the total amount invoiced for the month including any additional charges.\n    *   **Recommendation:** Clarify whether the credit is based on the base monthly fee or the total amount payable for the specific service month in question to avoid calculation disputes.\n*   **Credit Application Mechanics:** The draft states the Customer receives a credit but does not specify how the credit is applied (e.g., applied to future invoices, issued as a refund, or used as a discount on the next invoice).\n    *   **Recommendation:** Specify the mechanism for applying the credit to ensure the Customer can effectively utilize it (e.g., \"credited against future invoices\" or \"issued as a refund within 30 days\").",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.6,
+ "revised": false
+}

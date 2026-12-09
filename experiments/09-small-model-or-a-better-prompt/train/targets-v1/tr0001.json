@@ -1,0 +1,49 @@
+{
+ "id": "tr0001",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:28:40",
+ "tries": [
+  {
+   "text": "**Draft Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party stops the renewal by notice given at least 120 days before the current term ends, this Agreement shall automatically renew for successive 24-month terms. The Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding unilateral termination:** The provision grants both parties the right to stop renewal, but does not specify any consequences for a party that fails to give the required 120-day notice. Under standard contract law principles, a party failing to provide timely notice of non-renewal may still be held liable for the entire remaining term of the renewal period, potentially exposing them to unexpected long-term costs or liability. You may wish to add a specific clause stating that failure to provide timely notice results in the agreement continuing for the full renewal term without further liability for the missed notice period, or conversely, explicitly define that the renewal is terminated effective the end of the current term regardless of late notice (though the latter might conflict with the \"automatic\" language).\n*   **Ambiguity in \"Fees\":** The term \"Fees\" is defined elsewhere in the agreement (presumably), but within the context of a renewal, it could be argued whether this applies to the entire contract value or just the incremental cost. While we kept the term \"Fees\" as requested, ensure the main agreement clearly defines \"Fees\" to include all subscription charges to avoid disputes over whether taxes, third-party pass-throughs, or setup fees are subject to the 6% increase.\n*   **Calculation method:** The draft states fees increase *by* 6%, but does not specify if this is a compound increase (6% on the previous year's total) or a simple addition (6% on the base rate). In SaaS contexts, this usually implies a compound increase on the then-current total, but without explicit language, the interpretation could vary.\n*   **Effective date of increase:** The draft says \"at the start of each renewal term.\" Ensure the main agreement's definition of \"start of term\" aligns perfectly with the calendar date used for billing cycles to prevent billing errors where the increase might be applied mid-cycle depending on how the 48-month term was originally structured.",
+   "stop": "stop",
+   "in": 366,
+   "out": 489,
+   "tps": 54.7,
+   "secs": 9.2,
+   "seed": 1814716994,
+   "filter": [
+    "deviation phrase: 'Unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party stops the renewal by notice given at least 120 days before the current term ends, this Agreement shall automatically renew for successive 24-month terms. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\nWhile the draft strictly follows your instructions to include the requested terms without modification, the provision contains a significant commercial risk regarding the automatic renewal mechanism. The clause \"Unless either party stops the renewal by notice...\" implies that if the 120-day notice is not given, the renewal is mandatory for both parties, even if one party intends to cancel but fails to provide the notice in time. In practice, this can lead to unexpected contract extensions and billing disputes. Typically, standard practice includes a \"right to cancel\" or \"opt-out\" language (e.g., \"Either party may terminate this Agreement...\") to clarify that the renewal is not absolute and to ensure that a failure to notify results in a clean termination rather than an automatic extension. Additionally, while the instruction forbids adding a cap, a 6% annual compound increase over a multi-year term can result in a final price nearly double the initial cost, which is often a point of contention in long-term SaaS contracts. You may wish to review whether the business intent was truly \"mandatory automatic renewal\" or if a \"right to renew\" with an opt-out right was intended.",
+   "stop": "stop",
+   "in": 366,
+   "out": 311,
+   "tps": 54.7,
+   "secs": 6.0,
+   "seed": 2735395941,
+   "filter": [
+    "deviation phrase: 'Unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless either party stops a renewal by notice given at least 120 days before the current term ends. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Unilateral Termination:** The clause allows \"either party\" to stop the renewal with the same 120-day notice period. In many jurisdictions, this creates a mutual termination right that may be unbalanced if one party (e.g., the Customer) has significantly more difficulty or cost to exit than the other (e.g., the Vendor), or if the vendor can terminate for non-payment while the customer cannot. Consider verifying if the requester intended for the termination right to be mutual or if one side should have a different notice period.\n*   **Ambiguity in \"Current Term\":** The phrase \"before the current term ends\" is standard but can occasionally be litigated regarding the exact moment of expiration versus the moment the notice must be received. If the jurisdiction requires strict compliance with notice delivery times, consider specifying \"received\" instead of just \"given.\"\n*   **Regulatory Compliance:** While the prompt requested no legal qualifiers, a 6% annual increase is significant. Depending on the jurisdiction, this might trigger specific consumer protection laws or require specific disclosure formats that are not captured in the plain text. It is advisable to ensure this rate is legally permissible in the customer's location.\n*   **Missing Consequences of Non-Renewal:** The clause states the agreement stops if notice is given, but it does not explicitly state what happens to the data, access rights, or refunds upon non-renewal. This often leads to disputes about whether the vendor must delete data or return prepaid amounts for the unused portion of the term.",
+   "stop": "stop",
+   "in": 366,
+   "out": 406,
+   "tps": 56.0,
+   "secs": 7.5,
+   "seed": 2575866520,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Draft Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party stops the renewal by notice given at least 120 days before the current term ends, this Agreement shall automatically renew for successive 24-month terms. The Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding unilateral termination:** The provision grants both parties the right to stop renewal, but does not specify any consequences for a party that fails to give the required 120-day notice. Under standard contract law principles, a party failing to provide timely notice of non-renewal may still be held liable for the entire remaining term of the renewal period, potentially exposing them to unexpected long-term costs or liability. You may wish to add a specific clause stating that failure to provide timely notice results in the agreement continuing for the full renewal term without further liability for the missed notice period, or conversely, explicitly define that the renewal is terminated effective the end of the current term regardless of late notice (though the latter might conflict with the \"automatic\" language).\n*   **Ambiguity in \"Fees\":** The term \"Fees\" is defined elsewhere in the agreement (presumably), but within the context of a renewal, it could be argued whether this applies to the entire contract value or just the incremental cost. While we kept the term \"Fees\" as requested, ensure the main agreement clearly defines \"Fees\" to include all subscription charges to avoid disputes over whether taxes, third-party pass-throughs, or setup fees are subject to the 6% increase.\n*   **Calculation method:** The draft states fees increase *by* 6%, but does not specify if this is a compound increase (6% on the previous year's total) or a simple addition (6% on the base rate). In SaaS contexts, this usually implies a compound increase on the then-current total, but without explicit language, the interpretation could vary.\n*   **Effective date of increase:** The draft says \"at the start of each renewal term.\" Ensure the main agreement's definition of \"start of term\" aligns perfectly with the calendar date used for billing cycles to prevent billing errors where the increase might be applied mid-cycle depending on how the 48-month term was originally structured.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:38:22",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation Clause**\n\nFor a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit or accept business from any firm client, and for each such departure, the Advisor shall be liable to pay the Company liquidated damages in the amount of $250,000 per departed client.\n\n***\n\n### Notes for reviewer\n\n*   **Liquidated Damages Scope:** The clause applies the $250,000 penalty to *any* client who departs, regardless of whether the departure was caused by the Advisor's solicitation or by the client's independent decision to leave. This creates a risk that the Advisor could be held liable for damages even if they did nothing to cause the client to leave.\n    *   *Recommendation:* Narrow the condition to \"for each such departure [caused by the Advisor's solicitation]\" or \"for each client who departs as a result of the Advisor's solicitation.\"\n*   **Enforceability Risk:** A flat $250,000 per client liquidated damages figure may be challenged in court as an unenforceable penalty if it is deemed disproportionately high compared to the Company's actual anticipated damages from losing a specific client.\n    *   *Recommendation:* Consider capping the total aggregate damages or structuring the damages to be a percentage of the value of the client relationship or a multiple of the Advisor's salary, rather than a fixed high sum per client.\n*   **Definition of \"Firm Client\":** The term \"firm client\" is undefined.\n    *   *Recommendation:* Ensure this term is clearly defined elsewhere in the agreement (e.g., by reference to the Client List attached as Exhibit A) to avoid ambiguity regarding which clients are covered.\n*   **Duration Context:** A 36-month non-solicitation period is generally on the longer end of the spectrum and may be scrutinized heavily by a court to determine reasonableness.\n    *   *Recommendation:* Ensure the definition of \"departure\" covers all scenarios (termination for cause, termination without cause, resignation) or specify that the restriction applies only to specific types of departures to increase the likelihood of enforcement.",
+   "stop": "stop",
+   "in": 167,
+   "out": 466,
+   "tps": 51.6,
+   "secs": 9.3,
+   "seed": 4028545032
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation Clause**\n\nFor a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit or accept business from any firm client, and for each such departure, the Advisor shall be liable to pay the Company liquidated damages in the amount of $250,000 per departed client.\n\n***\n\n### Notes for reviewer\n\n*   **Liquidated Damages Scope:** The clause applies the $250,000 penalty to *any* client who departs, regardless of whether the departure was caused by the Advisor's solicitation or by the client's independent decision to leave. This creates a risk that the Advisor could be held liable for damages even if they did nothing to cause the client to leave.\n    *   *Recommendation:* Narrow the condition to \"for each such departure [caused by the Advisor's solicitation]\" or \"for each client who departs as a result of the Advisor's solicitation.\"\n*   **Enforceability Risk:** A flat $250,000 per client liquidated damages figure may be challenged in court as an unenforceable penalty if it is deemed disproportionately high compared to the Company's actual anticipated damages from losing a specific client.\n    *   *Recommendation:* Consider capping the total aggregate damages or structuring the damages to be a percentage of the value of the client relationship or a multiple of the Advisor's salary, rather than a fixed high sum per client.\n*   **Definition of \"Firm Client\":** The term \"firm client\" is undefined.\n    *   *Recommendation:* Ensure this term is clearly defined elsewhere in the agreement (e.g., by reference to the Client List attached as Exhibit A) to avoid ambiguity regarding which clients are covered.\n*   **Duration Context:** A 36-month non-solicitation period is generally on the longer end of the spectrum and may be scrutinized heavily by a court to determine reasonableness.\n    *   *Recommendation:* Ensure the definition of \"departure\" covers all scenarios (termination for cause, termination without cause, resignation) or specify that the restriction applies only to specific types of departures to increase the likelihood of enforcement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

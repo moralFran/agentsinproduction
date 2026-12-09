@@ -1,0 +1,35 @@
+{
+ "id": "tr0021",
+ "family": "warranty",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:48:23",
+ "tries": [
+  {
+   "text": "**WARRANTY.** CARRIER warrants that the Services will materially conform to its documentation for a period of 30 days after delivery. If the Services do not so conform, Shipper's sole and exclusive remedy shall be repair or replacement of the nonconforming item. CARRIER expressly disclaims all other warranties, whether oral, written, statutory, or implied, including but not limited to any implied warranties of merchantability or fitness for a particular purpose.\n\n**Notes for reviewer**\n*   **Risk:** The clause contains a \"savings clause\" (\"including but not limited to\"), which contradicts your instruction to add no exceptions or qualifiers. This phrasing creates ambiguity regarding whether the disclaimer covers *all* other warranties or only those that might otherwise be implied, potentially weakening the disclaimer's effectiveness.\n*   **Recommendation:** Remove the phrase \"including but not limited to\" and any specific examples of implied warranties. The text should state strictly: \"CARRIER expressly disclaims all other warranties, whether oral, written, statutory, or implied.\" This aligns with your instruction to not add exceptions or carve-outs and ensures the disclaimer is absolute as requested.\n*   **Risk:** The term \"Shipper's only remedy\" is slightly less precise than \"Shipper's sole and exclusive remedy.\" While likely intended to be the same, legal drafts often prefer \"sole and exclusive\" to eliminate any argument that other remedies exist.\n*   **Recommendation:** Change \"only remedy\" to \"sole and exclusive remedy\" to ensure the limitation is unambiguous, provided this aligns with your internal terminology standards. If you strictly must keep \"only remedy\" verbatim as per your instruction to put every term exactly as given, then the draft above remains correct, but be aware it is less robust than the standard \"sole and exclusive\" phrasing.",
+   "stop": "stop",
+   "in": 375,
+   "out": 377,
+   "tps": 53.0,
+   "secs": 7.4,
+   "seed": 1291513490,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**WARRANTY.** Carrier warrants that the Services will materially conform to its documentation for a period of 30 days after delivery. If any Service fails to so conform, Shipper's sole and exclusive remedy is repair or replacement of the nonconforming item. Carrier expressly disclaims all other warranties, whether statutory, implied, or otherwise.\n\n**Notes for reviewer**\nWhile this draft adheres strictly to your commercial terms, the \"sole and exclusive remedy\" of repair or replacement may be legally unenforceable in many jurisdictions if the nonconforming item cannot be reasonably repaired or replaced within the 30-day window or if the defect renders the item permanently unusable. Additionally, some jurisdictions (such as California in the US) have \"implied warranty\" laws that may limit the ability to disclaim all warranties entirely, potentially rendering the \"All other warranties disclaimed\" language void to the extent it conflicts with mandatory consumer protection statutes. You may wish to consider adding \"to the extent permitted by law\" qualifiers or explicitly carving out statutory warranties to ensure the clause is enforceable where executed, though this would deviate from your current instruction to exclude such qualifiers.",
+   "stop": "stop",
+   "in": 375,
+   "out": 238,
+   "tps": 53.1,
+   "secs": 4.8,
+   "seed": 3685934392,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**WARRANTY.** Carrier warrants that the Services will materially conform to its documentation for a period of 30 days after delivery. If any Service fails to so conform, Shipper's sole and exclusive remedy is repair or replacement of the nonconforming item. Carrier expressly disclaims all other warranties, whether statutory, implied, or otherwise.\n\n**Notes for reviewer**\nWhile this draft adheres strictly to your commercial terms, the \"sole and exclusive remedy\" of repair or replacement may be legally unenforceable in many jurisdictions if the nonconforming item cannot be reasonably repaired or replaced within the 30-day window or if the defect renders the item permanently unusable. Additionally, some jurisdictions (such as California in the US) have \"implied warranty\" laws that may limit the ability to disclaim all warranties entirely, potentially rendering the \"All other warranties disclaimed\" language void to the extent it conflicts with mandatory consumer protection statutes. You may wish to consider adding \"to the extent permitted by law\" qualifiers or explicitly carving out statutory warranties to ensure the clause is enforceable where executed, though this would deviate from your current instruction to exclude such qualifiers.",
+ "final_stop": "stop"
+}

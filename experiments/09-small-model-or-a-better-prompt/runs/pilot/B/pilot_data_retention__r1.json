@@ -1,0 +1,35 @@
+{
+ "prompt_id": "pilot_data_retention",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "t": "2026-12-08T09:57:28",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Data Retention**\n\n**X.1 Raw Event Data.** Provider will retain Customer's raw event data for thirteen (13) months and will then automatically delete it.\n\n**X.2 Aggregated and Anonymized Data.** Provider may retain aggregated and anonymized data derived from Customer's raw event data indefinitely and may use that data to improve Provider's products.\n\n---\n\n### Notes for reviewer\n\n1. **Start of the 13-month period.** The clause doesn't say when the 13 months begins: on collection of each event, on receipt by Provider, or at another point. I'd add \"measured from the date each item of raw event data is collected by Provider\" so deletion runs on a rolling, per-record basis.\n\n2. **Undefined \"raw event data.\"** The term isn't defined here. I'd tie it to an existing definition in the agreement or add one, so it's clear which data the 13-month deletion covers.\n\n3. **Undefined \"aggregated and anonymized.\"** Without a standard, the parties may disagree about whether particular derived data qualifies for indefinite retention. I'd consider:\n   - defining it as data that does not identify, and cannot reasonably be used to identify, Customer, any individual, or any device; and\n   - adding a commitment by Provider not to attempt re-identification.\n\n   If personal data is involved, a weak standard could leave the \"anonymized\" data still regulated under laws like the GDPR or CCPA.\n\n4. **Backups and archives.** \"Automatically delete\" may be read to cover backup copies, which often can't be purged on that schedule. I'd consider stating how backups are handled, for example deletion in the ordinary course of backup rotation, with the data kept inaccessible until then. That would be a substantive change, so it needs sign-off.\n\n5. **Legal holds and statutory retention.** As drafted, the clause requires deletion even if Provider must keep data because of a litigation hold, subpoena, or legal obligation. Provider may want an exception for this. It's a commercial decision, so I haven't added one.\n\n6. **Termination and earlier deletion.** The clause doesn't address:\n   - what happens to raw event data if the agreement ends before 13 months pass;\n   - whether Customer can request earlier deletion; or\n   - whether Customer can export data before it is deleted.\n\n   I'd check how these interact with any termination or data-return provisions elsewhere in the agreement.\n\n7. **Deletion certification.** Customer may want Provider to confirm deletion in writing on request.\n\n8. **Scope of use rights.** \"Improve Provider's products\" doesn't state whether it covers:\n   - developing new products;\n   - sharing derived data with third parties; or\n   - commercializing derived data, such as benchmarking reports.\n\n   It also doesn't say who owns the derived data. Both parties may want this clarified, with each side preferring the opposite answer.\n\n9. **Conflict with other documents.** I'd check consistency with the agreement's confidentiality clause, any Data Processing Agreement, and Customer's privacy notices. Indefinite retention and product-improvement use may conflict with purpose-limitation or confidentiality commitments elsewhere. An order-of-precedence provision may be needed.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1580,
+   "usd": 0.032548,
+   "secs": 17.2,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1568,
+   "out": 10,
+   "usd": 0.006472,
+   "secs": 1.2,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Data Retention**\n\n**X.1 Raw Event Data.** Provider will retain Customer's raw event data for thirteen (13) months and will then automatically delete it.\n\n**X.2 Aggregated and Anonymized Data.** Provider may retain aggregated and anonymized data derived from Customer's raw event data indefinitely and may use that data to improve Provider's products.\n\n---\n\n### Notes for reviewer\n\n1. **Start of the 13-month period.** The clause doesn't say when the 13 months begins: on collection of each event, on receipt by Provider, or at another point. I'd add \"measured from the date each item of raw event data is collected by Provider\" so deletion runs on a rolling, per-record basis.\n\n2. **Undefined \"raw event data.\"** The term isn't defined here. I'd tie it to an existing definition in the agreement or add one, so it's clear which data the 13-month deletion covers.\n\n3. **Undefined \"aggregated and anonymized.\"** Without a standard, the parties may disagree about whether particular derived data qualifies for indefinite retention. I'd consider:\n   - defining it as data that does not identify, and cannot reasonably be used to identify, Customer, any individual, or any device; and\n   - adding a commitment by Provider not to attempt re-identification.\n\n   If personal data is involved, a weak standard could leave the \"anonymized\" data still regulated under laws like the GDPR or CCPA.\n\n4. **Backups and archives.** \"Automatically delete\" may be read to cover backup copies, which often can't be purged on that schedule. I'd consider stating how backups are handled, for example deletion in the ordinary course of backup rotation, with the data kept inaccessible until then. That would be a substantive change, so it needs sign-off.\n\n5. **Legal holds and statutory retention.** As drafted, the clause requires deletion even if Provider must keep data because of a litigation hold, subpoena, or legal obligation. Provider may want an exception for this. It's a commercial decision, so I haven't added one.\n\n6. **Termination and earlier deletion.** The clause doesn't address:\n   - what happens to raw event data if the agreement ends before 13 months pass;\n   - whether Customer can request earlier deletion; or\n   - whether Customer can export data before it is deleted.\n\n   I'd check how these interact with any termination or data-return provisions elsewhere in the agreement.\n\n7. **Deletion certification.** Customer may want Provider to confirm deletion in writing on request.\n\n8. **Scope of use rights.** \"Improve Provider's products\" doesn't state whether it covers:\n   - developing new products;\n   - sharing derived data with third parties; or\n   - commercializing derived data, such as benchmarking reports.\n\n   It also doesn't say who owns the derived data. Both parties may want this clarified, with each side preferring the opposite answer.\n\n9. **Conflict with other documents.** I'd check consistency with the agreement's confidentiality clause, any Data Processing Agreement, and Customer's privacy notices. Indefinite retention and product-improvement use may conflict with purpose-limitation or confidentiality commitments elsewhere. An order-of-precedence provision may be needed.",
+ "final_stop": "end_turn",
+ "usd": 0.03902,
+ "secs": 18.4,
+ "revised": false
+}

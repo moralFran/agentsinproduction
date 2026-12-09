@@ -1,0 +1,23 @@
+{
+ "id": "tr0281",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:43:42",
+ "tries": [
+  {
+   "text": "**Service Level.** The Provider shall maintain the Service with 99% monthly availability. If monthly availability is less than 99% but at least 97%, Customer shall receive a credit equal to 15% of that month's fee. If monthly availability is below 97%, Customer shall receive a credit equal to 25% of that month's fee. Customer must claim all credits within 10 days after the end of the month in which the unavailability occurred. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Sole Remedy Risk:** The clause states credits are the \"sole remedy,\" which may prevent the Customer from seeking damages for consequential losses or terminating the agreement if the unavailability is severe or repeated. In many jurisdictions, excluding consequential damages or limiting remedies to credits alone may be unenforceable or contrary to public policy, especially in cases of gross negligence or willful misconduct. Consider whether you want to retain the \"sole remedy\" language or add language preserving the Customer's right to pursue other legal remedies (e.g., termination for material breach or damages for data loss) in specific scenarios.\n*   **Calculation Ambiguity:** The draft does not define how \"99% monthly availability\" is calculated (e.g., is it uptime percentage, downtime percentage, or transaction success rate?). This could lead to disputes over whether the threshold was met. It is advisable to include a definition of \"Availability\" or the specific calculation methodology.\n*   **Proration/Refund Mechanics:** The draft specifies a \"credit\" but does not explain how that credit is applied (e.g., applied to future invoices or issued as a refund). Clarifying the mechanism and timing of the credit application can prevent billing disputes.\n*   **Force Majeure/Exclusions:** The clause does not exclude events beyond the Provider's reasonable control (e.g., natural disasters, government actions, customer-caused outages). Without these exceptions, the Provider might be liable for unavailability they cannot prevent, which could be commercially unreasonable.",
+   "stop": "stop",
+   "in": 420,
+   "out": 430,
+   "tps": 51.5,
+   "secs": 8.8,
+   "seed": 4158632550,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level.** The Provider shall maintain the Service with 99% monthly availability. If monthly availability is less than 99% but at least 97%, Customer shall receive a credit equal to 15% of that month's fee. If monthly availability is below 97%, Customer shall receive a credit equal to 25% of that month's fee. Customer must claim all credits within 10 days after the end of the month in which the unavailability occurred. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Sole Remedy Risk:** The clause states credits are the \"sole remedy,\" which may prevent the Customer from seeking damages for consequential losses or terminating the agreement if the unavailability is severe or repeated. In many jurisdictions, excluding consequential damages or limiting remedies to credits alone may be unenforceable or contrary to public policy, especially in cases of gross negligence or willful misconduct. Consider whether you want to retain the \"sole remedy\" language or add language preserving the Customer's right to pursue other legal remedies (e.g., termination for material breach or damages for data loss) in specific scenarios.\n*   **Calculation Ambiguity:** The draft does not define how \"99% monthly availability\" is calculated (e.g., is it uptime percentage, downtime percentage, or transaction success rate?). This could lead to disputes over whether the threshold was met. It is advisable to include a definition of \"Availability\" or the specific calculation methodology.\n*   **Proration/Refund Mechanics:** The draft specifies a \"credit\" but does not explain how that credit is applied (e.g., applied to future invoices or issued as a refund). Clarifying the mechanism and timing of the credit application can prevent billing disputes.\n*   **Force Majeure/Exclusions:** The clause does not exclude events beyond the Provider's reasonable control (e.g., natural disasters, government actions, customer-caused outages). Without these exceptions, the Provider might be liable for unavailability they cannot prevent, which could be commercially unreasonable.",
+ "final_stop": "stop"
+}

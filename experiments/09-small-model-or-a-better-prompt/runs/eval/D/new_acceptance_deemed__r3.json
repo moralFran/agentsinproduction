@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_acceptance_deemed",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:08:52",
+ "calls": [
+  {
+   "text": "**Acceptance**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Contractor an absolute \"acceptance\" status 5 business days after delivery, with no requirement for the Customer to perform any action (such as testing or review) before that date occurs. This creates a significant risk that the Contractor could accept the deliverable immediately, even if it contains errors, and that the Customer has no leverage to negotiate or reject the work.\n*   **Recommendation:** I recommend adding a condition to the first sentence requiring that the Contractor's acceptance is contingent upon the Customer's written approval of the specific deliverables within the 5-day window, or replacing \"deemed accepted\" with \"deemed accepted only if the Customer accepts the deliverables in writing.\" Alternatively, consider creating a \"deemed acceptance\" date that aligns with the Customer's testing schedule rather than a rigid calendar date.\n*   **Risk:** The term \"one round of corrections\" is vague. It does not specify whether the correction period is 5 days or 10 days, nor does it specify the scope of the work to be corrected (e.g., \"all deliverables\" vs. \"only the rejected portions\"). This could lead to disputes over what exactly the Contractor must fix.\n*   **Recommendation:** I recommend specifying the number of days for the correction period (e.g., \"10 business days\") and the scope of the work to be corrected (e.g., \"only the rejected portions\").\n*   **Risk:** The definition of \"nonconformities\" is missing. In many jurisdictions, \"nonconformity\" is defined by whether the deliverable fails to meet the \"intent and purpose\" of the contract. If the Contractor does not have a clear reference to the original contract requirements, they may include errors that are not actually \"nonconformities\" in a legal dispute, leading to arguments that the rejection was wrongful.\n*   **Recommendation:** I recommend adding a brief reference to \"specific nonconformities\" or a defined \"intent and purpose\" section if one exists in the main agreement, ensuring the Contractor knows exactly what performance criteria they must meet.",
+   "stop": "stop",
+   "in": 74,
+   "out": 500,
+   "tps": 40.3,
+   "secs": 12.6,
+   "seed": 1604491866
+  }
+ ],
+ "final_text": "**Acceptance**\n\nEach deliverable is deemed accepted 5 business days after delivery unless Customer sends a written rejection listing specific nonconformities within that period. Contractor gets one round of corrections, and the corrected deliverable is deemed accepted on redelivery.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Contractor an absolute \"acceptance\" status 5 business days after delivery, with no requirement for the Customer to perform any action (such as testing or review) before that date occurs. This creates a significant risk that the Contractor could accept the deliverable immediately, even if it contains errors, and that the Customer has no leverage to negotiate or reject the work.\n*   **Recommendation:** I recommend adding a condition to the first sentence requiring that the Contractor's acceptance is contingent upon the Customer's written approval of the specific deliverables within the 5-day window, or replacing \"deemed accepted\" with \"deemed accepted only if the Customer accepts the deliverables in writing.\" Alternatively, consider creating a \"deemed acceptance\" date that aligns with the Customer's testing schedule rather than a rigid calendar date.\n*   **Risk:** The term \"one round of corrections\" is vague. It does not specify whether the correction period is 5 days or 10 days, nor does it specify the scope of the work to be corrected (e.g., \"all deliverables\" vs. \"only the rejected portions\"). This could lead to disputes over what exactly the Contractor must fix.\n*   **Recommendation:** I recommend specifying the number of days for the correction period (e.g., \"10 business days\") and the scope of the work to be corrected (e.g., \"only the rejected portions\").\n*   **Risk:** The definition of \"nonconformities\" is missing. In many jurisdictions, \"nonconformity\" is defined by whether the deliverable fails to meet the \"intent and purpose\" of the contract. If the Contractor does not have a clear reference to the original contract requirements, they may include errors that are not actually \"nonconformities\" in a legal dispute, leading to arguments that the rejection was wrongful.\n*   **Recommendation:** I recommend adding a brief reference to \"specific nonconformities\" or a defined \"intent and purpose\" section if one exists in the main agreement, ensuring the Contractor knows exactly what performance criteria they must meet.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.6,
+ "revised": false
+}

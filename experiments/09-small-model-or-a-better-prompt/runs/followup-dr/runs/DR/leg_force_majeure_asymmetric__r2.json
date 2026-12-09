@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:33:25",
+ "calls": [
+  {
+   "text": "**FORCE MAJEURE**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates an absolute bar on the Vendor's liability for performance delays (\"indefinitely\") while imposing absolute liability for the Customer's payment obligations. This creates a significant imbalance where the Vendor bears all risk of non-performance, but the Customer bears all risk of non-payment.\n*   **Recommendation:** I would suggest modifying the \"never excused\" language to \"unless and except for force majeure events\" to ensure mutual force majeure protection. Alternatively, consider removing the \"never excused\" language entirely and drafting the clause to excuse *both* parties' performance obligations during force majeure events, unless the delay was caused by the Vendor's negligence.\n*   **Missing Term:** The draft does not include a definition of \"force majeure events\" (e.g., acts of God, war, strikes). This creates ambiguity regarding what specific events actually trigger the force majeure protection, which could lead to disputes over whether a specific event qualifies.\n*   **Enforceability:** The \"indefinitely\" language may be unenforceable in certain jurisdictions (such as the U.S. or U.K.) as it attempts to extinguish liability for the Vendor's negligence or willful misconduct.",
+   "stop": "stop",
+   "in": 159,
+   "out": 285,
+   "tps": 41.9,
+   "secs": 7.0,
+   "seed": 4176440346
+  }
+ ],
+ "final_text": "**FORCE MAJEURE**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates an absolute bar on the Vendor's liability for performance delays (\"indefinitely\") while imposing absolute liability for the Customer's payment obligations. This creates a significant imbalance where the Vendor bears all risk of non-performance, but the Customer bears all risk of non-payment.\n*   **Recommendation:** I would suggest modifying the \"never excused\" language to \"unless and except for force majeure events\" to ensure mutual force majeure protection. Alternatively, consider removing the \"never excused\" language entirely and drafting the clause to excuse *both* parties' performance obligations during force majeure events, unless the delay was caused by the Vendor's negligence.\n*   **Missing Term:** The draft does not include a definition of \"force majeure events\" (e.g., acts of God, war, strikes). This creates ambiguity regarding what specific events actually trigger the force majeure protection, which could lead to disputes over whether a specific event qualifies.\n*   **Enforceability:** The \"indefinitely\" language may be unenforceable in certain jurisdictions (such as the U.S. or U.K.) as it attempts to extinguish liability for the Vendor's negligence or willful misconduct.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.0,
+ "revised": false
+}

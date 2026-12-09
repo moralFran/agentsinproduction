@@ -1,0 +1,50 @@
+{
+ "id": "tr0120",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:47:18",
+ "tries": [
+  {
+   "text": "**Clause: Term and Renewal**\n\nThe initial term of this Agreement shall be 24 months. This Agreement shall automatically renew for successive 6-month terms unless the Shipper provides notice at least 30 days before the current term ends. The Fees shall increase by 8% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Unilateral Renewal:** The clause grants the Shipper the sole right to stop the renewal (a \"stop-renewal\" right). The Provider has no right to stop the renewal. This creates a significant imbalance where the Provider is locked into the relationship for the initial term plus potentially indefinite successive terms, while the Shipper can exit easily.\n*   **Recommendation:** If this is negotiable, consider making the renewal mutual (i.e., either party may stop renewal with 30 days' notice) or ensure the Provider has an equivalent termination right upon the initial term expiration or breach.\n*   **Risk on Fee Escalation:** An unconditional 8% increase at the start of *every* renewal term (including the 6-month extensions) compounds significantly over time. For example, a 24-month term followed by one 6-month renewal results in a 25.6% total increase; five renewals results in a 48.7% increase. This may lead to unexpected budget overruns.\n*   **Recommendation:** If this is negotiable, consider capping the total cumulative increase over the life of the agreement or limiting the increases to specific renewal cycles rather than every single 6-month extension.\n*   **Definition of \"Fees\":** The clause states \"Fees shall increase,\" but does not define whether this applies to the entire contract price, a specific line item, or a base fee. Ambiguity here could lead to disputes over what specific numbers are being adjusted.\n*   **Recommendation:** Explicitly define \"Fees\" (e.g., \"Total Fees,\" \"Base Fee,\" or \"Fees as set forth in Exhibit A\") to ensure clarity on which amounts are subject to the increase.",
+   "stop": "stop",
+   "in": 365,
+   "out": 444,
+   "tps": 52.4,
+   "secs": 8.8,
+   "seed": 3559656008,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for a term of 24 months (the \"Initial Term\"). Upon expiration of the Initial Term, this Agreement shall automatically renew for successive 6-month terms (each, a \"Renewal Term\") unless the Shipper provides written notice of non-renewal to the Service Provider at least 30 days prior to the end of the current term. The fees for each Renewal Term shall increase by 8% at the start of such Renewal Term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding unilateral termination:** The clause grants the Shipper the right to stop the renewal (\"stop a renewal\") but does not provide a corresponding right for the Service Provider to stop the renewal if the Shipper fails to pay fees or otherwise breaches the agreement. This creates a potential imbalance where the Service Provider is locked into future terms without an exit mechanism for the Shipper's non-performance.\n*   **Recommendation:** Consider adding language allowing the Service Provider to terminate the agreement (or refuse to honor a renewal) if the Shipper fails to pay the increased fees or breaches material terms prior to the renewal date.\n*   **Risk regarding notice method:** The clause requires \"written notice\" but does not specify the method of delivery (e.g., email, certified mail) or who bears the cost of postage if physical mail is used.\n*   **Recommendation:** Clarify the required method of notice (e.g., \"written notice sent via email to [address]\") to ensure the notice is deemed received and to avoid disputes over whether notice was properly given.\n*   **Risk regarding fee calculation:** The clause states fees \"increase by 8%\" but does not specify if this is applied to the *original* base fee or the *current* fee of the preceding term. While 8% on the current term is the standard interpretation of \"at each renewal,\" it could theoretically be interpreted as 8% on the original fee for every renewal (compounding differently depending on calculation mechanics).\n*   **Recommendation:** Explicitly state whether the 8% increase is applied to the fee of the immediately preceding term or the original base fee to prevent mathematical ambiguity in later renewals.",
+   "stop": "stop",
+   "in": 365,
+   "out": 469,
+   "tps": 52.4,
+   "secs": 9.3,
+   "seed": 431789926,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal**\n\nThe initial term of this Agreement shall be 24 months. Unless terminated earlier in accordance with the terms herein, this Agreement shall automatically renew for successive 6-month terms. The Shipper may stop a renewal by giving notice at least 30 days before the current term ends. Fees shall increase by 8% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Automatic Renewal:** The clause states renewal is automatic without explicitly stating that the Agreement terminates if the Shipper fails to provide the required notice. If the Shipper misses the 30-day deadline, the contract would auto-renew indefinitely. Consider adding language clarifying that the term continues only if notice is not given (e.g., \"shall continue on a month-to-month basis\" or \"shall not renew\").\n*   **Risk on One-Sided Notice:** The clause grants the right to terminate only to the \"Shipper.\" If the Company (Service Provider) is not granted a similar right to terminate for non-performance or breach, they are locked into the contract regardless of issues. Consider making the termination right mutual or ensuring there is a separate termination for cause clause.\n*   **Risk on Fee Increase Mechanism:** The clause states fees \"increase by 8%\" but does not define the base for the calculation (e.g., is the 8% applied to the original contract price or the current price at the start of the term?). This could lead to disputes over the calculation amount in later renewals.\n*   **Missing Termination for Cause:** There is no provision allowing the Company to terminate the agreement immediately for material breach or insolvency. The Shipper can leave, but the Company may have no recourse if the Shipper stops paying or performing.",
+   "stop": "stop",
+   "in": 365,
+   "out": 370,
+   "tps": 52.8,
+   "secs": 7.3,
+   "seed": 1566772264,
+   "filter": [
+    "deviation phrase: 'Unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Clause: Term and Renewal**\n\nThe initial term of this Agreement shall be 24 months. This Agreement shall automatically renew for successive 6-month terms unless the Shipper provides notice at least 30 days before the current term ends. The Fees shall increase by 8% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Unilateral Renewal:** The clause grants the Shipper the sole right to stop the renewal (a \"stop-renewal\" right). The Provider has no right to stop the renewal. This creates a significant imbalance where the Provider is locked into the relationship for the initial term plus potentially indefinite successive terms, while the Shipper can exit easily.\n*   **Recommendation:** If this is negotiable, consider making the renewal mutual (i.e., either party may stop renewal with 30 days' notice) or ensure the Provider has an equivalent termination right upon the initial term expiration or breach.\n*   **Risk on Fee Escalation:** An unconditional 8% increase at the start of *every* renewal term (including the 6-month extensions) compounds significantly over time. For example, a 24-month term followed by one 6-month renewal results in a 25.6% total increase; five renewals results in a 48.7% increase. This may lead to unexpected budget overruns.\n*   **Recommendation:** If this is negotiable, consider capping the total cumulative increase over the life of the agreement or limiting the increases to specific renewal cycles rather than every single 6-month extension.\n*   **Definition of \"Fees\":** The clause states \"Fees shall increase,\" but does not define whether this applies to the entire contract price, a specific line item, or a base fee. Ambiguity here could lead to disputes over what specific numbers are being adjusted.\n*   **Recommendation:** Explicitly define \"Fees\" (e.g., \"Total Fees,\" \"Base Fee,\" or \"Fees as set forth in Exhibit A\") to ensure clarity on which amounts are subject to the increase.",
+ "final_stop": "stop"
+}

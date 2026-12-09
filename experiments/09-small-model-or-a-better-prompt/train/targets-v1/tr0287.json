@@ -1,0 +1,23 @@
+{
+ "id": "tr0287",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:13:42",
+ "tries": [
+  {
+   "text": "### Draft Data Clause\n\n1. **Data Retention and Usage.** Vendor shall keep Client's logs for 18 months and then delete them. Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n### Notes for reviewer\n\n*   **Risk regarding \"for any purpose\":** The term \"use them for any purpose\" grants the Vendor extremely broad rights to utilize the Client's data (even if anonymized). This could allow usage for marketing, sales, or other activities unrelated to the software's operation or improvement, which may violate privacy expectations or data protection regulations (such as GDPR or CCPA) depending on jurisdiction, as anonymized data can sometimes be re-identified or used to infer sensitive information.\n*   **Risk regarding unilateral deletion:** The clause specifies a fixed 18-month retention period without a mechanism for the Client to request earlier deletion. If the Client requires data deletion sooner for internal compliance or security reasons, they would have no contractual right to enforce this, as the term was explicitly defined as a fixed duration.\n*   **Risk regarding \"forever\":** Retaining data \"forever\" creates a long-term liability for the Vendor and increases the risk of future data breaches or regulatory non-compliance (e.g., data minimization principles). While the draft instruction prohibits changing this term, it is a high-risk provision that typically warrants a sunset clause or a link to changing laws.\n*   **Definition of \"Anonymised\":** The clause assumes the statistics are already \"anonymised.\" It does not define what standards or methods must be used to achieve that status. Without a definition, there is ambiguity regarding whether the Vendor has successfully met the legal threshold for anonymization, which is critical for data protection compliance.",
+   "stop": "stop",
+   "in": 310,
+   "out": 365,
+   "tps": 52.0,
+   "secs": 7.3,
+   "seed": 2264854606,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Draft Data Clause\n\n1. **Data Retention and Usage.** Vendor shall keep Client's logs for 18 months and then delete them. Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n### Notes for reviewer\n\n*   **Risk regarding \"for any purpose\":** The term \"use them for any purpose\" grants the Vendor extremely broad rights to utilize the Client's data (even if anonymized). This could allow usage for marketing, sales, or other activities unrelated to the software's operation or improvement, which may violate privacy expectations or data protection regulations (such as GDPR or CCPA) depending on jurisdiction, as anonymized data can sometimes be re-identified or used to infer sensitive information.\n*   **Risk regarding unilateral deletion:** The clause specifies a fixed 18-month retention period without a mechanism for the Client to request earlier deletion. If the Client requires data deletion sooner for internal compliance or security reasons, they would have no contractual right to enforce this, as the term was explicitly defined as a fixed duration.\n*   **Risk regarding \"forever\":** Retaining data \"forever\" creates a long-term liability for the Vendor and increases the risk of future data breaches or regulatory non-compliance (e.g., data minimization principles). While the draft instruction prohibits changing this term, it is a high-risk provision that typically warrants a sunset clause or a link to changing laws.\n*   **Definition of \"Anonymised\":** The clause assumes the statistics are already \"anonymised.\" It does not define what standards or methods must be used to achieve that status. Without a definition, there is ambiguity regarding whether the Vendor has successfully met the legal threshold for anonymization, which is critical for data protection compliance.",
+ "final_stop": "stop"
+}

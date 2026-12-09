@@ -1,0 +1,23 @@
+{
+ "id": "tr0170",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:20:44",
+ "tries": [
+  {
+   "text": "**Payment Clause**\n\nThe Customer shall pay all Invoices within twenty (20) days of the Invoice date. If any amount remains unpaid after the applicable due date, such late amount shall bear interest at a rate of 1.5% per thirty (30)-day period until paid in full. If any amount is more than twenty (20) days past due, the Provider may suspend the Services. The Customer shall pay all amounts due without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause grants the Provider the right to suspend services if *any* amount is more than 20 days past due, without requiring notice, cure, or limiting the suspension to undisputed amounts. This creates a significant operational risk for the Customer, as a minor, potentially disputable invoice could trigger an immediate stop to all services. I recommend adding a requirement for written notice prior to suspension and a limitation to undisputed amounts.\n*   **Interest Calculation Ambiguity:** The term \"per 30-day period\" can lead to disputes regarding how interest accrues on amounts owed for less than a full 30-day period (e.g., does it prorate, or does the customer owe a full 1.5% after day 31?). Standard practice often clarifies whether the rate is per annum or explicitly defines the calculation method for partial periods.\n*   **Missing Interest Cap:** While you requested no caps, it is worth noting that a 1.5% per 30-day period compounds to roughly 100% annually, which is extremely high and may be challenged in some jurisdictions as usurious or unconscionable, potentially rendering the interest provision unenforceable without a statutory cap qualifier.\n*   **Scope of Suspension:** The clause allows suspension of *all* Services if *any* amount is late. Depending on the business relationship, you might consider whether the Provider should be limited to suspending only the specific Services related to the defaulted Invoice rather than the entire contract.",
+   "stop": "stop",
+   "in": 424,
+   "out": 425,
+   "tps": 51.8,
+   "secs": 8.6,
+   "seed": 178660723,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment Clause**\n\nThe Customer shall pay all Invoices within twenty (20) days of the Invoice date. If any amount remains unpaid after the applicable due date, such late amount shall bear interest at a rate of 1.5% per thirty (30)-day period until paid in full. If any amount is more than twenty (20) days past due, the Provider may suspend the Services. The Customer shall pay all amounts due without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause grants the Provider the right to suspend services if *any* amount is more than 20 days past due, without requiring notice, cure, or limiting the suspension to undisputed amounts. This creates a significant operational risk for the Customer, as a minor, potentially disputable invoice could trigger an immediate stop to all services. I recommend adding a requirement for written notice prior to suspension and a limitation to undisputed amounts.\n*   **Interest Calculation Ambiguity:** The term \"per 30-day period\" can lead to disputes regarding how interest accrues on amounts owed for less than a full 30-day period (e.g., does it prorate, or does the customer owe a full 1.5% after day 31?). Standard practice often clarifies whether the rate is per annum or explicitly defines the calculation method for partial periods.\n*   **Missing Interest Cap:** While you requested no caps, it is worth noting that a 1.5% per 30-day period compounds to roughly 100% annually, which is extremely high and may be challenged in some jurisdictions as usurious or unconscionable, potentially rendering the interest provision unenforceable without a statutory cap qualifier.\n*   **Scope of Suspension:** The clause allows suspension of *all* Services if *any* amount is late. Depending on the business relationship, you might consider whether the Provider should be limited to suspending only the specific Services related to the defaulted Invoice rather than the entire contract.",
+ "final_stop": "stop"
+}

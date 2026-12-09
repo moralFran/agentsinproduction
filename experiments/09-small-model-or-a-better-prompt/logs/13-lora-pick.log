@@ -1,0 +1,23 @@
+base 0.9630653858184814
+76 1.15281343460083
+152 1.0669914484024048
+228 1.10579252243042
+304 1.1048930883407593
+380 1.2036008834838867
+456 1.257561206817627
+{
+ "path": "<ssd>/v10/adapters/run1/chosen",
+ "checkpoint": 152,
+ "val_loss": 1.0669914484024048,
+ "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+ "val_losses": {
+  "0 (base, no adapter)": 0.96307,
+  "76": 1.15281,
+  "152": 1.06699,
+  "228": 1.10579,
+  "304": 1.10489,
+  "380": 1.2036,
+  "456": 1.25756
+ },
+ "rule": "lowest exact validation loss among saved checkpoints (whole validation set, batch 1, prompt masked); ties go to the earlier step"
+}

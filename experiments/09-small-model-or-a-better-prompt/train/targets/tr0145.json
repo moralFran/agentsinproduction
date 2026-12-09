@@ -1,0 +1,23 @@
+{
+ "id": "tr0145",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:15:35",
+ "tries": [
+  {
+   "text": "**Service Level Provision**\n\nSeller targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Purchaser gets a credit of 10% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Definition of \"Availability\":** The draft relies on the undefined term \"availability.\" To ensure enforceability and prevent disputes over whether the service was actually up, consider explicitly defining this term (e.g., \"measured as the percentage of uptime during the month excluding scheduled maintenance and force majeure events\").\n*   **Measurement Methodology:** The draft does not specify how the availability percentage is calculated (e.g., based on total scheduled time vs. business hours) or who bears the burden of measurement. Without this, the Purchaser may be unable to prove a breach.\n*   **Accrued/Unused Credits:** The draft states credits are the \"sole remedy,\" but it does not address what happens to unclaimed credits if the Purchaser fails to claim them within the 10-day window. This could lead to arguments that the Purchaser forfeited a valid credit. You may wish to add a clause stating that unclaimed credits are deemed waived and the Seller is not required to issue them, or conversely, that credits accrue until the Purchaser claims them.\n*   **Service Outages vs. Availability:** Consider clarifying if \"availability\" refers to the service being technically online or functionally usable (i.e., does a login issue count as downtime?).\n*   **Force Majeure:** The draft contains no exception for events beyond the Seller's control (e.g., internet outages, natural disasters). This exposes the Seller to liability for events they cannot prevent.\n*   **Retroactive Application:** The provision states \"that month's fee.\" Clarify if the credit is applied against the current month's invoice or the month in which the service actually failed.",
+   "stop": "stop",
+   "in": 429,
+   "out": 444,
+   "tps": 51.9,
+   "secs": 9.0,
+   "seed": 1925514247,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level Provision**\n\nSeller targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Purchaser gets a credit of 10% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Definition of \"Availability\":** The draft relies on the undefined term \"availability.\" To ensure enforceability and prevent disputes over whether the service was actually up, consider explicitly defining this term (e.g., \"measured as the percentage of uptime during the month excluding scheduled maintenance and force majeure events\").\n*   **Measurement Methodology:** The draft does not specify how the availability percentage is calculated (e.g., based on total scheduled time vs. business hours) or who bears the burden of measurement. Without this, the Purchaser may be unable to prove a breach.\n*   **Accrued/Unused Credits:** The draft states credits are the \"sole remedy,\" but it does not address what happens to unclaimed credits if the Purchaser fails to claim them within the 10-day window. This could lead to arguments that the Purchaser forfeited a valid credit. You may wish to add a clause stating that unclaimed credits are deemed waived and the Seller is not required to issue them, or conversely, that credits accrue until the Purchaser claims them.\n*   **Service Outages vs. Availability:** Consider clarifying if \"availability\" refers to the service being technically online or functionally usable (i.e., does a login issue count as downtime?).\n*   **Force Majeure:** The draft contains no exception for events beyond the Seller's control (e.g., internet outages, natural disasters). This exposes the Seller to liability for events they cannot prevent.\n*   **Retroactive Application:** The provision states \"that month's fee.\" Clarify if the credit is applied against the current month's invoice or the month in which the service actually failed.",
+ "final_stop": "stop"
+}

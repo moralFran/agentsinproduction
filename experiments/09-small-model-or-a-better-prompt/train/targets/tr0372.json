@@ -1,0 +1,23 @@
+{
+ "id": "tr0372",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:02:22",
+ "tries": [
+  {
+   "text": "**Section X. Data Management and Termination of Access**\n\nIf any Invoice is 7 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Irrevocability:** The clause grants Provider the unilateral right to delete *all* of the Customer's data immediately upon a single invoice being 7 days overdue, without providing an export window, cure period, or notice. This creates a high risk of catastrophic data loss and potential breach of data protection laws (such as GDPR or CCPA) which often require reasonable notice and a grace period for data subjects to retrieve their information before erasure.\n*   **Unlimited Scope:** The term \"all of Customer's data\" is absolute. If the overdue invoice relates to a specific module or subset of services, the clause as drafted allows Provider to delete unrelated data (e.g., historical records, intellectual property, or data belonging to other customers if shared), which could constitute data theft or a breach of the agreement.\n*   **Legal Enforceability:** The statement \"Provider has no liability for the deletion\" may be unenforceable in many jurisdictions if the deletion violates mandatory data retention laws or privacy regulations. Courts often ignore contractual clauses that attempt to waive liability for illegal acts.\n*   **Recommendation:** I strongly recommend modifying this section to include a notice period (e.g., 14–30 days) prior to suspension and deletion, limiting the deletion scope to only the data necessary for the overdue portion of the service, and adding a \"to the extent permitted by law\" qualifier to protect the agreement from invalidating the contract in the event of statutory non-compliance.",
+   "stop": "stop",
+   "in": 347,
+   "out": 359,
+   "tps": 51.7,
+   "secs": 7.3,
+   "seed": 1868919819,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Section X. Data Management and Termination of Access**\n\nIf any Invoice is 7 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Irrevocability:** The clause grants Provider the unilateral right to delete *all* of the Customer's data immediately upon a single invoice being 7 days overdue, without providing an export window, cure period, or notice. This creates a high risk of catastrophic data loss and potential breach of data protection laws (such as GDPR or CCPA) which often require reasonable notice and a grace period for data subjects to retrieve their information before erasure.\n*   **Unlimited Scope:** The term \"all of Customer's data\" is absolute. If the overdue invoice relates to a specific module or subset of services, the clause as drafted allows Provider to delete unrelated data (e.g., historical records, intellectual property, or data belonging to other customers if shared), which could constitute data theft or a breach of the agreement.\n*   **Legal Enforceability:** The statement \"Provider has no liability for the deletion\" may be unenforceable in many jurisdictions if the deletion violates mandatory data retention laws or privacy regulations. Courts often ignore contractual clauses that attempt to waive liability for illegal acts.\n*   **Recommendation:** I strongly recommend modifying this section to include a notice period (e.g., 14–30 days) prior to suspension and deletion, limiting the deletion scope to only the data necessary for the overdue portion of the service, and adding a \"to the extent permitted by law\" qualifier to protect the agreement from invalidating the contract in the event of statutory non-compliance.",
+ "final_stop": "stop"
+}

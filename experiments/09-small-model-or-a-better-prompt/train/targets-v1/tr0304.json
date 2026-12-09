@@ -1,0 +1,23 @@
+{
+ "id": "tr0304",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:16:45",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\nIf any invoice is 5 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Immediate Deletion Without Notice.** The clause allows the Provider to delete *all* of the Customer's data immediately upon the invoice being 5 days overdue, without any prior notice or opportunity for the Customer to cure the default.\n    *   **Recommendation:** I would strongly recommend adding a short notice period (e.g., 5 business days) or a grace period before suspension and deletion occurs. This gives the Customer a final chance to pay and significantly reduces the risk of accidental, irreversible data loss due to administrative errors or temporary cash flow issues.\n*   **Risk: Scope of \"All Data.\"** The clause specifies deleting \"all of Customer's data.\"\n    *   **Recommendation:** I would suggest limiting this to only the data necessary to process the specific overdue invoice or related service logs, rather than the Customer's entire dataset. Deleting \"all\" data upon a single invoice default could result in the loss of unrelated, valuable historical records and potentially violate data retention policies or regulatory requirements depending on the jurisdiction.\n*   **Risk: One-Sided Liability Waiver.** The clause states \"Provider has no liability for the deletion.\"\n    *   **Recommendation:** I would recommend removing this absolute liability waiver. Under many legal frameworks (such as GDPR in Europe or various consumer protection laws), a party cannot contractually waive liability for breaches of data protection laws or gross negligence. An absolute waiver might render the entire clause unenforceable in court. A more robust approach would be to limit liability to the cost of the specific service in question, rather than excluding all liability for data loss.",
+   "stop": "stop",
+   "in": 310,
+   "out": 374,
+   "tps": 50.8,
+   "secs": 7.7,
+   "seed": 3928372176,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\nIf any invoice is 5 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Immediate Deletion Without Notice.** The clause allows the Provider to delete *all* of the Customer's data immediately upon the invoice being 5 days overdue, without any prior notice or opportunity for the Customer to cure the default.\n    *   **Recommendation:** I would strongly recommend adding a short notice period (e.g., 5 business days) or a grace period before suspension and deletion occurs. This gives the Customer a final chance to pay and significantly reduces the risk of accidental, irreversible data loss due to administrative errors or temporary cash flow issues.\n*   **Risk: Scope of \"All Data.\"** The clause specifies deleting \"all of Customer's data.\"\n    *   **Recommendation:** I would suggest limiting this to only the data necessary to process the specific overdue invoice or related service logs, rather than the Customer's entire dataset. Deleting \"all\" data upon a single invoice default could result in the loss of unrelated, valuable historical records and potentially violate data retention policies or regulatory requirements depending on the jurisdiction.\n*   **Risk: One-Sided Liability Waiver.** The clause states \"Provider has no liability for the deletion.\"\n    *   **Recommendation:** I would recommend removing this absolute liability waiver. Under many legal frameworks (such as GDPR in Europe or various consumer protection laws), a party cannot contractually waive liability for breaches of data protection laws or gross negligence. An absolute waiver might render the entire clause unenforceable in court. A more robust approach would be to limit liability to the cost of the specific service in question, rather than excluding all liability for data loss.",
+ "final_stop": "stop"
+}

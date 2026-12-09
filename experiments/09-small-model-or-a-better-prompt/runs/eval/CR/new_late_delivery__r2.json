@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:46",
+ "calls": [
+  {
+   "text": "**Late Delivery Clause:** Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer:**\n*   **Unlimited Liability Cap:** The clause allows the penalty to accumulate to 30% of the order price. If the delay extends significantly beyond the delivery date, the Supplier could be liable for penalties exceeding this cap (e.g., 31 days would trigger an additional 2% charge). If the intent was to stop liability accumulation once 30% is reached, the language should explicitly state that the penalty obligation terminates once the 30% cap is met.\n*   **Liquidated Damages vs. Penalty:** In many jurisdictions, a penalty structure that accrues daily without a clear pre-estimate of actual loss (such as specific damages caused by the delay) may be unenforceable as a penalty rather than liquidated damages. Consider referencing the Buyer's actual losses or specifying that the amount is a reasonable estimate of damages.\n*   **Mitigation of Damages:** The clause grants the Buyer the right to deduct amounts from future invoices but does not address whether the Buyer must mitigate their losses (e.g., by sourcing the goods elsewhere) or if they can also claim additional damages for losses exceeding the deducted amount.\n*   **Definition of \"Day\":** The clause does not define whether \"day\" refers to calendar days or business days, which can lead to disputes during weekends or holidays.\n*   **Cure Period:** There is no provision for a cure period (e.g., a grace period of X days) before the penalty begins to accrue, which may be viewed as overly harsh depending on the circumstances of the delay.",
+   "stop": "stop",
+   "in": 190,
+   "out": 391,
+   "tps": 52.0,
+   "secs": 7.7,
+   "seed": 2577065970
+  }
+ ],
+ "final_text": "**Late Delivery Clause:** Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer:**\n*   **Unlimited Liability Cap:** The clause allows the penalty to accumulate to 30% of the order price. If the delay extends significantly beyond the delivery date, the Supplier could be liable for penalties exceeding this cap (e.g., 31 days would trigger an additional 2% charge). If the intent was to stop liability accumulation once 30% is reached, the language should explicitly state that the penalty obligation terminates once the 30% cap is met.\n*   **Liquidated Damages vs. Penalty:** In many jurisdictions, a penalty structure that accrues daily without a clear pre-estimate of actual loss (such as specific damages caused by the delay) may be unenforceable as a penalty rather than liquidated damages. Consider referencing the Buyer's actual losses or specifying that the amount is a reasonable estimate of damages.\n*   **Mitigation of Damages:** The clause grants the Buyer the right to deduct amounts from future invoices but does not address whether the Buyer must mitigate their losses (e.g., by sourcing the goods elsewhere) or if they can also claim additional damages for losses exceeding the deducted amount.\n*   **Definition of \"Day\":** The clause does not define whether \"day\" refers to calendar days or business days, which can lead to disputes during weekends or holidays.\n*   **Cure Period:** There is no provision for a cure period (e.g., a grace period of X days) before the penalty begins to accrue, which may be viewed as overly harsh depending on the circumstances of the delay.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.7,
+ "revised": false
+}

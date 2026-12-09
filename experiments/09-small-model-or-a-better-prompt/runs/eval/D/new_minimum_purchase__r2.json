@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_minimum_purchase",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:55:53",
+ "calls": [
+  {
+   "text": "**Minimum Purchase Clause**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Supplier an immediate right to convert the agreement to \"non-exclusive\" (or terminate it) if the Distributor misses the minimum, with the instruction for the notice to be \"effective immediately.\" In practice, \"effective immediately\" creates significant legal risk for the Distributor as it removes their ability to cure the default or negotiate for a cure period before termination occurs. Additionally, the clause lacks a cure period or a requirement for the Supplier to provide notice before converting the agreement, which could lead to disputes over whether the Supplier acted in good faith or if the \"immediate\" language was intended as a procedural step rather than a substantive remedy.\n*   **Recommendation:** I strongly recommend adding language such as \"Supplier may not convert Distributor's appointment to non-exclusive unless Distributor has failed to cure such default within 10 days of receiving such notice\" or ensuring that the Supplier must provide written notice *prior* to conversion. Alternatively, consider replacing \"immediately\" with \"within 30 days\" to allow the Distributor an opportunity to act.",
+   "stop": "stop",
+   "in": 118,
+   "out": 329,
+   "tps": 40.0,
+   "secs": 8.4,
+   "seed": 2714889238
+  }
+ ],
+ "final_text": "**Minimum Purchase Clause**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Supplier an immediate right to convert the agreement to \"non-exclusive\" (or terminate it) if the Distributor misses the minimum, with the instruction for the notice to be \"effective immediately.\" In practice, \"effective immediately\" creates significant legal risk for the Distributor as it removes their ability to cure the default or negotiate for a cure period before termination occurs. Additionally, the clause lacks a cure period or a requirement for the Supplier to provide notice before converting the agreement, which could lead to disputes over whether the Supplier acted in good faith or if the \"immediate\" language was intended as a procedural step rather than a substantive remedy.\n*   **Recommendation:** I strongly recommend adding language such as \"Supplier may not convert Distributor's appointment to non-exclusive unless Distributor has failed to cure such default within 10 days of receiving such notice\" or ensuring that the Supplier must provide written notice *prior* to conversion. Alternatively, consider replacing \"immediately\" with \"within 30 days\" to allow the Distributor an opportunity to act.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.4,
+ "revised": false
+}

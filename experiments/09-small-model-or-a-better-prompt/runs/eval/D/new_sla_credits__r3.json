@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:54:30",
+ "calls": [
+  {
+   "text": "**Service Level**\n\nProvider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Ambiguity in \"Monthly Uptime\" Calculation:** The section does not define how \"monthly uptime\" is calculated (e.g., is it uptime percentage, downtime duration, or availability by service type?). This could lead to significant disputes over whether the threshold of 98% or 99.5% was actually met, especially if the service includes third-party dependencies or non-essential components that are prone to failure.\n*   **Credit Calculation Basis:** The credit is based on \"that month's hosting fee\" without defining if this refers to the total fee, the fee for the specific service provided, or a pro-rata fee based on the Customer's usage. This can create further confusion regarding the credit amount.\n*   **Unilateral Sole Remedy:** The \"sole and exclusive remedy\" clause is one-sided. The Provider pays no credit or compensates for the Customer's downtime if the Provider fails to perform, even if the Provider breaches the service level agreement. This could make the contract unenforceable or commercially unviable for the Customer if the Provider fails to deliver on a critical business day.\n*   **Missing Service Definition:** The draft references \"that month's hosting fee\" but does not define what specific services or products are covered by the agreement, which could make the credit calculation unenforceable or lead to arguments over whether the service was actually delivered.\n*   **No Cure Period:** The draft lacks a cure period, meaning that even if the Provider makes a mistake, they must accept the credit immediately. This could make the agreement difficult to manage operationally.",
+   "stop": "stop",
+   "in": 134,
+   "out": 448,
+   "tps": 40.0,
+   "secs": 11.4,
+   "seed": 4060334972
+  }
+ ],
+ "final_text": "**Service Level**\n\nProvider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Ambiguity in \"Monthly Uptime\" Calculation:** The section does not define how \"monthly uptime\" is calculated (e.g., is it uptime percentage, downtime duration, or availability by service type?). This could lead to significant disputes over whether the threshold of 98% or 99.5% was actually met, especially if the service includes third-party dependencies or non-essential components that are prone to failure.\n*   **Credit Calculation Basis:** The credit is based on \"that month's hosting fee\" without defining if this refers to the total fee, the fee for the specific service provided, or a pro-rata fee based on the Customer's usage. This can create further confusion regarding the credit amount.\n*   **Unilateral Sole Remedy:** The \"sole and exclusive remedy\" clause is one-sided. The Provider pays no credit or compensates for the Customer's downtime if the Provider fails to perform, even if the Provider breaches the service level agreement. This could make the contract unenforceable or commercially unviable for the Customer if the Provider fails to deliver on a critical business day.\n*   **Missing Service Definition:** The draft references \"that month's hosting fee\" but does not define what specific services or products are covered by the agreement, which could make the credit calculation unenforceable or lead to arguments over whether the service was actually delivered.\n*   **No Cure Period:** The draft lacks a cure period, meaning that even if the Provider makes a mistake, they must accept the credit immediately. This could make the agreement difficult to manage operationally.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

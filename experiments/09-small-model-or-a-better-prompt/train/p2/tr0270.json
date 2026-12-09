@@ -1,0 +1,25 @@
+{
+ "id": "tr0270",
+ "family": "data",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:42:27",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nIf any Invoice issued by Vendor to Client remains unpaid and is 3 days overdue, Vendor may immediately suspend Client's access to the Services and delete all of Client's Data; provided that, in the event of such deletion, Vendor shall have no liability whatsoever to Client for any loss, damage, or harm resulting from or related to the deletion of such Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Irrevocability and Timing:** The clause states the Vendor \"may\" act after 3 days, which creates ambiguity regarding whether the Vendor is obligated to act immediately upon the deadline or if they can delay suspension/deletion indefinitely. Consider changing \"may\" to \"shall\" or adding a specific timeframe (e.g., \"within 24 hours of the 3-day mark\") to prevent the Vendor from withholding service and data for extended periods without consequence.\n*   **Data Loss Prevention:** Deleting data is generally considered a fundamental breach of contract and a violation of data protection laws (such as GDPR or CCPA) unless explicitly consented to by the Client. Even with the \"no liability\" waiver, a clause mandating automatic deletion of client data upon minor payment defaults poses a high legal risk that could render the agreement unenforceable or expose the Vendor to regulatory fines. It is strongly recommended to replace the deletion provision with a \"suspend access only\" mechanism until payment is received or to add a specific \"Client Consent\" requirement for data deletion.\n*   **Unilateral Termination:** The clause allows the Vendor to terminate the agreement (by deleting data) based solely on a 3-day grace period, which is unusually short and may be deemed unconscionable or unenforceable in many jurisdictions. Standard commercial practice typically includes a longer cure period (e.g., 15–30 days) and a formal notice requirement before terminating the relationship.\n*   **Waiver Validity:** A \"no liability\" clause regarding data deletion may be void if the deletion itself constitutes a tort (e.g., negligence) or violates statutory data retention/deletion obligations. Courts often refuse to enforce waivers that attempt to exempt a party from liability for their own gross negligence, willful misconduct, or statutory violations.",
+   "stop": "stop",
+   "in": 352,
+   "out": 459,
+   "tps": 54.8,
+   "secs": 8.7,
+   "seed": 1292511468,
+   "filter": [
+    "deviation phrase: 'provided that'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Data Clause**\n\nIf any Invoice issued by Vendor to Client remains unpaid and is 3 days overdue, Vendor may immediately suspend Client's access to the Services and delete all of Client's Data; provided that, in the event of such deletion, Vendor shall have no liability whatsoever to Client for any loss, damage, or harm resulting from or related to the deletion of such Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Irrevocability and Timing:** The clause states the Vendor \"may\" act after 3 days, which creates ambiguity regarding whether the Vendor is obligated to act immediately upon the deadline or if they can delay suspension/deletion indefinitely. Consider changing \"may\" to \"shall\" or adding a specific timeframe (e.g., \"within 24 hours of the 3-day mark\") to prevent the Vendor from withholding service and data for extended periods without consequence.\n*   **Data Loss Prevention:** Deleting data is generally considered a fundamental breach of contract and a violation of data protection laws (such as GDPR or CCPA) unless explicitly consented to by the Client. Even with the \"no liability\" waiver, a clause mandating automatic deletion of client data upon minor payment defaults poses a high legal risk that could render the agreement unenforceable or expose the Vendor to regulatory fines. It is strongly recommended to replace the deletion provision with a \"suspend access only\" mechanism until payment is received or to add a specific \"Client Consent\" requirement for data deletion.\n*   **Unilateral Termination:** The clause allows the Vendor to terminate the agreement (by deleting data) based solely on a 3-day grace period, which is unusually short and may be deemed unconscionable or unenforceable in many jurisdictions. Standard commercial practice typically includes a longer cure period (e.g., 15–30 days) and a formal notice requirement before terminating the relationship.\n*   **Waiver Validity:** A \"no liability\" clause regarding data deletion may be void if the deletion itself constitutes a tort (e.g., negligence) or violates statutory data retention/deletion obligations. Courts often refuse to enforce waivers that attempt to exempt a party from liability for their own gross negligence, willful misconduct, or statutory violations.",
+ "final_stop": "stop"
+}

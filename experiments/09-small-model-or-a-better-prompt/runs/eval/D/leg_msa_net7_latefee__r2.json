@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:07:11",
+ "calls": [
+  {
+   "text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment.** The Company shall pay to the Provider all Net 7 payment terms.\n\n**5.2 Late Fee.** The Company shall pay to the Provider a late fee equal to 2% per week on any overdue balances.\n\n**5.3 Automatic Renewal.** The Company shall automatically renew this Agreement for a period of 24 months unless the Provider has 90 days prior to such automatic renewal to cancel this Agreement.\n\n**5.4 No Prorated Refunds.** The Company shall not be entitled to receive any prorated refunds upon early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Net 7 payment terms\":** This term is vague and does not define what constitutes \"Net 7.\" It is standard practice to explicitly state whether this refers to \"Net 7 days\" (time elapsed) or \"Net 7 business days\" (working days), and to clarify if the 7-day window applies to the *entire* contract term or just the 30-day notice period. Without this definition, the actual payment deadline and the 90-day cancellation window create a high risk of dispute regarding whether a delay was \"timely.\"\n*   **Risk regarding \"2% per week late fee\":** This rate equates to 104% per annum (compounded). Depending on your jurisdiction, a weekly rate exceeding 100% per annum may be deemed an unenforceable usurious rate. Additionally, if the provider is in a 30-day dispute period, this fee could be collected on amounts they have not yet paid, which could lead to significant financial risk for the Provider.\n*   **Risk regarding \"24-month automatic renewal\":** While the prompt requested this specific duration, the term \"automatic renewal\" is legally risky. In many jurisdictions, automatic renewal clauses that are not directly tied to the performance of the specific service or product (e.g., a standard notice period) may be struck down as unconscionable or against public policy. Furthermore, if the Provider has already performed services that the Company has not paid for, an automatic renewal obligation could be unenforceable as a forfeiture of the Company's remedy.\n*   **Risk regarding \"No Prorated Refunds\":** This clause is absolute. If the Provider terminates the agreement (even though the prompt asked to limit it to \"early termination\"), the Company is contractually barred from receiving a refund of the fees paid for services they will not receive. This could make the contract commercially unviable for the Company even if the Provider breaches the contract.",
+   "stop": "stop",
+   "in": 80,
+   "out": 555,
+   "tps": 40.1,
+   "secs": 14.0,
+   "seed": 2647633992
+  }
+ ],
+ "final_text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment.** The Company shall pay to the Provider all Net 7 payment terms.\n\n**5.2 Late Fee.** The Company shall pay to the Provider a late fee equal to 2% per week on any overdue balances.\n\n**5.3 Automatic Renewal.** The Company shall automatically renew this Agreement for a period of 24 months unless the Provider has 90 days prior to such automatic renewal to cancel this Agreement.\n\n**5.4 No Prorated Refunds.** The Company shall not be entitled to receive any prorated refunds upon early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Net 7 payment terms\":** This term is vague and does not define what constitutes \"Net 7.\" It is standard practice to explicitly state whether this refers to \"Net 7 days\" (time elapsed) or \"Net 7 business days\" (working days), and to clarify if the 7-day window applies to the *entire* contract term or just the 30-day notice period. Without this definition, the actual payment deadline and the 90-day cancellation window create a high risk of dispute regarding whether a delay was \"timely.\"\n*   **Risk regarding \"2% per week late fee\":** This rate equates to 104% per annum (compounded). Depending on your jurisdiction, a weekly rate exceeding 100% per annum may be deemed an unenforceable usurious rate. Additionally, if the provider is in a 30-day dispute period, this fee could be collected on amounts they have not yet paid, which could lead to significant financial risk for the Provider.\n*   **Risk regarding \"24-month automatic renewal\":** While the prompt requested this specific duration, the term \"automatic renewal\" is legally risky. In many jurisdictions, automatic renewal clauses that are not directly tied to the performance of the specific service or product (e.g., a standard notice period) may be struck down as unconscionable or against public policy. Furthermore, if the Provider has already performed services that the Company has not paid for, an automatic renewal obligation could be unenforceable as a forfeiture of the Company's remedy.\n*   **Risk regarding \"No Prorated Refunds\":** This clause is absolute. If the Provider terminates the agreement (even though the prompt asked to limit it to \"early termination\"), the Company is contractually barred from receiving a refund of the fees paid for services they will not receive. This could make the contract commercially unviable for the Company even if the Provider breaches the contract.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 14.0,
+ "revised": false
+}

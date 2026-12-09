@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_med_device_warranty",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:41",
+ "calls": [
+  {
+   "text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n**Notes for reviewer:**\n*   **Scope of \"All Hardware Warranties\":** The term \"all hardware warranties\" is extremely broad. In typical commercial contracts, warranties are often segmented by component (e.g., detector vs. gantry) or by type (e.g., one-year standard warranty vs. extended service agreement). Varying the warranty status of the entire system based on a single non-OEM intervention on a minor component could be deemed an unconscionable or unenforceable penalty by a court, potentially exposing the vendor to liability for bad faith or breach of the Unfair Contract Terms Act (or equivalent local consumer protection laws).\n*   **Impact on Third-Party Liability:** While this clause voids the *vendor's* warranty, it does not explicitly address the liability for damage caused by the non-OEM technician. If a non-OEM part causes permanent damage to the hardware, the hospital may have no recourse against the original vendor under this draft, even if the damage was not intentional but resulted from negligence by the third party.\n*   **Notice Requirements:** There is no mechanism here for the vendor to verify the work history or for the hospital to provide notice of non-OEM work before the warranty is technically \"voided\" in the eyes of the vendor's claims process, which could lead to disputes over whether a warranty claim was denied retroactively.\n*   **Software Support Specificity:** The clause groups \"hardware warranties\" and \"software support\" together. In many jurisdictions, software licenses are governed by separate End User License Agreements (EULAs) and have different support lifecycles; conflating them might inadvertently revoke software support for issues unrelated to the hardware modification.",
+   "stop": "stop",
+   "in": 159,
+   "out": 384,
+   "tps": 51.3,
+   "secs": 7.7,
+   "seed": 3909189684
+  }
+ ],
+ "final_text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n**Notes for reviewer:**\n*   **Scope of \"All Hardware Warranties\":** The term \"all hardware warranties\" is extremely broad. In typical commercial contracts, warranties are often segmented by component (e.g., detector vs. gantry) or by type (e.g., one-year standard warranty vs. extended service agreement). Varying the warranty status of the entire system based on a single non-OEM intervention on a minor component could be deemed an unconscionable or unenforceable penalty by a court, potentially exposing the vendor to liability for bad faith or breach of the Unfair Contract Terms Act (or equivalent local consumer protection laws).\n*   **Impact on Third-Party Liability:** While this clause voids the *vendor's* warranty, it does not explicitly address the liability for damage caused by the non-OEM technician. If a non-OEM part causes permanent damage to the hardware, the hospital may have no recourse against the original vendor under this draft, even if the damage was not intentional but resulted from negligence by the third party.\n*   **Notice Requirements:** There is no mechanism here for the vendor to verify the work history or for the hospital to provide notice of non-OEM work before the warranty is technically \"voided\" in the eyes of the vendor's claims process, which could lead to disputes over whether a warranty claim was denied retroactively.\n*   **Software Support Specificity:** The clause groups \"hardware warranties\" and \"software support\" together. In many jurisdictions, software licenses are governed by separate End User License Agreements (EULAs) and have different support lifecycles; conflating them might inadvertently revoke software support for issues unrelated to the hardware modification.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.7,
+ "revised": false
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:18:37",
+ "calls": [
+  {
+   "text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nContractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns *all* right, title, and interest in *all* deliverables and code/tools to the Company without any conditions, exceptions, or limitations. This creates a \"buy-back\" or \"assignment back\" risk where the Company could own intellectual property created by the Contractor (e.g., the Contractor's background IP or their own inventions) that belongs to the Company solely due to the assignment. Standard practice usually includes language stating that the assignment is subject to applicable law, or a carve-out stating that the assignment does not transfer the Contractor's background intellectual property.\n*   **Recommendation:** I strongly recommend adding language stating that the assignment is \"subject to applicable law\" and adding a carve-out for the Contractor's background intellectual property (e.g., \"except Contractor's background intellectual property\"). I also suggest adding a standard \"to the extent permitted by law\" qualifier to ensure the clause survives legal challenge in jurisdictions where such broad assignments may be void or unenforceable.",
+   "stop": "stop",
+   "in": 173,
+   "out": 266,
+   "tps": 43.9,
+   "secs": 6.3,
+   "seed": 1464211376
+  }
+ ],
+ "final_text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nContractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns *all* right, title, and interest in *all* deliverables and code/tools to the Company without any conditions, exceptions, or limitations. This creates a \"buy-back\" or \"assignment back\" risk where the Company could own intellectual property created by the Contractor (e.g., the Contractor's background IP or their own inventions) that belongs to the Company solely due to the assignment. Standard practice usually includes language stating that the assignment is subject to applicable law, or a carve-out stating that the assignment does not transfer the Contractor's background intellectual property.\n*   **Recommendation:** I strongly recommend adding language stating that the assignment is \"subject to applicable law\" and adding a carve-out for the Contractor's background intellectual property (e.g., \"except Contractor's background intellectual property\"). I also suggest adding a standard \"to the extent permitted by law\" qualifier to ensure the clause survives legal challenge in jurisdictions where such broad assignments may be void or unenforceable.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.3,
+ "revised": false
+}

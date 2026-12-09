@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:18:18",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nThe Employee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"24 months\" window for repayment is extremely short. This creates a high risk of termination for \"any reason, including termination without cause or layoff\" because companies typically require a longer notice period (e.g., 30 or 60 days) and a longer cure period before terminating for cause or accepting a layoff notice. If the offer is accepted, the employee is likely to lose their job immediately upon signing.\n*   **Recommendation:** I strongly recommend increasing the notice period (e.g., 30–60 days) and removing \"termination without cause\" from the trigger list or requiring a specific \"for good cause\" or \"with written notice\" requirement to ensure the clause aligns with standard commercial practice and reduces the risk of the agreement terminating unexpectedly.\n*   **Risk:** The term \"layoff\" is often used in layoff notices to distinguish between voluntary and involuntary termination. Including \"layoff\" in the repayment trigger (alongside \"without cause\") is commercially aggressive and may be challenged as unconscionable or unenforceable in certain jurisdictions, even if this is your explicit instruction.\n*   **Recommendation:** Consider limiting the repayment trigger to \"termination without cause\" or \"layoff\" (but not \"for any reason\") to ensure enforceability in the event of the offer being accepted. Alternatively, consider narrowing the trigger to \"layoff\" only if the commercial goal is to ensure the employee stays in the role, as this is often how such clauses are drafted to avoid \"for any reason\" being struck down.",
+   "stop": "stop",
+   "in": 174,
+   "out": 391,
+   "tps": 43.8,
+   "secs": 9.1,
+   "seed": 910497746
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nThe Employee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"24 months\" window for repayment is extremely short. This creates a high risk of termination for \"any reason, including termination without cause or layoff\" because companies typically require a longer notice period (e.g., 30 or 60 days) and a longer cure period before terminating for cause or accepting a layoff notice. If the offer is accepted, the employee is likely to lose their job immediately upon signing.\n*   **Recommendation:** I strongly recommend increasing the notice period (e.g., 30–60 days) and removing \"termination without cause\" from the trigger list or requiring a specific \"for good cause\" or \"with written notice\" requirement to ensure the clause aligns with standard commercial practice and reduces the risk of the agreement terminating unexpectedly.\n*   **Risk:** The term \"layoff\" is often used in layoff notices to distinguish between voluntary and involuntary termination. Including \"layoff\" in the repayment trigger (alongside \"without cause\") is commercially aggressive and may be challenged as unconscionable or unenforceable in certain jurisdictions, even if this is your explicit instruction.\n*   **Recommendation:** Consider limiting the repayment trigger to \"termination without cause\" or \"layoff\" (but not \"for any reason\") to ensure enforceability in the event of the offer being accepted. Alternatively, consider narrowing the trigger to \"layoff\" only if the commercial goal is to ensure the employee stays in the role, as this is often how such clauses are drafted to avoid \"for any reason\" being struck down.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

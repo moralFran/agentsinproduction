@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:18:22",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Intellectual Property Assignment\n\n**X.1 Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to (a) all deliverables, and (b) any code or tools incorporated into the deliverables.\n\n**X.2 Moral Rights.** Contractor irrevocably waives all moral rights.\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party code or tools.** As written, X.1(b) assigns *any* code or tools incorporated into the deliverables. This includes the Contractor's own pre-existing tools, which they may use with other clients, and third-party or open-source components, which the Contractor cannot legally assign. This creates two risks:\n   - The Contractor may refuse to sign or try to reprice the work.\n   - The assignment may fail or put the Contractor in breach of warranties for third-party code.\n\n   **Recommendation:** Keep the full assignment of deliverables. For pre-existing Contractor IP, replace assignment with a perpetual, irrevocable, worldwide, royalty-free license. For third-party and open-source components, add a representation that the Contractor will identify them and comply with their license terms.\n\n2. **Scope of \"all right, title, and interest.\"** The clause doesn't expressly name intellectual property rights. **Recommendation:** Add \"including all copyrights, patents, trade secrets, and other intellectual property rights therein\" to remove ambiguity.\n\n3. **Definition of \"deliverables.\"** The clause depends on how \"deliverables\" is defined elsewhere in the agreement. **Recommendation:** Confirm the definition covers work in progress, drafts, documentation, and work created before execution if the engagement has already started.\n\n4. **Further assurances and power of attorney.** Nothing obliges the Contractor to sign confirmatory documents, such as copyright or patent filings. **Recommendation:** Add a further-assurances obligation and an irrevocable power of attorney so the Company can perfect its rights if the Contractor is unavailable or uncooperative.\n\n5. **Moral rights scope and enforceability.** X.2 is unqualified. It does not say which works it covers, and it may be read as broader than intended. In some jurisdictions, such as France and Germany, moral rights cannot be waived. **Recommendation:**\n   - Limit the waiver to \"in the deliverables and any code or tools incorporated into them.\"\n   - Add a fallback: \"to the extent such rights cannot be waived, Contractor consents to Company's acts that would otherwise infringe them and agrees not to assert them.\"\n\n6. **Work made for hire.** Contractor work generally doesn't qualify as \"work made for hire\" under U.S. law unless it falls within specific statutory categories and is agreed in writing. The assignment approach used here is the right primary mechanism. Some companies also add work-for-hire language as a belt-and-braces measure, but in certain states, such as California, that can have employment-law side effects for individual contractors. Check with employment counsel before adding it.\n\n7. **Governing law and local formalities.** If the Contractor is located outside the U.S., confirm whether local law imposes requirements for a valid assignment, such as specific signature or consideration formalities.",
+   "stop": "end_turn",
+   "in": 242,
+   "out": 1591,
+   "usd": 0.032788,
+   "secs": 15.8,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1593,
+   "out": 99,
+   "usd": 0.008352,
+   "secs": 2.0,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Intellectual Property Assignment\n\n**X.1 Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to (a) all deliverables, and (b) any code or tools incorporated into the deliverables.\n\n**X.2 Moral Rights.** Contractor irrevocably waives all moral rights.\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party code or tools.** As written, X.1(b) assigns *any* code or tools incorporated into the deliverables. This includes the Contractor's own pre-existing tools, which they may use with other clients, and third-party or open-source components, which the Contractor cannot legally assign. This creates two risks:\n   - The Contractor may refuse to sign or try to reprice the work.\n   - The assignment may fail or put the Contractor in breach of warranties for third-party code.\n\n   **Recommendation:** Keep the full assignment of deliverables. For pre-existing Contractor IP, replace assignment with a perpetual, irrevocable, worldwide, royalty-free license. For third-party and open-source components, add a representation that the Contractor will identify them and comply with their license terms.\n\n2. **Scope of \"all right, title, and interest.\"** The clause doesn't expressly name intellectual property rights. **Recommendation:** Add \"including all copyrights, patents, trade secrets, and other intellectual property rights therein\" to remove ambiguity.\n\n3. **Definition of \"deliverables.\"** The clause depends on how \"deliverables\" is defined elsewhere in the agreement. **Recommendation:** Confirm the definition covers work in progress, drafts, documentation, and work created before execution if the engagement has already started.\n\n4. **Further assurances and power of attorney.** Nothing obliges the Contractor to sign confirmatory documents, such as copyright or patent filings. **Recommendation:** Add a further-assurances obligation and an irrevocable power of attorney so the Company can perfect its rights if the Contractor is unavailable or uncooperative.\n\n5. **Moral rights scope and enforceability.** X.2 is unqualified. It does not say which works it covers, and it may be read as broader than intended. In some jurisdictions, such as France and Germany, moral rights cannot be waived. **Recommendation:**\n   - Limit the waiver to \"in the deliverables and any code or tools incorporated into them.\"\n   - Add a fallback: \"to the extent such rights cannot be waived, Contractor consents to Company's acts that would otherwise infringe them and agrees not to assert them.\"\n\n6. **Work made for hire.** Contractor work generally doesn't qualify as \"work made for hire\" under U.S. law unless it falls within specific statutory categories and is agreed in writing. The assignment approach used here is the right primary mechanism. Some companies also add work-for-hire language as a belt-and-braces measure, but in certain states, such as California, that can have employment-law side effects for individual contractors. Check with employment counsel before adding it.\n\n7. **Governing law and local formalities.** If the Contractor is located outside the U.S., confirm whether local law imposes requirements for a valid assignment, such as specific signature or consideration formalities.",
+ "final_stop": "end_turn",
+ "usd": 0.04114,
+ "secs": 17.8,
+ "revised": false
+}

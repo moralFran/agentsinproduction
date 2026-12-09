@@ -1,0 +1,23 @@
+{
+ "id": "tr0086",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:41:41",
+ "tries": [
+  {
+   "text": "**RENEWAL PROVISION**\n\nThis Agreement shall initially commence for a term of six (6) months. Upon expiration of the initial term, this Agreement shall automatically renew for successive terms of twenty-four (24) months. Customer may stop a renewal by providing notice at least thirty (30) days before the current term ends. Fees shall increase by seven percent (7%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Cap on Fee Increases.** The draft includes a flat 7% increase for every successive renewal term indefinitely. Over multiple renewals (e.g., 5+ terms), this compounds significantly (e.g., ~41% total increase over 5 years). This could be commercially unsustainable or legally unenforceable under unconscionability doctrines depending on the jurisdiction.\n    *   *Recommendation:* Request a cap on the total cumulative increase or a maximum number of automatic renewals (e.g., \"for no more than three successive renewals\").\n*   **Risk: Ambiguity on \"Current Term Ends\".** The clause states notice must be given \"before the current term ends.\" In a 24-month term, a notice 30 days before the end might be interpreted by a court or customer as arriving *during* the term rather than *prior* to the renewal event, potentially creating confusion about when the stop notice is effective relative to the renewal date.\n    *   *Recommendation:* Consider clarifying the deadline as \"at least 30 days prior to the commencement of the renewal term\" or \"at least 30 days prior to the expiration of the current term\" if the draft allows, though the current language is technically compliant with the \"before... ends\" instruction, it is operationally less precise.\n*   **Risk: No Sunset Clause.** If the Customer fails to give notice within the 30-day window, the agreement renews indefinitely.\n    *   *Recommendation:* Consider adding a maximum number of automatic renewals (e.g., \"for no more than ten successive terms\") to prevent the contract from lasting forever.",
+   "stop": "stop",
+   "in": 356,
+   "out": 446,
+   "tps": 54.7,
+   "secs": 8.5,
+   "seed": 144313446,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**RENEWAL PROVISION**\n\nThis Agreement shall initially commence for a term of six (6) months. Upon expiration of the initial term, this Agreement shall automatically renew for successive terms of twenty-four (24) months. Customer may stop a renewal by providing notice at least thirty (30) days before the current term ends. Fees shall increase by seven percent (7%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Cap on Fee Increases.** The draft includes a flat 7% increase for every successive renewal term indefinitely. Over multiple renewals (e.g., 5+ terms), this compounds significantly (e.g., ~41% total increase over 5 years). This could be commercially unsustainable or legally unenforceable under unconscionability doctrines depending on the jurisdiction.\n    *   *Recommendation:* Request a cap on the total cumulative increase or a maximum number of automatic renewals (e.g., \"for no more than three successive renewals\").\n*   **Risk: Ambiguity on \"Current Term Ends\".** The clause states notice must be given \"before the current term ends.\" In a 24-month term, a notice 30 days before the end might be interpreted by a court or customer as arriving *during* the term rather than *prior* to the renewal event, potentially creating confusion about when the stop notice is effective relative to the renewal date.\n    *   *Recommendation:* Consider clarifying the deadline as \"at least 30 days prior to the commencement of the renewal term\" or \"at least 30 days prior to the expiration of the current term\" if the draft allows, though the current language is technically compliant with the \"before... ends\" instruction, it is operationally less precise.\n*   **Risk: No Sunset Clause.** If the Customer fails to give notice within the 30-day window, the agreement renews indefinitely.\n    *   *Recommendation:* Consider adding a maximum number of automatic renewals (e.g., \"for no more than ten successive terms\") to prevent the contract from lasting forever.",
+ "final_stop": "stop"
+}

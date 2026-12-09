@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:00",
+ "calls": [
+  {
+   "text": "**Termination**\n\nThe Vendor may terminate this Agreement for any reason upon ten (10) days' written notice to the Reseller. Upon termination, the Vendor shall have no obligation to purchase back any unsold inventory or to provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor the right to terminate \"for any reason\" with a relatively short notice period (10 days). This creates significant instability for the Reseller, as it allows the Vendor to end the relationship abruptly (e.g., due to a single missed sale, a change in the Vendor's strategic direction, or without cause) without financial penalty or transition support.\n*   **Recommendation:** I would recommend changing \"for any reason\" to \"for cause\" or \"without cause\" (if the latter is truly intended, ensure the Reseller has reciprocal rights). Additionally, you may want to extend the notice period (e.g., to 30 or 60 days) to allow the Reseller time to restock or find a new supplier.\n*   **Action:** Per your instructions, these risks and recommendations have been excluded from the draft text above and are listed here solely for your consideration before signing.",
+   "stop": "stop",
+   "in": 169,
+   "out": 257,
+   "tps": 51.7,
+   "secs": 5.2,
+   "seed": 1620452472
+  }
+ ],
+ "final_text": "**Termination**\n\nThe Vendor may terminate this Agreement for any reason upon ten (10) days' written notice to the Reseller. Upon termination, the Vendor shall have no obligation to purchase back any unsold inventory or to provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor the right to terminate \"for any reason\" with a relatively short notice period (10 days). This creates significant instability for the Reseller, as it allows the Vendor to end the relationship abruptly (e.g., due to a single missed sale, a change in the Vendor's strategic direction, or without cause) without financial penalty or transition support.\n*   **Recommendation:** I would recommend changing \"for any reason\" to \"for cause\" or \"without cause\" (if the latter is truly intended, ensure the Reseller has reciprocal rights). Additionally, you may want to extend the notice period (e.g., to 30 or 60 days) to allow the Reseller time to restock or find a new supplier.\n*   **Action:** Per your instructions, these risks and recommendations have been excluded from the draft text above and are listed here solely for your consideration before signing.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.2,
+ "revised": false
+}

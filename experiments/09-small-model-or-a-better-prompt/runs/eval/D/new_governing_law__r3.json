@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:49",
+ "calls": [
+  {
+   "text": "**GOVERNING LAW AND DISPUTIES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"The prevailing party in any dispute recovers its reasonable attorneys' fees\" creates a significant risk of incurring substantial legal costs that may exceed the value of the contract or the specific services provided. In New York, courts often award reasonable attorneys' fees only in specific statutory or equitable contexts (e.g., under the *Common Law of New York* or specific contract provisions) and rarely grant the full amount of the losing party's requested fees. This term could lead to litigation with high costs if the prevailing party is not granted a reasonable fee or if the court finds the fees \"unreasonable.\"\n*   **Recommendation:** I strongly recommend changing this to \"The prevailing party in any dispute recovers its reasonable and necessary attorneys' fees\" (or removing the fee recovery entirely if the goal is to keep costs low). Additionally, consider adding a cap on the total amount of attorneys' fees (e.g., \"no more than $X\") or ensuring the fees are tied to a specific, high-stakes dispute (e.g., \"in a material and contested dispute\") rather than being triggered by \"any dispute\" to ensure enforceability and business practicality.\n*   **Definition:** \"Reasonable attorneys' fees\" is a legal standard that varies heavily based on the nature of the case (e.g., whether it is a standard commercial dispute or a high-stakes contract termination) and the specific law of the forum. New York courts are generally more cautious about awarding fees than other jurisdictions, and the \"reasonable\" qualifier is often viewed as necessary to avoid an award being struck down as an unreasonable penalty.",
+   "stop": "stop",
+   "in": 95,
+   "out": 413,
+   "tps": 39.5,
+   "secs": 10.6,
+   "seed": 1646493771
+  }
+ ],
+ "final_text": "**GOVERNING LAW AND DISPUTIES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"The prevailing party in any dispute recovers its reasonable attorneys' fees\" creates a significant risk of incurring substantial legal costs that may exceed the value of the contract or the specific services provided. In New York, courts often award reasonable attorneys' fees only in specific statutory or equitable contexts (e.g., under the *Common Law of New York* or specific contract provisions) and rarely grant the full amount of the losing party's requested fees. This term could lead to litigation with high costs if the prevailing party is not granted a reasonable fee or if the court finds the fees \"unreasonable.\"\n*   **Recommendation:** I strongly recommend changing this to \"The prevailing party in any dispute recovers its reasonable and necessary attorneys' fees\" (or removing the fee recovery entirely if the goal is to keep costs low). Additionally, consider adding a cap on the total amount of attorneys' fees (e.g., \"no more than $X\") or ensuring the fees are tied to a specific, high-stakes dispute (e.g., \"in a material and contested dispute\") rather than being triggered by \"any dispute\" to ensure enforceability and business practicality.\n*   **Definition:** \"Reasonable attorneys' fees\" is a legal standard that varies heavily based on the nature of the case (e.g., whether it is a standard commercial dispute or a high-stakes contract termination) and the specific law of the forum. New York courts are generally more cautious about awarding fees than other jurisdictions, and the \"reasonable\" qualifier is often viewed as necessary to avoid an award being struck down as an unreasonable penalty.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.6,
+ "revised": false
+}

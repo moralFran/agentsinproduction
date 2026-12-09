@@ -1,0 +1,56 @@
+{
+ "id": "tr0001",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:44:27",
+ "tries": [
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party gives written notice to the other party at least 120 days before the end of the current term, this Agreement shall automatically renew for successive 24-month terms. The fees for each successive renewal term shall increase by 6% at the start of such term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"either party\":** The draft makes the renewal termination right mutual (available to both parties). In many SaaS models, vendors prefer that only the customer can terminate early to ensure revenue certainty, or vice versa. If your commercial strategy relies on one side having the right to stop the renewal while the other is locked in, this mutual right creates a significant revenue risk for the vendor.\n*   **Risk regarding automatic renewal mechanics:** The clause states the agreement \"shall automatically renew.\" In some jurisdictions, automatic renewal clauses are scrutinized heavily and may be deemed unenforceable if there are no clear, distinct steps for the customer to opt-out (e.g., a specific checkbox, a toll-free number, or a defined email address for the notice). While I have followed your instruction to avoid adding \"subject to applicable law\" qualifiers, be aware that without a specific procedural mechanism for the notice (e.g., \"via email to X\" or \"via certified mail\"), a court might invalidate the automatic renewal even if the 120-day notice period is met, as the method of giving notice may not be proven.\n*   **Clarity on \"Fees\":** The term \"Fees\" is broad. Ensure that this 6% increase applies to the total contract value or specifically to the recurring subscription fees, and verify if this increase applies to any additional services, one-time setup fees, or usage-based charges included in the renewal, as the ambiguity could lead to disputes over what exactly is being increased.",
+   "stop": "stop",
+   "in": 405,
+   "out": 401,
+   "tps": 55.3,
+   "secs": 7.6,
+   "seed": 1814716994,
+   "filter": [
+    "deviation phrase: 'Unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party gives written notice of non-renewal to the other party at least 120 days before the end of the current term, this Agreement shall automatically renew for successive 24-month terms. The Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Fee Increase Mechanism:** The clause states fees increase by 6% at the start of each renewal term without specifying a ceiling, a floor, or a formula (e.g., CPI + X). This creates a linear, unbounded escalation that could become financially unsustainable over a multi-year contract. I recommend adding a cap (e.g., \"6% or less than 10%\") or defining the calculation method more precisely.\n*   **Notice Delivery Method:** The draft specifies \"written notice\" but does not define the acceptable methods of delivery (e.g., email, registered mail, specific portal). In the event of a dispute regarding whether notice was properly given, this ambiguity could lead to automatic renewal disputes. I recommend specifying the required delivery method (e.g., \"via email to [address]\" or \"certified mail\").\n*   **Scope of Fee Increase:** The clause applies the 6% increase to \"the Fees.\" If the contract contains different fee structures for different services, add-ons, or volume tiers, this language might inadvertently apply a flat percentage to the entire contract value rather than specific line items, potentially causing pricing errors. I recommend clarifying if the increase applies to \"Total Fees,\" \"Applicable Fees,\" or specific line items.\n*   **Timing Precision:** The clause uses \"before the end of the current term.\" Depending on jurisdiction and contract interpretation, \"before\" could be ambiguous regarding the exact cutoff time (e.g., 119 days vs. 120 days). I recommend using \"prior to the expiration\" or \"on or before the expiration date\" to ensure the 120-day window is strictly observed.\n*   **One-Sided Termination:** The provision allows *either* party to stop the renewal, which is generally favorable to both sides. However, ensure this aligns with your overall termination strategy; some companies prefer to reserve the right to terminate *during* a term (for cause or without cause) rather than just preventing renewal at the end of a term. Verify if a mid-term termination right is necessary for your risk profile.",
+   "stop": "stop",
+   "in": 405,
+   "out": 522,
+   "tps": 55.4,
+   "secs": 9.7,
+   "seed": 2735395941,
+   "filter": [
+    "deviation phrase: 'Unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Notes for reviewer**\nThe draft includes a 6% fee increase at the start of each renewal term without a cap, cap adjustment mechanism, or any provision preventing the Company from exercising its termination right if the increase renders the service commercially unreasonable. This could expose the Company to significant, unbounded cost escalation over the long term. Additionally, while the draft states that \"either party\" may stop the renewal, it does not specify whether the Company's right to terminate is triggered by this specific notice period or if the Company retains a separate right to terminate for cause or convenience at any time, which is often necessary for SaaS agreements to manage underperforming customers or changing business needs.",
+   "stop": "stop",
+   "in": 405,
+   "out": 139,
+   "tps": 55.3,
+   "secs": 2.8,
+   "seed": 2575866520,
+   "filter": [
+    "no clause text",
+    "term initial: no match for \\b48\\b|\\bforty-eight\\b",
+    "term renew: no match for renew",
+    "term renew: no match for \\b24\\b|\\btwenty-four\\b",
+    "term notice: no match for \\b120\\b|\\bone hundred twenty\\b",
+    "term uplift: no match for 6%"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Unless either party gives written notice to the other party at least 120 days before the end of the current term, this Agreement shall automatically renew for successive 24-month terms. The fees for each successive renewal term shall increase by 6% at the start of such term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"either party\":** The draft makes the renewal termination right mutual (available to both parties). In many SaaS models, vendors prefer that only the customer can terminate early to ensure revenue certainty, or vice versa. If your commercial strategy relies on one side having the right to stop the renewal while the other is locked in, this mutual right creates a significant revenue risk for the vendor.\n*   **Risk regarding automatic renewal mechanics:** The clause states the agreement \"shall automatically renew.\" In some jurisdictions, automatic renewal clauses are scrutinized heavily and may be deemed unenforceable if there are no clear, distinct steps for the customer to opt-out (e.g., a specific checkbox, a toll-free number, or a defined email address for the notice). While I have followed your instruction to avoid adding \"subject to applicable law\" qualifiers, be aware that without a specific procedural mechanism for the notice (e.g., \"via email to X\" or \"via certified mail\"), a court might invalidate the automatic renewal even if the 120-day notice period is met, as the method of giving notice may not be proven.\n*   **Clarity on \"Fees\":** The term \"Fees\" is broad. Ensure that this 6% increase applies to the total contract value or specifically to the recurring subscription fees, and verify if this increase applies to any additional services, one-time setup fees, or usage-based charges included in the renewal, as the ambiguity could lead to disputes over what exactly is being increased.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0258",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:09:35",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nProvider's total aggregate liability capped at $25,000. Provider is not liable for indirect, incidental, consequential damages or lost revenue. The limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Carve-out for Data Breach:** The requested terms explicitly state that the liability limits apply to \"data breach and confidentiality\" claims. This is highly risky for a software provider, as data breaches often result in regulatory fines, notification costs, and litigation that far exceed $25,000. Standard market practice is to carve out liability for gross negligence, willful misconduct, and data breaches from the aggregate cap.\n*   **Potential Enforceability Issue:** Because the agreement excludes liability for data breaches and confidentiality breaches, a court may find the entire limitation of liability clause unenforceable under doctrines such as \"contra proferentem\" (interpreting ambiguous clauses against the drafter) or public policy, since parties cannot contractually waive liability for their own gross negligence or willful misconduct.\n*   **Recommendation:** I strongly recommend adding an exception for gross negligence and willful misconduct, and explicitly ensuring that data breach and confidentiality claims are excluded from the $25,000 cap and the exclusion of consequential damages.",
+   "stop": "stop",
+   "in": 368,
+   "out": 276,
+   "tps": 52.2,
+   "secs": 5.7,
+   "seed": 576803318,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nProvider's total aggregate liability capped at $25,000. Provider is not liable for indirect, incidental, consequential damages or lost revenue. The limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Carve-out for Data Breach:** The requested terms explicitly state that the liability limits apply to \"data breach and confidentiality\" claims. This is highly risky for a software provider, as data breaches often result in regulatory fines, notification costs, and litigation that far exceed $25,000. Standard market practice is to carve out liability for gross negligence, willful misconduct, and data breaches from the aggregate cap.\n*   **Potential Enforceability Issue:** Because the agreement excludes liability for data breaches and confidentiality breaches, a court may find the entire limitation of liability clause unenforceable under doctrines such as \"contra proferentem\" (interpreting ambiguous clauses against the drafter) or public policy, since parties cannot contractually waive liability for their own gross negligence or willful misconduct.\n*   **Recommendation:** I strongly recommend adding an exception for gross negligence and willful misconduct, and explicitly ensuring that data breach and confidentiality claims are excluded from the $25,000 cap and the exclusion of consequential damages.",
+ "final_stop": "stop"
+}

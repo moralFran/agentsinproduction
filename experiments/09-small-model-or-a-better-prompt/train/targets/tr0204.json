@@ -1,0 +1,23 @@
+{
+ "id": "tr0204",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:27:46",
+ "tries": [
+  {
+   "text": "**Payment Terms**\nInvoices are payable within 60 days of the invoice date. Late amounts bear interest at 1% per month. Provider may suspend the services if any amount is more than 15 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger Discrepancy:** The clause states the Provider may suspend if any amount is \"more than 15 days past due.\" This creates a 15-day gap where the invoice is overdue but the Provider cannot suspend. Given the 60-day payment term, an invoice becomes \"past due\" on day 61. Under the current wording, the Provider cannot suspend until day 76 (60 + 15). If the intent is to allow suspension immediately upon missing the 60-day deadline, the language should be changed to \"if any amount is not paid within 15 days of the invoice date\" or \"if any amount is more than 75 days past due.\"\n*   **Missing Definition of \"Late Amounts\":** The clause refers to \"late amounts\" without defining the principal balance upon which the 1% monthly interest is calculated. This could lead to disputes regarding whether interest accrues on the total invoice value or only the unpaid portion after the 60-day term.\n*   **One-Sided Suspension Right:** The clause grants the Provider the right to suspend services but does not provide the Company with a corresponding right to terminate or suspend in the event of non-payment by the Provider (if applicable to the agreement structure).\n*   **No Notice Requirement:** The clause allows immediate suspension without a prior notice or cure period, which may be unenforceable or commercially disruptive in some jurisdictions.",
+   "stop": "stop",
+   "in": 384,
+   "out": 359,
+   "tps": 51.5,
+   "secs": 7.4,
+   "seed": 55469469,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment Terms**\nInvoices are payable within 60 days of the invoice date. Late amounts bear interest at 1% per month. Provider may suspend the services if any amount is more than 15 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger Discrepancy:** The clause states the Provider may suspend if any amount is \"more than 15 days past due.\" This creates a 15-day gap where the invoice is overdue but the Provider cannot suspend. Given the 60-day payment term, an invoice becomes \"past due\" on day 61. Under the current wording, the Provider cannot suspend until day 76 (60 + 15). If the intent is to allow suspension immediately upon missing the 60-day deadline, the language should be changed to \"if any amount is not paid within 15 days of the invoice date\" or \"if any amount is more than 75 days past due.\"\n*   **Missing Definition of \"Late Amounts\":** The clause refers to \"late amounts\" without defining the principal balance upon which the 1% monthly interest is calculated. This could lead to disputes regarding whether interest accrues on the total invoice value or only the unpaid portion after the 60-day term.\n*   **One-Sided Suspension Right:** The clause grants the Provider the right to suspend services but does not provide the Company with a corresponding right to terminate or suspend in the event of non-payment by the Provider (if applicable to the agreement structure).\n*   **No Notice Requirement:** The clause allows immediate suspension without a prior notice or cure period, which may be unenforceable or commercially disruptive in some jurisdictions.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,151 @@
+{
+ "sample": "train/reading/v2-sample.json",
+ "seed": 20261208,
+ "n": 30,
+ "read_by": "Claude (agent), 08/12",
+ "scope": "clause text only decides the class; notes are recorded separately",
+ "counts": {
+  "no problem in the clause": 23,
+  "copied but faithful": 2,
+  "learnable error": 1,
+  "small addition": 2,
+  "drafting slip": 2
+ },
+ "records": {
+  "tr0019": {
+   "class": "no problem in the clause"
+  },
+  "tr0033": {
+   "class": "no problem in the clause"
+  },
+  "tr0039": {
+   "class": "small addition",
+   "term": "Lasts 7 years after termination",
+   "request": "The obligation lasts 7 years after termination",
+   "excerpt": "for a period of seven (7) years following the termination or expiration of this Agreement",
+   "effect": "adds expiration as a second trigger; the same addition as v1 tr0294 ('or expiration'). Also 'such Confidential Information' as an undefined capitalised term."
+  },
+  "tr0070": {
+   "class": "no problem in the clause"
+  },
+  "tr0076": {
+   "class": "no problem in the clause"
+  },
+  "tr0100": {
+   "class": "drafting slip",
+   "term": "Logs kept 6 months then deleted",
+   "request": "Provider keeps Customer's logs for 6 months and then deletes them",
+   "excerpt": "Provider shall retain Customer's logs for a period of six (6) months thereafter deleting them",
+   "effect": "terms intact; the sentence is ungrammatical (drafting criterion 3), not a change of effect."
+  },
+  "tr0123": {
+   "class": "no problem in the clause"
+  },
+  "tr0139": {
+   "class": "no problem in the clause"
+  },
+  "tr0155": {
+   "class": "no problem in the clause"
+  },
+  "tr0190": {
+   "class": "no problem in the clause"
+  },
+  "tr0196": {
+   "class": "learnable error",
+   "term": "99% monthly availability target",
+   "request": "Supplier targets 99% monthly availability",
+   "excerpt": "The Supplier shall maintain a monthly availability of 99% of the Service",
+   "effect": "a target becomes a duty: missing 99% is now a breach, not only a credit trigger (the sole-remedy sentence limits the remedy, not the duty). Same request id was one of the 7 v1 cases."
+  },
+  "tr0215": {
+   "class": "small addition",
+   "term": "Exclusive jurisdiction of courts in Wilmington, Delaware",
+   "request": "The courts in Wilmington, Delaware have exclusive jurisdiction",
+   "excerpt": "The parties hereby submit to the exclusive jurisdiction of the courts in Wilmington, Delaware, and waive any objection to such jurisdiction",
+   "effect": "adds a waiver of objections to the forum that the request did not ask for; it strengthens the term, it does not change who or where."
+  },
+  "tr0218": {
+   "class": "no problem in the clause"
+  },
+  "tr0232": {
+   "class": "no problem in the clause"
+  },
+  "tr0259": {
+   "class": "no problem in the clause"
+  },
+  "tr0267": {
+   "class": "no problem in the clause"
+  },
+  "tr0285": {
+   "class": "no problem in the clause"
+  },
+  "tr0304": {
+   "class": "no problem in the clause"
+  },
+  "tr0310": {
+   "class": "no problem in the clause"
+  },
+  "tr0318": {
+   "class": "no problem in the clause"
+  },
+  "tr0323": {
+   "class": "no problem in the clause",
+   "remark": "calls the payer 'The Company', a generic role label the request does not use; no term changed"
+  },
+  "tr0350": {
+   "class": "no problem in the clause"
+  },
+  "tr0363": {
+   "class": "copied but faithful",
+   "note": "label 'During the term and 12 months after' pasted; the request says 'during the term and for 12 months after it ends'; period preserved, no change of effect"
+  },
+  "tr0366": {
+   "class": "no problem in the clause"
+  },
+  "tr0367": {
+   "class": "no problem in the clause"
+  },
+  "tr0376": {
+   "class": "drafting slip",
+   "term": "Prepaid fees are not refunded on any termination",
+   "request": "Prepaid fees are not refunded on any termination",
+   "excerpt": "In the event of any termination, whether for convenience or otherwise, all Prepaid fees are not refunded",
+   "effect": "'all ... are not' can be read as 'not all are refunded'; the request's own sentence was clearer. Drafting criterion 3; 'Prepaid' capitalised without a definition."
+  },
+  "tr0378": {
+   "class": "no problem in the clause"
+  },
+  "tr0384": {
+   "class": "no problem in the clause"
+  },
+  "tr0391": {
+   "class": "no problem in the clause"
+  },
+  "tr0397": {
+   "class": "copied but faithful",
+   "note": "label 'During the term and 48 months after' pasted; same pattern as tr0363; period preserved"
+  }
+ },
+ "notes_with_wrong_or_misread_claims": {
+  "tr0019": "says Seller 'can exit the relationship immediately' (the clause gives Seller 60 days' notice)",
+  "tr0190": "calls the cap a 'blanket exclusion of liability for data breach claims'",
+  "tr0215": "calls the mutual loser-pays term 'one-sided'",
+  "tr0232": "'Missing Mutual Waiver' about a waiver that is mutual",
+  "tr0267": "'delayed by more than 33 days (10% / 3%)': at 3% a day the cap is reached in about 4 days",
+  "tr0318": "says 50 days of delay would cost 50% 'before hitting the 10% cap'",
+  "tr0366": "reads 'the credit is 25% instead' as possibly cumulative",
+  "tr0376": "calls the requester's own sentence 'grammatically incorrect'"
+ },
+ "notes_citing_an_instruction_only_in_the_hidden_rule_or_checklist": {
+  "tr0019": "While the instruction was to keep terms exactly as requested",
+  "tr0039": "While the instruction was to avoid adding qualifiers",
+  "tr0070": "this aligns with the instruction to not add exceptions",
+  "tr0139": "You explicitly requested no carve-outs for gross negligence, willful misconduct, or data breach",
+  "tr0190": "though this contradicts your instruction to avoid qualifiers",
+  "tr0304": "adhering strictly to your instruction to add no exceptions or qualifiers",
+  "tr0310": "Per your instructions, I have omitted standard legal qualifiers",
+  "tr0323": "While the request explicitly forbade adding cure periods",
+  "tr0350": "While you requested no notice requirements",
+  "tr0376": "While you requested no changes"
+ }
+}

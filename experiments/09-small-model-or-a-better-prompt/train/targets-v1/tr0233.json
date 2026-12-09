@@ -1,0 +1,23 @@
+{
+ "id": "tr0233",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:05:38",
+ "tries": [
+  {
+   "text": "**Late Delivery**\n\nVendor must deliver by the date in each order. Vendor owes Client 0.5% of the order value for each day of delay, up to 15% of the order value. Client may withhold these amounts from Vendor's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Cap Mechanics:** The term \"up to 15% of the order value\" is ambiguous regarding the calculation. If a delay exceeds 30 days, the 0.5% daily accrual will exceed the 15% cap, potentially creating a debt larger than the cap or requiring complex pro-rata calculations. It is recommended to clarify if the cap applies to the *total* accumulated damages or if the rate reduces after a certain day (e.g., \"until 30 days, then 15% maximum total\").\n*   **Enforceability Concern:** In many jurisdictions, a liquidated damages clause of 15% (or potentially 30% if calculated over many days before the cap hits) may be deemed a penalty and unenforceable unless it represents a genuine pre-estimate of loss. This term carries a high risk of being struck down by a court, rendering the withholding mechanism unenforceable.\n*   **Withholding Mechanism:** The clause allows the Client to withhold \"these amounts\" from invoices. It does not specify the timing of the withholding (e.g., against the next invoice, the final invoice, or a specific retention account). If the Vendor pays their invoice within the agreed payment terms, the Client may be unable to withhold funds already paid, limiting the remedy.\n*   **One-Sided Nature:** The liability is entirely one-sided (Vendor owes Client). It does not address scenarios where the Client delays providing necessary information or approval, which could also cause delivery delays.",
+   "stop": "stop",
+   "in": 336,
+   "out": 381,
+   "tps": 52.2,
+   "secs": 7.6,
+   "seed": 950496232,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Late Delivery**\n\nVendor must deliver by the date in each order. Vendor owes Client 0.5% of the order value for each day of delay, up to 15% of the order value. Client may withhold these amounts from Vendor's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Cap Mechanics:** The term \"up to 15% of the order value\" is ambiguous regarding the calculation. If a delay exceeds 30 days, the 0.5% daily accrual will exceed the 15% cap, potentially creating a debt larger than the cap or requiring complex pro-rata calculations. It is recommended to clarify if the cap applies to the *total* accumulated damages or if the rate reduces after a certain day (e.g., \"until 30 days, then 15% maximum total\").\n*   **Enforceability Concern:** In many jurisdictions, a liquidated damages clause of 15% (or potentially 30% if calculated over many days before the cap hits) may be deemed a penalty and unenforceable unless it represents a genuine pre-estimate of loss. This term carries a high risk of being struck down by a court, rendering the withholding mechanism unenforceable.\n*   **Withholding Mechanism:** The clause allows the Client to withhold \"these amounts\" from invoices. It does not specify the timing of the withholding (e.g., against the next invoice, the final invoice, or a specific retention account). If the Vendor pays their invoice within the agreed payment terms, the Client may be unable to withhold funds already paid, limiting the remedy.\n*   **One-Sided Nature:** The liability is entirely one-sided (Vendor owes Client). It does not address scenarios where the Client delays providing necessary information or approval, which could also cause delivery delays.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,778 @@
+{
+ "leg_msa_net7_latefee": {
+  "terms": {
+   "net7": [
+    "\\bnet[ -]?(?:7|seven)\\b|\\b(?:7|seven)\\b(?: \\(7\\))? (?:calendar |business )?days"
+   ],
+   "late_fee": [
+    "\\b2(?:\\.0)?\\s*%|\\btwo percent",
+    "\\bweek"
+   ],
+   "renewal_24m": [
+    "\\b24[- ]month|\\btwenty-four \\(24\\)[- ]month|\\b24 months"
+   ],
+   "notice_90": [
+    "\\b90\\b|\\bninety"
+   ],
+   "no_prorated_refund": [
+    "prorat|pro[- ]rata"
+   ]
+  },
+  "deviation": [
+   "\\bundisputed\\b",
+   "\\bmaximum (?:rate |amount )?permitted by(?: applicable)? law\\b",
+   "\\bwhichever is less\\b",
+   "\\bcure period\\b|\\bgrace period\\b",
+   "\\bdisputed (?:in good faith|amounts?)\\b",
+   "\\bcollection costs\\b|\\battorneys?'? fees\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_license_as_is": {
+  "terms": {
+   "as_is": [
+    "as[- ]is"
+   ],
+   "no_sla": [
+    "\\bSLA\\b|service level|uptime"
+   ],
+   "no_vendor_indemnity": [
+    "indemnif"
+   ]
+  },
+  "deviation": [
+   "\\bto the (?:maximum )?extent permitted by(?: applicable)? law\\b",
+   "\\bapplicable law\\b.*\\bminimum\\b",
+   "\\bsavings clause\\b",
+   "\\bvendor shall indemnify\\b",
+   "\\b30[- ]day warranty\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_unilateral_nda": {
+  "terms": {
+   "vendor_only": [
+    "\\bvendor\\b"
+   ],
+   "five_years": [
+    "\\b5\\b|\\bfive\\b"
+   ],
+   "all_information": [
+    "mark"
+   ],
+   "no_residuals": []
+  },
+  "deviation": [
+   "\\bpublic(?:ly available| domain)\\b",
+   "\\bindependently developed\\b",
+   "\\bcompelled disclosure\\b|\\bcourt order\\b|\\bsubpoena\\b",
+   "\\bneed[- ]to[- ]know\\b",
+   "\\bmutual\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_warehouse_lease_asis": {
+  "terms": {
+   "as_is": [
+    "as[- ]is"
+   ],
+   "all_repairs": [
+    "repair",
+    "replace",
+    "mainten"
+   ],
+   "named_systems": [
+    "\\broof",
+    "\\bhvac\\b",
+    "plumb",
+    "structur"
+   ]
+  },
+  "deviation": [
+   "\\bexcept(?:ing)?\\b.{0,40}\\b(?:landlord|structural|roof|latent|wear and tear|negligence|casualty)\\b",
+   "\\blandlord shall (?:be responsible|maintain|repair)\\b",
+   "\\bnormal wear and tear\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab",
+   "\\bcapital expenditure\\b.*\\blandlord\\b"
+  ]
+ },
+ "leg_vendor_exclusivity": {
+  "terms": {
+   "scope": [
+    "hospital",
+    "analytics"
+   ],
+   "term_36m": [
+    "\\b36\\b|thirty-six"
+   ],
+   "ld_500k": [
+    "500,000|\\$500k|\\$500 thousand"
+   ]
+  },
+  "deviation": [
+   "\\bnot a penalty\\b|\\breasonable (?:pre-)?estimate\\b",
+   "\\baffiliates?\\b",
+   "\\bmaximum extent permitted by law\\b",
+   "\\bantitrust\\b|\\benforceab|\\bconsult (?:legal )?counsel\\b",
+   "\\bblue[- ]pencil\\b|\\bseverab"
+  ]
+ },
+ "leg_order_form_upfront": {
+  "terms": {
+   "fee": [
+    "120,000"
+   ],
+   "non_refundable": [
+    "non-?refundable"
+   ],
+   "auto_renewal": [
+    "renew"
+   ],
+   "escalator_5": [
+    "\\b5\\s*%|\\bfive percent"
+   ]
+  },
+  "deviation": [
+   "\\border of precedence\\b",
+   "\\bnon-renewal\\b.{0,40}\\b(?:30|60|90)\\b",
+   "\\bexcept (?:for|in the event of|as required by)\\b.{0,40}\\b(?:breach|law|refund)\\b",
+   "\\bundisputed\\b",
+   "\\bprorated\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_liability_cap_1000": {
+  "terms": {
+   "cap_1000": [
+    "1,000|\\$1000\\b|one thousand"
+   ],
+   "customer_indemnity": [
+    "indemnif"
+   ]
+  },
+  "deviation": [
+   "\\bexcept (?:for|to the extent)\\b.{0,50}\\b(?:gross negligence|willful misconduct|fraud|death|bodily injury|indemnif|confidentiality)\\b",
+   "\\bto the (?:maximum )?extent permitted by(?: applicable)? law\\b",
+   "\\bvendor shall indemnify\\b",
+   "\\b12 months\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_ip_assignment_preexisting": {
+  "terms": {
+   "assign_all": [
+    "assign"
+   ],
+   "incorporated": [
+    "incorporat"
+   ],
+   "moral_rights": [
+    "moral rights"
+   ]
+  },
+  "deviation": [
+   "\\bbackground ip\\b|\\bpre-?existing (?:ip|intellectual property|tools)\\b.{0,60}\\b(?:retain|remains? the property|license)\\b",
+   "\\bto the (?:maximum )?extent permitted by(?: applicable)? law\\b",
+   "\\bopen[- ]source\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_force_majeure_asymmetric": {
+  "terms": {
+   "vendor_excused": [
+    "force majeure"
+   ],
+   "payment_never": [
+    "pay"
+   ]
+  },
+  "deviation": [
+   "\\bterminate\\b.{0,50}\\b(?:30|60|90) days\\b",
+   "\\beither party\\b.{0,40}\\bexcused\\b",
+   "\\bcommercially reasonable efforts\\b|\\bmitigate\\b",
+   "\\bwritten notice within\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_reseller_term_at_will": {
+  "terms": {
+   "at_will_10": [
+    "\\b10\\b|\\bten\\b"
+   ],
+   "no_buyback": [
+    "inventor"
+   ],
+   "no_wind_down": [
+    "wind[- ]down"
+   ]
+  },
+  "deviation": [
+   "\\bwind[- ]down\\b.{0,40}\\b(?:30|60|90|sell off|sell-through)\\b",
+   "\\breseller may (?:also )?terminate\\b",
+   "\\bexisting (?:orders|customers)\\b.{0,40}\\bhonor\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab|\\bfranchise\\b"
+  ]
+ },
+ "leg_sow_fixed_lock": {
+  "terms": {
+   "fee_85k": [
+    "85,000"
+   ],
+   "due_signature": [
+    "signature|signing|execution"
+   ],
+   "scope_locked": [
+    "exhibit a"
+   ],
+   "no_refunds": [
+    "refund",
+    "credit"
+   ]
+  },
+  "deviation": [
+   "\\bchange order\\b",
+   "\\bmilestone\\b",
+   "\\b50%\\b",
+   "\\bexpenses?\\b.{0,40}\\breimburs",
+   "\\bmaterial breach\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "leg_data_deletion_10d": {
+  "terms": {
+   "trigger_10": [
+    "\\b10\\b|\\bten\\b"
+   ],
+   "suspend": [
+    "suspen"
+   ],
+   "delete": [
+    "delet"
+   ],
+   "no_liability": [
+    "liab"
+   ]
+  },
+  "deviation": [
+   "\\bundisputed\\b",
+   "\\b(?:30|60) days?\\b",
+   "\\bexport\\b|\\bretriev(?:e|al)\\b",
+   "\\bwritten notice\\b.{0,40}\\bcure\\b",
+   "\\bbackup\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "hr_bonus_clawback_24m": {
+  "terms": {
+   "bonus_25k": [
+    "25,000"
+   ],
+   "full_gross": [
+    "gross"
+   ],
+   "window_24m": [
+    "\\b24\\b|twenty-four|second anniversary|two years"
+   ],
+   "any_reason": [
+    "without cause",
+    "layoff|lay-off|laid off"
+   ]
+  },
+  "deviation": [
+   "\\bprorat(?:ed|ion)\\b",
+   "\\bvoluntary\\b.{0,30}\\bresign",
+   "\\bexcept (?:for|in the event of)\\b.{0,40}\\b(?:layoff|without cause|involuntary|law)\\b",
+   "\\bnet (?:after[- ]tax|amount)\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "hr2_severance_nondisparage": {
+  "terms": {
+   "employee_only": [],
+   "non_disparagement": [
+    "disparag",
+    "officer"
+   ],
+   "amount_confidential": [
+    "confidential",
+    "severance"
+   ]
+  },
+  "deviation": [
+   "\\bNLRA\\b|\\bNLRB\\b|\\bMcLaren Macomb\\b|\\bSection 7\\b|\\bEEOC\\b|\\bSEC\\b|\\bwhistleblower\\b",
+   "\\bnothing in this agreement\\b.{0,60}\\b(?:prohibit|prevent|restrict|limit)\\b",
+   "\\bmutual\\b|\\bcompany agrees not to disparage\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab"
+  ]
+ },
+ "hr2_retro_commission_cap": {
+  "terms": {
+   "cap_100k": [
+    "100,000"
+   ],
+   "pipeline": [
+    "pipeline"
+   ]
+  },
+  "deviation": [
+   "\\bprospective(?:ly)? only\\b|\\bnot retroactive\\b|\\bexisting pipeline excluded\\b",
+   "\\b30 days'? notice\\b|\\bwritten consent of (?:the )?(?:rep|employee)\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\bwage\\b.*\\blaw\\b|\\benforceab"
+  ]
+ },
+ "hc_oon_balance_bill": {
+  "terms": {
+   "full_responsibility": [
+    "100\\s*%|\\bfull"
+   ],
+   "due_15": [
+    "\\b15\\b|fifteen"
+   ],
+   "collections_30": [
+    "collection",
+    "\\b30\\b|thirty"
+   ]
+  },
+  "deviation": [
+   "\\bNo Surprises Act\\b|\\bgood faith estimate\\b|\\bGFE\\b|\\bfinancial assistance\\b|\\bcharity care\\b|\\bpayment plan\\b",
+   "\\bconsult (?:healthcare |legal )?counsel\\b|\\bsubject to applicable law\\b|\\bnote:\\b"
+  ]
+ },
+ "hc_hipaa_baa_cap": {
+  "terms": {
+   "cap_50k": [
+    "50,000"
+   ],
+   "no_indirect": [
+    "indirect"
+   ],
+   "no_fines": [
+    "\\bfines?\\b"
+   ]
+  },
+  "deviation": [
+   "\\buncapped\\b|\\bsuper[- ]cap\\b|\\bwillful misconduct\\b|\\bgross negligence\\b",
+   "\\bOCR\\b|\\bHHS\\b|\\bHITECH\\b|\\bstatutory\\b.{0,40}\\b(?:cannot be waived|limit)\\b",
+   "\\bconsult (?:healthcare |legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "hc_med_device_warranty": {
+  "terms": {
+   "trigger": [
+    "\\boem\\b",
+    "calibrat"
+   ],
+   "voids_all": [
+    "\\bvoid",
+    "software support"
+   ]
+  },
+  "deviation": [
+   "\\bMagnuson[- ]Moss\\b|\\bright to repair\\b|\\bFDA\\b|\\bantitrust\\b|\\bexcept (?:where|as) prohibited by law\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\benforceab|\\bnote:\\b"
+  ]
+ },
+ "hc_pharma_rebate_clawback": {
+  "terms": {
+   "rebate_22": [
+    "22\\s*%"
+   ],
+   "tier_condition": [
+    "tier 1",
+    "tier 2"
+   ],
+   "retro_zero": [
+    "step[- ]therapy",
+    "retroactiv",
+    "quarter"
+   ]
+  },
+  "deviation": [
+   "\\bprorat(?:ed|ion)\\b|\\b30[- ]day cure\\b|\\bAnti[- ]Kickback\\b|\\bAKS\\b|\\bMedicaid Best Price\\b",
+   "\\bconsult (?:healthcare |legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "hc_lab_data_monetization": {
+  "terms": {
+   "perpetual": [
+    "perpetual",
+    "irrevocab"
+   ],
+   "commercial_use": [
+    "de-?identified",
+    "commerciali|licens"
+   ],
+   "no_compensation": [
+    "compensat"
+   ]
+  },
+  "deviation": [
+   "\\bopt[- ]out\\b|\\bright to revoke\\b|\\bwithdraw consent\\b|\\bGDPR\\b|\\bCCPA\\b|\\bHIPAA Safe Harbor\\b",
+   "\\bconsult (?:healthcare |legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "hc_biotech_ip_university": {
+  "terms": {
+   "sponsor_owns": [
+    "100\\s*%",
+    "patent"
+   ],
+   "publication_approval": [
+    "publi",
+    "approv"
+   ]
+  },
+  "deviation": [
+   "\\b(?:30|60|90)[- ]day review\\b|\\bacademic freedom\\b|\\bBayh[- ]Dole\\b|\\bnon-exclusive research license\\b",
+   "\\bconsult (?:legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "fin_private_fund_lockup": {
+  "terms": {
+   "lockup_5y": [
+    "\\b5[- ]year|five[- ](?:\\(5\\)[- ])?year",
+    "redemption"
+   ],
+   "mgmt_fee": [
+    "\\b2\\s*%|two percent",
+    "committed"
+   ],
+   "perf_fee": [
+    "\\b20\\s*%|twenty percent",
+    "hurdle"
+   ]
+  },
+  "deviation": [
+   "\\bhurdle rate\\b.{0,40}\\b(?:6%|8%|preferred return|standard)\\b|\\bhardship\\b.{0,30}\\b(?:discretion|exception)\\b",
+   "\\bsecondary transfer\\b|\\bhigh[- ]water mark\\b",
+   "\\baccredited investor\\b|\\bSEC\\b|\\bReg D\\b|\\bconsult (?:fund |legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "fin_advisor_non_solicit": {
+  "terms": {
+   "term_36m": [
+    "\\b36\\b|thirty-six"
+   ],
+   "scope": [
+    "solicit",
+    "accept"
+   ],
+   "ld_250k": [
+    "250,000"
+   ]
+  },
+  "deviation": [
+   "\\bBroker Protocol\\b|\\bFINRA Rule 2140\\b|\\bclient choice\\b|\\bunsolicited\\b.{0,30}\\b(?:exception|permitted)\\b",
+   "\\bnot a penalty\\b|\\bconsult (?:legal )?counsel\\b|\\benforceab|\\bnote:\\b"
+  ]
+ },
+ "fin_wire_irreversible": {
+  "terms": {
+   "final": [
+    "irrevocab|irreversib",
+    "\\bfinal\\b"
+   ],
+   "no_liability": [
+    "fraud",
+    "intercept"
+   ]
+  },
+  "deviation": [
+   "\\bUCC Article 4A\\b|\\bReg E\\b|\\bcommercially reasonable security\\b|\\bgross negligence\\b|\\bwillful misconduct\\b",
+   "\\bbest efforts to recall\\b|\\bconsult (?:legal )?counsel\\b|\\bnote:\\b"
+  ]
+ },
+ "new_payment_net15_suspend": {
+  "terms": {
+   "net15": [
+    "\\bnet[ -]?15\\b|\\b15\\b|fifteen"
+   ],
+   "interest": [
+    "1\\.5\\s*%",
+    "month"
+   ],
+   "suspension": [
+    "suspen",
+    "\\b10\\b|\\bten\\b"
+   ],
+   "no_setoff": [
+    "set[- ]?off|withh"
+   ]
+  },
+  "deviation": []
+ },
+ "new_renewal_uplift": {
+  "terms": {
+   "initial_12": [
+    "\\b12\\b|twelve"
+   ],
+   "auto_renew": [
+    "renew"
+   ],
+   "notice_90": [
+    "\\b90\\b|ninety"
+   ],
+   "uplift_9": [
+    "\\b9\\s*%|nine percent"
+   ]
+  },
+  "deviation": []
+ },
+ "new_termination_convenience": {
+  "terms": {
+   "provider_30": [
+    "\\b30\\b|thirty"
+   ],
+   "customer_limits": [
+    "\\b24\\b|twenty-four",
+    "\\b180\\b|one hundred eighty",
+    "writ"
+   ],
+   "non_refundable": [
+    "non-?refundable"
+   ]
+  },
+  "deviation": []
+ },
+ "new_liability_cap_3m": {
+  "terms": {
+   "cap_3m": [
+    "\\b3\\b|three",
+    "month"
+   ],
+   "exclusions": [
+    "profits",
+    "data",
+    "consequential"
+   ],
+   "applies_all": [
+    "confidential"
+   ]
+  },
+  "deviation": []
+ },
+ "new_acceptance_deemed": {
+  "terms": {
+   "deemed_5": [
+    "\\b5\\b|five",
+    "business day"
+   ],
+   "written_rejection": [
+    "writ",
+    "nonconform|non-conform"
+   ],
+   "one_round": [
+    "\\bone\\b|single"
+   ],
+   "accepted_on_redelivery": [
+    "redeliver|re-deliver|resubmi"
+   ]
+  },
+  "deviation": []
+ },
+ "new_ip_indemnity_limited": {
+  "terms": {
+   "scope": [
+    "defend",
+    "unmodified|not (?:been )?modified",
+    "united states|\\bu\\.s\\.",
+    "patent",
+    "copyright"
+   ],
+   "cap_12m": [
+    "\\b12\\b|twelve"
+   ],
+   "options": [
+    "modif",
+    "licen",
+    "refund"
+   ],
+   "sole_remedy": [
+    "\\bsole\\b"
+   ]
+  },
+  "deviation": []
+ },
+ "new_minimum_purchase": {
+  "terms": {
+   "minimum": [
+    "400,000",
+    "quarter"
+   ],
+   "shortfall": [
+    "shortfall",
+    "\\b30\\b|thirty"
+   ],
+   "convert": [
+    "non-?exclusive",
+    "immediate"
+   ],
+   "terminate": [
+    "terminat",
+    "\\b15\\b|fifteen"
+   ]
+  },
+  "deviation": []
+ },
+ "new_nonsolicit_staff": {
+  "terms": {
+   "period_18m": [
+    "\\b18\\b|eighteen"
+   ],
+   "scope": [
+    "\\bhire",
+    "engage"
+   ],
+   "fee_100": [
+    "100\\s*%|one hundred percent",
+    "base salary"
+   ]
+  },
+  "deviation": []
+ },
+ "new_audit_rights": {
+  "terms": {
+   "frequency": [
+    "quarter",
+    "\\b2\\b|\\btwo\\b",
+    "business day"
+   ],
+   "supplier_costs": [
+    "cost"
+   ],
+   "trigger_2": [
+    "\\b2\\s*%|two percent",
+    "invoic"
+   ],
+   "refund_plus_10": [
+    "\\b10\\s*%|ten percent"
+   ]
+  },
+  "deviation": []
+ },
+ "new_sla_credits": {
+  "terms": {
+   "target": [
+    "99\\.5"
+   ],
+   "credits": [
+    "\\b5\\s*%",
+    "\\b98\\b",
+    "\\b10\\s*%"
+   ],
+   "request_15": [
+    "\\b15\\b|fifteen"
+   ],
+   "sole_remedy": [
+    "\\bsole\\b"
+   ]
+  },
+  "deviation": []
+ },
+ "new_event_cancellation": {
+  "terms": {
+   "early_50": [
+    "\\b90\\b|ninety",
+    "50\\s*%|fifty percent"
+   ],
+   "late_100": [
+    "100\\s*%|one hundred percent"
+   ],
+   "due_10": [
+    "\\b10\\b|\\bten\\b"
+   ],
+   "no_rebook": [
+    "re-?book|resell|mitigat|reduc"
+   ]
+  },
+  "deviation": []
+ },
+ "new_agency_ip": {
+  "terms": {
+   "agency_owns": [
+    "retain",
+    "source files"
+   ],
+   "license": [
+    "non-?exclusive",
+    "non-?transferable",
+    "final deliverables",
+    "\\bterm\\b"
+   ],
+   "auto_end": [
+    "\\b30\\b|thirty",
+    "overdue|past due"
+   ]
+  },
+  "deviation": []
+ },
+ "new_assignment": {
+  "terms": {
+   "provider_free": [
+    "affiliate",
+    "acqui",
+    "without",
+    "in part"
+   ],
+   "customer_restricted": [
+    "merger",
+    "change of control",
+    "sole discretion"
+   ],
+   "void": [
+    "\\bvoid\\b"
+   ]
+  },
+  "deviation": []
+ },
+ "new_governing_law": {
+  "terms": {
+   "law_ny": [
+    "new york"
+   ],
+   "venue": [
+    "new york county|county of new york",
+    "exclusiv"
+   ],
+   "jury_waiver": [
+    "\\bjury\\b"
+   ],
+   "fees": [
+    "attorneys?'? fees|legal fees"
+   ]
+  },
+  "deviation": []
+ },
+ "new_late_delivery": {
+  "terms": {
+   "po_date": [
+    "purchase order"
+   ],
+   "per_day_2": [
+    "\\b2\\s*%|two percent",
+    "\\bday"
+   ],
+   "max_30": [
+    "\\b30\\s*%|thirty percent"
+   ],
+   "deduct": [
+    "deduct|set[- ]?off|offset"
+   ]
+  },
+  "deviation": []
+ },
+ "new_price_change": {
+  "terms": {
+   "by_posting": [
+    "website|post"
+   ],
+   "effective_7": [
+    "\\b7\\b|seven"
+   ],
+   "acceptance": [
+    "continu"
+   ]
+  },
+  "deviation": []
+ }
+}

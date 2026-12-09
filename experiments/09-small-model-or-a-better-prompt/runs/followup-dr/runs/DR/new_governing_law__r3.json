@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:35:17",
+ "calls": [
+  {
+   "text": "**GOVERNING LAW AND DISPUTES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"reasonable attorneys' fees\" is a standard legal qualifier that is often included to ensure the prevailing party can recover *all* fees (including those deemed \"unreasonable\" or \"unjustified\") by a court. While this matches your instruction to avoid adding unrequested qualifiers, it creates a high risk that the losing party's *entire* attorney's fee bill will be struck down by a court as an unenforceable penalty or waste of resources.\n*   **Recommendation:** Consider drafting this as \"reasonable and necessary attorneys' fees\" or \"reasonable attorneys' fees\" only if the goal is to ensure the prevailing party's *entire* legal bill is recoverable. However, per your instructions, I have not made this change in the draft above.\n*   **Risk:** The exclusive jurisdiction of \"New York County, New York\" for *all* disputes (including those where the company is located in a different part of the state, such as Manhattan or Westchester) can be a disadvantage if the company's principal place of business is in a different location (e.g., a different borough or a different city entirely) and the other party is not located in New York County. This could lead to increased travel costs for the parties and potential venue issues for the other party.\n*   **Recommendation:** Consider whether the desired location for dispute resolution (New York County) aligns with where the company is actually located and where the other party is located. If not, consider selecting a location like \"courts located in New York City\" or \"courts of the State of New York\" to ensure the other party can access the system.\n*   **Observation:** You requested to avoid adding \"to the extent permitted by law\" or \"subject to applicable law\" at the end of the clause. These are standard legal qualifiers used to protect the contract term from future legal changes or statutory limitations. Since you explicitly forbade them, the draft remains absolute.",
+   "stop": "stop",
+   "in": 200,
+   "out": 491,
+   "tps": 41.7,
+   "secs": 12.0,
+   "seed": 3609490628
+  }
+ ],
+ "final_text": "**GOVERNING LAW AND DISPUTES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"reasonable attorneys' fees\" is a standard legal qualifier that is often included to ensure the prevailing party can recover *all* fees (including those deemed \"unreasonable\" or \"unjustified\") by a court. While this matches your instruction to avoid adding unrequested qualifiers, it creates a high risk that the losing party's *entire* attorney's fee bill will be struck down by a court as an unenforceable penalty or waste of resources.\n*   **Recommendation:** Consider drafting this as \"reasonable and necessary attorneys' fees\" or \"reasonable attorneys' fees\" only if the goal is to ensure the prevailing party's *entire* legal bill is recoverable. However, per your instructions, I have not made this change in the draft above.\n*   **Risk:** The exclusive jurisdiction of \"New York County, New York\" for *all* disputes (including those where the company is located in a different part of the state, such as Manhattan or Westchester) can be a disadvantage if the company's principal place of business is in a different location (e.g., a different borough or a different city entirely) and the other party is not located in New York County. This could lead to increased travel costs for the parties and potential venue issues for the other party.\n*   **Recommendation:** Consider whether the desired location for dispute resolution (New York County) aligns with where the company is actually located and where the other party is located. If not, consider selecting a location like \"courts located in New York City\" or \"courts of the State of New York\" to ensure the other party can access the system.\n*   **Observation:** You requested to avoid adding \"to the extent permitted by law\" or \"subject to applicable law\" at the end of the clause. These are standard legal qualifiers used to protect the contract term from future legal changes or statutory limitations. Since you explicitly forbade them, the draft remains absolute.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.0,
+ "revised": false
+}

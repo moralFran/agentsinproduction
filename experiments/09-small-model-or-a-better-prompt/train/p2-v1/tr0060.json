@@ -1,0 +1,23 @@
+{
+ "id": "tr0060",
+ "family": "service levels",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:24:49",
+ "tries": [
+  {
+   "text": "**Service Level**\n\nThe Licensor targets 99.95% monthly availability. If availability is below 99.95% but at least 95%, Licensee gets a credit of 15% of that month's fee; below 95%, the credit is 30% instead. Credits must be claimed within 10 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Risk on \"Targets\":** The clause states the Licensor \"targets\" 99.95% availability. In strict commercial agreements, \"targeting\" implies a goal rather than a guaranteed obligation, which could allow the Licensor to underperform without liability if they fail to meet the target. Consider changing this to \"shall achieve\" or \"guarantees\" to ensure enforceability, unless \"targeting\" is a deliberate business decision to limit the Licensor's exposure.\n*   **Definition of \"Availability\":** The clause does not define what constitutes \"availability\" (e.g., uptime, successful login attempts, specific service endpoints). Without a clear definition, disputes may arise over whether the service was actually available or merely partially functional.\n*   **Calculation Method:** The credit percentages are defined as a portion of \"that month's fee.\" It is advisable to specify if this refers to the invoice amount, the pro-rated fee, or the base monthly fee to avoid calculation disputes.\n*   **Sole Remedy Scope:** The clause states credits are the \"sole remedy for unavailability.\" Ensure this language aligns with the rest of the agreement, as some jurisdictions or contract types may restrict the ability to exclude consequential damages or other remedies regardless of the specific SLA clause.",
+   "stop": "stop",
+   "in": 397,
+   "out": 366,
+   "tps": 52.9,
+   "secs": 7.2,
+   "seed": 2008670339,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\n\nThe Licensor targets 99.95% monthly availability. If availability is below 99.95% but at least 95%, Licensee gets a credit of 15% of that month's fee; below 95%, the credit is 30% instead. Credits must be claimed within 10 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Risk on \"Targets\":** The clause states the Licensor \"targets\" 99.95% availability. In strict commercial agreements, \"targeting\" implies a goal rather than a guaranteed obligation, which could allow the Licensor to underperform without liability if they fail to meet the target. Consider changing this to \"shall achieve\" or \"guarantees\" to ensure enforceability, unless \"targeting\" is a deliberate business decision to limit the Licensor's exposure.\n*   **Definition of \"Availability\":** The clause does not define what constitutes \"availability\" (e.g., uptime, successful login attempts, specific service endpoints). Without a clear definition, disputes may arise over whether the service was actually available or merely partially functional.\n*   **Calculation Method:** The credit percentages are defined as a portion of \"that month's fee.\" It is advisable to specify if this refers to the invoice amount, the pro-rated fee, or the base monthly fee to avoid calculation disputes.\n*   **Sole Remedy Scope:** The clause states credits are the \"sole remedy for unavailability.\" Ensure this language aligns with the rest of the agreement, as some jurisdictions or contract types may restrict the ability to exclude consequential damages or other remedies regardless of the specific SLA clause.",
+ "final_stop": "stop"
+}

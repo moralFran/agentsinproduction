@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:44",
+ "calls": [
+  {
+   "text": "**Termination**\n\nVendor may terminate the agreement for any reason on 10 days' written notice. Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Termination Rights:** The clause grants the Vendor the right to terminate for \"any reason\" without limitation on the reason (e.g., vendor's own performance, breach of contract, or specific business events). This creates a significant imbalance where the Vendor can exit the relationship immediately, while the Reseller is locked in for the full term.\n*   **Unilateral Wind-Down:** The term \"Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period\" is entirely one-sided. It allows the Vendor to terminate and walk away without notice or cure period, whereas the Reseller is bound by the contract and has no mechanism to terminate for their own convenience or to negotiate a cure.\n*   **Risk of \"Any Reason\":** Allowing termination for \"any reason\" can be challenged under laws in many jurisdictions as a \"unconscionable\" or \"bad faith\" provision, potentially rendering the clause unenforceable in a dispute.\n*   **Recommendation:** Consider converting the termination rights to be mutual (e.g., \"Vendor may terminate... Reseller may terminate...\"), adding a cure period or notice period for the Vendor, and ensuring the \"zero obligation\" language is qualified by \"to the extent permitted by law.\"",
+   "stop": "stop",
+   "in": 64,
+   "out": 317,
+   "tps": 40.9,
+   "secs": 7.9,
+   "seed": 432155387
+  }
+ ],
+ "final_text": "**Termination**\n\nVendor may terminate the agreement for any reason on 10 days' written notice. Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Termination Rights:** The clause grants the Vendor the right to terminate for \"any reason\" without limitation on the reason (e.g., vendor's own performance, breach of contract, or specific business events). This creates a significant imbalance where the Vendor can exit the relationship immediately, while the Reseller is locked in for the full term.\n*   **Unilateral Wind-Down:** The term \"Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period\" is entirely one-sided. It allows the Vendor to terminate and walk away without notice or cure period, whereas the Reseller is bound by the contract and has no mechanism to terminate for their own convenience or to negotiate a cure.\n*   **Risk of \"Any Reason\":** Allowing termination for \"any reason\" can be challenged under laws in many jurisdictions as a \"unconscionable\" or \"bad faith\" provision, potentially rendering the clause unenforceable in a dispute.\n*   **Recommendation:** Consider converting the termination rights to be mutual (e.g., \"Vendor may terminate... Reseller may terminate...\"), adding a cure period or notice period for the Vendor, and ensuring the \"zero obligation\" language is qualified by \"to the extent permitted by law.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.9,
+ "revised": false
+}

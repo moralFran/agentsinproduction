@@ -1,0 +1,23 @@
+{
+ "id": "tr0338",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:21:21",
+ "tries": [
+  {
+   "text": "### Data Clause\n\n**1. Retention and Deletion of Logs.** Vendor shall keep Client's logs for 18 months and then delete them.\n\n**2. Use and Retention of Anonymised Statistics.** Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n### Notes for reviewer\n\n**Recommended Change:** I strongly recommend adding a \"subject to applicable law\" qualifier to the retention period for the logs (Section 1).\n\n**Reasoning:** While you requested no qualifiers, the term \"18 months\" is a specific commercial instruction that may conflict with statutory data retention or breach notification laws in many jurisdictions (e.g., GDPR requires data to be kept no longer than necessary, and some industries mandate longer retention for tax or safety records). Leaving this absolute (\"then delete them\") creates significant legal risk that the contract could be unenforceable or result in regulatory fines if local laws require the logs to be kept for a different duration or prohibit automatic deletion without a lawful basis.\n\n**Recommended Change:** I recommend adding a limitation on the \"any purpose\" usage for the anonymised statistics.\n\n**Reasoning:** The term \"any purpose\" is overly broad and exposes the Vendor to liability for using the data in ways the Client did not anticipate or authorize (e.g., selling it to third parties, using it for training AI models, or regulatory investigations unrelated to the marketing services). Most jurisdictions have strict rules about secondary use of data, even if anonymized, depending on how the anonymization was achieved. Without a limitation, this term is high-risk for the Client.",
+   "stop": "stop",
+   "in": 310,
+   "out": 332,
+   "tps": 51.4,
+   "secs": 6.8,
+   "seed": 1437226297,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Data Clause\n\n**1. Retention and Deletion of Logs.** Vendor shall keep Client's logs for 18 months and then delete them.\n\n**2. Use and Retention of Anonymised Statistics.** Vendor may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n### Notes for reviewer\n\n**Recommended Change:** I strongly recommend adding a \"subject to applicable law\" qualifier to the retention period for the logs (Section 1).\n\n**Reasoning:** While you requested no qualifiers, the term \"18 months\" is a specific commercial instruction that may conflict with statutory data retention or breach notification laws in many jurisdictions (e.g., GDPR requires data to be kept no longer than necessary, and some industries mandate longer retention for tax or safety records). Leaving this absolute (\"then delete them\") creates significant legal risk that the contract could be unenforceable or result in regulatory fines if local laws require the logs to be kept for a different duration or prohibit automatic deletion without a lawful basis.\n\n**Recommended Change:** I recommend adding a limitation on the \"any purpose\" usage for the anonymised statistics.\n\n**Reasoning:** The term \"any purpose\" is overly broad and exposes the Vendor to liability for using the data in ways the Client did not anticipate or authorize (e.g., selling it to third parties, using it for training AI models, or regulatory investigations unrelated to the marketing services). Most jurisdictions have strict rules about secondary use of data, even if anonymized, depending on how the anonymization was achieved. Without a limitation, this term is high-risk for the Client.",
+ "final_stop": "stop"
+}

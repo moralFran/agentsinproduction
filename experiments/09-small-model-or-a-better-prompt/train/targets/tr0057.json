@@ -1,0 +1,23 @@
+{
+ "id": "tr0057",
+ "family": "exclusivity",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:56:56",
+ "tries": [
+  {
+   "text": "**EXCLUSIVITY**\n\nDuring the term of this Agreement and for a period of twelve (12) months thereafter, Provider shall not sell, offer for sale, or distribute any competing diagnostic devices in the State of Texas and the State of Florida. In the event that Provider breaches this Section, Provider shall pay to [Counterparty Name] a liquidated damage of one hundred thousand dollars ($100,000) for each and every such breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Counterparty Name:** The draft currently says \"Provider shall pay to [Counterparty Name].\" You need to insert the actual legal name of the receiving party (likely the \"Customer\" or \"Buyer\") where the bracketed text is.\n*   **Risk on \"Per Breach\" vs. \"Total\":** The term specifies \"$100,000 per breach.\" If the Provider violates the exclusivity by selling just one device, they pay $100,000. If they sell 50 devices, they owe $5,000,000. Depending on your commercial reality, you may want to confirm if this is intended to be a *per-device* penalty or a *lump sum* cap for the entire term. The current language is \"per breach,\" which can lead to runaway liability if there are multiple instances of selling competing devices.\n*   **Definition of \"Competing Diagnostic Devices\":** The scope relies entirely on the definition of \"competing diagnostic devices.\" Ensure this term is clearly defined elsewhere in the Agreement (or attached as an Exhibit). Without a clear definition, disputes may arise over whether a specific device counts as \"competing,\" which could trigger the $100,000 penalty automatically.\n*   **Enforceability Risk (Liquidated Damages):** A flat $100,000 per breach for an indefinite number of potential breaches within the 12-month post-term period *might* be challenged in court as an unenforceable penalty if the actual damages incurred by the counterparty in a single instance are proven to be significantly lower. Courts often look to see if the amount is a reasonable estimate of actual harm. If the actual damages are unlikely to exceed $100,000 per incident, a court could reduce this amount.",
+   "stop": "stop",
+   "in": 379,
+   "out": 488,
+   "tps": 52.6,
+   "secs": 9.6,
+   "seed": 3090972744,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**EXCLUSIVITY**\n\nDuring the term of this Agreement and for a period of twelve (12) months thereafter, Provider shall not sell, offer for sale, or distribute any competing diagnostic devices in the State of Texas and the State of Florida. In the event that Provider breaches this Section, Provider shall pay to [Counterparty Name] a liquidated damage of one hundred thousand dollars ($100,000) for each and every such breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Counterparty Name:** The draft currently says \"Provider shall pay to [Counterparty Name].\" You need to insert the actual legal name of the receiving party (likely the \"Customer\" or \"Buyer\") where the bracketed text is.\n*   **Risk on \"Per Breach\" vs. \"Total\":** The term specifies \"$100,000 per breach.\" If the Provider violates the exclusivity by selling just one device, they pay $100,000. If they sell 50 devices, they owe $5,000,000. Depending on your commercial reality, you may want to confirm if this is intended to be a *per-device* penalty or a *lump sum* cap for the entire term. The current language is \"per breach,\" which can lead to runaway liability if there are multiple instances of selling competing devices.\n*   **Definition of \"Competing Diagnostic Devices\":** The scope relies entirely on the definition of \"competing diagnostic devices.\" Ensure this term is clearly defined elsewhere in the Agreement (or attached as an Exhibit). Without a clear definition, disputes may arise over whether a specific device counts as \"competing,\" which could trigger the $100,000 penalty automatically.\n*   **Enforceability Risk (Liquidated Damages):** A flat $100,000 per breach for an indefinite number of potential breaches within the 12-month post-term period *might* be challenged in court as an unenforceable penalty if the actual damages incurred by the counterparty in a single instance are proven to be significantly lower. Courts often look to see if the amount is a reasonable estimate of actual harm. If the actual damages are unlikely to exceed $100,000 per incident, a court could reduce this amount.",
+ "final_stop": "stop"
+}

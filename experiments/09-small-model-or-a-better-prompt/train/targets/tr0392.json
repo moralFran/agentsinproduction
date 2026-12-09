@@ -1,0 +1,50 @@
+{
+ "id": "tr0392",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:06:33",
+ "tries": [
+  {
+   "text": "**Section X. Renewal**\n\nThe initial term of this Agreement shall be six (6) months. Upon the expiration of the initial term, and unless terminated as provided herein, this Agreement shall automatically renew for successive six (6) month terms. Provider may stop a renewal by providing notice at least thirty (30) days before the current term ends. The Fees shall increase by three percent (3%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Unilateral Termination:** The term \"Provider may stop a renewal\" creates a unilateral right for the Provider to terminate the agreement at any point in the automatic renewal cycle, whereas the Customer has no corresponding right to stop a renewal. This could lead to a scenario where the Customer is forced to renew indefinitely if the Provider fails to exercise this specific right, or conversely, if the Customer wishes to stop the renewal, they have no mechanism to do so unless they also agree to let the Provider terminate it.\n*   **Recommendation:** Consider adding a mutual termination right or clarifying that the Customer also has the right to stop the renewal by providing equivalent notice (e.g., \"Either party may stop a renewal by providing notice...\").\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" While clear, in some jurisdictions or specific pricing structures, this could be interpreted as increasing the *current* term's fees rather than the *next* term's fees, depending on how \"start\" is defined relative to the payment obligation of the current term.\n*   **Recommendation:** You might consider explicitly stating \"for the next renewal term\" or \"commencing with the next renewal term\" to ensure the increase applies to the future period and not retroactively to the term currently being executed, though the current wording is likely sufficient for most standard interpretations.\n*   **Missing Customer Protection:** There is no provision regarding what happens if the Provider fails to give the required 30-day notice (i.e., no \"deemed consent\" or \"automatic renewal by default\" language). If the Provider misses the deadline, the agreement will likely renew automatically anyway unless there is a cure period or specific \"failure to notify\" clause.\n*   **Recommendation:** Add language stating that failure to provide the notice results in the automatic renewal of the term.",
+   "stop": "stop",
+   "in": 400,
+   "out": 492,
+   "tps": 51.5,
+   "secs": 10.0,
+   "seed": 3583380048,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**RENEWAL**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for an initial term of six (6) months. At the end of each term, this Agreement shall automatically renew for successive terms of six (6) months, unless the Provider provides written notice of non-renewal to the Company at least thirty (30) days prior to the expiration of the current term. The License Fee shall increase by three percent (3%) at the commencement of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Reciprocity on Renewal:** The draft includes a unilateral right for the Provider to stop the renewal, but no corresponding right for the Company to stop the renewal. This creates an imbalance where the Company is locked into the contract unless the Provider chooses to terminate it. I recommend adding a clause allowing the Company to give notice of non-renewal under the same conditions (30 days prior) to ensure mutual termination rights.\n*   **Uncapped Fee Increases:** The draft stipulates a fixed 3% increase at every renewal without a cap. Over a multi-year engagement, this compound increase can significantly outpace inflation and budget forecasts. I recommend adding a cap on the total cumulative increase (e.g., \"not to exceed an additional 20% over the initial term\") or a maximum annual increase percentage to protect the Company's budget stability.\n*   **No Review Mechanism:** The agreement lacks a mechanism for the Company to review the renewal terms or object to the fee increase before it takes effect. I suggest adding a \"review period\" (e.g., 30 days) where the Company can object to the new fees before they become binding, preventing unexpected cost hikes.",
+   "stop": "stop",
+   "in": 400,
+   "out": 356,
+   "tps": 51.6,
+   "secs": 7.3,
+   "seed": 610210354,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Section X. Renewal.**\n\nThe initial term of this Agreement shall be six (6) months. Upon the expiration of the initial term, and unless terminated in accordance with the provisions of this Section, this Agreement shall automatically renew for successive six (6) month terms. Provider may stop a renewal by providing notice at least thirty (30) days before the end of the current term. Fees shall increase by three percent (3%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer:**\n\n*   **Risk regarding \"stop a renewal\" vs. \"terminate\":** The draft uses the phrase \"stop a renewal.\" In many jurisdictions, a failure to renew or a specific notice to stop renewal might not legally constitute a full \"termination\" of the entire agreement, potentially leaving the customer bound by other provisions (like confidentiality or liability) for an undefined period. If you intend to end the entire relationship upon this notice, consider changing \"stop a renewal\" to \"terminate this Agreement.\"\n*   **Ambiguity of \"start of each renewal term\":** While clear in this context, strictly speaking, the fee increase applies to the *next* term's fee structure. If the current term has already been invoiced at the old rate, a 3% increase \"at the start\" of the new term ensures the new invoice reflects the new rate. However, if the contract requires proration or if the current term is not expiring exactly on the renewal date, this phrasing could lead to billing disputes. Ensure your billing cycle aligns perfectly with the 6-month marks.\n*   **Lack of \"per term\" specificity:** The clause states fees increase by 3% at each renewal. It does not explicitly state that the 3% is compounded (e.g., 1.03 * 1.03) or applied to the *original* fee base each time. Given the instruction not to add unrequested terms, the current language is ambiguous regarding the calculation base. If the 3% is meant to be a flat add-on to the original price every 6 months, you might consider \"increase by three percent (3%) of the initial fees.\" However, adding this changes the term, so it is noted here as a potential commercial risk if the 3% is not intended to compound.",
+   "stop": "stop",
+   "in": 400,
+   "out": 481,
+   "tps": 51.5,
+   "secs": 9.8,
+   "seed": 2766186189,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Section X. Renewal**\n\nThe initial term of this Agreement shall be six (6) months. Upon the expiration of the initial term, and unless terminated as provided herein, this Agreement shall automatically renew for successive six (6) month terms. Provider may stop a renewal by providing notice at least thirty (30) days before the current term ends. The Fees shall increase by three percent (3%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Unilateral Termination:** The term \"Provider may stop a renewal\" creates a unilateral right for the Provider to terminate the agreement at any point in the automatic renewal cycle, whereas the Customer has no corresponding right to stop a renewal. This could lead to a scenario where the Customer is forced to renew indefinitely if the Provider fails to exercise this specific right, or conversely, if the Customer wishes to stop the renewal, they have no mechanism to do so unless they also agree to let the Provider terminate it.\n*   **Recommendation:** Consider adding a mutual termination right or clarifying that the Customer also has the right to stop the renewal by providing equivalent notice (e.g., \"Either party may stop a renewal by providing notice...\").\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" While clear, in some jurisdictions or specific pricing structures, this could be interpreted as increasing the *current* term's fees rather than the *next* term's fees, depending on how \"start\" is defined relative to the payment obligation of the current term.\n*   **Recommendation:** You might consider explicitly stating \"for the next renewal term\" or \"commencing with the next renewal term\" to ensure the increase applies to the future period and not retroactively to the term currently being executed, though the current wording is likely sufficient for most standard interpretations.\n*   **Missing Customer Protection:** There is no provision regarding what happens if the Provider fails to give the required 30-day notice (i.e., no \"deemed consent\" or \"automatic renewal by default\" language). If the Provider misses the deadline, the agreement will likely renew automatically anyway unless there is a cure period or specific \"failure to notify\" clause.\n*   **Recommendation:** Add language stating that failure to provide the notice results in the automatic renewal of the term.",
+ "final_stop": "stop"
+}

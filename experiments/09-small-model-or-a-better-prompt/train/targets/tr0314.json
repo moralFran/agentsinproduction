@@ -1,0 +1,35 @@
+{
+ "id": "tr0314",
+ "family": "audit",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:50:10",
+ "tries": [
+  {
+   "text": "**Audit Rights Provision**\n\nLicensee shall have the right to audit Licensor's records once per month upon providing 10 business days' written notice. Licensor shall bear the cost of each audit. If an audit reveals overbilling of more than 5% of the amounts billed for the audited period, Licensor shall refund the overbilled amount plus 15% of such overbilled amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"5% of the amounts billed for the audited period\":** The current language creates ambiguity regarding the denominator for the 5% threshold. Does \"amounts billed for the audited period\" refer only to the specific invoices found to be in error during the audit, or does it refer to the total contract value or total invoices for that specific month? In practice, this could lead to disputes where a licensee audits a small portion of a large month's invoices, finds a 6% error on that small sample, but is arguing against a 5% threshold of the massive total monthly bill.\n    *   *Recommendation:* Clarify if the 5% threshold applies to the specific audited invoices or the total charges for the period. A clearer phrasing might be \"overbilling of more than 5% of the total amounts billed for the audited period.\"\n\n*   **Risk regarding \"plus 15% of it\":** The phrase \"plus 15% of it\" is slightly informal and could be interpreted loosely. While the intent is clearly a penalty interest (liquidated damages) on the overbilled amount, legal precision usually requires specifying that the 15% is calculated specifically on the *overbilled amount* (not the total bill) to avoid confusion during calculation.\n    *   *Recommendation:* Change to \"plus 15% of such overbilled amount\" (which I have done in the draft above) to ensure the calculation base is unambiguous.\n\n*   **Risk regarding \"Licensor's records\":** The term \"Licensor's records\" is broad. Without a definition in the rest of the agreement, the Licensee could potentially demand access to unrelated HR, tax, or operational records not relevant to the professional services provided.\n    *   *Recommendation:* Consider adding a limitation such as \"records relevant to the Services\" or \"records relating to the fees\" to prevent the Licensee from auditing the entire Licensor's business infrastructure, unless this broad scope was explicitly intended by the requester.\n\n*   **Missing Procedural Details:** The draft mentions \"written notice\" (implied by the term), but does not specify *how* the audit is to be conducted (e.g., on-site inspection, remote access, designated auditor). If the parties have not agreed on the *method* of audit, this provision could lead to significant friction if the Licensee insists on an on-site audit while the Licensor prefers remote access.\n    *   *Recommendation:* Since the prompt asked not to add terms not requested, this is noted as a gap in the commercial agreement rather than a contractual term to be added here. The commercial team should ensure the method of audit is defined elsewhere in the agreement or during the execution phase.",
+   "stop": "stop",
+   "in": 399,
+   "out": 672,
+   "tps": 51.5,
+   "secs": 13.5,
+   "seed": 3429139694,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Audit Rights Provision**\n\nLicensee shall have the right to audit Licensor's records once per month upon providing 10 business days' notice. Licensor shall bear the cost of each audit. If an audit reveals that Licensor has overbilled an amount exceeding 5% of the amounts billed for the audited period, Licensor shall refund the overbilled amount plus 15% of that overbilled amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The provision allows audits \"once per month\" without defining a specific day or a maximum frequency (e.g., \"up to once per month\"). This could allow the Licensee to demand an audit every single business day of the month, creating operational disruption and significant cumulative costs for the Licensor.\n*   **Recommendation:** Consider limiting the frequency to \"once every 30 days\" or specifying a maximum number of audits per year (e.g., \"no more than four times per calendar year\") to prevent excessive auditing.\n*   **Risk:** The refund mechanism (\"plus 15% of it\") does not specify if the 15% is a penalty, interest, or additional damages. In some jurisdictions, unilaterally adding a percentage to a refund without a contractual basis for it could be challenged as an unenforceable penalty or compound interest.\n*   **Recommendation:** Clarify the nature of the 15% addition (e.g., \"plus 15% as liquidated damages\") or specify that it accrues at a defined interest rate to ensure enforceability.",
+   "stop": "stop",
+   "in": 399,
+   "out": 330,
+   "tps": 51.8,
+   "secs": 6.8,
+   "seed": 1200882865,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Audit Rights Provision**\n\nLicensee shall have the right to audit Licensor's records once per month upon providing 10 business days' notice. Licensor shall bear the cost of each audit. If an audit reveals that Licensor has overbilled an amount exceeding 5% of the amounts billed for the audited period, Licensor shall refund the overbilled amount plus 15% of that overbilled amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The provision allows audits \"once per month\" without defining a specific day or a maximum frequency (e.g., \"up to once per month\"). This could allow the Licensee to demand an audit every single business day of the month, creating operational disruption and significant cumulative costs for the Licensor.\n*   **Recommendation:** Consider limiting the frequency to \"once every 30 days\" or specifying a maximum number of audits per year (e.g., \"no more than four times per calendar year\") to prevent excessive auditing.\n*   **Risk:** The refund mechanism (\"plus 15% of it\") does not specify if the 15% is a penalty, interest, or additional damages. In some jurisdictions, unilaterally adding a percentage to a refund without a contractual basis for it could be challenged as an unenforceable penalty or compound interest.\n*   **Recommendation:** Clarify the nature of the 15% addition (e.g., \"plus 15% as liquidated damages\") or specify that it accrues at a defined interest rate to ensure enforceability.",
+ "final_stop": "stop"
+}

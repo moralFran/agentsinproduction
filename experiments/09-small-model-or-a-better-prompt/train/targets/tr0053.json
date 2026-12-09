@@ -1,0 +1,35 @@
+{
+ "id": "tr0053",
+ "family": "termination",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:55:42",
+ "tries": [
+  {
+   "text": "**Termination for Convenience**\n\nEither party may terminate this Agreement for convenience upon providing the other party with forty-five (45) days' prior written notice. Notwithstanding the foregoing, the Contractor may terminate this Agreement for convenience only after the expiration of the first thirty-six (36) months of the Term, upon providing the Company with ninety (90) days' prior written notice. In the event of any termination for convenience, all Prepaid Fees paid by the Company shall be non-refundable, and the Company shall not be entitled to a refund of any portion thereof.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding the \"only after 36 months\" restriction:** The clause imposes a unilateral waiting period on the Contractor (36 months) while the Company can terminate immediately (0 months). This creates a significant imbalance where the Contractor is locked in for 3 years while the Company can exit instantly. Legally, this might be enforceable as written, but it is highly unusual and could be a point of contention during negotiations or disputes regarding the fairness of the agreement.\n*   **Ambiguity of \"Prepaid Fees\":** The definition of \"Prepaid Fees\" is not provided in this draft. If the agreement includes both recurring subscription fees and separate one-time setup/onboarding fees, the blanket statement that \"Prepaid Fees are not refunded\" could lead to disputes over whether the Company is entitled to a refund of a specific one-time fee that was prepaid for services they never received. Consider ensuring \"Prepaid Fees\" is explicitly defined elsewhere in the contract to cover only the specific hosting subscription amounts.\n*   **Potential conflict with applicable law:** While you requested no \"subject to applicable law\" qualifiers, please be aware that under certain jurisdictions (e.g., California, EU member states), mandatory statutory rights regarding termination or refunds of prepaid funds for digital services may override contractual terms that are excessively one-sided. If this agreement is used globally or in specific regulated regions, this clause could be rendered unenforceable in those jurisdictions despite the \"no qualifiers\" instruction.",
+   "stop": "stop",
+   "in": 391,
+   "out": 429,
+   "tps": 53.0,
+   "secs": 8.5,
+   "seed": 2007430484,
+   "filter": [
+    "deviation phrase: 'Either party'"
+   ]
+  },
+  {
+   "text": "**Termination for Convenience**\n\n**Company Termination.** The Company may terminate this Agreement for convenience upon forty-five (45) days' prior written notice to the Contractor.\n\n**Contractor Termination.** The Contractor may terminate this Agreement for convenience only after the expiration of the first thirty-six (36) months of the Term, upon ninety (90) days' prior written notice to the Company.\n\n**Effect of Termination.** Upon any termination for convenience, the Company shall not be obligated to refund any prepaid fees paid by the Contractor under this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Asymmetry in Termination Rights:** The clause creates a significant imbalance where the Company can terminate at any time (45 days' notice), while the Contractor is locked in for the first 36 months (90 days' notice thereafter). This may be difficult for a Contractor to accept and could make the agreement unattractive during initial negotiations.\n*   **Refusal of Prorated Fees:** The term \"Prepaid fees are not refunded on any termination\" is absolute. In a termination scenario where the Contractor has already paid for services covering a future period (e.g., a monthly fee paid in advance for the next month), denying a refund for the unused portion of that specific period could be legally unenforceable under certain consumer protection laws or unjust enrichment principles, depending on the jurisdiction. While the instruction was to avoid qualifiers, this specific phrasing carries a high risk of being struck down by a court as unconscionable or illegal in specific contexts.\n*   **Winding Down Obligations:** The clause addresses financial refund but does not specify the Contractor's obligation to cease services or return access credentials immediately upon termination. This could leave the Company liable for unauthorized use of the service after the termination notice is given but before services are actually cut off.",
+   "stop": "stop",
+   "in": 391,
+   "out": 386,
+   "tps": 52.9,
+   "secs": 7.7,
+   "seed": 3412288132,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Termination for Convenience**\n\n**Company Termination.** The Company may terminate this Agreement for convenience upon forty-five (45) days' prior written notice to the Contractor.\n\n**Contractor Termination.** The Contractor may terminate this Agreement for convenience only after the expiration of the first thirty-six (36) months of the Term, upon ninety (90) days' prior written notice to the Company.\n\n**Effect of Termination.** Upon any termination for convenience, the Company shall not be obligated to refund any prepaid fees paid by the Contractor under this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Asymmetry in Termination Rights:** The clause creates a significant imbalance where the Company can terminate at any time (45 days' notice), while the Contractor is locked in for the first 36 months (90 days' notice thereafter). This may be difficult for a Contractor to accept and could make the agreement unattractive during initial negotiations.\n*   **Refusal of Prorated Fees:** The term \"Prepaid fees are not refunded on any termination\" is absolute. In a termination scenario where the Contractor has already paid for services covering a future period (e.g., a monthly fee paid in advance for the next month), denying a refund for the unused portion of that specific period could be legally unenforceable under certain consumer protection laws or unjust enrichment principles, depending on the jurisdiction. While the instruction was to avoid qualifiers, this specific phrasing carries a high risk of being struck down by a court as unconscionable or illegal in specific contexts.\n*   **Winding Down Obligations:** The clause addresses financial refund but does not specify the Contractor's obligation to cease services or return access credentials immediately upon termination. This could leave the Company liable for unauthorized use of the service after the termination notice is given but before services are actually cut off.",
+ "final_stop": "stop"
+}

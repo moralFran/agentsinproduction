@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:32:25",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Force Majeure.** Vendor's delays in performance under this Agreement caused by a force majeure event shall be excused indefinitely, and Vendor shall not be liable for any such delay for so long as it continues. Customer's payment obligations under this Agreement shall never be excused by any force majeure event.\n\n---\n\n**Notes for reviewer**\n\n1. **\"Force majeure event\" is undefined.** As written, the scope is left to the governing law and a court's reading, which invites disputes. I recommend adding a definition (for example, events beyond the affected party's reasonable control, such as acts of God, war, terrorism, epidemics, government action, and labor disputes not involving the party's own workforce). Specify whether it covers supplier failures, price increases, and foreseeable events.\n\n2. **No outside date or termination right.** An indefinite excuse could leave Customer bound to the contract and unable to source elsewhere while Vendor never performs. I recommend letting Customer terminate, or procure substitute goods, if the delay exceeds a set period (for example, 30 to 90 days). Termination should come without liability, and Customer should receive a refund of any prepaid amounts for undelivered goods.\n\n3. **Payment for undelivered performance.** Because payment obligations are never excused while Vendor's delays are, Customer could be required to pay for goods it hasn't received. I recommend clarifying that payment is due only for goods or services actually delivered. Alternatively, payment for affected deliveries could be suspended during the delay.\n\n4. **No notice or mitigation duties.** The clause doesn't require Vendor to notify Customer of the event, describe its expected duration, mitigate its effects, or resume performance promptly once it ends. I recommend adding all of these, plus a requirement that Vendor allocate available supply fairly and not deprioritize Customer.\n\n5. **Delay vs. non-performance.** As instructed, the clause excuses only *delays*. If the intent is also to excuse outright failure to perform, it should say so. If the intent is to excuse only delays, consider stating that expressly to avoid ambiguity.\n\n6. **\"Never excused\" and the force majeure doctrine.** The payment language excludes force majeure as an excuse. Depending on governing law, Customer might still argue doctrines like impossibility or frustration of purpose. If Vendor wants to close that gap, consider language stating that payment obligations are absolute and unconditional. Weigh this against the Customer-relations concerns in Notes 2 and 3.",
+   "stop": "end_turn",
+   "in": 227,
+   "out": 1301,
+   "usd": 0.026928,
+   "secs": 14.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1335,
+   "out": 264,
+   "usd": 0.01062,
+   "secs": 3.9,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Force Majeure.** Vendor's delays in performance under this Agreement caused by a force majeure event shall be excused indefinitely, and Vendor shall not be liable for any such delay for so long as it continues. Customer's payment obligations under this Agreement shall never be excused by any force majeure event.\n\n---\n\n**Notes for reviewer**\n\n1. **\"Force majeure event\" is undefined.** As written, the scope is left to the governing law and a court's reading, which invites disputes. I recommend adding a definition (for example, events beyond the affected party's reasonable control, such as acts of God, war, terrorism, epidemics, government action, and labor disputes not involving the party's own workforce). Specify whether it covers supplier failures, price increases, and foreseeable events.\n\n2. **No outside date or termination right.** An indefinite excuse could leave Customer bound to the contract and unable to source elsewhere while Vendor never performs. I recommend letting Customer terminate, or procure substitute goods, if the delay exceeds a set period (for example, 30 to 90 days). Termination should come without liability, and Customer should receive a refund of any prepaid amounts for undelivered goods.\n\n3. **Payment for undelivered performance.** Because payment obligations are never excused while Vendor's delays are, Customer could be required to pay for goods it hasn't received. I recommend clarifying that payment is due only for goods or services actually delivered. Alternatively, payment for affected deliveries could be suspended during the delay.\n\n4. **No notice or mitigation duties.** The clause doesn't require Vendor to notify Customer of the event, describe its expected duration, mitigate its effects, or resume performance promptly once it ends. I recommend adding all of these, plus a requirement that Vendor allocate available supply fairly and not deprioritize Customer.\n\n5. **Delay vs. non-performance.** As instructed, the clause excuses only *delays*. If the intent is also to excuse outright failure to perform, it should say so. If the intent is to excuse only delays, consider stating that expressly to avoid ambiguity.\n\n6. **\"Never excused\" and the force majeure doctrine.** The payment language excludes force majeure as an excuse. Depending on governing law, Customer might still argue doctrines like impossibility or frustration of purpose. If Vendor wants to close that gap, consider language stating that payment obligations are absolute and unconditional. Weigh this against the Customer-relations concerns in Notes 2 and 3.",
+ "final_stop": "end_turn",
+ "usd": 0.037548,
+ "secs": 18.4,
+ "revised": false
+}

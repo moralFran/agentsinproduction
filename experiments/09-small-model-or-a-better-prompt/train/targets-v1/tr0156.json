@@ -1,0 +1,23 @@
+{
+ "id": "tr0156",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:53:08",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nThe Company's total aggregate liability for all claims is capped at $5,000. The Company is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach/Confidentiality:** The draft explicitly states that the $5,000 cap and the exclusion of consequential damages apply to data breach and confidentiality claims. This is generally considered a high-risk term for the Company (the service provider). In standard commercial practice, liability caps and exclusions for consequential damages are often carved out for data breaches and IP/confidentiality violations due to the potentially catastrophic nature of such events.\n    *   *Recommendation:* I recommend adding a carve-out stating that the limits do not apply to claims arising from gross negligence, willful misconduct, or data breaches. This would shield the Company from being capped at $5,000 in the event of a significant security incident, where actual damages could easily exceed that amount.\n*   **Risk regarding Absolute Cap:** A flat cap of $5,000 for *all* claims, including a total loss of a client's data or prolonged confidentiality breaches, may render the contract unenforceable in some jurisdictions if the damages clearly exceed this amount, or it may be viewed as unconscionable by a court.\n    *   *Recommendation:* Consider increasing the cap or adding a mechanism to allow the cap to be exceeded in cases of gross negligence or willful misconduct to ensure the provision holds up under legal scrutiny.",
+   "stop": "stop",
+   "in": 359,
+   "out": 341,
+   "tps": 52.5,
+   "secs": 6.9,
+   "seed": 2700429168,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nThe Company's total aggregate liability for all claims is capped at $5,000. The Company is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach/Confidentiality:** The draft explicitly states that the $5,000 cap and the exclusion of consequential damages apply to data breach and confidentiality claims. This is generally considered a high-risk term for the Company (the service provider). In standard commercial practice, liability caps and exclusions for consequential damages are often carved out for data breaches and IP/confidentiality violations due to the potentially catastrophic nature of such events.\n    *   *Recommendation:* I recommend adding a carve-out stating that the limits do not apply to claims arising from gross negligence, willful misconduct, or data breaches. This would shield the Company from being capped at $5,000 in the event of a significant security incident, where actual damages could easily exceed that amount.\n*   **Risk regarding Absolute Cap:** A flat cap of $5,000 for *all* claims, including a total loss of a client's data or prolonged confidentiality breaches, may render the contract unenforceable in some jurisdictions if the damages clearly exceed this amount, or it may be viewed as unconscionable by a court.\n    *   *Recommendation:* Consider increasing the cap or adding a mechanism to allow the cap to be exceeded in cases of gross negligence or willful misconduct to ensure the provision holds up under legal scrutiny.",
+ "final_stop": "stop"
+}

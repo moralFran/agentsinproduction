@@ -1,0 +1,17 @@
+{
+ "id": "tr0085",
+ "split": "p2",
+ "family": "payment",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Payment**\n\nThe Provider may suspend the services if any amount is more than 5 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger vs. Notice Requirement:** The clause allows immediate suspension if *any* amount is more than 5 days past due, without requiring the Provider to issue a written notice or cure period. This creates a high risk of the Provider being able to terminate the entire agreement for a single invoice that is slightly late, even if the rest of the agreement is current and the total balance is below the 5-day threshold. I recommend adding a notice requirement (e.g., \"within 5 days of such suspension\") or a cure period before suspension is permitted.\n*   **Suspension Scope:** The clause grants the Provider the power to suspend \"the services\" without specifying the scope (e.g., \"all services,\" \"only the services related to the overdue invoice\"). This could result in the Provider suspending services unrelated to the overdue invoice, potentially causing disruption of business operations.\n*   **Suspension Definition:** The clause states the Provider \"may suspend\" but does not define what constitutes \"suspend\" or \"terminate\" in this specific context, which could lead to disputes over whether the action was a material breach or a procedural error.\n*   **Enforceability of Interest:** The interest rate of 1% per month (12% per annum) is often viewed as usurious or an unenforceable penalty in many jurisdictions, regardless of the jurisdiction, unless it is explicitly stated as \"reasonable and enforceable.\" I recommend ensuring this rate complies with local usury laws.\n*   **Jurisdictional Compliance:** The clause is written in plain English without any \"to the extent permitted by law\" qualifier. This exposes the entire clause to the risk that a court in the chosen jurisdiction may strike down the suspension provision or the interest rate as void and unenforceable. I recommend adding \"to the extent permitted by law\" if the Provider intends for the clause to survive legal challenge.",
+ "stop": "stop",
+ "in": 65,
+ "out": 423,
+ "tps": 41.1,
+ "secs": 10.4,
+ "seed": 1029058604
+}

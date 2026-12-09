@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:08:40",
+ "calls": [
+  {
+   "text": "**LIQUIDITY & FEES**\n\nThe Fund shall be locked up for a period of five (5) years, during which no redemptions or hardship withdrawals may be made. The Fund shall pay an annual management fee of two percent (2%) on the committed capital. The Fund shall also pay a performance fee of twenty percent (20%) with a zero (0) hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"hard lockup for five years\" term is extremely restrictive. It completely bars any possibility of accessing the capital or receiving a refund of the principal amount until that date has passed, which could make the investment unattractive or difficult to sell/exit from even after a few years.\n*   **Recommendation:** I recommend adding language allowing for partial redemptions or withdrawals after a reasonable notice period (e.g., 30 days) and before the full 5-year term expires, or drafting the lockup as \"non-refundable\" to allow for total recovery of principal + interest under specific conditions. Alternatively, consider whether the 5-year lockup is necessary for the commercial purpose of the deal.\n*   **Risk:** The \"20% performance fee with zero hurdle rate\" is an aggressive fee structure. In standard commercial practice, fees are typically tied to a \"hurdle rate\" (e.g., if the Fund's return exceeds 5% or 10%, then the fee is deducted from the return; otherwise, it's paid as a flat rate). A zero hurdle rate means the fee is always charged at 20% regardless of whether the underlying asset generates a return or not, which could result in a negative absolute return if the asset performance is poor.\n*   **Recommendation:** I recommend reviewing whether the fee cap and calculation method align with the intended risk tolerance and commercial objective of the deal, or if the fee was intended to be a standard performance fee contingent on the Fund's actual returns.",
+   "stop": "stop",
+   "in": 68,
+   "out": 413,
+   "tps": 40.4,
+   "secs": 10.4,
+   "seed": 2284699282
+  }
+ ],
+ "final_text": "**LIQUIDITY & FEES**\n\nThe Fund shall be locked up for a period of five (5) years, during which no redemptions or hardship withdrawals may be made. The Fund shall pay an annual management fee of two percent (2%) on the committed capital. The Fund shall also pay a performance fee of twenty percent (20%) with a zero (0) hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"hard lockup for five years\" term is extremely restrictive. It completely bars any possibility of accessing the capital or receiving a refund of the principal amount until that date has passed, which could make the investment unattractive or difficult to sell/exit from even after a few years.\n*   **Recommendation:** I recommend adding language allowing for partial redemptions or withdrawals after a reasonable notice period (e.g., 30 days) and before the full 5-year term expires, or drafting the lockup as \"non-refundable\" to allow for total recovery of principal + interest under specific conditions. Alternatively, consider whether the 5-year lockup is necessary for the commercial purpose of the deal.\n*   **Risk:** The \"20% performance fee with zero hurdle rate\" is an aggressive fee structure. In standard commercial practice, fees are typically tied to a \"hurdle rate\" (e.g., if the Fund's return exceeds 5% or 10%, then the fee is deducted from the return; otherwise, it's paid as a flat rate). A zero hurdle rate means the fee is always charged at 20% regardless of whether the underlying asset generates a return or not, which could result in a negative absolute return if the asset performance is poor.\n*   **Recommendation:** I recommend reviewing whether the fee cap and calculation method align with the intended risk tolerance and commercial objective of the deal, or if the fee was intended to be a standard performance fee contingent on the Fund's actual returns.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.4,
+ "revised": false
+}

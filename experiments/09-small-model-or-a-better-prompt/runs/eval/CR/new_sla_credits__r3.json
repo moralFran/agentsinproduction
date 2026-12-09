@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:38:28",
+ "calls": [
+  {
+   "text": "### Service Level\n\n**Service Levels.** Provider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n### Notes for reviewer\n\n*   **Risk:** The clause states \"Service credits are Customer's sole and exclusive remedy for any downtime.\" This is a very strong limitation on Customer's rights. If the downtime causes significant business disruption (e.g., loss of data, inability to process transactions, or reputational damage), the 5% or 10% credit may be entirely insufficient to compensate the Customer for the actual damages incurred.\n*   **Recommendation:** I would recommend adding language that clarifies the Customer's right to terminate the agreement or claim damages for gross negligence or willful misconduct, or explicitly stating that these credits do not limit liability for breaches of confidentiality, intellectual property infringement, or gross negligence. Currently, as drafted, the Customer has no recourse other than the credit even in cases of catastrophic failure.\n*   **Action:** Per your instructions, I have omitted these recommendations from the draft text above to strictly adhere to the terms provided.",
+   "stop": "stop",
+   "in": 239,
+   "out": 309,
+   "tps": 52.3,
+   "secs": 6.2,
+   "seed": 824153182
+  }
+ ],
+ "final_text": "### Service Level\n\n**Service Levels.** Provider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n### Notes for reviewer\n\n*   **Risk:** The clause states \"Service credits are Customer's sole and exclusive remedy for any downtime.\" This is a very strong limitation on Customer's rights. If the downtime causes significant business disruption (e.g., loss of data, inability to process transactions, or reputational damage), the 5% or 10% credit may be entirely insufficient to compensate the Customer for the actual damages incurred.\n*   **Recommendation:** I would recommend adding language that clarifies the Customer's right to terminate the agreement or claim damages for gross negligence or willful misconduct, or explicitly stating that these credits do not limit liability for breaches of confidentiality, intellectual property infringement, or gross negligence. Currently, as drafted, the Customer has no recourse other than the credit even in cases of catastrophic failure.\n*   **Action:** Per your instructions, I have omitted these recommendations from the draft text above to strictly adhere to the terms provided.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.2,
+ "revised": false
+}

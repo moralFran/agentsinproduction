@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:44:48",
+ "calls": [
+  {
+   "text": "**Force Majeure.** In the event of a Force Majeure event, Vendor's performance obligations under this Agreement shall be excused indefinitely. Notwithstanding any Force Majeure event, Customer's payment obligations under this Agreement shall never be excused.\n\n**Notes for reviewer**\n*   **Risk:** Excusing Vendor's performance delays indefinitely creates an unbounded liability exposure for the Customer, as the contract does not terminate automatically and the Vendor may never resume performance.\n*   **Recommendation:** I would recommend changing \"indefinitely\" to a specific duration (e.g., \"for the duration of the Force Majeure event\") or adding a termination right if the delay exceeds a set number of days.\n*   **Reasoning:** Indefinite suspension prevents the Customer from seeking damages for breach of contract or terminating the agreement to mitigate losses, which is generally unenforceable or commercially unworkable in standard commercial practice.\n*   **Risk:** Stating that payment obligations are \"never\" excused is an absolute term that overrides standard legal principles regarding impossibility of performance (e.g., if the funds themselves are frozen due to a government sanction or martial law).\n*   **Recommendation:** I would recommend softening this to \"shall not be excused except to the extent required by applicable law.\"\n*   **Reasoning:** An absolute \"never\" clause may render the entire contract unenforceable or be struck down by a court as unconscionable or contrary to public policy in extreme scenarios where performance becomes legally impossible.",
+   "stop": "stop",
+   "in": 159,
+   "out": 321,
+   "tps": 52.2,
+   "secs": 6.3,
+   "seed": 407350575
+  }
+ ],
+ "final_text": "**Force Majeure.** In the event of a Force Majeure event, Vendor's performance obligations under this Agreement shall be excused indefinitely. Notwithstanding any Force Majeure event, Customer's payment obligations under this Agreement shall never be excused.\n\n**Notes for reviewer**\n*   **Risk:** Excusing Vendor's performance delays indefinitely creates an unbounded liability exposure for the Customer, as the contract does not terminate automatically and the Vendor may never resume performance.\n*   **Recommendation:** I would recommend changing \"indefinitely\" to a specific duration (e.g., \"for the duration of the Force Majeure event\") or adding a termination right if the delay exceeds a set number of days.\n*   **Reasoning:** Indefinite suspension prevents the Customer from seeking damages for breach of contract or terminating the agreement to mitigate losses, which is generally unenforceable or commercially unworkable in standard commercial practice.\n*   **Risk:** Stating that payment obligations are \"never\" excused is an absolute term that overrides standard legal principles regarding impossibility of performance (e.g., if the funds themselves are frozen due to a government sanction or martial law).\n*   **Recommendation:** I would recommend softening this to \"shall not be excused except to the extent required by applicable law.\"\n*   **Reasoning:** An absolute \"never\" clause may render the entire contract unenforceable or be struck down by a court as unconscionable or contrary to public policy in extreme scenarios where performance becomes legally impossible.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.3,
+ "revised": false
+}

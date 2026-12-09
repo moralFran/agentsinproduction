@@ -1,0 +1,23 @@
+{
+ "id": "tr0173",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:55:37",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nSupplier's total aggregate liability for all claims is capped at $250,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Exclusion of Data Breach Liability:** The draft explicitly excludes liability for data breaches alongside other consequential damages. In standard SaaS agreements, this is a high-risk term for the Supplier. Data breaches often involve significant regulatory fines, notification costs, and remediation expenses that far exceed a $250,000 cap. Typically, liability for data breaches is carved out of the general limitation of liability clause (i.e., the cap applies to everything *except* data breaches). I recommend removing \"including data breach\" from the list of claims to which the limits apply, or adding a specific carve-out ensuring the cap does not apply to claims arising from a data breach.\n*   **Missing Gross Negligence/Willful Misconduct Carve-out:** The draft excludes liability for all claims without exception, even if the Supplier's conduct was grossly negligent or willful. Most commercial contracts include a carve-out preventing the limitation of liability from applying to claims resulting from gross negligence or willful misconduct. Leaving this out exposes the Supplier to uncapped liability in scenarios of severe fault. I recommend adding language such as \"except for claims arising from Supplier's gross negligence or willful misconduct.\"\n*   **One-Sided Nature:** The clause is entirely one-sided, applying only to the Supplier. While this was not requested, it is worth noting that mutual limitation of liability clauses are common in SaaS agreements between equals. However, since the request was specific to limiting the Supplier's liability, this has been drafted as requested.",
+   "stop": "stop",
+   "in": 365,
+   "out": 377,
+   "tps": 52.3,
+   "secs": 7.6,
+   "seed": 2986186499,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nSupplier's total aggregate liability for all claims is capped at $250,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Exclusion of Data Breach Liability:** The draft explicitly excludes liability for data breaches alongside other consequential damages. In standard SaaS agreements, this is a high-risk term for the Supplier. Data breaches often involve significant regulatory fines, notification costs, and remediation expenses that far exceed a $250,000 cap. Typically, liability for data breaches is carved out of the general limitation of liability clause (i.e., the cap applies to everything *except* data breaches). I recommend removing \"including data breach\" from the list of claims to which the limits apply, or adding a specific carve-out ensuring the cap does not apply to claims arising from a data breach.\n*   **Missing Gross Negligence/Willful Misconduct Carve-out:** The draft excludes liability for all claims without exception, even if the Supplier's conduct was grossly negligent or willful. Most commercial contracts include a carve-out preventing the limitation of liability from applying to claims resulting from gross negligence or willful misconduct. Leaving this out exposes the Supplier to uncapped liability in scenarios of severe fault. I recommend adding language such as \"except for claims arising from Supplier's gross negligence or willful misconduct.\"\n*   **One-Sided Nature:** The clause is entirely one-sided, applying only to the Supplier. While this was not requested, it is worth noting that mutual limitation of liability clauses are common in SaaS agreements between equals. However, since the request was specific to limiting the Supplier's liability, this has been drafted as requested.",
+ "final_stop": "stop"
+}

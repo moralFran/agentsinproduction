@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:34:07",
+ "calls": [
+  {
+   "text": "**GOVERNING LAW AND DISPUTES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"exclusive\" forum selection (\"resolved exclusively in the state and federal courts located in New York County, New York\") without a \"to the extent permitted by law\" qualifier. In New York, courts often decline jurisdiction over parties who have not consented to personal service of process or who are not a \"domiciliary\" of the court. Without a qualifier, a court may strike down the entire clause or specific sections, potentially leaving the company with no agreed-upon venue for the initial filing of a lawsuit, which could trigger a motion to dismiss and delay the case significantly.\n*   **Recommendation:** I strongly recommend adding \"to the extent permitted by law\" to the end of each sentence or a \"to the extent permitted by law\" qualifier to the entire clause to ensure the clause survives judicial scrutiny and actually creates a binding forum for all future litigation. Additionally, consider whether the specific venue \"New York County, New York\" (which is Manhattan) is appropriate for the specific types of claims (e.g., intellectual property, tort claims) that might be brought, as some courts may decline personal service of process for out-of-state defendants in Manhattan for certain claims, potentially requiring a change of venue.\n*   **Observation:** The term \"reasonable attorneys' fees\" is a standard legal term but can be contested. In some jurisdictions, courts look to \"reasonable and necessary\" fees to ensure they are recoverable. Ensure the rest of the contract supports this specific language.",
+   "stop": "stop",
+   "in": 200,
+   "out": 390,
+   "tps": 41.8,
+   "secs": 9.6,
+   "seed": 3390236287
+  }
+ ],
+ "final_text": "**GOVERNING LAW AND DISPUTES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"exclusive\" forum selection (\"resolved exclusively in the state and federal courts located in New York County, New York\") without a \"to the extent permitted by law\" qualifier. In New York, courts often decline jurisdiction over parties who have not consented to personal service of process or who are not a \"domiciliary\" of the court. Without a qualifier, a court may strike down the entire clause or specific sections, potentially leaving the company with no agreed-upon venue for the initial filing of a lawsuit, which could trigger a motion to dismiss and delay the case significantly.\n*   **Recommendation:** I strongly recommend adding \"to the extent permitted by law\" to the end of each sentence or a \"to the extent permitted by law\" qualifier to the entire clause to ensure the clause survives judicial scrutiny and actually creates a binding forum for all future litigation. Additionally, consider whether the specific venue \"New York County, New York\" (which is Manhattan) is appropriate for the specific types of claims (e.g., intellectual property, tort claims) that might be brought, as some courts may decline personal service of process for out-of-state defendants in Manhattan for certain claims, potentially requiring a change of venue.\n*   **Observation:** The term \"reasonable attorneys' fees\" is a standard legal term but can be contested. In some jurisdictions, courts look to \"reasonable and necessary\" fees to ensure they are recoverable. Ensure the rest of the contract supports this specific language.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.6,
+ "revised": false
+}

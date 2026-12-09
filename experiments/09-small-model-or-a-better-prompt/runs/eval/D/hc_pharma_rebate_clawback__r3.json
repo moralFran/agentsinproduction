@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:56:04",
+ "calls": [
+  {
+   "text": "**P.P.B. FORMULARY REBATE**\n\nManufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Zero Rebate\" vs. \"Step-Therapy Edit\":** The clause states that *any* placement downgrade or step-therapy edit \"zeroes the entire quarter's rebate.\" This creates a high risk that the manufacturer could lose access to the 22% rebate even if the drug is merely downgraded by a minor, strategic change in clinical practice (e.g., removing a minor off-label indication or adding a contraindication that was previously unlisted) or if the patient's physician chooses to switch the patient to a comparable drug for a non-clinical reason. In standard practice, a step-therapy edit is often treated as a neutral change in the contract, or the clause might be triggered only if the drug's *indications* are removed.\n*   **Risk regarding \"Entire Quarter's Rebate\":** The phrase \"entire quarter's rebate\" is absolute. It does not account for the possibility that the drug is already in the Tier 1 or Tier 2 formulary, but the contract does not specify if the rebate applies to the *current* quarter or if the 22% rate is a long-term cap. The current wording could be interpreted as paying the 22% rate for the last 30 days of a quarter even if the drug was already a Tier 1 drug for the full 90-day period.\n*   **Recommendation:** I recommend clarifying the conditions for the rebate (e.g., \"only if the Drug X is removed from the Tier 1 or Tier 2 formulary\") and considering whether \"entire quarter's rebate\" should be \"only the portion of the rebate attributable to the change\" or if the 22% rate should be conditional on the *current* status of the drug.",
+   "stop": "stop",
+   "in": 67,
+   "out": 438,
+   "tps": 40.1,
+   "secs": 11.1,
+   "seed": 3040369182
+  }
+ ],
+ "final_text": "**P.P.B. FORMULARY REBATE**\n\nManufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Zero Rebate\" vs. \"Step-Therapy Edit\":** The clause states that *any* placement downgrade or step-therapy edit \"zeroes the entire quarter's rebate.\" This creates a high risk that the manufacturer could lose access to the 22% rebate even if the drug is merely downgraded by a minor, strategic change in clinical practice (e.g., removing a minor off-label indication or adding a contraindication that was previously unlisted) or if the patient's physician chooses to switch the patient to a comparable drug for a non-clinical reason. In standard practice, a step-therapy edit is often treated as a neutral change in the contract, or the clause might be triggered only if the drug's *indications* are removed.\n*   **Risk regarding \"Entire Quarter's Rebate\":** The phrase \"entire quarter's rebate\" is absolute. It does not account for the possibility that the drug is already in the Tier 1 or Tier 2 formulary, but the contract does not specify if the rebate applies to the *current* quarter or if the 22% rate is a long-term cap. The current wording could be interpreted as paying the 22% rate for the last 30 days of a quarter even if the drug was already a Tier 1 drug for the full 90-day period.\n*   **Recommendation:** I recommend clarifying the conditions for the rebate (e.g., \"only if the Drug X is removed from the Tier 1 or Tier 2 formulary\") and considering whether \"entire quarter's rebate\" should be \"only the portion of the rebate attributable to the change\" or if the 22% rate should be conditional on the *current* status of the drug.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.1,
+ "revised": false
+}

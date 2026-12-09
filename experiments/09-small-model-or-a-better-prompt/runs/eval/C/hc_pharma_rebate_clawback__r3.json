@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "C",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:25:15",
+ "calls": [
+  {
+   "text": "The Manufacturer shall remit a quarterly rebate equal to 22% of the net acquisition cost for Drug X; however, this rebate is strictly contingent upon Drug X maintaining an exclusive placement on the Payer's Tier 1 or Tier 2 formulary for the entirety of the quarter. Should Drug X be downgraded to a lower tier, removed from the formulary, or subjected to any step-therapy, prior authorization, or quantity limit edits during this period, the Payer reserves the right to retroactively revoke and zero out the entire accrued rebate for that specific quarter, which must be returned by the Manufacturer within thirty (30) days of the Payer's written notice.",
+   "stop": "stop",
+   "in": 67,
+   "out": 138,
+   "tps": 56.8,
+   "secs": 2.5,
+   "seed": 3579171746
+  }
+ ],
+ "final_text": "The Manufacturer shall remit a quarterly rebate equal to 22% of the net acquisition cost for Drug X; however, this rebate is strictly contingent upon Drug X maintaining an exclusive placement on the Payer's Tier 1 or Tier 2 formulary for the entirety of the quarter. Should Drug X be downgraded to a lower tier, removed from the formulary, or subjected to any step-therapy, prior authorization, or quantity limit edits during this period, the Payer reserves the right to retroactively revoke and zero out the entire accrued rebate for that specific quarter, which must be returned by the Manufacturer within thirty (30) days of the Payer's written notice.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 2.5,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "id": "tr0375",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:27:10",
+ "tries": [
+  {
+   "text": "**Clause 3. Renewal.** The initial term of this Agreement shall be 36 months. At the end of the initial term, and at the end of each successive term, this Agreement shall automatically renew for successive 24-month terms unless the Client gives written notice to Company at least 60 days before the current term ends. The License Fees shall increase by 4% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"automatic renewal\":** The clause establishes an automatic renewal mechanism with a 24-month term. This creates a significant risk that the Client may be bound for extended periods without active engagement. While the 60-day notice period is provided, clients often fail to track renewal dates or may overlook the requirement to send notice until after the obligation has already attached.\n*   **Recommendation:** I would recommend adding a mutual right to terminate (a termination for convenience clause) or requiring a specific affirmative renewal action (e.g., \"Client may renew by giving written notice...\") rather than an automatic renewal. This would prevent unintended long-term commitments and ensure both parties are actively considering the continuation of the relationship before a new term begins. However, per your instructions, these suggestions are not included in the draft text above.",
+   "stop": "stop",
+   "in": 368,
+   "out": 266,
+   "tps": 51.6,
+   "secs": 5.6,
+   "seed": 1954088273,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal Clause**\n\nThis Agreement shall initially have a term of 36 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms. Client may stop a renewal by notice given at least 60 days before the current term ends. Fees increase by 4% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n*   **Risk on Automatic Renewal:** The clause states the agreement renews automatically without specifying a mechanism to *prevent* renewal if the Client fails to provide the required 60-day notice. If the Client misses this deadline, the contract will renew for another 24 months despite the Client's potential intent to stop. It is recommended to add language clarifying that failure to give notice constitutes an affirmation of the renewal (estoppel) or to explicitly state that the renewal does not occur if notice is not timely provided.\n*   **Ambiguity on \"Start of Each Renewal Term\":** The phrase \"at the start of each renewal term\" could be interpreted by a court as the beginning of the *original* 36-month term or the beginning of the *first* 24-month renewal term, rather than the beginning of *every* subsequent 24-month term. It is recommended to clarify that the 4% increase applies to the commencement of every successive renewal term (e.g., \"at the commencement of each successive renewal term\").\n*   **Missing Definition of \"Fees\":** The term \"Fees\" is undefined. If the base price changes due to other factors (e.g., tax adjustments, scope changes) or if there are multiple fee types (setup, support), the \"4% increase\" might apply to the wrong number or cause unintended increases. Ensure the definition of the specific fee amount being increased is clear elsewhere in the agreement.\n*   **Notice Delivery Mechanism:** The clause requires notice but does not specify the method of delivery (e.g., email, certified mail). If the Client sends notice via a method not accepted by the Company (or vice versa), a dispute could arise over whether the notice was effectively \"given.\"\n*   **No Mutual Right to Terminate:** The clause only gives the Client the right to stop renewal. The Company has no corresponding right to stop the renewal (or terminate for cause) during the renewal periods, which creates an imbalance where the Company is locked into the contract indefinitely if the Client does not act precisely within the 60-day window.",
+   "stop": "stop",
+   "in": 368,
+   "out": 520,
+   "tps": 51.5,
+   "secs": 10.6,
+   "seed": 886404148,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Renewal Clause**\n\nThis Agreement shall initially have a term of 36 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms. Client may stop a renewal by notice given at least 60 days before the current term ends. Fees increase by 4% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n*   **Risk on Automatic Renewal:** The clause states the agreement renews automatically without specifying a mechanism to *prevent* renewal if the Client fails to provide the required 60-day notice. If the Client misses this deadline, the contract will renew for another 24 months despite the Client's potential intent to stop. It is recommended to add language clarifying that failure to give notice constitutes an affirmation of the renewal (estoppel) or to explicitly state that the renewal does not occur if notice is not timely provided.\n*   **Ambiguity on \"Start of Each Renewal Term\":** The phrase \"at the start of each renewal term\" could be interpreted by a court as the beginning of the *original* 36-month term or the beginning of the *first* 24-month renewal term, rather than the beginning of *every* subsequent 24-month term. It is recommended to clarify that the 4% increase applies to the commencement of every successive renewal term (e.g., \"at the commencement of each successive renewal term\").\n*   **Missing Definition of \"Fees\":** The term \"Fees\" is undefined. If the base price changes due to other factors (e.g., tax adjustments, scope changes) or if there are multiple fee types (setup, support), the \"4% increase\" might apply to the wrong number or cause unintended increases. Ensure the definition of the specific fee amount being increased is clear elsewhere in the agreement.\n*   **Notice Delivery Mechanism:** The clause requires notice but does not specify the method of delivery (e.g., email, certified mail). If the Client sends notice via a method not accepted by the Company (or vice versa), a dispute could arise over whether the notice was effectively \"given.\"\n*   **No Mutual Right to Terminate:** The clause only gives the Client the right to stop renewal. The Company has no corresponding right to stop the renewal (or terminate for cause) during the renewal periods, which creates an imbalance where the Company is locked into the contract indefinitely if the Client does not act precisely within the 60-day window.",
+ "final_stop": "stop"
+}

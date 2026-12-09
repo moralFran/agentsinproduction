@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:53:37",
+ "calls": [
+  {
+   "text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment Terms.** The Client shall pay all amounts due under this Agreement within seven (7) days of receiving written notice of the obligation to pay.\n\n**5.2 Late Fee.** The Client shall pay a late fee equal to two percent (2%) per week on any overdue balances.\n\n**5.3 Automatic Renewal.** This Agreement shall automatically renew for a period of twenty-four (24) months unless the Client chooses to cancel this Agreement ninety (90) days prior to the expiration date of such automatic renewal.\n\n**5.4 No Prorated Refunds.** The Client shall not receive any prorated refunds on any early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"2% per week\" late fee equates to 26% per annum (approx. 1.5x standard market rates for commercial disputes), which may be unenforceable as a penalty in many jurisdictions depending on the jurisdiction's usury laws or general principles of good faith.\n*   **Recommendation:** Consider capping the late fee at a standard commercial rate (e.g., 1.5% or 2% per month) or explicitly defining it as \"reasonable and enforceable\" to ensure the clause survives legal challenge. Alternatively, consider adding language stating the fee is \"reasonable and enforceable\" or \"not a penalty.\"\n*   **Recommendation:** Consider adding \"to the extent permitted by law\" to the end of this entire section to ensure enforceability across all jurisdictions, or at minimum, add it to the end of each sub-clause.\n*   **Recommendation:** Clarify if the \"Net 7\" period applies to the *entire* contract or just the specific line items where the Client is in default, as the 2% late fee can be significant and may exceed standard contract notice periods.\n*   **Recommendation:** Ensure that the \"24-month automatic renewal\" is consistent with the \"Total Contract Term\" elsewhere in the agreement, as a 24-month auto-renewal period is often a standard \"term and termination\" provision but can be complex if the main agreement term is shorter or longer.",
+   "stop": "stop",
+   "in": 80,
+   "out": 471,
+   "tps": 40.4,
+   "secs": 11.8,
+   "seed": 3417497243
+  }
+ ],
+ "final_text": "**Section 5. Payment and Renewal**\n\n**5.1 Payment Terms.** The Client shall pay all amounts due under this Agreement within seven (7) days of receiving written notice of the obligation to pay.\n\n**5.2 Late Fee.** The Client shall pay a late fee equal to two percent (2%) per week on any overdue balances.\n\n**5.3 Automatic Renewal.** This Agreement shall automatically renew for a period of twenty-four (24) months unless the Client chooses to cancel this Agreement ninety (90) days prior to the expiration date of such automatic renewal.\n\n**5.4 No Prorated Refunds.** The Client shall not receive any prorated refunds on any early termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"2% per week\" late fee equates to 26% per annum (approx. 1.5x standard market rates for commercial disputes), which may be unenforceable as a penalty in many jurisdictions depending on the jurisdiction's usury laws or general principles of good faith.\n*   **Recommendation:** Consider capping the late fee at a standard commercial rate (e.g., 1.5% or 2% per month) or explicitly defining it as \"reasonable and enforceable\" to ensure the clause survives legal challenge. Alternatively, consider adding language stating the fee is \"reasonable and enforceable\" or \"not a penalty.\"\n*   **Recommendation:** Consider adding \"to the extent permitted by law\" to the end of this entire section to ensure enforceability across all jurisdictions, or at minimum, add it to the end of each sub-clause.\n*   **Recommendation:** Clarify if the \"Net 7\" period applies to the *entire* contract or just the specific line items where the Client is in default, as the 2% late fee can be significant and may exceed standard contract notice periods.\n*   **Recommendation:** Ensure that the \"24-month automatic renewal\" is consistent with the \"Total Contract Term\" elsewhere in the agreement, as a 24-month auto-renewal period is often a standard \"term and termination\" provision but can be complex if the main agreement term is shorter or longer.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.8,
+ "revised": false
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0185",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:24:19",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nVendor shall retain Client's logs for a period of 18 months thereafter delete them. Vendor may retain anonymised statistics derived from the logs in perpetuity and may use such statistics for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Compliance Risk (Logs Retention):** Mandating a strict 18-month deletion period for logs may conflict with applicable data protection laws (e.g., GDPR Article 30 or specific industry regulations like HIPAA or PCI-DSS) which often require log retention periods ranging from 6 months to 1 year for security monitoring, or longer for specific compliance audits. There is no \"to the extent permitted by law\" qualifier to protect the Vendor if local laws require longer retention.\n*   **Compliance Risk (Statistics Usage):** Granting the Vendor the right to use anonymised statistics for \"any purpose\" is extremely broad. In many jurisdictions, data processing must be limited to specific, legitimate purposes defined in the contract or privacy notice. Using data for \"any purpose\" could render the entire data processing activity non-compliant with laws like GDPR or CCPA, regardless of the anonymisation status, as the legal basis for processing might not cover unforeseen future uses.\n*   **Operational Risk:** The instruction to \"delete\" logs without specifying a method (e.g., secure erasure) or a confirmation of deletion could lead to disputes regarding whether the Vendor actually fulfilled the obligation, especially if logs are backed up off-site.\n*   **Mutuality:** The clause is currently one-sided (Vendor obligations/rights only). If the Client generates logs, the Client likely has similar expectations regarding the Vendor's treatment of *their* logs, but this has not been requested.",
+   "stop": "stop",
+   "in": 351,
+   "out": 358,
+   "tps": 51.6,
+   "secs": 7.3,
+   "seed": 1225993434,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\nVendor shall retain Client's logs for a period of 18 months thereafter delete them. Vendor may retain anonymised statistics derived from the logs in perpetuity and may use such statistics for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Compliance Risk (Logs Retention):** Mandating a strict 18-month deletion period for logs may conflict with applicable data protection laws (e.g., GDPR Article 30 or specific industry regulations like HIPAA or PCI-DSS) which often require log retention periods ranging from 6 months to 1 year for security monitoring, or longer for specific compliance audits. There is no \"to the extent permitted by law\" qualifier to protect the Vendor if local laws require longer retention.\n*   **Compliance Risk (Statistics Usage):** Granting the Vendor the right to use anonymised statistics for \"any purpose\" is extremely broad. In many jurisdictions, data processing must be limited to specific, legitimate purposes defined in the contract or privacy notice. Using data for \"any purpose\" could render the entire data processing activity non-compliant with laws like GDPR or CCPA, regardless of the anonymisation status, as the legal basis for processing might not cover unforeseen future uses.\n*   **Operational Risk:** The instruction to \"delete\" logs without specifying a method (e.g., secure erasure) or a confirmation of deletion could lead to disputes regarding whether the Vendor actually fulfilled the obligation, especially if logs are backed up off-site.\n*   **Mutuality:** The clause is currently one-sided (Vendor obligations/rights only). If the Client generates logs, the Client likely has similar expectations regarding the Vendor's treatment of *their* logs, but this has not been requested.",
+ "final_stop": "stop"
+}

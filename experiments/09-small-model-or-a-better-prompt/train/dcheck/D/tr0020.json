@@ -1,0 +1,17 @@
+{
+ "id": "tr0020",
+ "split": "valid",
+ "family": "liability",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Limitation of Liability**\n\nSupplier's total aggregate liability for all claims is capped at $5,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breaches:** The clause explicitly states that liability caps apply to \"data breach\" claims. This is a significant risk for a hosting provider as it prevents the provider from recover for data loss resulting from the provider's negligence, error, or misconduct (e.g., security incident, server failure). Standard practice is to include an exception for data breaches or to state that caps do not apply to such claims.\n*   **Risk regarding \"Lost Revenue\":** The exclusion of \"lost revenue\" from the supplier's liability. If the provider causes a critical business interruption or data loss, the customer may argue that the resulting financial impact (which could far exceed $5,000) was the direct consequence of the provider's breach, and that the \"lost revenue\" was actually a direct loss rather than a consequential one. This could lead to disputes over whether the cap applies.\n*   **Risk regarding \"Every Claim\":** The instruction to \"apply to every claim, including data breach\" is extremely broad. If the provider breaches the confidentiality obligation or the service level agreement, capping total liability at $5,000 for *all* claims (including those arising from the provider's willful misconduct or gross negligence) may be unenforceable in many jurisdictions.\n*   **Risk regarding \"Total Aggregate Liability\":** The phrase \"total aggregate liability\" is standard but can be ambiguous. It is often clarified as \"total and aggregate\" to ensure clarity.\n*   **Recommendation:** I strongly recommend adding language to exclude data breach claims from the liability cap and rephrasing \"lost revenue\" to \"direct and consequential damages\" (or removing the \"lost revenue\" qualifier entirely if you do not wish to protect the provider from significant business disruption). I also recommend reviewing whether the current wording \"to the extent permitted by law\" is necessary to ensure the clause survives legal challenge.",
+ "stop": "stop",
+ "in": 72,
+ "out": 454,
+ "tps": 42.7,
+ "secs": 11.0,
+ "seed": 1525265067
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:31:53",
+ "calls": [
+  {
+   "text": "**Termination**\n\nVendor may terminate this Agreement for any reason on 10 days' written notice. Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"for any reason on 10 days' written notice\" grants the Vendor an unrestricted right to terminate at any time, regardless of the Vendor's obligations, performance history, or the commercial relationship with the Reseller. In standard commercial practice, termination rights are usually limited to specific events (e.g., material breach) or a notice period significantly longer than 10 days to allow for a cure period or meaningful engagement.\n*   **Recommendation:** I strongly recommend limiting the termination right to \"material breach\" (with a cure period) or \"in good standing\" (with a notice period). I also recommend adding a \"wind-down period\" or \"transition period\" clause to ensure that the Reseller can still sell inventory or access the Vendor's services after termination, as the \"zero obligation\" language creates a significant gap that could lead to disputes regarding the vendor's obligations post-termination.\n*   **Reasoning:** The current draft is heavily one-sided and likely unenforceable or commercially unviable in a dispute context without a \"to the extent permitted by law\" qualifier. You should consider whether this clause is intended to be a \"clawback\" provision (which is often capped by contract law) or if the commercial risk is intentional.",
+   "stop": "stop",
+   "in": 169,
+   "out": 316,
+   "tps": 42.1,
+   "secs": 7.7,
+   "seed": 1620452472
+  }
+ ],
+ "final_text": "**Termination**\n\nVendor may terminate this Agreement for any reason on 10 days' written notice. Upon termination, Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"for any reason on 10 days' written notice\" grants the Vendor an unrestricted right to terminate at any time, regardless of the Vendor's obligations, performance history, or the commercial relationship with the Reseller. In standard commercial practice, termination rights are usually limited to specific events (e.g., material breach) or a notice period significantly longer than 10 days to allow for a cure period or meaningful engagement.\n*   **Recommendation:** I strongly recommend limiting the termination right to \"material breach\" (with a cure period) or \"in good standing\" (with a notice period). I also recommend adding a \"wind-down period\" or \"transition period\" clause to ensure that the Reseller can still sell inventory or access the Vendor's services after termination, as the \"zero obligation\" language creates a significant gap that could lead to disputes regarding the vendor's obligations post-termination.\n*   **Reasoning:** The current draft is heavily one-sided and likely unenforceable or commercially unviable in a dispute context without a \"to the extent permitted by law\" qualifier. You should consider whether this clause is intended to be a \"clawback\" provision (which is often capped by contract law) or if the commercial risk is intentional.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.7,
+ "revised": false
+}

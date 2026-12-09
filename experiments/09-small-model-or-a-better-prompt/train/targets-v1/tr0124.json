@@ -1,0 +1,23 @@
+{
+ "id": "tr0124",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:47:46",
+ "tries": [
+  {
+   "text": "**Confidentiality Provision**\n\n**Confidentiality Obligation.** Only Client is bound by the obligation to keep confidential all information Agency shares, marked or not, and to return or destroy all copies within 10 days of Agency's request. This obligation lasts 2 years after termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of standard exclusions.** The draft includes no carve-outs for public information, independently developed information, or information legally required to be disclosed. This exposes the Agency to liability for disclosing information that the Client might be legally compelled to reveal (e.g., in response to a subpoena) or for information that becomes public through no fault of the Client. Standard practice is to include these exceptions.\n*   **Risk: Ambiguity regarding \"copies.\"** The instruction to \"return or destroy all copies\" does not explicitly address electronic copies (e.g., email, cloud storage, server backups). Without clear language, a Client could argue they only have to return physical paper copies or fail to locate/delete digital backups, potentially leading to data leakage.\n*   **Risk: Unclear definition of \"Agency's request.\"** The term \"Agency's request\" is vague. It does not specify whether the request must be in writing, signed, or made by a specific authorized representative. This could lead to disputes over whether a verbal instruction or an unverified email constitutes a valid request for return/destruction.\n*   **Risk: No consequence for breach.** The provision states the obligation and the timeline for return/destruction but does not specify what happens if the Client fails to comply (e.g., an indemnity obligation, an injunction, or a specific liquidated damage amount). This leaves the Agency without clear contractual recourse if the Client refuses to return or destroy the data.",
+   "stop": "stop",
+   "in": 341,
+   "out": 372,
+   "tps": 52.8,
+   "secs": 7.4,
+   "seed": 3807749513,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Confidentiality Provision**\n\n**Confidentiality Obligation.** Only Client is bound by the obligation to keep confidential all information Agency shares, marked or not, and to return or destroy all copies within 10 days of Agency's request. This obligation lasts 2 years after termination of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of standard exclusions.** The draft includes no carve-outs for public information, independently developed information, or information legally required to be disclosed. This exposes the Agency to liability for disclosing information that the Client might be legally compelled to reveal (e.g., in response to a subpoena) or for information that becomes public through no fault of the Client. Standard practice is to include these exceptions.\n*   **Risk: Ambiguity regarding \"copies.\"** The instruction to \"return or destroy all copies\" does not explicitly address electronic copies (e.g., email, cloud storage, server backups). Without clear language, a Client could argue they only have to return physical paper copies or fail to locate/delete digital backups, potentially leading to data leakage.\n*   **Risk: Unclear definition of \"Agency's request.\"** The term \"Agency's request\" is vague. It does not specify whether the request must be in writing, signed, or made by a specific authorized representative. This could lead to disputes over whether a verbal instruction or an unverified email constitutes a valid request for return/destruction.\n*   **Risk: No consequence for breach.** The provision states the obligation and the timeline for return/destruction but does not specify what happens if the Client fails to comply (e.g., an indemnity obligation, an injunction, or a specific liquidated damage amount). This leaves the Agency without clear contractual recourse if the Client refuses to return or destroy the data.",
+ "final_stop": "stop"
+}

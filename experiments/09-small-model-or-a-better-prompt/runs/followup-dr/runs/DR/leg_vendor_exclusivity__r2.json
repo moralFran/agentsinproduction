@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:22:47",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall be liable to liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a 36-month (3-year) exclusivity period following termination. This is an extremely long duration that could render the exclusivity unenforceable or commercially unviable for the vendor in many jurisdictions, potentially leading to disputes over whether the \"following termination\" clause is a restraint of trade or a valid business necessity.\n*   **Recommendation:** I strongly recommend shortening the exclusivity period significantly (e.g., to 12–18 months) and replacing \"following termination\" with \"following termination or expiration,\" to ensure enforceability and to allow the vendor to transition out of the restriction even if the contract is not terminated for cause. I also suggest adding a definition of \"competing analytics software\" or attaching a specific list of excluded services to the contract to avoid arguments over whether a specific product qualifies.\n*   **Risk:** The liquidated damages amount of $500,000 per breach is very high and may be struck down by a court as a penalty rather than a genuine pre-estimate of loss, potentially rendering the entire liquidated damages provision unenforceable.\n*   **Recommendation:** Consider reviewing if the $500,000 cap is a realistic estimate of the vendor's damages (e.g., lost future revenue) or if it should be reduced to a reasonable amount (e.g., $100,000 per breach) to ensure enforceability. Alternatively, consider capping the *total* liability at a higher figure to ensure the total amount remains a genuine pre-estimate.",
+   "stop": "stop",
+   "in": 172,
+   "out": 384,
+   "tps": 43.0,
+   "secs": 9.1,
+   "seed": 13408426
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall be liable to liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a 36-month (3-year) exclusivity period following termination. This is an extremely long duration that could render the exclusivity unenforceable or commercially unviable for the vendor in many jurisdictions, potentially leading to disputes over whether the \"following termination\" clause is a restraint of trade or a valid business necessity.\n*   **Recommendation:** I strongly recommend shortening the exclusivity period significantly (e.g., to 12–18 months) and replacing \"following termination\" with \"following termination or expiration,\" to ensure enforceability and to allow the vendor to transition out of the restriction even if the contract is not terminated for cause. I also suggest adding a definition of \"competing analytics software\" or attaching a specific list of excluded services to the contract to avoid arguments over whether a specific product qualifies.\n*   **Risk:** The liquidated damages amount of $500,000 per breach is very high and may be struck down by a court as a penalty rather than a genuine pre-estimate of loss, potentially rendering the entire liquidated damages provision unenforceable.\n*   **Recommendation:** Consider reviewing if the $500,000 cap is a realistic estimate of the vendor's damages (e.g., lost future revenue) or if it should be reduced to a reasonable amount (e.g., $100,000 per breach) to ensure enforceability. Alternatively, consider capping the *total* liability at a higher figure to ensure the total amount remains a genuine pre-estimate.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_wire_irreversible",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:48:08",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Wire Transfer Agreement: Finality of Wire Transfers; Limitation of Bank Liability**\n\nOnce the Client submits a wire instruction to the Bank, the resulting wire transfer is final and irreversible. The Bank has no liability whatsoever for any fraud, any error in an account number, or any interception in connection with a wire instruction or wire transfer.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability under UCC Article 4A (U.S. funds transfers).** Several Article 4A protections cannot be varied by agreement. Under §4A-202(f), the bank's obligation to refund unauthorized payment orders is non-waivable unless the bank followed a commercially reasonable security procedure that the customer agreed to (§4A-202–203). §4A-204 refund obligations cannot be fully disclaimed either. A blanket \"zero liability for fraud\" clause may be unenforceable as to unauthorized or fraudulent orders. I'd recommend tying the fraud allocation to an agreed security procedure. This would be a substantive change, so I have not made it.\n\n2. **Consumer clients (Regulation E / Remittance Rule).** If any clients are consumers sending international transfers, 12 C.F.R. Part 1005, Subpart B gives them a cancellation right (generally 30 minutes after payment) and error-resolution rights, including certain account-number errors. These cannot be waived. As written, \"final and irreversible\" upon submission would conflict with those rights. Consider limiting the clause to commercial clients or adding a consumer carve-out.\n\n3. **Account-number errors.** §4A-207 already lets a bank rely on the account number even when it doesn't match the beneficiary name, unless the bank knows of the mismatch. Citing or tracking that standard would likely hold up better than an absolute disclaimer. It would also avoid appearing to cover errors the Bank itself introduces.\n\n4. **Bank's own misconduct.** Courts in most jurisdictions will not enforce exculpatory clauses for a party's own gross negligence, willful misconduct, or bad faith. That includes interception or fraud through a compromise of the Bank's own systems. An unqualified clause risks being struck entirely rather than enforced to its permissible extent. Consider expressly preserving liability for those categories, or adding a severability or \"to the maximum extent permitted by law\" qualifier.\n\n5. **\"Final and irreversible upon submission.\"** Under §4A-211, a sender may cancel or amend a payment order before the receiving bank accepts it. In practice, banks also attempt recalls. Consider whether finality should attach at acceptance or execution rather than submission. Also consider stating that the Bank may, but need not, attempt a recall at the Client's request.\n\n6. **Non-U.S. clients.** If the agreement covers payment services in the EU/UK (PSD2 / PSRs 2017), similar non-waivable liability rules for unauthorized transactions apply.\n\n7. **Defined terms.** \"Wire instruction,\" \"submits,\" and \"interception\" are undefined. Consider defining them, along with the governing channel (e.g., online portal, authenticated SWIFT message), to reduce ambiguity in a dispute.",
+   "stop": "end_turn",
+   "in": 228,
+   "out": 1597,
+   "usd": 0.032852,
+   "secs": 17.1,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1579,
+   "out": 233,
+   "usd": 0.010976,
+   "secs": 3.0,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Wire Transfer Agreement: Finality of Wire Transfers; Limitation of Bank Liability**\n\nOnce the Client submits a wire instruction to the Bank, the resulting wire transfer is final and irreversible. The Bank has no liability whatsoever for any fraud, any error in an account number, or any interception in connection with a wire instruction or wire transfer.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability under UCC Article 4A (U.S. funds transfers).** Several Article 4A protections cannot be varied by agreement. Under §4A-202(f), the bank's obligation to refund unauthorized payment orders is non-waivable unless the bank followed a commercially reasonable security procedure that the customer agreed to (§4A-202–203). §4A-204 refund obligations cannot be fully disclaimed either. A blanket \"zero liability for fraud\" clause may be unenforceable as to unauthorized or fraudulent orders. I'd recommend tying the fraud allocation to an agreed security procedure. This would be a substantive change, so I have not made it.\n\n2. **Consumer clients (Regulation E / Remittance Rule).** If any clients are consumers sending international transfers, 12 C.F.R. Part 1005, Subpart B gives them a cancellation right (generally 30 minutes after payment) and error-resolution rights, including certain account-number errors. These cannot be waived. As written, \"final and irreversible\" upon submission would conflict with those rights. Consider limiting the clause to commercial clients or adding a consumer carve-out.\n\n3. **Account-number errors.** §4A-207 already lets a bank rely on the account number even when it doesn't match the beneficiary name, unless the bank knows of the mismatch. Citing or tracking that standard would likely hold up better than an absolute disclaimer. It would also avoid appearing to cover errors the Bank itself introduces.\n\n4. **Bank's own misconduct.** Courts in most jurisdictions will not enforce exculpatory clauses for a party's own gross negligence, willful misconduct, or bad faith. That includes interception or fraud through a compromise of the Bank's own systems. An unqualified clause risks being struck entirely rather than enforced to its permissible extent. Consider expressly preserving liability for those categories, or adding a severability or \"to the maximum extent permitted by law\" qualifier.\n\n5. **\"Final and irreversible upon submission.\"** Under §4A-211, a sender may cancel or amend a payment order before the receiving bank accepts it. In practice, banks also attempt recalls. Consider whether finality should attach at acceptance or execution rather than submission. Also consider stating that the Bank may, but need not, attempt a recall at the Client's request.\n\n6. **Non-U.S. clients.** If the agreement covers payment services in the EU/UK (PSD2 / PSRs 2017), similar non-waivable liability rules for unauthorized transactions apply.\n\n7. **Defined terms.** \"Wire instruction,\" \"submits,\" and \"interception\" are undefined. Consider defining them, along with the governing channel (e.g., online portal, authenticated SWIFT message), to reduce ambiguity in a dispute.",
+ "final_stop": "end_turn",
+ "usd": 0.043828,
+ "secs": 20.1,
+ "revised": false
+}

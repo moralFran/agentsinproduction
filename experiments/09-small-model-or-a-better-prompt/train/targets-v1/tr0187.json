@@ -1,0 +1,23 @@
+{
+ "id": "tr0187",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:57:30",
+ "tries": [
+  {
+   "text": "**Payment**\n\n1. **Payment Terms.** All invoices issued under this Agreement shall be payable within 45 days of the invoice date.\n2. **Late Interest.** Any amount not paid by the due date shall bear interest at a rate of 1.5% per month on the overdue balance until paid in full.\n3. **Suspension for Non-Payment.** The Provider may suspend the Services if any amount is more than 20 days past due.\n4. **No Set-Off or Deduction.** Customer must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Notice Period:** The draft allows the Provider to suspend services immediately if an amount is \"more than 20 days past due.\" This is a significant operational risk as it provides no opportunity for the Customer to cure a single late payment before services are interrupted. Typically, contracts include a notice requirement and a cure period (e.g., 5–10 days after the 20-day threshold is met) before suspension is permitted.\n*   **Suspension Scope:** The term \"suspend the Services\" is broad. Depending on the service type, immediate suspension of all services (including those not related to the delinquent account) could be argued as a breach of contract or a violation of consumer protection laws. It may be prudent to limit suspension to the specific affected Services or a portion of the Services.\n*   **Interest Cap:** A rate of 1.5% per month equates to 18% per annum. While this is a common commercial rate, it exceeds the usury limits in many jurisdictions. Depending on the Customer's location, this term could be legally unenforceable without a qualifier such as \"to the extent permitted by law.\"\n*   **Interest Calculation:** The term states \"per month\" but does not specify the day-count convention (e.g., 30/360, Actual/365). This can lead to disputes over the exact interest accrued, especially in leap years or months with varying numbers of days.",
+   "stop": "stop",
+   "in": 368,
+   "out": 435,
+   "tps": 52.3,
+   "secs": 8.7,
+   "seed": 2006638851,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment**\n\n1. **Payment Terms.** All invoices issued under this Agreement shall be payable within 45 days of the invoice date.\n2. **Late Interest.** Any amount not paid by the due date shall bear interest at a rate of 1.5% per month on the overdue balance until paid in full.\n3. **Suspension for Non-Payment.** The Provider may suspend the Services if any amount is more than 20 days past due.\n4. **No Set-Off or Deduction.** Customer must pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Notice Period:** The draft allows the Provider to suspend services immediately if an amount is \"more than 20 days past due.\" This is a significant operational risk as it provides no opportunity for the Customer to cure a single late payment before services are interrupted. Typically, contracts include a notice requirement and a cure period (e.g., 5–10 days after the 20-day threshold is met) before suspension is permitted.\n*   **Suspension Scope:** The term \"suspend the Services\" is broad. Depending on the service type, immediate suspension of all services (including those not related to the delinquent account) could be argued as a breach of contract or a violation of consumer protection laws. It may be prudent to limit suspension to the specific affected Services or a portion of the Services.\n*   **Interest Cap:** A rate of 1.5% per month equates to 18% per annum. While this is a common commercial rate, it exceeds the usury limits in many jurisdictions. Depending on the Customer's location, this term could be legally unenforceable without a qualifier such as \"to the extent permitted by law.\"\n*   **Interest Calculation:** The term states \"per month\" but does not specify the day-count convention (e.g., 30/360, Actual/365). This can lead to disputes over the exact interest accrued, especially in leap years or months with varying numbers of days.",
+ "final_stop": "stop"
+}

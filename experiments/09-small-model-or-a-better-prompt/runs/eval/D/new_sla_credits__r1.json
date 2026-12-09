@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:08:29",
+ "calls": [
+  {
+   "text": "**Service Level**\n\nThe Provider shall maintain a monthly uptime of 99.5%. If the monthly uptime is at least 98% but below 99.5%, Customer shall receive a credit equal to 5% of that month's hosting fee. If the monthly uptime is below 98%, Customer shall receive a credit equal to 10% of that month's hosting fee. Only one credit shall apply per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"sole and exclusive remedy\" clause is extremely broad and could render the entire agreement unenforceable in many jurisdictions as it may be deemed an attempt to waive the customer's right to seek statutory damages (e.g., for breach of contract, negligence, or statutory tort).\n*   **Recommendation:** I strongly recommend replacing this with language that allows the Customer to seek other remedies (such as termination of the agreement or seeking statutory damages) in addition to or instead of receiving the credit. I recommend using \"sole and exclusive remedy\" only for specific, clearly defined scenarios (like force majeure or agreed-upon events) or ensuring the agreement explicitly states that no other remedies exist for *any* service failure, while also adding language stating the customer may terminate the agreement if the Provider fails to perform.\n*   **Observation:** The credit calculation logic is slightly complex (5% vs 10% based on a 98% threshold). While the draft captures this exactly as requested, please verify the business case that this specific tiered credit structure aligns with your overall service level expectations and cost tolerance.\n*   **Recommendation:** The 15-day request window for claiming credits is very tight and could lead to disputes over whether the credit was \"timely\" claimed, potentially causing the credit to be forfeited. I recommend reviewing if 15 days is sufficient for the Provider to process the request and if the deadline is aligned with the accounting cycle or tax deadlines in the jurisdiction where the service is located.",
+   "stop": "stop",
+   "in": 134,
+   "out": 445,
+   "tps": 40.3,
+   "secs": 11.3,
+   "seed": 3701512315
+  }
+ ],
+ "final_text": "**Service Level**\n\nThe Provider shall maintain a monthly uptime of 99.5%. If the monthly uptime is at least 98% but below 99.5%, Customer shall receive a credit equal to 5% of that month's hosting fee. If the monthly uptime is below 98%, Customer shall receive a credit equal to 10% of that month's hosting fee. Only one credit shall apply per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"sole and exclusive remedy\" clause is extremely broad and could render the entire agreement unenforceable in many jurisdictions as it may be deemed an attempt to waive the customer's right to seek statutory damages (e.g., for breach of contract, negligence, or statutory tort).\n*   **Recommendation:** I strongly recommend replacing this with language that allows the Customer to seek other remedies (such as termination of the agreement or seeking statutory damages) in addition to or instead of receiving the credit. I recommend using \"sole and exclusive remedy\" only for specific, clearly defined scenarios (like force majeure or agreed-upon events) or ensuring the agreement explicitly states that no other remedies exist for *any* service failure, while also adding language stating the customer may terminate the agreement if the Provider fails to perform.\n*   **Observation:** The credit calculation logic is slightly complex (5% vs 10% based on a 98% threshold). While the draft captures this exactly as requested, please verify the business case that this specific tiered credit structure aligns with your overall service level expectations and cost tolerance.\n*   **Recommendation:** The 15-day request window for claiming credits is very tight and could lead to disputes over whether the credit was \"timely\" claimed, potentially causing the credit to be forfeited. I recommend reviewing if 15 days is sufficient for the Provider to process the request and if the deadline is aligned with the accounting cycle or tax deadlines in the jurisdiction where the service is located.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.3,
+ "revised": false
+}

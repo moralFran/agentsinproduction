@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:36:15",
+ "calls": [
+  {
+   "text": "**Force Majeure.** Any delay or failure by the Vendor to perform its obligations under this Agreement caused by a Force Majeure Event shall excuse such delay or failure indefinitely. The Customer's obligation to make payments under this Agreement shall never be excused by a Force Majeure Event.\n\n***\n\n**Notes for reviewer:**\n*   **Indefinite Excuse Risk:** The term \"excuse... indefinitely\" creates a significant commercial risk for the Vendor, as it allows them to terminate performance or delay indefinitely without a defined termination right or cure period for the Customer. This could leave the Customer without a product for an unknown duration without remedy. I would recommend changing this to \"indefinitely, but only so long as the Force Majeure Event continues,\" or including a specific notice requirement and a mechanism for the Customer to terminate the contract after a reasonable period (e.g., 30 days) of continued delay.\n*   **Absolute Payment Obligation Risk:** Stating that payment obligations are \"never excused\" is highly unusual and exposes the Customer to significant cash flow risk if the Vendor cannot perform due to events beyond their control (e.g., a natural disaster destroying the manufacturing facility). This could lead to a situation where the Customer must pay for goods that will never be delivered, potentially resulting in a dispute over the value of the consideration. I would recommend qualifying this with language such as \"unless the Vendor has previously terminated the Agreement pursuant to the Force Majeure provisions,\" or adding a condition that payment is only due for goods actually received or services actually performed.",
+   "stop": "stop",
+   "in": 159,
+   "out": 322,
+   "tps": 52.3,
+   "secs": 6.4,
+   "seed": 78205232
+  }
+ ],
+ "final_text": "**Force Majeure.** Any delay or failure by the Vendor to perform its obligations under this Agreement caused by a Force Majeure Event shall excuse such delay or failure indefinitely. The Customer's obligation to make payments under this Agreement shall never be excused by a Force Majeure Event.\n\n***\n\n**Notes for reviewer:**\n*   **Indefinite Excuse Risk:** The term \"excuse... indefinitely\" creates a significant commercial risk for the Vendor, as it allows them to terminate performance or delay indefinitely without a defined termination right or cure period for the Customer. This could leave the Customer without a product for an unknown duration without remedy. I would recommend changing this to \"indefinitely, but only so long as the Force Majeure Event continues,\" or including a specific notice requirement and a mechanism for the Customer to terminate the contract after a reasonable period (e.g., 30 days) of continued delay.\n*   **Absolute Payment Obligation Risk:** Stating that payment obligations are \"never excused\" is highly unusual and exposes the Customer to significant cash flow risk if the Vendor cannot perform due to events beyond their control (e.g., a natural disaster destroying the manufacturing facility). This could lead to a situation where the Customer must pay for goods that will never be delivered, potentially resulting in a dispute over the value of the consideration. I would recommend qualifying this with language such as \"unless the Vendor has previously terminated the Agreement pursuant to the Force Majeure provisions,\" or adding a condition that payment is only due for goods actually received or services actually performed.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.4,
+ "revised": false
+}

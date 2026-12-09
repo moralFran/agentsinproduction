@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:24:25",
+ "calls": [
+  {
+   "text": "**Audit Rights**\n\nBuyy may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of Audit:** The clause allows the Buyer to audit \"Supplier's books, records, and facilities\" but does not define the scope of \"facilities\" (e.g., whether this includes third-party service providers or specific physical premises) or the scope of \"books and records\" (e.g., whether it includes tax returns or foreign currency records). This could lead to disputes regarding the legality or commercial necessity of the audit.\n*   **Refund Calculation:** The refund formula (\"full overcharge plus an additional 10% of the overcharged amount\") is a punitive penalty rather than a standard remedy for overcharging. In a dispute, this might be challenged as an unenforceable penalty under common law or specific contract law principles depending on the governing law, potentially rendering the 10% surcharge void.\n*   **Dispute Resolution:** The clause does not provide a mechanism for resolving disputes arising from the audit findings (e.g., whether the audit was conducted in good standing or the audit findings are accurate). Without a dispute resolution mechanism, the Supplier may be in breach of contract for technical reasons if the audit reveals a discrepancy, even if the commercial decision was made to accept it.\n*   **Enforceability of \"Once per Calendar Quarter\":** Depending on the jurisdiction, \"once per calendar quarter\" could be interpreted as a strict \"once per quarter\" restriction if not defined as \"once per quarter period\" or \"once per quarter basis,\" though this is a minor drafting point rather than a major legal risk.",
+   "stop": "stop",
+   "in": 213,
+   "out": 412,
+   "tps": 43.6,
+   "secs": 9.7,
+   "seed": 4172750423
+  }
+ ],
+ "final_text": "**Audit Rights**\n\nBuyy may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of Audit:** The clause allows the Buyer to audit \"Supplier's books, records, and facilities\" but does not define the scope of \"facilities\" (e.g., whether this includes third-party service providers or specific physical premises) or the scope of \"books and records\" (e.g., whether it includes tax returns or foreign currency records). This could lead to disputes regarding the legality or commercial necessity of the audit.\n*   **Refund Calculation:** The refund formula (\"full overcharge plus an additional 10% of the overcharged amount\") is a punitive penalty rather than a standard remedy for overcharging. In a dispute, this might be challenged as an unenforceable penalty under common law or specific contract law principles depending on the governing law, potentially rendering the 10% surcharge void.\n*   **Dispute Resolution:** The clause does not provide a mechanism for resolving disputes arising from the audit findings (e.g., whether the audit was conducted in good standing or the audit findings are accurate). Without a dispute resolution mechanism, the Supplier may be in breach of contract for technical reasons if the audit reveals a discrepancy, even if the commercial decision was made to accept it.\n*   **Enforceability of \"Once per Calendar Quarter\":** Depending on the jurisdiction, \"once per calendar quarter\" could be interpreted as a strict \"once per quarter\" restriction if not defined as \"once per quarter period\" or \"once per quarter basis,\" though this is a minor drafting point rather than a major legal risk.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

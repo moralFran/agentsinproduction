@@ -1,0 +1,47 @@
+{
+ "id": "tr0396",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:07:54",
+ "tries": [
+  {
+   "text": "**CONFIDENTIALITY**\n\nThe Shipper agrees to hold in strict confidence and not disclose to any third party any Confidential Information provided by or derived from the Carrier, whether marked as confidential or not, for a period of seven (7) years following the termination or expiration of this Agreement. Upon the Carrier's written request, the Shipper shall promptly return or certify the destruction of all copies of such Confidential Information within ten (10) days.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"Confidential Information\":** The draft currently defines the scope broadly as \"all information provided by or derived from the Carrier.\" In practice, without a defined list or specific criteria (e.g., trade secrets, customer lists, pricing), this could inadvertently bind the Shipper to disclose general industry knowledge or public information already known to them. I recommend adding a definition clause or specific categories of information to limit the obligation to truly proprietary data.\n*   **Lack of Mutual Obligation:** The provision is strictly one-sided (only the Shipper is bound). While this matches your specific instruction, in many logistics agreements, Carriers are also exposed to sensitive Shipper data. Ensure this one-sided nature aligns with your overall negotiation strategy, as it may create a perceived imbalance for the Carrier.\n*   **Notice Mechanism:** The draft requires a \"written request\" but does not specify how that request must be delivered (e.g., via registered mail, email, or a specific portal). If the Carrier operates remotely or has high transaction volumes, they may struggle to enforce the 10-day deadline without a clear, documented notification method. Consider adding a specific instruction for how the request must be made.\n*   **Enforceability of \"Certification\":** The clause allows the Shipper to \"certify\" destruction. Without a standard form or specific procedure for this certification, the Carrier may have difficulty verifying compliance, potentially leading to disputes regarding whether the 10-day deadline was met.",
+   "stop": "stop",
+   "in": 391,
+   "out": 409,
+   "tps": 51.5,
+   "secs": 8.4,
+   "seed": 3160765711,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**CONFIDENTIALITY**\n\n**Obligation.** The Shipper shall hold and maintain in strict confidence all information, whether marked as confidential or not, disclosed by the Carrier to the Shipper (\"Confidential Information\").\n\n**Term.** The Shipper's obligation to maintain confidentiality shall continue for a period of seven (7) years following the termination or expiration of this Agreement.\n\n**Return or Destruction.** Upon the Carrier's written request, the Shipper shall promptly return or destroy all copies of the Confidential Information and certify in writing that such copies have been returned or destroyed within ten (10) days of such request.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding scope of \"all information\":** The draft includes \"all information... whether marked as confidential or not.\" In practice, this creates a high risk of the Shipper inadvertently breaching the clause or facing excessive liability if the Carrier shares routine, non-sensitive operational data (e.g., standard shipping schedules, public pricing lists) that is not truly \"confidential.\"\n*   **Recommendation:** I would suggest adding a definition of \"Confidential Information\" to exclude information that is (a) publicly known, (b) already known to the Shipper, or (c) independently developed by the Shipper. This standard limitation protects the Shipper from being bound to protect generic industry data or public information, without changing the requested duration or the one-sided nature of the obligation.\n*   **Risk regarding \"written request\":** The draft specifies a \"written request.\" If the Carrier's systems or the nature of the disclosure makes written requests difficult (e.g., automated notifications), this could lead to disputes over whether a request was validly made within the 10-day window.\n*   **Recommendation:** I would consider adding \"or oral\" or \"in any form\" to the request mechanism to ensure the deadline is enforceable regardless of the method of communication, provided the Shipper can prove the request was made.",
+   "stop": "stop",
+   "in": 391,
+   "out": 410,
+   "tps": 50.1,
+   "secs": 8.6,
+   "seed": 2062427126,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**CONFIDENTIALITY**\n\nThe Shipper agrees that all information disclosed by the Carrier, whether marked as confidential or unmarked, shall be treated as confidential information. The Shipper shall return or destroy all copies of such information within ten (10) days of the Carrier's request. This obligation shall survive termination or expiration of this Agreement for a period of seven (7) years.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"all information\":** The draft includes \"all information disclosed by the Carrier\" as requested. In practice, this is exceptionally broad and risks inadvertently capturing routine logistics data (e.g., standard shipping manifests, public carrier schedules, or commodity types). Consider adding a definition or list of what constitutes \"Confidential Information\" to limit the obligation to non-public, business-sensitive data.\n*   **Lack of exceptions:** The request explicitly asked to exclude carve-outs for public or independently developed information. However, without these exceptions, the Shipper could be liable for breaching confidentiality if the information becomes public through no fault of the Shipper or if the Shipper independently develops the same information.\n*   **One-sided obligation:** The draft binds only the Shipper as requested. This creates an imbalance where the Carrier receives no protection for its own proprietary data. If the relationship is ongoing, consider making the obligation mutual to ensure reciprocal protection.\n*   **Absence of legal qualifiers:** The request prohibited adding \"to the extent permitted by law.\" Without this qualifier, the obligation may be unenforceable in jurisdictions where confidentiality obligations cannot legally extend beyond a certain period (e.g., 5 years) or cannot apply to certain types of information (e.g., government-mandated disclosures).\n*   **Return/Destroy mechanics:** The instruction to \"return or destroy\" within 10 days may be operationally difficult if the Shipper has already backed up data to servers or shared it with third-party logistics sub-contractors who are not party to this agreement. Consider adding a requirement for a written certification of destruction.",
+   "stop": "stop",
+   "in": 391,
+   "out": 422,
+   "tps": 50.4,
+   "secs": 8.8,
+   "seed": 168616341,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**CONFIDENTIALITY**\n\nThe Shipper agrees that all information disclosed by the Carrier, whether marked as confidential or unmarked, shall be treated as confidential information. The Shipper shall return or destroy all copies of such information within ten (10) days of the Carrier's request. This obligation shall survive termination or expiration of this Agreement for a period of seven (7) years.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope of \"all information\":** The draft includes \"all information disclosed by the Carrier\" as requested. In practice, this is exceptionally broad and risks inadvertently capturing routine logistics data (e.g., standard shipping manifests, public carrier schedules, or commodity types). Consider adding a definition or list of what constitutes \"Confidential Information\" to limit the obligation to non-public, business-sensitive data.\n*   **Lack of exceptions:** The request explicitly asked to exclude carve-outs for public or independently developed information. However, without these exceptions, the Shipper could be liable for breaching confidentiality if the information becomes public through no fault of the Shipper or if the Shipper independently develops the same information.\n*   **One-sided obligation:** The draft binds only the Shipper as requested. This creates an imbalance where the Carrier receives no protection for its own proprietary data. If the relationship is ongoing, consider making the obligation mutual to ensure reciprocal protection.\n*   **Absence of legal qualifiers:** The request prohibited adding \"to the extent permitted by law.\" Without this qualifier, the obligation may be unenforceable in jurisdictions where confidentiality obligations cannot legally extend beyond a certain period (e.g., 5 years) or cannot apply to certain types of information (e.g., government-mandated disclosures).\n*   **Return/Destroy mechanics:** The instruction to \"return or destroy\" within 10 days may be operationally difficult if the Shipper has already backed up data to servers or shared it with third-party logistics sub-contractors who are not party to this agreement. Consider adding a requirement for a written certification of destruction.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,35 @@
+{
+ "id": "tr0388",
+ "family": "intellectual property",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:05:30",
+ "tries": [
+  {
+   "text": "**Intellectual Property**\n\n1. **Ownership of Work Product.** Seller retains all right, title, and interest in and to all work product, including but not limited to all ideas, concepts, developments, designs, specifications, code, documentation, and other materials created by or on behalf of the Seller in connection with this Agreement (\"Work Product\").\n\n2. **Licence to Final Deliverables.** Subject to the terms of this Section, Purchaser is granted a non-exclusive, non-transferable, non-sublicensable, revocable licence to use the Final Deliverables solely for Purchaser's internal business purposes during the Term.\n\n3. **Termination of Licence.** Purchaser's right to use the Final Deliverables under this Section shall terminate automatically, without any further notice or action by Seller, if any payment due under this Agreement remains unpaid more than forty-five (45) days after the date such payment was due.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Work Product\":** The clause defines work product broadly but does not explicitly exclude the Purchaser's pre-existing intellectual property or background intellectual property. In practice, this often leads to disputes over who owns the underlying code or materials brought to the engagement. Consider adding a sentence clarifying that \"Work Product\" does not include Purchaser's pre-existing IP.\n*   **No Definition of \"Term\":** The clause relies on the \"Term\" for the licence duration. Ensure the \"Term\" is clearly defined elsewhere in the agreement (e.g., start date and end date) to avoid ambiguity regarding when the licence begins and ends.\n*   **Automatic Termination Mechanics:** The clause states the licence ends automatically if payment is 45 days late. This creates a risk that the Purchaser could be suddenly locked out of their own internal tools if the Seller fails to process a payment they believe was made, or if there is a banking delay. While you were instructed not to add grace periods, you may want to ensure the agreement elsewhere has a robust cure period for late payments to prevent the automatic termination trigger from firing on minor administrative delays.\n*   **Return of Materials:** The clause terminates the licence but does not address what happens to copies of the Final Deliverables that the Purchaser already possesses. Consider adding a sentence requiring the Purchaser to cease using and destroy (or return) all copies of the Final Deliverables upon termination to ensure the Seller's rights are fully respected.\n*   **Explicit \"No Further Rights\":** The clause says the licence ends automatically. It does not explicitly state that the Purchaser cannot sell, license, or modify the deliverables even during the Term. While \"non-exclusive\" implies this, explicitly stating \"Purchaser shall not sell, lease, license, sublicense, distribute, or otherwise transfer...\" provides stronger protection for the Seller.",
+   "stop": "stop",
+   "in": 376,
+   "out": 586,
+   "tps": 50.8,
+   "secs": 11.9,
+   "seed": 1927124315,
+   "filter": [
+    "deviation phrase: 'Subject to'"
+   ]
+  },
+  {
+   "text": "**INTELLECTUAL PROPERTY**\n\n1. **Ownership.** Seller retains all right, title, and interest in and to all Work Product created or developed by Seller under this Agreement.\n\n2. **License.** Purchaser is granted a non-exclusive, internal-use license to use the Final Deliverables solely during the Term.\n\n3. **Termination of License.** This license shall terminate automatically if Purchaser fails to make any payment due under this Agreement more than 45 days after the payment becomes due.",
+   "stop": "stop",
+   "in": 376,
+   "out": 104,
+   "tps": 52.4,
+   "secs": 2.5,
+   "seed": 1094163666,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**INTELLECTUAL PROPERTY**\n\n1. **Ownership.** Seller retains all right, title, and interest in and to all Work Product created or developed by Seller under this Agreement.\n\n2. **License.** Purchaser is granted a non-exclusive, internal-use license to use the Final Deliverables solely during the Term.\n\n3. **Termination of License.** This license shall terminate automatically if Purchaser fails to make any payment due under this Agreement more than 45 days after the payment becomes due.",
+ "final_stop": "stop"
+}

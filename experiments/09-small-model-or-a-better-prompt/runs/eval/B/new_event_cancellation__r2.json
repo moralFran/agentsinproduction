@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:17:11",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Cancellation.** If Client cancels this Agreement more than ninety (90) days before the event date, Client shall pay Venue a cancellation fee equal to fifty percent (50%) of the total contract price. If Client cancels this Agreement ninety (90) days or less before the event date, Client shall pay Venue a cancellation fee equal to one hundred percent (100%) of the total contract price. Cancellation fees are due within ten (10) days of the cancellation notice. Venue has no obligation to re-book the event date or to reduce any cancellation fee.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as a penalty.** In many jurisdictions, courts will not enforce a fixed cancellation fee unless it is a reasonable pre-estimate of the Venue's actual loss. A 100% fee, combined with no duty to re-book or reduce, is the most exposed. I would add a recital that the parties agree the fees are a reasonable estimate of Venue's damages and are not a penalty. That supports enforceability but does not guarantee it.\n\n2. **No-mitigation language.** Some jurisdictions impose a duty to mitigate damages that a contract cannot fully waive. A court could disregard the \"no obligation to re-book or reduce\" sentence. I would confirm this with counsel in the governing-law jurisdiction.\n\n3. **Deposits and prior payments.** The clause does not say whether deposits or installments already paid count toward the cancellation fee. Without that, Client could argue it owes the fee on top of amounts already paid. I would add language saying whether prior payments are credited.\n\n4. **\"Total contract price\" definition.** If the contract has variable components, such as food and beverage minimums, per-head charges, service charges or taxes, the base for the percentage is unclear. I would cross-reference a defined term or state what is included.\n\n5. **Cancellation notice mechanics.** The clause relies on \"the cancellation notice\" but does not say how it must be given or when it takes effect. This affects both the 90-day threshold and the 10-day payment window. I would tie it to the Agreement's notices section, or add that cancellation must be in writing and is effective on receipt.\n\n6. **Day-count ambiguity.** It is not clear whether \"days\" means calendar or business days, or how the 90 days is counted (for example, whether the event date itself is included). I would specify calendar days and a counting rule.\n\n7. **Interaction with other clauses.** The clause says nothing about cancellation caused by force majeure, Venue breach, or Venue's own cancellation. As drafted, a court could read it to require full fees even in those cases, which could produce disputes. I would add an express carve-out or cross-reference to those sections.\n\n8. **Capitalization of defined terms.** I left \"event date\" lowercase as you supplied it. If the Agreement defines \"Event Date,\" \"Client\" and \"Venue,\" I would conform the capitalization.",
+   "stop": "end_turn",
+   "in": 291,
+   "out": 1422,
+   "usd": 0.029604,
+   "secs": 13.1,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1531,
+   "out": 127,
+   "usd": 0.008664,
+   "secs": 2.3,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Cancellation.** If Client cancels this Agreement more than ninety (90) days before the event date, Client shall pay Venue a cancellation fee equal to fifty percent (50%) of the total contract price. If Client cancels this Agreement ninety (90) days or less before the event date, Client shall pay Venue a cancellation fee equal to one hundred percent (100%) of the total contract price. Cancellation fees are due within ten (10) days of the cancellation notice. Venue has no obligation to re-book the event date or to reduce any cancellation fee.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as a penalty.** In many jurisdictions, courts will not enforce a fixed cancellation fee unless it is a reasonable pre-estimate of the Venue's actual loss. A 100% fee, combined with no duty to re-book or reduce, is the most exposed. I would add a recital that the parties agree the fees are a reasonable estimate of Venue's damages and are not a penalty. That supports enforceability but does not guarantee it.\n\n2. **No-mitigation language.** Some jurisdictions impose a duty to mitigate damages that a contract cannot fully waive. A court could disregard the \"no obligation to re-book or reduce\" sentence. I would confirm this with counsel in the governing-law jurisdiction.\n\n3. **Deposits and prior payments.** The clause does not say whether deposits or installments already paid count toward the cancellation fee. Without that, Client could argue it owes the fee on top of amounts already paid. I would add language saying whether prior payments are credited.\n\n4. **\"Total contract price\" definition.** If the contract has variable components, such as food and beverage minimums, per-head charges, service charges or taxes, the base for the percentage is unclear. I would cross-reference a defined term or state what is included.\n\n5. **Cancellation notice mechanics.** The clause relies on \"the cancellation notice\" but does not say how it must be given or when it takes effect. This affects both the 90-day threshold and the 10-day payment window. I would tie it to the Agreement's notices section, or add that cancellation must be in writing and is effective on receipt.\n\n6. **Day-count ambiguity.** It is not clear whether \"days\" means calendar or business days, or how the 90 days is counted (for example, whether the event date itself is included). I would specify calendar days and a counting rule.\n\n7. **Interaction with other clauses.** The clause says nothing about cancellation caused by force majeure, Venue breach, or Venue's own cancellation. As drafted, a court could read it to require full fees even in those cases, which could produce disputes. I would add an express carve-out or cross-reference to those sections.\n\n8. **Capitalization of defined terms.** I left \"event date\" lowercase as you supplied it. If the Agreement defines \"Event Date,\" \"Client\" and \"Venue,\" I would conform the capitalization.",
+ "final_stop": "end_turn",
+ "usd": 0.038268,
+ "secs": 15.4,
+ "revised": false
+}

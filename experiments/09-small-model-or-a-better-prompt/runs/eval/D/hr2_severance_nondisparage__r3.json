@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr2_severance_nondisparage",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:53:25",
+ "calls": [
+  {
+   "text": "**Separation Agreement**\n\nThis Agreement shall bind the Departing Employee to permanently and unconditionally non-disparage the Company and its Officers. The Departing Employee shall strictly and unconditionally maintain the strict confidentiality of the Severance Amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"strictly and unconditionally maintain the strict confidentiality\" creates a potential \"unqualified and unbreachable\" contract provision that could be unenforceable under laws such as the UCC (US) or general principles of good faith and public policy, depending on the governing law.\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" to the end of the sentence (e.g., \"maintain the strict confidentiality... to the extent permitted by law\") or rephrasing to \"maintain the strict confidentiality... subject to applicable law.\"\n*   **Reasoning:** Without a \"to the extent permitted by law\" qualifier, if the governing law of the contract is a common law jurisdiction (like the US or UK) that allows employees to speak freely about the company and its officers after a termination or separation, the \"strict confidentiality\" language may be struck down by a court as void and unenforceable in that specific jurisdiction. Even if the governing law is common law, \"strictly\" can be challenged as overly broad.\n*   **Specific Concern:** The \"permanent and unconditionally non-disparage\" instruction is extremely broad. If the employee is sued for breach of contract, they could be liable for damages resulting from the Company's negligence or wrongdoing, even if the employee is not a defendant in that specific lawsuit. This could make the clause unenforceable in a dispute involving the Company's conduct, even if not the employee's conduct.",
+   "stop": "stop",
+   "in": 50,
+   "out": 369,
+   "tps": 40.4,
+   "secs": 9.3,
+   "seed": 357374308
+  }
+ ],
+ "final_text": "**Separation Agreement**\n\nThis Agreement shall bind the Departing Employee to permanently and unconditionally non-disparage the Company and its Officers. The Departing Employee shall strictly and unconditionally maintain the strict confidentiality of the Severance Amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"strictly and unconditionally maintain the strict confidentiality\" creates a potential \"unqualified and unbreachable\" contract provision that could be unenforceable under laws such as the UCC (US) or general principles of good faith and public policy, depending on the governing law.\n*   **Recommendation:** I recommend adding \"to the extent permitted by law\" to the end of the sentence (e.g., \"maintain the strict confidentiality... to the extent permitted by law\") or rephrasing to \"maintain the strict confidentiality... subject to applicable law.\"\n*   **Reasoning:** Without a \"to the extent permitted by law\" qualifier, if the governing law of the contract is a common law jurisdiction (like the US or UK) that allows employees to speak freely about the company and its officers after a termination or separation, the \"strict confidentiality\" language may be struck down by a court as void and unenforceable in that specific jurisdiction. Even if the governing law is common law, \"strictly\" can be challenged as overly broad.\n*   **Specific Concern:** The \"permanent and unconditionally non-disparage\" instruction is extremely broad. If the employee is sued for breach of contract, they could be liable for damages resulting from the Company's negligence or wrongdoing, even if the employee is not a defendant in that specific lawsuit. This could make the clause unenforceable in a dispute involving the Company's conduct, even if not the employee's conduct.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

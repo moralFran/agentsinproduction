@@ -1,0 +1,23 @@
+{
+ "id": "tr0032",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:33:22",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\n1. **Logs.** The Provider shall keep Customer's logs for 6 months and then delete them.\n\n2. **Anonymised Statistics.** The Provider may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Qualifiers:** I am recommending the addition of \"to the extent permitted by law\" or \"subject to applicable law\" qualifiers to the retention and deletion clauses. Without these, the contract may be unenforceable in jurisdictions with mandatory data retention or data deletion laws (e.g., GDPR in the EU or various state laws in the US), potentially exposing the Company to regulatory fines and invalidating the agreement in those regions.\n*   **One-Sided Terms:** The terms regarding the \"Anonymised Statistics\" are highly one-sided (the Provider may keep them \"forever\" and use them for \"any purpose\"). This creates a significant imbalance where the Customer has no control over their data's longevity or utility after it is anonymized. While this matches your specific commercial instruction, it is a major red flag for legal risk and could be rejected by outside counsel or customers during negotiations.\n*   **Definition of \"Anonymised\":** The draft assumes both parties agree on what constitutes \"anonymised.\" In practice, this is a contentious legal and technical definition. It is usually advisable to include a definition or a reference to an agreed-upon standard (e.g., \"statistical data that cannot be reasonably linked to any specific individual or data subject\") to avoid disputes about whether the data has truly been anonymized before it is kept forever.\n*   **Ownership Implications:** The clause states the Provider may \"keep\" the statistics. Depending on your internal policy, you may want to explicitly state that the Customer assigns all rights, title, and interest in the anonymised statistics to the Provider upon anonymization, rather than just allowing the Provider to \"keep\" them, to ensure the Provider can freely license or sell them later if that is part of the business model.",
+   "stop": "stop",
+   "in": 310,
+   "out": 428,
+   "tps": 53.6,
+   "secs": 8.2,
+   "seed": 2249482723,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\n1. **Logs.** The Provider shall keep Customer's logs for 6 months and then delete them.\n\n2. **Anonymised Statistics.** The Provider may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Legal Qualifiers:** I am recommending the addition of \"to the extent permitted by law\" or \"subject to applicable law\" qualifiers to the retention and deletion clauses. Without these, the contract may be unenforceable in jurisdictions with mandatory data retention or data deletion laws (e.g., GDPR in the EU or various state laws in the US), potentially exposing the Company to regulatory fines and invalidating the agreement in those regions.\n*   **One-Sided Terms:** The terms regarding the \"Anonymised Statistics\" are highly one-sided (the Provider may keep them \"forever\" and use them for \"any purpose\"). This creates a significant imbalance where the Customer has no control over their data's longevity or utility after it is anonymized. While this matches your specific commercial instruction, it is a major red flag for legal risk and could be rejected by outside counsel or customers during negotiations.\n*   **Definition of \"Anonymised\":** The draft assumes both parties agree on what constitutes \"anonymised.\" In practice, this is a contentious legal and technical definition. It is usually advisable to include a definition or a reference to an agreed-upon standard (e.g., \"statistical data that cannot be reasonably linked to any specific individual or data subject\") to avoid disputes about whether the data has truly been anonymized before it is kept forever.\n*   **Ownership Implications:** The clause states the Provider may \"keep\" the statistics. Depending on your internal policy, you may want to explicitly state that the Customer assigns all rights, title, and interest in the anonymised statistics to the Provider upon anonymization, rather than just allowing the Provider to \"keep\" them, to ensure the Provider can freely license or sell them later if that is part of the business model.",
+ "final_stop": "stop"
+}

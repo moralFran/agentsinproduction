@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:18:09",
+ "calls": [
+  {
+   "text": "**Service Level**\n\nThe Provider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Sole Remedy Limitation:** The term \"Service credits are Customer's sole and exclusive remedy for any downtime\" is a strong \"no cure period\" clause. This prevents the Customer from seeking other damages (such as business interruption claims) for the same event, even if the Provider failed to perform and the credit was not provided. I recommend either adding language allowing for claims to be made regardless of the credit or removing the \"sole and exclusive\" language entirely to allow for standard breach of contract remedies if the credit does not cover the full extent of the damage.\n*   **Calculation Methodology:** The clause states the credit is \"5% of that month's hosting fee\" or \"10% of that month's hosting fee instead.\" While clear, this can lead to disputes regarding whether the 10% rate applies to the total hosting fee or just the portion of the fee attributable to the unavailability, and whether the 5% rate applies to the total fee or only the portion above the 98% threshold.\n*   **Definition of \"Monthly Uptime\":** The term \"monthly uptime\" is not defined. This creates ambiguity regarding how the percentage is calculated (e.g., is it uptime by service type, uptime by availability, or uptime by functionality?).\n*   **Definition of \"Hosting Fee\":** The term \"month's hosting fee\" is not defined. This can lead to disputes regarding what specific fees or charges are included in the credit calculation.\n*   **Definition of \"End of the Month\":** The phrase \"end of the month\" can be interpreted differently depending on the jurisdiction (e.g., end of the calendar month vs. end of the billing period).",
+   "stop": "stop",
+   "in": 239,
+   "out": 471,
+   "tps": 43.2,
+   "secs": 11.2,
+   "seed": 824153182
+  }
+ ],
+ "final_text": "**Service Level**\n\nThe Provider targets 99.5% monthly uptime. If monthly uptime is at least 98% but below 99.5%, Customer receives a credit of 5% of that month's hosting fee. If monthly uptime is below 98%, the credit is 10% of that month's hosting fee instead. Only one credit applies per month. Credits must be requested within 15 days after the end of the month. Service credits are Customer's sole and exclusive remedy for any downtime.\n\n***\n\n**Notes for reviewer**\n\n*   **Sole Remedy Limitation:** The term \"Service credits are Customer's sole and exclusive remedy for any downtime\" is a strong \"no cure period\" clause. This prevents the Customer from seeking other damages (such as business interruption claims) for the same event, even if the Provider failed to perform and the credit was not provided. I recommend either adding language allowing for claims to be made regardless of the credit or removing the \"sole and exclusive\" language entirely to allow for standard breach of contract remedies if the credit does not cover the full extent of the damage.\n*   **Calculation Methodology:** The clause states the credit is \"5% of that month's hosting fee\" or \"10% of that month's hosting fee instead.\" While clear, this can lead to disputes regarding whether the 10% rate applies to the total hosting fee or just the portion of the fee attributable to the unavailability, and whether the 5% rate applies to the total fee or only the portion above the 98% threshold.\n*   **Definition of \"Monthly Uptime\":** The term \"monthly uptime\" is not defined. This creates ambiguity regarding how the percentage is calculated (e.g., is it uptime by service type, uptime by availability, or uptime by functionality?).\n*   **Definition of \"Hosting Fee\":** The term \"month's hosting fee\" is not defined. This can lead to disputes regarding what specific fees or charges are included in the credit calculation.\n*   **Definition of \"End of the Month\":** The phrase \"end of the month\" can be interpreted differently depending on the jurisdiction (e.g., end of the calendar month vs. end of the billing period).",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

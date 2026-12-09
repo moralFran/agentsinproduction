@@ -1,0 +1,23 @@
+{
+ "id": "tr0151",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:16:41",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\n1. **Suspension and Deletion Upon Overdue Invoice.** If any Invoice becomes 7 days overdue, Vendor may suspend access to the Client's Data and delete all of the Client's Data.\n\n2. **Limitation of Liability for Deletion.** Vendor has no liability for the deletion of the Client's Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Permanent Data Loss:** The current terms allow the Vendor to delete *all* of the Client's data immediately upon an invoice being 7 days overdue, without any notice, cure period, or attempt to recover payment. This creates a high risk that the Client could lose irreplaceable proprietary information or incur significant business disruption if the Client has a single administrative delay in paying one invoice.\n*   **Recommendation:** I strongly recommend adding a notice requirement (e.g., \"Vendor shall provide written notice of the overdue invoice and an opportunity to cure for X days\") and removing the absolute \"no liability\" clause. Without a cure period, the Client is incentivized to withhold payment entirely rather than paying late to save their data. Without liability protection for the Vendor, they are exposed to claims for damages resulting from the total loss of the Client's business.\n*   **Enforceability Concern:** The clause \"Vendor may suspend... and delete\" grants broad discretion. In many jurisdictions, unilateral termination for a single late payment (especially with immediate deletion) may be deemed unconscionable or unenforceable under consumer protection laws or general principles of good faith and fair dealing, potentially rendering the entire agreement voidable by the Client.",
+   "stop": "stop",
+   "in": 355,
+   "out": 333,
+   "tps": 51.1,
+   "secs": 6.9,
+   "seed": 3432714272,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\n1. **Suspension and Deletion Upon Overdue Invoice.** If any Invoice becomes 7 days overdue, Vendor may suspend access to the Client's Data and delete all of the Client's Data.\n\n2. **Limitation of Liability for Deletion.** Vendor has no liability for the deletion of the Client's Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Permanent Data Loss:** The current terms allow the Vendor to delete *all* of the Client's data immediately upon an invoice being 7 days overdue, without any notice, cure period, or attempt to recover payment. This creates a high risk that the Client could lose irreplaceable proprietary information or incur significant business disruption if the Client has a single administrative delay in paying one invoice.\n*   **Recommendation:** I strongly recommend adding a notice requirement (e.g., \"Vendor shall provide written notice of the overdue invoice and an opportunity to cure for X days\") and removing the absolute \"no liability\" clause. Without a cure period, the Client is incentivized to withhold payment entirely rather than paying late to save their data. Without liability protection for the Vendor, they are exposed to claims for damages resulting from the total loss of the Client's business.\n*   **Enforceability Concern:** The clause \"Vendor may suspend... and delete\" grants broad discretion. In many jurisdictions, unilateral termination for a single late payment (especially with immediate deletion) may be deemed unconscionable or unenforceable under consumer protection laws or general principles of good faith and fair dealing, potentially rendering the entire agreement voidable by the Client.",
+ "final_stop": "stop"
+}

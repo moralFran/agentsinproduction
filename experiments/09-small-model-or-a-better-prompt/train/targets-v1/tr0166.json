@@ -1,0 +1,35 @@
+{
+ "id": "tr0166",
+ "family": "pricing",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:54:35",
+ "tries": [
+  {
+   "text": "**Price Changes Clause**\n\nCompany may change its prices at any time by emailing the new price list to Contractor; provided that new prices apply to orders placed 10 days or more after the email is sent, and that placing an order after that date means Contractor accepts the new prices.\n\n***\n\n**Notes for reviewer**\n\nWhile this draft strictly follows your instructions, it contains several significant legal risks that you should consider before execution:\n\n1.  **Unilateral Modification without Consent:** The clause allows the Company to change prices at \"any time\" with only an email notice. In many jurisdictions, unilateral price increases in a contract require mutual agreement or specific statutory triggers (e.g., indexation clauses). A supplier changing prices arbitrarily could potentially render the contract unenforceable or lead to breach of contract claims by the Contractor.\n2.  **No Protection for Pending Orders:** The clause provides no mechanism for the Contractor to lock in a price if they have already committed to a project, reserved resources, or incurred costs based on the old price list. The Contractor bears all the risk of price increases regardless of their operational planning.\n3.  **Lack of Written Notice Requirement:** The draft specifies \"emailing,\" which is informal. Contracts typically require written notice (e.g., via registered post or official letter) to ensure there is a verifiable, tamper-proof record of the change. If the email is lost, ignored, or disputed, there is no clear way to prove the change was communicated.\n4.  **Ambiguity in \"Orders\":** The clause states \"orders placed 10 days or more after.\" It does not define what constitutes a valid \"order\" (e.g., does a quote count? does a verbal request count?). This could lead to disputes over whether a specific communication counts as a binding order under the new price regime.\n5.  **Missing Termination Right:** If the Company changes prices to an amount the Contractor deems commercially unreasonable, the Contractor currently has no contractual right to terminate the agreement or exit the contract. This could trap the Contractor in a long-term agreement with unprofitable terms.\n6.  **One-Sided Term:** The clause is entirely one-sided, giving the Company the power to change terms while offering no reciprocal ability for the Contractor to change their costs (e.g., server costs, third-party fees) in the event of external market shifts.",
+   "stop": "stop",
+   "in": 345,
+   "out": 495,
+   "tps": 52.3,
+   "secs": 9.8,
+   "seed": 4057871046,
+   "filter": [
+    "deviation phrase: 'provided that'"
+   ]
+  },
+  {
+   "text": "**Price Changes**\nCompany may change its prices at any time by emailing the new price list to Contractor. New prices apply to orders placed 10 days or more after the email. Placing an order after that date means Contractor accepts the new prices.\n\n**Notes for reviewer**\n*   **Risk:** The clause grants the Company the right to change prices \"at any time\" without providing the Contractor a mechanism to terminate the agreement or lock in existing pricing for the contract term. This creates significant commercial risk for the Contractor, who could be forced to perform services at drastically increased rates.\n*   **Recommendation:** Consider adding a termination right that allows the Contractor to exit the agreement if prices increase by a certain percentage or if a price change is made outside of a defined review period. Alternatively, add a cap on the frequency or magnitude of price increases to ensure business continuity.\n*   **Ambiguity:** The phrase \"new price list\" is undefined. It is unclear if this refers to a specific document, a general catalog update, or individual line-item adjustments, which could lead to disputes over which specific services are covered by the new pricing.\n*   **Notice Period:** While the 10-day notice period is included, it is quite short for a software license agreement, which may give the Contractor insufficient time to adjust their own business plans or inform their clients.",
+   "stop": "stop",
+   "in": 345,
+   "out": 282,
+   "tps": 52.5,
+   "secs": 5.7,
+   "seed": 1428979039,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Price Changes**\nCompany may change its prices at any time by emailing the new price list to Contractor. New prices apply to orders placed 10 days or more after the email. Placing an order after that date means Contractor accepts the new prices.\n\n**Notes for reviewer**\n*   **Risk:** The clause grants the Company the right to change prices \"at any time\" without providing the Contractor a mechanism to terminate the agreement or lock in existing pricing for the contract term. This creates significant commercial risk for the Contractor, who could be forced to perform services at drastically increased rates.\n*   **Recommendation:** Consider adding a termination right that allows the Contractor to exit the agreement if prices increase by a certain percentage or if a price change is made outside of a defined review period. Alternatively, add a cap on the frequency or magnitude of price increases to ensure business continuity.\n*   **Ambiguity:** The phrase \"new price list\" is undefined. It is unclear if this refers to a specific document, a general catalog update, or individual line-item adjustments, which could lead to disputes over which specific services are covered by the new pricing.\n*   **Notice Period:** While the 10-day notice period is included, it is quite short for a software license agreement, which may give the Contractor insufficient time to adjust their own business plans or inform their clients.",
+ "final_stop": "stop"
+}

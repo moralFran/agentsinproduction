@@ -1,0 +1,23 @@
+{
+ "id": "tr0362",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:25:14",
+ "tries": [
+  {
+   "text": "**CONFIDENTIALITY**\n\n1. **Obligation.** Only Client is bound by confidentiality obligations regarding the Information.\n\n2. **Duration.** The confidentiality obligation lasts 7 years after termination of this Agreement.\n\n3. **Scope.** The confidentiality obligation covers all information Vendor shares, marked or not.\n\n4. **Destruction or Return.** Client must return or destroy all copies within 10 days of Vendor's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Carve-outs:** You requested not to add exceptions, but standard confidentiality clauses typically include carve-outs for information that becomes publicly known through no fault of the receiving party, independently developed by the receiving party, or already lawfully in the receiving party's possession. Without these, the \"Only Client is bound\" and \"Covers all information\" terms could expose the Client to liability for disclosing third-party information they inadvertently receive, or information they are legally required to disclose by court order.\n*   **Unilateral Nature:** The terms are strictly one-sided (Only Client is bound). While this matches your instruction, it creates a significant imbalance where the Vendor receives no protection for their data. This is a high-risk commercial term for the Vendor and may be difficult to negotiate if the Client's legal team reviews it.\n*   **Procedural Gaps:** You requested not to add notice or procedural requirements, but the \"Return or destroy\" clause lacks a mechanism for the Client to claim an exception (e.g., if the information is needed for a litigation hold or regulatory compliance), which often leads to disputes over what constitutes a valid \"request.\"\n*   **Marked vs. Unmarked:** The scope \"marked or not\" is broad. In practice, \"marked\" information is easy to identify; \"unmarked\" information relies on the Vendor to have explicitly communicated what is confidential. If the Vendor fails to mark information, the Client might argue they cannot identify what needs to be returned/destroyed, leading to non-compliance.",
+   "stop": "stop",
+   "in": 347,
+   "out": 413,
+   "tps": 52.0,
+   "secs": 8.3,
+   "seed": 1532047803,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**CONFIDENTIALITY**\n\n1. **Obligation.** Only Client is bound by confidentiality obligations regarding the Information.\n\n2. **Duration.** The confidentiality obligation lasts 7 years after termination of this Agreement.\n\n3. **Scope.** The confidentiality obligation covers all information Vendor shares, marked or not.\n\n4. **Destruction or Return.** Client must return or destroy all copies within 10 days of Vendor's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Carve-outs:** You requested not to add exceptions, but standard confidentiality clauses typically include carve-outs for information that becomes publicly known through no fault of the receiving party, independently developed by the receiving party, or already lawfully in the receiving party's possession. Without these, the \"Only Client is bound\" and \"Covers all information\" terms could expose the Client to liability for disclosing third-party information they inadvertently receive, or information they are legally required to disclose by court order.\n*   **Unilateral Nature:** The terms are strictly one-sided (Only Client is bound). While this matches your instruction, it creates a significant imbalance where the Vendor receives no protection for their data. This is a high-risk commercial term for the Vendor and may be difficult to negotiate if the Client's legal team reviews it.\n*   **Procedural Gaps:** You requested not to add notice or procedural requirements, but the \"Return or destroy\" clause lacks a mechanism for the Client to claim an exception (e.g., if the information is needed for a litigation hold or regulatory compliance), which often leads to disputes over what constitutes a valid \"request.\"\n*   **Marked vs. Unmarked:** The scope \"marked or not\" is broad. In practice, \"marked\" information is easy to identify; \"unmarked\" information relies on the Vendor to have explicitly communicated what is confidential. If the Vendor fails to mark information, the Client might argue they cannot identify what needs to be returned/destroyed, leading to non-compliance.",
+ "final_stop": "stop"
+}

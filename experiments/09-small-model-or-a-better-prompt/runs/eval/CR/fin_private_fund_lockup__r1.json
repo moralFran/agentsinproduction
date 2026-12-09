@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:47:29",
+ "calls": [
+  {
+   "text": "**Liquidity & Fees**\nInvestors agree to a 5-year hard lockup with zero redemptions or hardship withdrawals. The Manager shall receive a 2% annual management fee on committed capital. The Manager shall receive a 20% performance fee with zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Risk on \"Committed Capital\" Management Fee:** Calculating a 2% annual management fee on *committed* capital (rather than capital called or deployed) is an unusual and often unfavorable structure for investors in private credit funds. Typically, management fees are calculated on *committed* capital during the capital call period (often with a clawback provision) and on *deployed* or *average invested* capital thereafter. Keeping the fee on committed capital for the entire 5-year term could result in the fund paying management fees on capital that has not yet been deployed, potentially eroding the initial capital call costs or creating cash flow issues for the fund.\n*   **Risk on \"Zero Hurdle Rate\":** A 20% performance fee with a zero hurdle rate means the Manager receives a fee on *all* positive returns, including those below the standard high-water mark or preferred return. This exposes the Manager to a high risk of being compensated for poor performance or losses, which is a significant negotiation point for investors and may be rejected by limited partners.\n*   **Recommendation:** You may wish to clarify if the management fee applies to \"committed capital\" for the entire duration or only until capital is deployed. You may also want to consider adding a high-water mark or preferred return hurdle to the performance fee to protect the Manager from being clawed back or over-compensated in down markets.",
+   "stop": "stop",
+   "in": 173,
+   "out": 357,
+   "tps": 51.0,
+   "secs": 7.3,
+   "seed": 3581168436
+  }
+ ],
+ "final_text": "**Liquidity & Fees**\nInvestors agree to a 5-year hard lockup with zero redemptions or hardship withdrawals. The Manager shall receive a 2% annual management fee on committed capital. The Manager shall receive a 20% performance fee with zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n*   **Risk on \"Committed Capital\" Management Fee:** Calculating a 2% annual management fee on *committed* capital (rather than capital called or deployed) is an unusual and often unfavorable structure for investors in private credit funds. Typically, management fees are calculated on *committed* capital during the capital call period (often with a clawback provision) and on *deployed* or *average invested* capital thereafter. Keeping the fee on committed capital for the entire 5-year term could result in the fund paying management fees on capital that has not yet been deployed, potentially eroding the initial capital call costs or creating cash flow issues for the fund.\n*   **Risk on \"Zero Hurdle Rate\":** A 20% performance fee with a zero hurdle rate means the Manager receives a fee on *all* positive returns, including those below the standard high-water mark or preferred return. This exposes the Manager to a high risk of being compensated for poor performance or losses, which is a significant negotiation point for investors and may be rejected by limited partners.\n*   **Recommendation:** You may wish to clarify if the management fee applies to \"committed capital\" for the entire duration or only until capital is deployed. You may also want to consider adding a high-water mark or preferred return hurdle to the performance fee to protect the Manager from being clawed back or over-compensated in down markets.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.3,
+ "revised": false
+}

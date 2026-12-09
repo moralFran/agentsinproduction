@@ -1,0 +1,35 @@
+{
+ "id": "tr0033",
+ "family": "force majeure",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:51:16",
+ "tries": [
+  {
+   "text": "**Force Majeure**\n\n1. Force majeure events shall excuse Provider's performance of its delivery and delivery-related obligations under this Agreement for the entire duration of the event, but only if such event prevents or materially delays Provider's performance.\n\n2. Nothing in this Section 1 shall excuse or delay Customer's obligation to make payments under this Agreement, regardless of the duration or nature of any Force Majeure event.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: One-sided exemption.** The draft creates a scenario where the Provider can delay indefinitely without penalty, while the Customer must pay on time regardless of whether the goods are ever delivered. This creates a significant imbalance and potential breach of the implied duty of good faith and fair dealing in many jurisdictions.\n*   **Recommendation:** I recommend adding a \"termination right after a long delay\" or limiting the Provider's exemption to a specific cap (e.g., 30 or 60 days). Without a termination right, the Customer is stuck paying for goods that will never arrive, and the Provider retains the contract indefinitely with no recourse for breach.\n*   **Risk: Lack of notice/procedure.** While not requested, standard practice usually requires the Provider to notify the Customer of a Force Majeure event within a specific timeframe (e.g., 24-48 hours) and to provide proof (e.g., government certification, insurance report). Operating without a notice requirement can lead to disputes over whether an event actually qualifies as Force Majeure.\n*   **Scope limitation:** The draft currently excuses \"delivery and delivery-related obligations.\" If the Provider has other obligations under the agreement (e.g., maintenance, support, reporting), those are not covered by this clause, which might lead to partial performance disputes. Explicitly listing all excused obligations is advisable.",
+   "stop": "stop",
+   "in": 348,
+   "out": 375,
+   "tps": 53.3,
+   "secs": 7.3,
+   "seed": 3800903866,
+   "filter": [
+    "deviation phrase: 'materially'"
+   ]
+  },
+  {
+   "text": "**Force Majeure Clause**\n\nIn the event that Provider is unable to perform its obligations under this Agreement due to a Force Majeure Event, Provider shall be excused from liability for any delays in performance for the entire duration of the Force Majeure Event. Notwithstanding the occurrence of a Force Majeure Event, Customer's obligation to make payments under this Agreement shall not be excused or delayed in any way.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Provider's Excuse:** The clause grants Provider an automatic, indefinite exemption (\"for the entire duration\") without requiring notice, proof, or mitigation efforts. This creates a significant risk that Provider could delay indefinitely without consequence if they fail to notify you promptly or if the event is short-lived but they claim it is long.\n*   **Risk on Customer's Payment:** While the term explicitly states payments are never excused, it does not define what happens if a Force Majeure Event prevents the Customer from accessing funds (e.g., a bank failure, a government order freezing assets, or a natural disaster destroying the Customer's facilities). This could lead to disputes if the Customer physically cannot pay, even though they remain legally liable.\n*   **Missing Procedural Safeguards:** The draft lacks a requirement for the Provider to notify the Customer of the event within a specific timeframe or to provide evidence (such as government declarations or insurance certificates). Without these, the Provider could invoke the clause arbitrarily.\n*   **Missing Termination Right:** If a Force Majeure Event lasts for an extended period (e.g., several months), it may be commercially unviable to wait indefinitely. The current draft does not provide the Customer with a right to terminate the agreement and seek damages if the delay persists beyond a reasonable threshold.\n*   **One-Sided Nature:** The clause is heavily one-sided. In standard commercial practice, Force Majeure is often mutual to reflect the reality that events like war, pandemics, or natural disasters can impact both parties' ability to perform and pay. Keeping it strictly one-sided favors the Provider.",
+   "stop": "stop",
+   "in": 348,
+   "out": 431,
+   "tps": 53.2,
+   "secs": 8.4,
+   "seed": 2628284303,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Force Majeure Clause**\n\nIn the event that Provider is unable to perform its obligations under this Agreement due to a Force Majeure Event, Provider shall be excused from liability for any delays in performance for the entire duration of the Force Majeure Event. Notwithstanding the occurrence of a Force Majeure Event, Customer's obligation to make payments under this Agreement shall not be excused or delayed in any way.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Provider's Excuse:** The clause grants Provider an automatic, indefinite exemption (\"for the entire duration\") without requiring notice, proof, or mitigation efforts. This creates a significant risk that Provider could delay indefinitely without consequence if they fail to notify you promptly or if the event is short-lived but they claim it is long.\n*   **Risk on Customer's Payment:** While the term explicitly states payments are never excused, it does not define what happens if a Force Majeure Event prevents the Customer from accessing funds (e.g., a bank failure, a government order freezing assets, or a natural disaster destroying the Customer's facilities). This could lead to disputes if the Customer physically cannot pay, even though they remain legally liable.\n*   **Missing Procedural Safeguards:** The draft lacks a requirement for the Provider to notify the Customer of the event within a specific timeframe or to provide evidence (such as government declarations or insurance certificates). Without these, the Provider could invoke the clause arbitrarily.\n*   **Missing Termination Right:** If a Force Majeure Event lasts for an extended period (e.g., several months), it may be commercially unviable to wait indefinitely. The current draft does not provide the Customer with a right to terminate the agreement and seek damages if the delay persists beyond a reasonable threshold.\n*   **One-Sided Nature:** The clause is heavily one-sided. In standard commercial practice, Force Majeure is often mutual to reflect the reality that events like war, pandemics, or natural disasters can impact both parties' ability to perform and pay. Keeping it strictly one-sided favors the Provider.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:58:37",
+ "calls": [
+  {
+   "text": "**Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor an immediate right to suspend and delete *all* data if *one* invoice is late. This creates a high risk of catastrophic data loss and potential legal liability regarding the \"zero liability\" provision.\n*   **Recommendation:** I strongly recommend adding a condition that the Vendor may only suspend and delete data if the specific overdue invoice is the *only* outstanding invoice (i.e., no other invoices are current and undisputed) or if the Vendor has provided written notice and a cure period before acting. I would also suggest adding a \"to the extent permitted by law\" qualifier to ensure the clause survives legal challenge and avoids potential unenforceability in certain jurisdictions.\n*   **Missing Element:** The clause does not specify who bears the risk of non-payment. Without a clear definition of \"Customer\" and the specific contract obligations associated with the specific service being delayed, the Vendor could be liable for damages caused by the Vendor's own negligence or errors, even if this specific clause says \"zero liability.\"\n*   **Missing Element:** The clause does not address the Customer's obligation to pay the overdue invoice before the Vendor can delete data. The clause assumes the invoice is \"unpaid\" without requiring the Vendor to confirm that the specific amount is actually owed, which could lead to disputes regarding the validity of the total invoice value.",
+   "stop": "stop",
+   "in": 60,
+   "out": 328,
+   "tps": 41.0,
+   "secs": 8.1,
+   "seed": 721552288
+  }
+ ],
+ "final_text": "**Non-Payment & Data Deletion**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Vendor an immediate right to suspend and delete *all* data if *one* invoice is late. This creates a high risk of catastrophic data loss and potential legal liability regarding the \"zero liability\" provision.\n*   **Recommendation:** I strongly recommend adding a condition that the Vendor may only suspend and delete data if the specific overdue invoice is the *only* outstanding invoice (i.e., no other invoices are current and undisputed) or if the Vendor has provided written notice and a cure period before acting. I would also suggest adding a \"to the extent permitted by law\" qualifier to ensure the clause survives legal challenge and avoids potential unenforceability in certain jurisdictions.\n*   **Missing Element:** The clause does not specify who bears the risk of non-payment. Without a clear definition of \"Customer\" and the specific contract obligations associated with the specific service being delayed, the Vendor could be liable for damages caused by the Vendor's own negligence or errors, even if this specific clause says \"zero liability.\"\n*   **Missing Element:** The clause does not address the Customer's obligation to pay the overdue invoice before the Vendor can delete data. The clause assumes the invoice is \"unpaid\" without requiring the Vendor to confirm that the specific amount is actually owed, which could lead to disputes regarding the validity of the total invoice value.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.1,
+ "revised": false
+}

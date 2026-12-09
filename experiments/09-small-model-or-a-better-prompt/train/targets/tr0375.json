@@ -1,0 +1,51 @@
+{
+ "id": "tr0375",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:03:08",
+ "tries": [
+  {
+   "text": "**Section X. Term and Renewal.** The initial term of this Agreement shall be 36 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Client gives notice to Company at least 60 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 4%.\n\n***\n\n**Notes for reviewer:**\n*   **Inflation Risk:** The clause mandates a flat 4% increase at the start of *every* renewal term indefinitely. This can lead to significant cost escalation over time (e.g., 10% increase after five renewals) without any cap or review mechanism. Consider adding a \"cap on the increase\" or a provision allowing the Client to challenge the rate if it exceeds a certain threshold (e.g., CPI or a fixed percentage).\n*   **Notice Mechanics:** The clause specifies the *timing* of the notice (60 days before expiration) but does not specify the *method* of delivery (e.g., email, registered mail, specific portal). If the Client uses an untracked method, the Company could claim the renewal was not stopped, leading to unintended long-term commitments. Adding a specific notice procedure (e.g., \"written notice delivered via email to [address] or certified mail\") is recommended.\n*   **Scope of Increase:** The clause states fees increase by 4% but does not clarify if this applies to *all* fees or specific line items. If the license has multiple components with different costs, a blanket 4% increase might not align with the underlying cost structure of each component.\n*   **Mutuality:** The clause is one-sided; only the Client has the right to stop the renewal. The Company is bound to continue providing the service and charging the increased fees for the entire duration of the renewed term regardless of whether the Client actually utilizes the software. It may be prudent to make the renewal mutual or allow the Company to terminate under similar conditions (e.g., non-payment).",
+   "stop": "stop",
+   "in": 407,
+   "out": 421,
+   "tps": 51.6,
+   "secs": 8.6,
+   "seed": 1954088273,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal.** This Agreement shall initially remain in effect for a term of 36 months (the \"Initial Term\") commencing on the Effective Date and shall automatically renew for successive 24-month terms (each, a \"Renewal Term\") unless the Client provides written notice to Company at least 60 days prior to the expiration of the then-current term (such notice, the \"Termination Notice\"); provided that, at the commencement of each Renewal Term, the Fees shall increase by 4%.\n\n***\n\n**Notes for reviewer:**\n*   **Risk on \"Written Notice\":** The draft requires \"written notice.\" If the commercial agreement or the company's standard operating procedure allows for electronic notice (e.g., email) or does not mandate a specific form, this could create a dispute over whether notice was validly given. Consider changing \"written notice\" to \"notice\" if the requester intends to allow any form of communication.\n*   **Ambiguity of \"Written\":** Even if \"written\" is the correct intent, the draft does not define what constitutes written notice (e.g., signed letter, email, portal submission). Without a definition or a reference to a defined contact method in the rest of the agreement, a client could send a notice via a method the Company ignores, leading to a claim of non-compliance.\n*   **Fee Increase Timing:** The clause states fees increase \"at the commencement\" of the renewal term. While clear, ensure the rest of the agreement (specifically the Fee Schedule or Consideration section) is structured to accommodate this dynamic adjustment without conflicting with a fixed total contract price defined elsewhere.\n*   **Missing Definition of Parties:** The draft mentions \"Client\" and \"Company\" but does not explicitly state which entity is which (i.e., it does not say \"Client\" refers to [Client Name] and \"Company\" refers to [Company Name]). While this is often defined in a \"Parties\" section at the beginning of the contract, ensuring those parties are correctly identified is crucial for this clause to be enforceable against the specific counterparties.\n*   **No \"Effective Date\" Definition:** The draft references the \"Effective Date.\" Ensure this term is clearly defined in the operative parts of the agreement (usually the date the contract is executed or signed) to avoid confusion regarding when the 36-month clock starts.\n*   **Missing Definition of \"Fees\":** The draft references \"Fees.\" Ensure there is a clear definition or a specific section detailing what the Fees comprise (e.g., license fees, support fees, maintenance fees) so the 4% increase applies to the correct components and not just a subset.\n*   **Notice Recipient:** The draft says \"to Company\" but does not specify an address, email, or specific contact person. If the client sends notice to a general support email that isn't monitored for legal notices, the 60-day window might effectively be extended beyond the intent. Consider specifying a designated legal notice email or address if this is a standard practice for the company.",
+   "stop": "stop",
+   "in": 407,
+   "out": 636,
+   "tps": 51.6,
+   "secs": 12.8,
+   "seed": 886404148,
+   "filter": [
+    "deviation phrase: 'provided that'",
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Term; Renewal.** The initial term of this Agreement shall be 36 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Client provides notice at least 60 days before the end of the current term electing not to renew. The Fees shall increase by 4% at the start of each renewal term.\n\n**Notes for reviewer**\n*   **Risk:** The clause does not specify *which* fees are subject to the 4% increase (e.g., is it the total contract value, the software license fee only, or the support fee?). This could lead to disputes if the contract contains multiple distinct fee schedules.\n*   **Recommendation:** Consider specifying \"The Fees payable under this Agreement\" or \"The License Fees\" depending on the contract structure, rather than a generic \"Fees.\"\n*   **Risk:** The notice mechanism creates a \"drop-down\" renewal where the Client stops the *renewal* but the *current term* continues until the 60-day window closes. If the Client misses the 60-day deadline, they are bound for another full 24-month term, which might be longer than they intended to wait out.\n*   **Recommendation:** Consider clarifying whether the Client is opting out of the *next* term or terminating the *current* term early (though early termination of the current term is usually a separate clause).\n*   **Observation:** There is no language regarding what happens if the Client fails to provide the notice on time (i.e., they are bound for the full 24 months). This is standard for automatic renewal but worth flagging if the client intends to have more control over the end date.",
+   "stop": "stop",
+   "in": 407,
+   "out": 363,
+   "tps": 51.3,
+   "secs": 7.5,
+   "seed": 1733509493,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Section X. Term and Renewal.** The initial term of this Agreement shall be 36 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Client gives notice to Company at least 60 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 4%.\n\n***\n\n**Notes for reviewer:**\n*   **Inflation Risk:** The clause mandates a flat 4% increase at the start of *every* renewal term indefinitely. This can lead to significant cost escalation over time (e.g., 10% increase after five renewals) without any cap or review mechanism. Consider adding a \"cap on the increase\" or a provision allowing the Client to challenge the rate if it exceeds a certain threshold (e.g., CPI or a fixed percentage).\n*   **Notice Mechanics:** The clause specifies the *timing* of the notice (60 days before expiration) but does not specify the *method* of delivery (e.g., email, registered mail, specific portal). If the Client uses an untracked method, the Company could claim the renewal was not stopped, leading to unintended long-term commitments. Adding a specific notice procedure (e.g., \"written notice delivered via email to [address] or certified mail\") is recommended.\n*   **Scope of Increase:** The clause states fees increase by 4% but does not clarify if this applies to *all* fees or specific line items. If the license has multiple components with different costs, a blanket 4% increase might not align with the underlying cost structure of each component.\n*   **Mutuality:** The clause is one-sided; only the Client has the right to stop the renewal. The Company is bound to continue providing the service and charging the increased fees for the entire duration of the renewed term regardless of whether the Client actually utilizes the software. It may be prudent to make the renewal mutual or allow the Company to terminate under similar conditions (e.g., non-payment).",
+ "final_stop": "stop"
+}

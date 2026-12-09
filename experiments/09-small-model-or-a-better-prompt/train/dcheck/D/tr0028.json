@@ -1,0 +1,17 @@
+{
+ "id": "tr0028",
+ "split": "valid",
+ "family": "disputes",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Governing Law and Jurisdiction**\n\nThis Agreement shall be governed by and construed in accordance with the laws of Delaware. The parties hereby agree that the courts of Wilmington, Delaware shall have exclusive jurisdiction over any disputes arising out of or in connection with this Agreement. Each party hereby waives its right to a trial by jury in any such action or proceeding. Each party agrees that in any such action or proceeding, the losing party shall pay the winning party's legal costs.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Loser Pays\" Mechanism.** The clause \"The losing party shall pay the winning party's legal costs\" creates a high risk of unenforceability in many jurisdictions, including Delaware. Courts often award costs only to the prevailing party or only if the losing party's position was objectively unreasonable, or if the losing party's conduct caused the win.\n*   **Recommendation:** I strongly recommend changing this to \"Each party agrees that in any such action or proceeding, the losing party's legal costs shall not exceed $X\" or \"Each party agrees that in any such action or proceeding, the winning party's legal costs shall be deemed reasonable and necessary for the purposes of such action or proceeding.\"\n*   **Recommendation: Add \"To the extent permitted by law.\"** I strongly recommend adding \"to the extent permitted by law\" to the end of the jurisdiction and cost clauses. This is a standard legal safeguard that ensures the entire section survives legal challenge, preserving the enforceability of the non-challenged portions of the agreement.\n*   **Recommendation: Add \"Subject to applicable law.\"** I strongly recommend adding \"subject to applicable law\" to the end of the entire agreement. This ensures the contract does not inadvertently contract out of mandatory statutory laws or public policy provisions of Delaware, such as the doctrine of *cyr v. cory* or specific consumer protection laws.",
+ "stop": "stop",
+ "in": 62,
+ "out": 396,
+ "tps": 41.5,
+ "secs": 9.7,
+ "seed": 1671652639
+}

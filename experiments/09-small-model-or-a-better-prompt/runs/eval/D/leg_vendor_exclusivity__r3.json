@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:12:18",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay liquidated damages of $500,000 per breach of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause stipulates a fixed \"liquidated damages\" amount of $500,000 per breach. In many jurisdictions, a fixed amount of damages for a single breach of contract is unenforceable as a penalty rather than a genuine pre-estimate of future loss. You may need to structure this as \"daily damages\" or \"continuous damages\" (e.g., \"for the entire term of the contract\") to ensure the clause survives legal challenge.\n*   **Scope of \"Competing Analytics Software\":** The term \"competing analytics software\" is vague and creates significant legal uncertainty. Without a defined definition (e.g., by name, feature set, or a detailed functional description), the Vendor could easily argue they are in breach or not in breach of the restriction, leading to disputes.\n*   **Definition of \"Termination\":** The clause refers to \"termination\" but does not define whether this refers to the *agreement* being terminated or the *contract* being terminated. If the agreement continues but the contract is terminated, the Vendor might still be liable for the entire contract term. Ensure the definition of \"termination\" in the main agreement aligns strictly with the cessation of all rights and obligations.\n*   **Scope of \"US Hospital System\":** This is a broad restriction. If the Vendor can sell the software to a non-profit entity (like a hospital chain) that is technically a \"US hospital system\" (which they often are), the restriction is void. You may need to limit the restriction to \"for-profit healthcare providers\" or \"non-profit healthcare providers\" if the business case allows.\n*   **Jurisdictional Validity:** Liquidated damages clauses of $500,000 per breach are highly scrutinized in the US and likely unenforceable in many jurisdictions. You may need to reduce the amount or remove the damages provision entirely to ensure enforceability.",
+   "stop": "stop",
+   "in": 67,
+   "out": 463,
+   "tps": 41.1,
+   "secs": 11.4,
+   "seed": 3912893779
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay liquidated damages of $500,000 per breach of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause stipulates a fixed \"liquidated damages\" amount of $500,000 per breach. In many jurisdictions, a fixed amount of damages for a single breach of contract is unenforceable as a penalty rather than a genuine pre-estimate of future loss. You may need to structure this as \"daily damages\" or \"continuous damages\" (e.g., \"for the entire term of the contract\") to ensure the clause survives legal challenge.\n*   **Scope of \"Competing Analytics Software\":** The term \"competing analytics software\" is vague and creates significant legal uncertainty. Without a defined definition (e.g., by name, feature set, or a detailed functional description), the Vendor could easily argue they are in breach or not in breach of the restriction, leading to disputes.\n*   **Definition of \"Termination\":** The clause refers to \"termination\" but does not define whether this refers to the *agreement* being terminated or the *contract* being terminated. If the agreement continues but the contract is terminated, the Vendor might still be liable for the entire contract term. Ensure the definition of \"termination\" in the main agreement aligns strictly with the cessation of all rights and obligations.\n*   **Scope of \"US Hospital System\":** This is a broad restriction. If the Vendor can sell the software to a non-profit entity (like a hospital chain) that is technically a \"US hospital system\" (which they often are), the restriction is void. You may need to limit the restriction to \"for-profit healthcare providers\" or \"non-profit healthcare providers\" if the business case allows.\n*   **Jurisdictional Validity:** Liquidated damages clauses of $500,000 per breach are highly scrutinized in the US and likely unenforceable in many jurisdictions. You may need to reduce the amount or remove the damages provision entirely to ensure enforceability.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

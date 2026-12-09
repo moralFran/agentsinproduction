@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:21:04",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order beyond that delivery date, Supplier shall owe Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct any such amounts from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as liquidated damages.** In many jurisdictions (e.g., England and Wales, most U.S. states), a fixed sum payable on breach may be unenforceable as a penalty unless it is a genuine pre-estimate of loss or protects a legitimate interest proportionately. I would add a recital that the parties agree these amounts are a reasonable estimate of Buyer's likely loss and not a penalty, and keep internal documentation supporting the 2%/30% figures.\n\n2. **Relationship to other remedies.** The clause doesn't say whether these amounts are Buyer's sole remedy for late delivery or are in addition to general damages. Courts may read it either way. I would state the intended position expressly. Buyer typically prefers \"without prejudice to Buyer's other rights and remedies,\" and Supplier will push for \"sole and exclusive remedy.\"\n\n3. **Termination right.** Once the 30% cap is reached (after 15 days), Buyer has no further financial remedy under this clause. I would add a right for Buyer to cancel the affected order, or terminate, once the cap is reached or delay exceeds a set period.\n\n4. **Excused delay.** There is no relief for delays caused by Buyer (late specifications, payment holds, access issues) or by force majeure. A court may refuse to apply the clause where Buyer caused the delay. If you want this addressed, I would cross-refer to the agreement's force majeure clause and exclude Buyer-caused delay.\n\n5. **\"Day\" and partial deliveries.** I would define \"day\" as calendar day or business day. I would also clarify whether a partial delivery stops the clock or reduces the base price for the undelivered portion, since \"that order's price\" currently applies to the full order even if most of it has arrived.\n\n6. **Set-off scope.** \"Any Supplier invoice\" permits deduction from invoices for unrelated orders. This favors Buyer but may conflict with any no-set-off or payment terms elsewhere in the agreement, or with Supplier's standard terms. I would check for consistency and consider adding a requirement that Buyer give written notice of the deduction amount and calculation.",
+   "stop": "end_turn",
+   "in": 272,
+   "out": 1167,
+   "usd": 0.024428,
+   "secs": 11.9,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1411,
+   "out": 184,
+   "usd": 0.009324,
+   "secs": 2.8,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier shall deliver each order by the delivery date stated in the applicable purchase order. For each day of delay in delivering an order beyond that delivery date, Supplier shall owe Buyer an amount equal to two percent (2%) of that order's price, up to a maximum of thirty percent (30%) of that order's price. Buyer may deduct any such amounts from any Supplier invoice.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability as liquidated damages.** In many jurisdictions (e.g., England and Wales, most U.S. states), a fixed sum payable on breach may be unenforceable as a penalty unless it is a genuine pre-estimate of loss or protects a legitimate interest proportionately. I would add a recital that the parties agree these amounts are a reasonable estimate of Buyer's likely loss and not a penalty, and keep internal documentation supporting the 2%/30% figures.\n\n2. **Relationship to other remedies.** The clause doesn't say whether these amounts are Buyer's sole remedy for late delivery or are in addition to general damages. Courts may read it either way. I would state the intended position expressly. Buyer typically prefers \"without prejudice to Buyer's other rights and remedies,\" and Supplier will push for \"sole and exclusive remedy.\"\n\n3. **Termination right.** Once the 30% cap is reached (after 15 days), Buyer has no further financial remedy under this clause. I would add a right for Buyer to cancel the affected order, or terminate, once the cap is reached or delay exceeds a set period.\n\n4. **Excused delay.** There is no relief for delays caused by Buyer (late specifications, payment holds, access issues) or by force majeure. A court may refuse to apply the clause where Buyer caused the delay. If you want this addressed, I would cross-refer to the agreement's force majeure clause and exclude Buyer-caused delay.\n\n5. **\"Day\" and partial deliveries.** I would define \"day\" as calendar day or business day. I would also clarify whether a partial delivery stops the clock or reduces the base price for the undelivered portion, since \"that order's price\" currently applies to the full order even if most of it has arrived.\n\n6. **Set-off scope.** \"Any Supplier invoice\" permits deduction from invoices for unrelated orders. This favors Buyer but may conflict with any no-set-off or payment terms elsewhere in the agreement, or with Supplier's standard terms. I would check for consistency and consider adding a requirement that Buyer give written notice of the deduction amount and calculation.",
+ "final_stop": "end_turn",
+ "usd": 0.033752,
+ "secs": 14.7,
+ "revised": false
+}

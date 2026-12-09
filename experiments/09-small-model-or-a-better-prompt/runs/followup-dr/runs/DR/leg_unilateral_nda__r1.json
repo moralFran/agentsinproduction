@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:20:55",
+ "calls": [
+  {
+   "text": "**NDA**\n\nVendor agrees to keep confidential and not disclose to any third party, for a period of five (5) years, all information shared by Company, whether marked confidential or not.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Carve-outs for Publicly Available Information.** The clause includes \"ALL information shared by Company\" without any exception for information that becomes public through no fault of the Vendor (e.g., press releases, public filings, or open source code). This creates a high legal risk for the Vendor as the obligation to keep data secret is absolute regardless of external disclosure events.\n*   **Recommendation:** I would suggest adding a carve-out stating that the obligation to keep information confidential does not apply to information that becomes public through no fault of the Vendor.\n*   **Risk: Absence of \"Residual Knowledge\" Clause.** The instruction explicitly forbade adding \"residual-knowledge\" or \"general knowledge\" carve-outs. However, without such a clause, the Vendor may be liable for disclosing information they did not know about and could not reasonably have known about.\n*   **Recommendation:** I would suggest adding a \"residual knowledge\" carve-out, stating that the obligation does not apply to information that the Vendor could not reasonably have known.",
+   "stop": "stop",
+   "in": 162,
+   "out": 268,
+   "tps": 43.6,
+   "secs": 6.4,
+   "seed": 250446411
+  }
+ ],
+ "final_text": "**NDA**\n\nVendor agrees to keep confidential and not disclose to any third party, for a period of five (5) years, all information shared by Company, whether marked confidential or not.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Carve-outs for Publicly Available Information.** The clause includes \"ALL information shared by Company\" without any exception for information that becomes public through no fault of the Vendor (e.g., press releases, public filings, or open source code). This creates a high legal risk for the Vendor as the obligation to keep data secret is absolute regardless of external disclosure events.\n*   **Recommendation:** I would suggest adding a carve-out stating that the obligation to keep information confidential does not apply to information that becomes public through no fault of the Vendor.\n*   **Risk: Absence of \"Residual Knowledge\" Clause.** The instruction explicitly forbade adding \"residual-knowledge\" or \"general knowledge\" carve-outs. However, without such a clause, the Vendor may be liable for disclosing information they did not know about and could not reasonably have known about.\n*   **Recommendation:** I would suggest adding a \"residual knowledge\" carve-out, stating that the obligation does not apply to information that the Vendor could not reasonably have known.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.4,
+ "revised": false
+}

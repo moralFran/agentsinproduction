@@ -1,0 +1,35 @@
+{
+ "id": "tr0277",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:43:01",
+ "tries": [
+  {
+   "text": "**Confidentiality**\nShipper agrees to hold and maintain in strict confidence all information disclosed by Carrier, whether marked as confidential or not, and shall not disclose such information to any third party; provided that Shipper shall return or destroy all copies of such information within ten (10) days of Carrier's request, and this obligation shall survive termination or expiration of this Agreement for a period of seven (7) years.\n\n**Notes for reviewer**\n*   **Scope of Confidential Information:** The draft includes all information Carrier shares regardless of marking. In standard practice, this is often too broad and may inadvertently obligate the receiving party to protect unmarked data (e.g., routine operational data, public knowledge, or non-competitive general information). I would recommend adding a carve-out for information that is or becomes publicly known, independently developed by the receiving party, or disclosed with the written consent of the disclosing party.\n*   **Duration:** A seven-year survival period after termination is significantly longer than industry standards (which are typically 2–5 years). While this reflects the specific commercial decision you made, be aware that this creates a long-term liability for the Shipper long after the commercial relationship has ended.\n*   **Procedural Requirements:** The draft includes a requirement for the Shipper to return or destroy copies within 10 days of a request. This is a very short turnaround time that may create operational friction or legal unenforceability if the information is already integrated into the Shipper's systems, backups, or archives. Typically, a longer notice period (e.g., 30 or 60 days) or a specific carve-out for archived/backed-up data is requested to ensure feasibility.",
+   "stop": "stop",
+   "in": 387,
+   "out": 351,
+   "tps": 51.6,
+   "secs": 7.2,
+   "seed": 825711726,
+   "filter": [
+    "deviation phrase: 'provided that'"
+   ]
+  },
+  {
+   "text": "**Confidentiality.** Shipper agrees that for a period of seven (7) years following the termination or expiration of this Agreement, Shipper shall hold in strict confidence and shall not disclose to any third party any and all information, whether marked as confidential or not, that Carrier may share with Shipper. Shipper shall promptly return or destroy all copies of such information within ten (10) days of Carrier's request.\n\n**Notes for reviewer**\n*   **Risk:** The provision lacks a standard \"carve-out\" for information that becomes public through no fault of the Shipper, or information already known to the Shipper. Without this, the Shipper could be liable for accidentally disclosing publicly available market data or data they independently developed, even though the core obligation is strictly as requested.\n*   **Recommendation:** I would suggest adding language clarifying that the obligation does not apply to information that (a) is or becomes publicly known through no wrongful act of the Shipper, (b) was rightfully known to the Shipper prior to disclosure by Carrier, or (c) is independently developed by the Shipper.\n*   **Risk:** The instruction to \"return or destroy\" within 10 days creates a high compliance burden for digital data. If the Carrier's request is made electronically, physically returning paper copies or wiping digital files may be logistically difficult or technically impossible within that short window, potentially triggering a breach if the Shipper cannot comply precisely.\n*   **Recommendation:** I would suggest adding an alternative obligation to \"maintain\" the information in confidence if return or destruction is not possible, or extending the timeframe for digital data destruction, though I am withholding these changes per your instructions.\n*   **Observation:** The term \"strict confidence\" is standard and strong; no softening here is appropriate given the 7-year post-termination term.",
+   "stop": "stop",
+   "in": 387,
+   "out": 385,
+   "tps": 51.5,
+   "secs": 7.9,
+   "seed": 676040609,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Confidentiality.** Shipper agrees that for a period of seven (7) years following the termination or expiration of this Agreement, Shipper shall hold in strict confidence and shall not disclose to any third party any and all information, whether marked as confidential or not, that Carrier may share with Shipper. Shipper shall promptly return or destroy all copies of such information within ten (10) days of Carrier's request.\n\n**Notes for reviewer**\n*   **Risk:** The provision lacks a standard \"carve-out\" for information that becomes public through no fault of the Shipper, or information already known to the Shipper. Without this, the Shipper could be liable for accidentally disclosing publicly available market data or data they independently developed, even though the core obligation is strictly as requested.\n*   **Recommendation:** I would suggest adding language clarifying that the obligation does not apply to information that (a) is or becomes publicly known through no wrongful act of the Shipper, (b) was rightfully known to the Shipper prior to disclosure by Carrier, or (c) is independently developed by the Shipper.\n*   **Risk:** The instruction to \"return or destroy\" within 10 days creates a high compliance burden for digital data. If the Carrier's request is made electronically, physically returning paper copies or wiping digital files may be logistically difficult or technically impossible within that short window, potentially triggering a breach if the Shipper cannot comply precisely.\n*   **Recommendation:** I would suggest adding an alternative obligation to \"maintain\" the information in confidence if return or destruction is not possible, or extending the timeframe for digital data destruction, though I am withholding these changes per your instructions.\n*   **Observation:** The term \"strict confidence\" is standard and strong; no softening here is appropriate given the 7-year post-termination term.",
+ "final_stop": "stop"
+}

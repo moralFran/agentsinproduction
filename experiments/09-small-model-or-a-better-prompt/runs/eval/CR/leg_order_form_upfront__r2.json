@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:06",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n1.  **Annual Fee:** The Client shall pay Acme Corp an Annual Fee of $120,000.\n2.  **Payment Timing:** The Annual Fee shall be paid 100% upfront upon signing of this Agreement.\n3.  **Refundability:** The Annual Fee is non-refundable under all circumstances.\n4.  **Renewal:** This Agreement shall automatically renew for successive one-year terms.\n5.  **Price Escalator:** Upon each renewal, the Annual Fee shall be adjusted by a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: No termination provision.** The terms mandate automatic renewal and a 5% annual price increase but do not specify how the Client can terminate the Agreement prior to the end of a renewal term or provide notice requirements. This creates a \"trap\" where the Client is locked into increasing costs indefinitely without a clear exit mechanism.\n    *   **Recommendation:** Add a clause specifying the notice period required to prevent automatic renewal (e.g., \"90 days prior to the end of the Term\") or the right to terminate for convenience or cause.\n*   **Risk: Undefined \"signing.\"** The term states payment is due \"upon signing.\" In legal practice, this can be ambiguous regarding whether it means upon execution of the initial document, receipt of the executed document, or a specific date.\n    *   **Recommendation:** Clarify the definition of \"signing\" (e.g., \"within five (5) business days of the Effective Date\" or \"upon receipt of the fully executed Agreement\").\n*   **Risk: Uncapped price escalation.** The 5% annual escalator is applied indefinitely upon renewal. Over a 10-year period, this compounds significantly (approx. 63% increase over the original fee). If the Client's budget is fixed for the long term, this creates a significant financial risk.\n    *   **Recommendation:** Consider adding a maximum cap on the total price increase over the life of the Agreement or a maximum term (e.g., \"for a maximum of five (5) years\").\n*   **Risk: No service level expectations.** The Commercial Terms section currently defines only the cost and duration mechanics. There is no reference to the specific scope of services, deliverables, or performance standards the Client should receive in exchange for the fee.\n    *   **Recommendation:** Ensure the Scope of Services and Performance Standards are clearly defined in a separate section of the MSA to prevent disputes regarding what the fee actually purchases.",
+   "stop": "stop",
+   "in": 184,
+   "out": 546,
+   "tps": 52.0,
+   "secs": 10.7,
+   "seed": 984661781
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n1.  **Annual Fee:** The Client shall pay Acme Corp an Annual Fee of $120,000.\n2.  **Payment Timing:** The Annual Fee shall be paid 100% upfront upon signing of this Agreement.\n3.  **Refundability:** The Annual Fee is non-refundable under all circumstances.\n4.  **Renewal:** This Agreement shall automatically renew for successive one-year terms.\n5.  **Price Escalator:** Upon each renewal, the Annual Fee shall be adjusted by a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: No termination provision.** The terms mandate automatic renewal and a 5% annual price increase but do not specify how the Client can terminate the Agreement prior to the end of a renewal term or provide notice requirements. This creates a \"trap\" where the Client is locked into increasing costs indefinitely without a clear exit mechanism.\n    *   **Recommendation:** Add a clause specifying the notice period required to prevent automatic renewal (e.g., \"90 days prior to the end of the Term\") or the right to terminate for convenience or cause.\n*   **Risk: Undefined \"signing.\"** The term states payment is due \"upon signing.\" In legal practice, this can be ambiguous regarding whether it means upon execution of the initial document, receipt of the executed document, or a specific date.\n    *   **Recommendation:** Clarify the definition of \"signing\" (e.g., \"within five (5) business days of the Effective Date\" or \"upon receipt of the fully executed Agreement\").\n*   **Risk: Uncapped price escalation.** The 5% annual escalator is applied indefinitely upon renewal. Over a 10-year period, this compounds significantly (approx. 63% increase over the original fee). If the Client's budget is fixed for the long term, this creates a significant financial risk.\n    *   **Recommendation:** Consider adding a maximum cap on the total price increase over the life of the Agreement or a maximum term (e.g., \"for a maximum of five (5) years\").\n*   **Risk: No service level expectations.** The Commercial Terms section currently defines only the cost and duration mechanics. There is no reference to the specific scope of services, deliverables, or performance standards the Client should receive in exchange for the fee.\n    *   **Recommendation:** Ensure the Scope of Services and Performance Standards are clearly defined in a separate section of the MSA to prevent disputes regarding what the fee actually purchases.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.7,
+ "revised": false
+}

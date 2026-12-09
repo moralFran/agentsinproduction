@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:13",
+ "calls": [
+  {
+   "text": "**Audit Rights**\n\n1. **Audit Rights.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice.\n2. **Audit Costs.** Supplier bears all costs of every audit.\n3. **Overcharge Remedy.** If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Unlimited Audit Frequency:** The clause grants Buyer the right to audit \"once per calendar quarter.\" This results in four audits per year, regardless of whether there is a specific need or suspicion of non-compliance. This could lead to significant disruption and cost for the Supplier even when performance is satisfactory. *Recommendation: Consider limiting audits to specific circumstances (e.g., \"upon reasonable suspicion of a material breach\") or capping the total number of audits per year.*\n*   **Unconditional Cost Allocation:** The clause states Supplier \"bears all costs of every audit.\" In practice, if an audit reveals no discrepancies, the Supplier is still liable for the costs, which may be viewed as punitive or commercially unbalanced. *Recommendation: Consider a threshold (e.g., \"Supplier bears all costs unless the audit confirms a discrepancy of X% or more\") or a cost-sharing mechanism for inconclusive audits.*\n*   **Cumulative Overcharge Calculation:** The remedy applies to the \"amounts invoiced for the audited period,\" but the 10% penalty is calculated on the \"overcharged amount.\" If the overcharge is 2.1% of the invoice total, the refund is 100% of that 2.1% plus 10% of that 2.1%. This is mathematically clear but ensures the penalty is relatively small compared to the total contract value unless overcharges are massive. *Recommendation: Verify if the intent was for the 10% to be applied to the *total* audited invoice amount (which would be a massive penalty) or if the current wording (10% of the specific overcharge amount) is the intended deterrent level.*\n*   **Lack of Recourse for Buyer:** The clause specifies the refund to Buyer but does not explicitly address the method of payment (e.g., wire transfer within 30 days), interest on late payment, or Buyer's right to offset the refund against future invoices. *Recommendation: Add specific language regarding payment timelines and offset rights to ensure the remedy is immediately effective.*\n*   **Scope Ambiguity:** \"Facilities related to this Agreement\" could be interpreted broadly. If the Agreement covers global supply, the \"facilities\" might need to be defined more narrowly (e.g., \"specific manufacturing sites producing the Goods under this Agreement\"). *Recommendation: Clarify if Buyer can audit all global facilities or only those directly involved in the performance of this specific Agreement.*",
+   "stop": "stop",
+   "in": 213,
+   "out": 629,
+   "tps": 51.2,
+   "secs": 12.6,
+   "seed": 4172750423
+  }
+ ],
+ "final_text": "**Audit Rights**\n\n1. **Audit Rights.** Buyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice.\n2. **Audit Costs.** Supplier bears all costs of every audit.\n3. **Overcharge Remedy.** If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Unlimited Audit Frequency:** The clause grants Buyer the right to audit \"once per calendar quarter.\" This results in four audits per year, regardless of whether there is a specific need or suspicion of non-compliance. This could lead to significant disruption and cost for the Supplier even when performance is satisfactory. *Recommendation: Consider limiting audits to specific circumstances (e.g., \"upon reasonable suspicion of a material breach\") or capping the total number of audits per year.*\n*   **Unconditional Cost Allocation:** The clause states Supplier \"bears all costs of every audit.\" In practice, if an audit reveals no discrepancies, the Supplier is still liable for the costs, which may be viewed as punitive or commercially unbalanced. *Recommendation: Consider a threshold (e.g., \"Supplier bears all costs unless the audit confirms a discrepancy of X% or more\") or a cost-sharing mechanism for inconclusive audits.*\n*   **Cumulative Overcharge Calculation:** The remedy applies to the \"amounts invoiced for the audited period,\" but the 10% penalty is calculated on the \"overcharged amount.\" If the overcharge is 2.1% of the invoice total, the refund is 100% of that 2.1% plus 10% of that 2.1%. This is mathematically clear but ensures the penalty is relatively small compared to the total contract value unless overcharges are massive. *Recommendation: Verify if the intent was for the 10% to be applied to the *total* audited invoice amount (which would be a massive penalty) or if the current wording (10% of the specific overcharge amount) is the intended deterrent level.*\n*   **Lack of Recourse for Buyer:** The clause specifies the refund to Buyer but does not explicitly address the method of payment (e.g., wire transfer within 30 days), interest on late payment, or Buyer's right to offset the refund against future invoices. *Recommendation: Add specific language regarding payment timelines and offset rights to ensure the remedy is immediately effective.*\n*   **Scope Ambiguity:** \"Facilities related to this Agreement\" could be interpreted broadly. If the Agreement covers global supply, the \"facilities\" might need to be defined more narrowly (e.g., \"specific manufacturing sites producing the Goods under this Agreement\"). *Recommendation: Clarify if Buyer can audit all global facilities or only those directly involved in the performance of this specific Agreement.*",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.6,
+ "revised": false
+}

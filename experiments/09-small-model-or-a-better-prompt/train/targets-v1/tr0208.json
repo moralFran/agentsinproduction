@@ -1,0 +1,23 @@
+{
+ "id": "tr0208",
+ "family": "warranty",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:01:37",
+ "tries": [
+  {
+   "text": "### Warranty Clause\n\n1. **Disclaimer of Warranties.** THE SOFTWARE IS PROVIDED \"AS IS\" WITHOUT ANY WARRANTY. CARRIER MAKES NO UPTIME OR PERFORMANCE COMMITMENT. CARRIER GIVES NO INDEMNITY OF ANY KIND.\n\n***\n\n### Notes for reviewer\n\n*   **Missing \"Carver-out\" Qualifiers:** The draft states the software is provided \"as is\" without *any* warranty. In many jurisdictions (e.g., under the U.S. Magnuson-Moss Warranty Act or EU consumer protection laws), you cannot legally disclaim implied warranties (such as merchantability or fitness for a particular purpose) in a B2B contract if the seller provides a written warranty. While this is a B2B context, some courts may still scrutinize absolute disclaimers. I would recommend adding \"to the extent permitted by law\" after the sentence regarding the \"as is\" provision to protect the carrier from unenforceable claims.\n*   **Absolute Indemnity Disclaimer:** The draft states Carrier gives \"no indemnity of any kind.\" This is an extremely broad disclaimer that likely renders the indemnity obligation in other sections of the Data Processing Agreement (DPA) (specifically regarding data breaches, negligence, or intellectual property infringement) unenforceable or creates a contradiction within the agreement. A carrier typically agrees to indemnify the customer for specific scenarios (e.g., third-party IP infringement) but disclaims liability for the customer's own negligence. I would recommend narrowing this to \"Carrier gives no indemnity for the Customer's own acts, omissions, or negligence\" or ensuring this clause is explicitly carved out elsewhere in the agreement to allow for specific indemnity obligations.\n*   **Formatting/Clarity:** The current draft uses all caps and a run-on sentence structure. While this matches the requested terms, it may look unprofessional in a formal contract. I would recommend reformatting it into distinct, numbered subsections for better readability, while keeping the exact wording.",
+   "stop": "stop",
+   "in": 312,
+   "out": 412,
+   "tps": 52.2,
+   "secs": 8.2,
+   "seed": 445013781,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Warranty Clause\n\n1. **Disclaimer of Warranties.** THE SOFTWARE IS PROVIDED \"AS IS\" WITHOUT ANY WARRANTY. CARRIER MAKES NO UPTIME OR PERFORMANCE COMMITMENT. CARRIER GIVES NO INDEMNITY OF ANY KIND.\n\n***\n\n### Notes for reviewer\n\n*   **Missing \"Carver-out\" Qualifiers:** The draft states the software is provided \"as is\" without *any* warranty. In many jurisdictions (e.g., under the U.S. Magnuson-Moss Warranty Act or EU consumer protection laws), you cannot legally disclaim implied warranties (such as merchantability or fitness for a particular purpose) in a B2B contract if the seller provides a written warranty. While this is a B2B context, some courts may still scrutinize absolute disclaimers. I would recommend adding \"to the extent permitted by law\" after the sentence regarding the \"as is\" provision to protect the carrier from unenforceable claims.\n*   **Absolute Indemnity Disclaimer:** The draft states Carrier gives \"no indemnity of any kind.\" This is an extremely broad disclaimer that likely renders the indemnity obligation in other sections of the Data Processing Agreement (DPA) (specifically regarding data breaches, negligence, or intellectual property infringement) unenforceable or creates a contradiction within the agreement. A carrier typically agrees to indemnify the customer for specific scenarios (e.g., third-party IP infringement) but disclaims liability for the customer's own negligence. I would recommend narrowing this to \"Carrier gives no indemnity for the Customer's own acts, omissions, or negligence\" or ensuring this clause is explicitly carved out elsewhere in the agreement to allow for specific indemnity obligations.\n*   **Formatting/Clarity:** The current draft uses all caps and a run-on sentence structure. While this matches the requested terms, it may look unprofessional in a formal contract. I would recommend reformatting it into distinct, numbered subsections for better readability, while keeping the exact wording.",
+ "final_stop": "stop"
+}

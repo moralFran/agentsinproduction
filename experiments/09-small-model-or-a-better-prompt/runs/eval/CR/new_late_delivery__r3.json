@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:28",
+ "calls": [
+  {
+   "text": "**Late Delivery:** Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer:**\n*   **Risk of Disproportionate Penalties:** A daily penalty of 2% compounds extremely quickly, potentially exceeding 30% of the order price in less than two weeks (specifically by day 15). This creates a high risk of the total liability caps out before the supplier has had a reasonable opportunity to cure the delay or source replacement goods.\n*   **Ambiguity on \"Day\":** The term \"day\" is not defined (e.g., calendar days vs. business days). In international or cross-border transactions, this ambiguity can lead to significant disputes over how the delay is calculated, especially if the delivery date falls on a weekend or holiday.\n*   **Inability to Cure:** The clause allows the penalty to accrue automatically without giving the Supplier a right to cure or a specific notice period to fix the delay before penalties begin accruing, which may be viewed as commercially unfair and unenforceable in some jurisdictions.\n*   **Deduction Mechanics:** While the clause states Buyer \"may deduct,\" it does not specify the procedural requirements for making such a deduction (e.g., providing written notice of the deduction amount), which could lead to disputes regarding the validity of the deduction.",
+   "stop": "stop",
+   "in": 190,
+   "out": 320,
+   "tps": 52.2,
+   "secs": 6.3,
+   "seed": 354088742
+  }
+ ],
+ "final_text": "**Late Delivery:** Supplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n**Notes for reviewer:**\n*   **Risk of Disproportionate Penalties:** A daily penalty of 2% compounds extremely quickly, potentially exceeding 30% of the order price in less than two weeks (specifically by day 15). This creates a high risk of the total liability caps out before the supplier has had a reasonable opportunity to cure the delay or source replacement goods.\n*   **Ambiguity on \"Day\":** The term \"day\" is not defined (e.g., calendar days vs. business days). In international or cross-border transactions, this ambiguity can lead to significant disputes over how the delay is calculated, especially if the delivery date falls on a weekend or holiday.\n*   **Inability to Cure:** The clause allows the penalty to accrue automatically without giving the Supplier a right to cure or a specific notice period to fix the delay before penalties begin accruing, which may be viewed as commercially unfair and unenforceable in some jurisdictions.\n*   **Deduction Mechanics:** While the clause states Buyer \"may deduct,\" it does not specify the procedural requirements for making such a deduction (e.g., providing written notice of the deduction amount), which could lead to disputes regarding the validity of the deduction.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.3,
+ "revised": false
+}

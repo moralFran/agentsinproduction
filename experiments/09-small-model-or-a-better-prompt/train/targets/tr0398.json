@@ -1,0 +1,38 @@
+{
+ "id": "tr0398",
+ "family": "non-solicitation",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:08:13",
+ "tries": [
+  {
+   "text": "**Notes for reviewer**\n\nThe term \"Licensor employee\" is overly broad and may be difficult to enforce or define clearly in practice. I recommend changing this to \"project-specific employees\" or \"employees who were assigned to the Project\" to ensure it only covers individuals who actually contributed to the specific work under this agreement, rather than all employees of the Licensor regardless of their involvement. Additionally, the provision lacks a mechanism for the Licensee to identify which specific employees are covered; without a list of names or a clear definition of \"worked on the project,\" the Licensee might accidentally hire someone who technically qualifies, leading to disputes. Consider adding a requirement that the Licensor provides a list of such employees prior to the termination date or at the time of the hire.",
+   "stop": "stop",
+   "in": 380,
+   "out": 156,
+   "tps": 52.1,
+   "secs": 3.4,
+   "seed": 2962555941,
+   "filter": [
+    "no clause text",
+    "term period: no match for \\b12\\b|\\btwelve\\b",
+    "term scope: no match for hire",
+    "term fee: no match for two"
+   ]
+  },
+  {
+   "text": "Non-Solicitation. For a period of 12 months after the agreement ends, Licensee shall not hire any Licensor employee who worked on the project. In the event of a violation of this provision, Licensee shall pay a fee equal to two months of salary for each such hire.\n\n**Notes for reviewer**\n*   **Enforceability Risk:** The term \"who worked on the project\" is vague and may render the provision unenforceable. Courts often require that non-solicitation clauses cover employees with a specific level of access to confidential information or who had a direct role in the specific project mentioned. It is recommended to replace this with \"who had material involvement in the Project\" or \"who accessed Confidential Information related to the Project.\"\n*   **Damages Cap:** A flat fee of \"two months of salary\" for *every* hire could result in damages far exceeding the actual harm caused (e.g., if a high-level executive is hired, two months of their salary might be negligible compared to the cost of retraining; conversely, hiring multiple junior staff could result in a massive aggregate penalty). This often invites a challenge under \"unconscionability\" or \"penalty\" doctrines. Consider drafting this as liquidated damages tied to actual lost revenue or setting a maximum aggregate cap (e.g., \"up to a maximum of X\").\n*   **Definition of Employee:** The term \"Licensor employee\" is undefined. Ensure the contract elsewhere defines \"employee\" clearly (e.g., full-time, part-time, contractors, consultants) to prevent ambiguity about whether the restriction applies to temporary workers or third-party vendors.\n*   **Notice Requirement:** It is highly advisable to include a mechanism for the Licensor to notify the Licensee of specific employees subject to the restriction (names, roles, dates of employment) before the restriction period begins, as the Licensee cannot reasonably know who is restricted without this list. Without this, the Licensee might inadvertently hire someone who should have been restricted, leading to costly penalties.",
+   "stop": "stop",
+   "in": 380,
+   "out": 420,
+   "tps": 51.5,
+   "secs": 8.5,
+   "seed": 2483867029,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "Non-Solicitation. For a period of 12 months after the agreement ends, Licensee shall not hire any Licensor employee who worked on the project. In the event of a violation of this provision, Licensee shall pay a fee equal to two months of salary for each such hire.\n\n**Notes for reviewer**\n*   **Enforceability Risk:** The term \"who worked on the project\" is vague and may render the provision unenforceable. Courts often require that non-solicitation clauses cover employees with a specific level of access to confidential information or who had a direct role in the specific project mentioned. It is recommended to replace this with \"who had material involvement in the Project\" or \"who accessed Confidential Information related to the Project.\"\n*   **Damages Cap:** A flat fee of \"two months of salary\" for *every* hire could result in damages far exceeding the actual harm caused (e.g., if a high-level executive is hired, two months of their salary might be negligible compared to the cost of retraining; conversely, hiring multiple junior staff could result in a massive aggregate penalty). This often invites a challenge under \"unconscionability\" or \"penalty\" doctrines. Consider drafting this as liquidated damages tied to actual lost revenue or setting a maximum aggregate cap (e.g., \"up to a maximum of X\").\n*   **Definition of Employee:** The term \"Licensor employee\" is undefined. Ensure the contract elsewhere defines \"employee\" clearly (e.g., full-time, part-time, contractors, consultants) to prevent ambiguity about whether the restriction applies to temporary workers or third-party vendors.\n*   **Notice Requirement:** It is highly advisable to include a mechanism for the Licensor to notify the Licensee of specific employees subject to the restriction (names, roles, dates of employment) before the restriction period begins, as the Licensee cannot reasonably know who is restricted without this list. Without this, the Licensee might inadvertently hire someone who should have been restricted, leading to costly penalties.",
+ "final_stop": "stop"
+}

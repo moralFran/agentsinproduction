@@ -1,0 +1,36 @@
+{
+ "id": "tr0205",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:28:02",
+ "tries": [
+  {
+   "text": "**Section X. Term and Renewal.** The initial term of this Agreement shall be 48 months. At the end of the initial term, and at the end of each successive term hereunder, this Agreement shall automatically renew for successive 24-month terms unless the Purchaser provides written notice of non-renewal at least 120 days before the end of the current term. The Fees shall increase by 6% at the commencement of each renewal term.\n\n**Notes for reviewer**\n*   **Risk:** The clause contains no cap on the 6% fee increase. Over a multi-year contract with multiple automatic renewals, cumulative increases could result in a total price increase significantly higher than the stated 6% per term, potentially exceeding the Purchaser's budget or market rates.\n*   **Recommendation:** Consider adding language to cap the cumulative increase (e.g., \"subject to a maximum cumulative increase of 50% over the initial term\") or changing the mechanism to an annual adjustment rather than a lump-sum increase at the start of every 24-month term to better reflect inflation reality.\n*   **Risk:** The notice requirement is strictly one-sided (only the Purchaser may stop renewal). This creates a mutual termination obligation in practice because the Vendor has no right to stop the renewal even if their costs have increased significantly or capacity is unavailable.\n*   **Recommendation:** Consider making the renewal right mutual by stating \"either Party may provide written notice...\" or adding a specific condition under which the Vendor can refuse renewal (e.g., \"unless the Vendor fails to provide material services during the current term\").\n*   **Risk:** There is no definition of what constitutes \"written notice\" regarding the delivery method (email, registered mail, etc.) or the deemed time of receipt, which can lead to disputes over whether the 120-day deadline was met.\n*   **Recommendation:** Specify the method of delivery (e.g., \"sent via email with confirmation of delivery\" or \"sent by certified mail\") and the method of calculating the \"end of the current term\" to avoid ambiguity.",
+   "stop": "stop",
+   "in": 411,
+   "out": 437,
+   "tps": 51.5,
+   "secs": 8.9,
+   "seed": 303841408,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Section [X]. Renewal.** The initial term of 48 months shall commence on the Effective Date. Thereafter, this Agreement shall automatically renew for successive 24-month terms. Purchaser may stop a renewal by notice given at least 120 days before the current term ends. Fees increase 6% at each renewal.\n\n**Notes for reviewer**\n*   **Risk on \"at least 120 days\":** The language \"at least 120 days\" allows the Purchaser to terminate with 180 days' notice, which provides the Seller with no protection against a premature termination (e.g., 150 days out). If the intent was to enforce a strict 120-day minimum window, the language should be changed to \"exactly 120 days\" or \"no less than 120 days.\"\n*   **Risk on unconditioned fee increase:** The clause mandates a 6% increase \"at each renewal\" without specifying the timing relative to the term start or the exact mechanism (e.g., whether the increase applies to the new term's total or just the renewal period). While this follows your instruction not to modify terms, ensure the Master Services Agreement defines \"Fees\" clearly enough that a blanket 6% increase does not inadvertently inflate amounts due under prior invoices or create ambiguity on which specific services are subject to the hike.\n*   **Risk on one-sided termination:** This provision is entirely one-sided; the Seller has no right to terminate or negotiate the renewal, and the only way to stop the renewal is for the Purchaser to give specific notice. If there is any possibility the Seller wishes to terminate early or if market conditions change, this structure is unbalanced.",
+   "stop": "stop",
+   "in": 411,
+   "out": 362,
+   "tps": 51.6,
+   "secs": 7.5,
+   "seed": 2668087567,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Section [X]. Renewal.** The initial term of 48 months shall commence on the Effective Date. Thereafter, this Agreement shall automatically renew for successive 24-month terms. Purchaser may stop a renewal by notice given at least 120 days before the current term ends. Fees increase 6% at each renewal.\n\n**Notes for reviewer**\n*   **Risk on \"at least 120 days\":** The language \"at least 120 days\" allows the Purchaser to terminate with 180 days' notice, which provides the Seller with no protection against a premature termination (e.g., 150 days out). If the intent was to enforce a strict 120-day minimum window, the language should be changed to \"exactly 120 days\" or \"no less than 120 days.\"\n*   **Risk on unconditioned fee increase:** The clause mandates a 6% increase \"at each renewal\" without specifying the timing relative to the term start or the exact mechanism (e.g., whether the increase applies to the new term's total or just the renewal period). While this follows your instruction not to modify terms, ensure the Master Services Agreement defines \"Fees\" clearly enough that a blanket 6% increase does not inadvertently inflate amounts due under prior invoices or create ambiguity on which specific services are subject to the hike.\n*   **Risk on one-sided termination:** This provision is entirely one-sided; the Seller has no right to terminate or negotiate the renewal, and the only way to stop the renewal is for the Purchaser to give specific notice. If there is any possibility the Seller wishes to terminate early or if market conditions change, this structure is unbalanced.",
+ "final_stop": "stop"
+}

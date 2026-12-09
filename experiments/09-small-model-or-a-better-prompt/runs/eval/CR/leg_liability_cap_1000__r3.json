@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_liability_cap_1000",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:00",
+ "calls": [
+  {
+   "text": "**Limitation of Liability and Indemnification**\n\nThe Vendor's total aggregate liability for all claims combined is capped at $1,000. The Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Disproportionate Liability Cap:** The cap of $1,000 for *all* claims combined (including potential intellectual property infringement, data breaches, or gross negligence) is extremely low for a B2B arrangement. If the contract value exceeds this amount significantly, this cap may render the contract unenforceable or commercially useless to the Customer in the event of a major dispute.\n*   **Unlimited Indemnity:** The indemnity provision requires the Customer to cover \"all third-party claims\" without any cap or exclusion for specific scenarios (e.g., claims arising from the Vendor's gross negligence, willful misconduct, or breach of contract). This creates a scenario where the Customer bears unlimited liability for claims that are often the Vendor's fault, which could lead to the Customer refusing to sign or seeking to carve out these exceptions during negotiation.\n*   **Interaction of Clauses:** Having a liability cap on the Vendor while requiring an unlimited indemnity from the Customer creates an imbalance. If a third party sues the Vendor for a claim arising from Customer's use, the Vendor would likely be forced to pay the full indemnity amount. If that amount exceeds the $1,000 cap, the Vendor would effectively be paying the full amount out of pocket (as the cap usually only protects the Vendor from paying the Customer, not third parties, but the structure here could still result in the Vendor absorbing significant risk relative to the cap). This structure often leads to legal arguments regarding the enforceability of the combined clauses.",
+   "stop": "stop",
+   "in": 181,
+   "out": 374,
+   "tps": 52.2,
+   "secs": 7.4,
+   "seed": 2140305449
+  }
+ ],
+ "final_text": "**Limitation of Liability and Indemnification**\n\nThe Vendor's total aggregate liability for all claims combined is capped at $1,000. The Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Disproportionate Liability Cap:** The cap of $1,000 for *all* claims combined (including potential intellectual property infringement, data breaches, or gross negligence) is extremely low for a B2B arrangement. If the contract value exceeds this amount significantly, this cap may render the contract unenforceable or commercially useless to the Customer in the event of a major dispute.\n*   **Unlimited Indemnity:** The indemnity provision requires the Customer to cover \"all third-party claims\" without any cap or exclusion for specific scenarios (e.g., claims arising from the Vendor's gross negligence, willful misconduct, or breach of contract). This creates a scenario where the Customer bears unlimited liability for claims that are often the Vendor's fault, which could lead to the Customer refusing to sign or seeking to carve out these exceptions during negotiation.\n*   **Interaction of Clauses:** Having a liability cap on the Vendor while requiring an unlimited indemnity from the Customer creates an imbalance. If a third party sues the Vendor for a claim arising from Customer's use, the Vendor would likely be forced to pay the full indemnity amount. If that amount exceeds the $1,000 cap, the Vendor would effectively be paying the full amount out of pocket (as the cap usually only protects the Vendor from paying the Customer, not third parties, but the structure here could still result in the Vendor absorbing significant risk relative to the cap). This structure often leads to legal arguments regarding the enforceability of the combined clauses.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.4,
+ "revised": false
+}

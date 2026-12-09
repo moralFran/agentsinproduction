@@ -1,0 +1,49 @@
+{
+ "id": "tr0035",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:34:04",
+ "tries": [
+  {
+   "text": "This Agreement shall have an initial term of 12 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Licensor stops the renewal by providing notice at least 120 days before the end of the current term. The Fees shall increase by 6% at the start of each renewal term.\n\n**Notes for reviewer**\nWhile the draft strictly adheres to your instructions, consider adding a mutual termination right (e.g., \"upon written notice\") for the Recipient, as current one-sided renewal termination rights can create significant imbalance and potential liability if the Licensor fails to provide the required notice. Additionally, consider adding a cap on the 6% increase (e.g., \"not to exceed 10%\") to protect against unexpected fee hikes beyond the initial projection, and include a reminder obligation to notify the Recipient of the upcoming renewal and new fees to ensure operational awareness.",
+   "stop": "stop",
+   "in": 366,
+   "out": 194,
+   "tps": 54.1,
+   "secs": 3.9,
+   "seed": 4139657327,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "This Agreement shall have an initial term of 12 months and shall automatically renew for successive 24-month terms unless the Licensor stops a renewal by giving notice at least 120 days before the current term ends. Fees shall increase by 6% at the start of each renewal term.\n\n**Notes for reviewer**\n- **Unilateral Renewal:** The clause grants the Licensor the exclusive right to stop the automatic renewal, while the Recipient has no right to stop it or negotiate a non-renewal. This creates a significant imbalance where the Recipient is locked into future terms even if the service is no longer needed or desired. You may wish to make the renewal mutual (e.g., either party may stop renewal) or add a specific clause allowing the Recipient to terminate with the same notice period.\n- **No Recipient Opt-Out:** There is no mechanism for the Recipient to prevent renewal if they wish to cancel. If the Recipient wants to stop using the services before a renewal term begins, they have no contractual right to do so under this language; they would only be able to stop the service physically, which might not release them from payment obligations for the full renewal term depending on other contract terms.\n- **Fee Increase Timing:** The fee increase applies at the *start* of the renewal term. Ensure that your billing system and the Recipient's budgeting processes are prepared to handle this retroactive or upfront increase without a transition period or proration, as this can lead to immediate cash flow shocks or invoicing disputes.\n- **Notice Delivery:** The clause states \"notice given\" but does not specify the method of delivery (e.g., email, certified mail, EDI). If the Recipient relies on a specific email address for notices and the Licensor sends notice to a different address, or if emails are lost, disputes could arise regarding whether valid notice was given. Consider specifying the required method of notice in a general \"Notices\" section or within this clause if you want to control this.\n- **No Term Extension for Grace Period:** Since there is no grace period or cure period mentioned, if the Recipient fails to pay the increased fees at the start of the term, the Licensor might immediately terminate for breach, whereas many commercial agreements allow a short period to cure non-payment. However, per your instructions, I have omitted this as it was not requested.",
+   "stop": "stop",
+   "in": 366,
+   "out": 493,
+   "tps": 53.6,
+   "secs": 9.5,
+   "seed": 3606290048,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThis Agreement shall initially commence on the Effective Date and continue for an initial term of 12 months. At the end of each term, this Agreement shall automatically renew for successive 24-month terms unless the Licensor stops the renewal by giving notice at least 120 days before the current term ends. The Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Inequitable Renewal Terms:** The provision creates a strictly one-sided renewal mechanism. The Licensor has the right to terminate the renewal with 120 days' notice, but the Requester (Licensee) has no corresponding right to terminate or opt-out of the renewal before the 24-month period concludes. This exposes the Requester to significant risk of being bound by the agreement for years without the ability to leave.\n    *   *Recommendation:* Add a clause granting the Requester the right to terminate the agreement upon providing notice at least 120 days before the current term ends, making the renewal rights mutual.\n*   **Unlimited Fee Increases:** The clause mandates a 6% increase at the start of *every* renewal term without any cap, ceiling, or mechanism to review the appropriateness of the increase. Over time, these compounded increases can become substantial.\n    *   *Recommendation:* Consider adding a cap on the total cumulative increase over a specific period (e.g., 3 years) or a cap on the annual percentage increase (e.g., \"up to 6%\").\n*   **Notice Method Not Specified:** The clause requires notice but does not specify the method (e.g., email, certified mail) or the recipient of the notice. This could lead to disputes regarding whether valid notice was actually received.\n    *   *Recommendation:* Specify the required method of delivery and the intended recipient (e.g., \"via email to [Address] or certified mail to [Address]\").\n*   **Lack of Consideration for Extension:** In some jurisdictions, extending a contract for an indefinite period (or very long periods) without fresh consideration or a specific new agreement could be unenforceable.\n    *   *Recommendation:* Add a qualifier such as \"subject to applicable law\" or \"to the extent permitted by law\" (though this was explicitly excluded by your checklist, it is a common legal safeguard in this specific context). Alternatively, acknowledge that the automatic renewal might be challenged under local statutes limiting indefinite contract extensions.",
+   "stop": "stop",
+   "in": 366,
+   "out": 527,
+   "tps": 53.6,
+   "secs": 10.1,
+   "seed": 2799057876,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "This Agreement shall have an initial term of 12 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Licensor stops the renewal by providing notice at least 120 days before the end of the current term. The Fees shall increase by 6% at the start of each renewal term.\n\n**Notes for reviewer**\nWhile the draft strictly adheres to your instructions, consider adding a mutual termination right (e.g., \"upon written notice\") for the Recipient, as current one-sided renewal termination rights can create significant imbalance and potential liability if the Licensor fails to provide the required notice. Additionally, consider adding a cap on the 6% increase (e.g., \"not to exceed 10%\") to protect against unexpected fee hikes beyond the initial projection, and include a reminder obligation to notify the Recipient of the upcoming renewal and new fees to ensure operational awareness.",
+ "final_stop": "stop"
+}

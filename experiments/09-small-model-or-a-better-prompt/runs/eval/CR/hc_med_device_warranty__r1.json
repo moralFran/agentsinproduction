@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_med_device_warranty",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:46:33",
+ "calls": [
+  {
+   "text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n**Notes for reviewer**\n*   **Risk:** The term \"immediately and permanently\" creates an absolute, unconditional voidance that leaves no room for cure periods, partial warranty retention, or assessment of the vendor's due diligence before authorization.\n*   **Recommendation:** I would suggest adding language to allow the vendor to perform necessary emergency safety interventions without penalty, or to require that the vendor obtain prior written approval before any non-OEM work is performed. Additionally, consider specifying that the voidance applies only to the specific unit affected and does not automatically void warranties on unrelated hardware or future support cycles, as this could be deemed an unconscionable or unenforceable liquidated damages clause in some jurisdictions.",
+   "stop": "stop",
+   "in": 159,
+   "out": 179,
+   "tps": 52.5,
+   "secs": 3.6,
+   "seed": 3400912848
+  }
+ ],
+ "final_text": "**Warranty Condition:** Any service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n**Notes for reviewer**\n*   **Risk:** The term \"immediately and permanently\" creates an absolute, unconditional voidance that leaves no room for cure periods, partial warranty retention, or assessment of the vendor's due diligence before authorization.\n*   **Recommendation:** I would suggest adding language to allow the vendor to perform necessary emergency safety interventions without penalty, or to require that the vendor obtain prior written approval before any non-OEM work is performed. Additionally, consider specifying that the voidance applies only to the specific unit affected and does not automatically void warranties on unrelated hardware or future support cycles, as this could be deemed an unconscionable or unenforceable liquidated damages clause in some jurisdictions.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 3.6,
+ "revised": false
+}

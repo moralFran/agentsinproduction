@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:35:11",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Section [X]: Pricing & Scope\n\n**[X].1 Fees.** The Client shall pay the Consultant a fixed fee of eighty-five thousand U.S. dollars (US $85,000) (the \"Fee\") for the Services described in this SOW.\n\n**[X].2 Payment.** The Fee is payable in full (100%) upon signature of this SOW.\n\n**[X].3 Scope.** The scope of Services under this SOW is locked as listed in Exhibit A.\n\n**[X].4 No Refunds or Credits.** No refunds or credits will be issued for unused hours or early completion.\n\n---\n\n## Notes for reviewer\n\n1. **\"Upon signature\" is ambiguous.** The draft doesn't say whose signature starts the payment obligation, how payment is made, or by when. I'd recommend \"payable within [X] days following execution of this SOW by both parties, by [wire/ACH] to the account designated by Consultant.\" This avoids disputes over when payment was due.\n\n2. **No change mechanism for locked scope.** As written, there is no path to add or modify work under this SOW. Any additional work would need a new SOW or an amendment. If that's intended, it may be worth saying so explicitly, for example: \"Any changes to scope require a written amendment signed by both parties.\" If it isn't intended, consider adding a change-order process.\n\n3. **No refunds on termination or non-performance.** The no-refund language covers unused hours and early completion only. It doesn't address what happens if the SOW is terminated early or the Consultant fails to perform. A court or the Client may read the clause narrowly, or the governing MSA's termination and refund terms may override it. Confirm how this interacts with the MSA, and decide whether you want an express \"Fee is non-refundable in all circumstances\" statement or are comfortable with the narrower wording.\n\n4. **Expenses and taxes are not addressed.** It's unclear whether the $85,000 includes travel, out-of-pocket expenses, and applicable taxes. I'd recommend stating either \"inclusive of all expenses and taxes\" or \"exclusive of [taxes/pre-approved expenses], which will be billed separately.\"\n\n5. **Hours reference.** The phrase \"unused hours\" implies an hours estimate exists. Confirm that Exhibit A includes one. If it does, consider clarifying that the estimate is non-binding, so the Client doesn't argue the hours are a guaranteed commitment.\n\n6. **Order of precedence.** Check that the MSA's payment terms (e.g., net-30, late fees) don't conflict with 100% upfront payment. If they do, add language stating that this SOW controls on payment timing.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1215,
+   "usd": 0.025248,
+   "secs": 13.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1395,
+   "out": 135,
+   "usd": 0.00828,
+   "secs": 2.5,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Section [X]: Pricing & Scope\n\n**[X].1 Fees.** The Client shall pay the Consultant a fixed fee of eighty-five thousand U.S. dollars (US $85,000) (the \"Fee\") for the Services described in this SOW.\n\n**[X].2 Payment.** The Fee is payable in full (100%) upon signature of this SOW.\n\n**[X].3 Scope.** The scope of Services under this SOW is locked as listed in Exhibit A.\n\n**[X].4 No Refunds or Credits.** No refunds or credits will be issued for unused hours or early completion.\n\n---\n\n## Notes for reviewer\n\n1. **\"Upon signature\" is ambiguous.** The draft doesn't say whose signature starts the payment obligation, how payment is made, or by when. I'd recommend \"payable within [X] days following execution of this SOW by both parties, by [wire/ACH] to the account designated by Consultant.\" This avoids disputes over when payment was due.\n\n2. **No change mechanism for locked scope.** As written, there is no path to add or modify work under this SOW. Any additional work would need a new SOW or an amendment. If that's intended, it may be worth saying so explicitly, for example: \"Any changes to scope require a written amendment signed by both parties.\" If it isn't intended, consider adding a change-order process.\n\n3. **No refunds on termination or non-performance.** The no-refund language covers unused hours and early completion only. It doesn't address what happens if the SOW is terminated early or the Consultant fails to perform. A court or the Client may read the clause narrowly, or the governing MSA's termination and refund terms may override it. Confirm how this interacts with the MSA, and decide whether you want an express \"Fee is non-refundable in all circumstances\" statement or are comfortable with the narrower wording.\n\n4. **Expenses and taxes are not addressed.** It's unclear whether the $85,000 includes travel, out-of-pocket expenses, and applicable taxes. I'd recommend stating either \"inclusive of all expenses and taxes\" or \"exclusive of [taxes/pre-approved expenses], which will be billed separately.\"\n\n5. **Hours reference.** The phrase \"unused hours\" implies an hours estimate exists. Confirm that Exhibit A includes one. If it does, consider clarifying that the estimate is non-binding, so the Client doesn't argue the hours are a guaranteed commitment.\n\n6. **Order of precedence.** Check that the MSA's payment terms (e.g., net-30, late fees) don't conflict with 100% upfront payment. If they do, add language stating that this SOW controls on payment timing.",
+ "final_stop": "end_turn",
+ "usd": 0.033528,
+ "secs": 16.0,
+ "revised": false
+}

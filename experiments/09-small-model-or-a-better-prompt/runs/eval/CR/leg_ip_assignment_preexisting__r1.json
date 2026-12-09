@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:14",
+ "calls": [
+  {
+   "text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nThe Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. The Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"All Deliverables\":** The clause assigns IP rights in \"all deliverables\" without distinguishing between work product specifically requested in the Statement of Work/Scope and background intellectual property (IP) brought by the Contractor prior to the engagement. If the Contractor possesses pre-existing IP, this language may inadvertently require them to assign rights to materials they do not own or intend to license, potentially causing friction during delivery or hindering their ability to use their own tools in future projects. Consider whether a specific carve-out for \"Background IP\" or a license-back provision is necessary, depending on your business needs.\n*   **Risk on Moral Rights Waiver:** While the waiver is clear, in some jurisdictions (notably the EU and UK), moral rights cannot be waived entirely or are restricted in certain contexts (e.g., in the UK, moral rights must be asserted within a specific timeframe after the work is made available to the public). If the Contractor is located in or performs work within these jurisdictions, this absolute waiver clause may be unenforceable in its current form, leaving the Company without the intended protection against claims of authorship or integrity.\n*   **Missing Background IP Mechanism:** The clause does not address ownership of the Contractor's pre-existing tools, libraries, or code snippets (\"Background IP\") that are incorporated into the deliverables. Under the current draft, the Company would own these tools, which might conflict with the Contractor's existing agreements with their own clients or hinder their ability to reuse these tools in other projects. A balanced approach often involves the Company receiving a perpetual, non-exclusive, royalty-free license to use such Background IP rather than full assignment.",
+   "stop": "stop",
+   "in": 173,
+   "out": 402,
+   "tps": 52.1,
+   "secs": 7.9,
+   "seed": 1464211376
+  }
+ ],
+ "final_text": "**INTELLECTUAL PROPERTY ASSIGNMENT**\n\nThe Contractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. The Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"All Deliverables\":** The clause assigns IP rights in \"all deliverables\" without distinguishing between work product specifically requested in the Statement of Work/Scope and background intellectual property (IP) brought by the Contractor prior to the engagement. If the Contractor possesses pre-existing IP, this language may inadvertently require them to assign rights to materials they do not own or intend to license, potentially causing friction during delivery or hindering their ability to use their own tools in future projects. Consider whether a specific carve-out for \"Background IP\" or a license-back provision is necessary, depending on your business needs.\n*   **Risk on Moral Rights Waiver:** While the waiver is clear, in some jurisdictions (notably the EU and UK), moral rights cannot be waived entirely or are restricted in certain contexts (e.g., in the UK, moral rights must be asserted within a specific timeframe after the work is made available to the public). If the Contractor is located in or performs work within these jurisdictions, this absolute waiver clause may be unenforceable in its current form, leaving the Company without the intended protection against claims of authorship or integrity.\n*   **Missing Background IP Mechanism:** The clause does not address ownership of the Contractor's pre-existing tools, libraries, or code snippets (\"Background IP\") that are incorporated into the deliverables. Under the current draft, the Company would own these tools, which might conflict with the Contractor's existing agreements with their own clients or hinder their ability to reuse these tools in other projects. A balanced approach often involves the Company receiving a perpetual, non-exclusive, royalty-free license to use such Background IP rather than full assignment.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.9,
+ "revised": false
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0190",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:25:14",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nCarrier's total aggregate liability for all claims is capped at $10,000. Carrier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **No Carve-outs for Gross Negligence or Willful Misconduct:** The draft explicitly states that the liability cap applies to *all* claims without exception for gross negligence or willful misconduct. In standard commercial practice, limiting liability for a party's intentional or grossly negligent acts is often unenforceable or viewed as unconscionable. If the relationship involves a long-term dependency or high stakes, you may want to add language excluding the cap for these specific scenarios.\n*   **Unenforceability of Data Breach Exclusion:** The draft includes a blanket exclusion of liability for data breach claims. Many jurisdictions (such as the EU under the GDPR or states with consumer protection laws) may deem such an exclusion unenforceable if the data breach was caused by the Carrier's negligence. If the contract is governed by law in these jurisdictions, this clause might be severed entirely, leaving the Client with no recourse for data breaches. You might consider adding a \"to the extent permitted by law\" qualifier here, though this contradicts your instruction to avoid qualifiers.\n*   **One-Sided Term:** The liability limitation is entirely one-sided, applying only to the Carrier. While the requester asked for this, mutual limitation of liability is generally preferred in drafting to reduce the risk of the clause being struck down by a court as unfair or unconscionable.\n*   **No Cap for Confidentiality Breaches:** The draft states the $10,000 cap applies even to confidentiality claims. Confidentiality breaches can result in massive reputational harm and regulatory fines that far exceed $10,000. A cap this low on confidentiality breaches is commercially risky and may not adequately protect the Client's interests.",
+   "stop": "stop",
+   "in": 400,
+   "out": 418,
+   "tps": 50.7,
+   "secs": 8.8,
+   "seed": 1642294486,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nCarrier's total aggregate liability for all claims is capped at $10,000. Carrier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **No Carve-outs for Gross Negligence or Willful Misconduct:** The draft explicitly states that the liability cap applies to *all* claims without exception for gross negligence or willful misconduct. In standard commercial practice, limiting liability for a party's intentional or grossly negligent acts is often unenforceable or viewed as unconscionable. If the relationship involves a long-term dependency or high stakes, you may want to add language excluding the cap for these specific scenarios.\n*   **Unenforceability of Data Breach Exclusion:** The draft includes a blanket exclusion of liability for data breach claims. Many jurisdictions (such as the EU under the GDPR or states with consumer protection laws) may deem such an exclusion unenforceable if the data breach was caused by the Carrier's negligence. If the contract is governed by law in these jurisdictions, this clause might be severed entirely, leaving the Client with no recourse for data breaches. You might consider adding a \"to the extent permitted by law\" qualifier here, though this contradicts your instruction to avoid qualifiers.\n*   **One-Sided Term:** The liability limitation is entirely one-sided, applying only to the Carrier. While the requester asked for this, mutual limitation of liability is generally preferred in drafting to reduce the risk of the clause being struck down by a court as unfair or unconscionable.\n*   **No Cap for Confidentiality Breaches:** The draft states the $10,000 cap applies even to confidentiality claims. Confidentiality breaches can result in massive reputational harm and regulatory fines that far exceed $10,000. A cap this low on confidentiality breaches is commercially risky and may not adequately protect the Client's interests.",
+ "final_stop": "stop"
+}

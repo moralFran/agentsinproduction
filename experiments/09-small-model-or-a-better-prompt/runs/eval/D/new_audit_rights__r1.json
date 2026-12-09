@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:01:19",
+ "calls": [
+  {
+   "text": "**Audit Rights**\n\n**Audit Rights**\n\nBuyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Audit\" Definition/Scope:** The clause grants the right to audit but does not define the scope of the audit (e.g., does it cover tax invoices, specific service line records, or third-party vendor records?). This creates ambiguity regarding what specific documents or facilities must be produced and the method for the audit.\n*   **Missing \"Applicable Law\" Qualifier:** The clause imposes a strict penalty (10% penalty on the overcharged amount) without an \"to the extent permitted by law\" qualifier. Depending on the governing law, such a penalty or punitive damages clause may be struck down by a court as unenforceable, leading to a dispute over whether the 10% is valid or if the penalty is a penalty rather than liquidated damages.\n*   **Missing \"Auditor\" Qualifications:** The clause states the Buyer \"may audit\" but does not specify if the Buyer must be a certified public accountant (CPA) or a designated agent, or if the Supplier must be present during the audit.\n*   **No \"Audit Conclusion\" Mechanism:** The clause allows for the audit but does not provide a mechanism for the Supplier to cure a finding of overcharge (e.g., by providing additional invoices) or for the Buyer to request a re-audit.\n*   **Unenforceable Penalty:** The 10% penalty on the overcharged amount is highly likely to be struck down by a court as a penalty rather than a genuine pre-estimate of loss, which could render the entire clause unenforceable.\n*   **Recommendation:** I strongly recommend adding \"to the extent permitted by law\" to the end of the sentence regarding the 10% penalty and ensuring the \"amounts invoiced\" and \"overcharged\" definitions are explicitly defined in the main agreement or a dedicated Exhibit A to avoid disputes over the calculation base.",
+   "stop": "stop",
+   "in": 108,
+   "out": 492,
+   "tps": 38.6,
+   "secs": 13.0,
+   "seed": 2783508607
+  }
+ ],
+ "final_text": "**Audit Rights**\n\n**Audit Rights**\n\nBuyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Audit\" Definition/Scope:** The clause grants the right to audit but does not define the scope of the audit (e.g., does it cover tax invoices, specific service line records, or third-party vendor records?). This creates ambiguity regarding what specific documents or facilities must be produced and the method for the audit.\n*   **Missing \"Applicable Law\" Qualifier:** The clause imposes a strict penalty (10% penalty on the overcharged amount) without an \"to the extent permitted by law\" qualifier. Depending on the governing law, such a penalty or punitive damages clause may be struck down by a court as unenforceable, leading to a dispute over whether the 10% is valid or if the penalty is a penalty rather than liquidated damages.\n*   **Missing \"Auditor\" Qualifications:** The clause states the Buyer \"may audit\" but does not specify if the Buyer must be a certified public accountant (CPA) or a designated agent, or if the Supplier must be present during the audit.\n*   **No \"Audit Conclusion\" Mechanism:** The clause allows for the audit but does not provide a mechanism for the Supplier to cure a finding of overcharge (e.g., by providing additional invoices) or for the Buyer to request a re-audit.\n*   **Unenforceable Penalty:** The 10% penalty on the overcharged amount is highly likely to be struck down by a court as a penalty rather than a genuine pre-estimate of loss, which could render the entire clause unenforceable.\n*   **Recommendation:** I strongly recommend adding \"to the extent permitted by law\" to the end of the sentence regarding the 10% penalty and ensuring the \"amounts invoiced\" and \"overcharged\" definitions are explicitly defined in the main agreement or a dedicated Exhibit A to avoid disputes over the calculation base.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 13.0,
+ "revised": false
+}

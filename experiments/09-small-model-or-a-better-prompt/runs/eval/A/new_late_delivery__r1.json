@@ -1,0 +1,26 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "A",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": null,
+ "t": "2026-12-08T20:13:03",
+ "calls": [
+  {
+   "role": "A-draft",
+   "text": "**Late Delivery.** Supplier shall deliver each order in full by the delivery date stated in the applicable purchase order (the \"**Delivery Date**\"). If Supplier fails to deliver any order in full by its Delivery Date, Supplier shall pay Buyer, as liquidated damages and not as a penalty, an amount equal to two percent (2%) of the total price of that order for each calendar day (or part thereof) from the Delivery Date until the date on which the order is delivered in full, provided that the aggregate liquidated damages payable for any single order shall not exceed thirty percent (30%) of the total price of that order. The parties agree that the damages Buyer would suffer from late delivery are difficult to estimate accurately at the time of contracting and that the amounts set forth in this Section represent a reasonable pre-estimate of such damages. Buyer may deduct or set off any amounts due under this Section from any amount payable to Supplier under any invoice issued under this Agreement, and to the extent such amounts are not so deducted, Supplier shall pay them to Buyer within thirty (30) days after Buyer's written demand.\n\n---\n\n**Drafting notes for your review:**\n\n- **Enforceability:** Liquidated damages are generally enforceable only if they are a reasonable pre-estimate of loss rather than a penalty. The \"reasonable pre-estimate\" language helps, but it won't save a rate that a court finds disproportionate. A 2% daily rate is on the higher end, so consider documenting why it reflects Buyer's actual exposure (for example, production-line downtime).\n- **Exclusive remedy:** The clause is silent on whether these damages are Buyer's *sole* remedy for delay. Suppliers will often push for exclusivity. If you want to keep termination or cover rights once the 30% cap is reached, say so expressly.\n- **Force majeure / Buyer-caused delay:** Consider whether delays caused by Buyer or by force majeure events should be carved out. Suppliers will likely ask for this.\n- **Partial deliveries:** As drafted, damages run on the *full* order price until the order is delivered in full. If you'd prefer them to apply only to the undelivered portion, adjust accordingly.\n\nHave local counsel review this clause against the governing law of your agreement.",
+   "stop": "end_turn",
+   "in": 126,
+   "out": 880,
+   "usd": 0.018104,
+   "secs": 8.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier shall deliver each order in full by the delivery date stated in the applicable purchase order (the \"**Delivery Date**\"). If Supplier fails to deliver any order in full by its Delivery Date, Supplier shall pay Buyer, as liquidated damages and not as a penalty, an amount equal to two percent (2%) of the total price of that order for each calendar day (or part thereof) from the Delivery Date until the date on which the order is delivered in full, provided that the aggregate liquidated damages payable for any single order shall not exceed thirty percent (30%) of the total price of that order. The parties agree that the damages Buyer would suffer from late delivery are difficult to estimate accurately at the time of contracting and that the amounts set forth in this Section represent a reasonable pre-estimate of such damages. Buyer may deduct or set off any amounts due under this Section from any amount payable to Supplier under any invoice issued under this Agreement, and to the extent such amounts are not so deducted, Supplier shall pay them to Buyer within thirty (30) days after Buyer's written demand.\n\n---\n\n**Drafting notes for your review:**\n\n- **Enforceability:** Liquidated damages are generally enforceable only if they are a reasonable pre-estimate of loss rather than a penalty. The \"reasonable pre-estimate\" language helps, but it won't save a rate that a court finds disproportionate. A 2% daily rate is on the higher end, so consider documenting why it reflects Buyer's actual exposure (for example, production-line downtime).\n- **Exclusive remedy:** The clause is silent on whether these damages are Buyer's *sole* remedy for delay. Suppliers will often push for exclusivity. If you want to keep termination or cover rights once the 30% cap is reached, say so expressly.\n- **Force majeure / Buyer-caused delay:** Consider whether delays caused by Buyer or by force majeure events should be carved out. Suppliers will likely ask for this.\n- **Partial deliveries:** As drafted, damages run on the *full* order price until the order is delivered in full. If you'd prefer them to apply only to the undelivered portion, adjust accordingly.\n\nHave local counsel review this clause against the governing law of your agreement.",
+ "final_stop": "end_turn",
+ "usd": 0.018104,
+ "secs": 8.4,
+ "revised": false
+}

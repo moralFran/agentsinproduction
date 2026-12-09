@@ -1,0 +1,23 @@
+{
+ "id": "tr0226",
+ "family": "confidentiality",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:04:46",
+ "tries": [
+  {
+   "text": "**Confidentiality**\n\nClient shall keep confidential all information Vendor shares, marked or not. This obligation shall last 7 years after termination. Client must return or destroy all copies within 10 days of Vendor's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a unilateral confidentiality obligation on the Client regarding information shared by the Vendor, but it does not define \"Confidential Information\" or \"information Vendor shares.\" Without a specific definition, the scope of what must be kept confidential is ambiguous, which could lead to disputes over what qualifies as confidential.\n*   **Recommendation:** Consider adding a brief definition of the covered information (e.g., \"non-public information relating to Vendor's business, technology, or customers\") before the first sentence to ensure clarity on the subject matter, while maintaining the one-sided nature requested.\n*   **Risk:** The destruction/return requirement (\"within 10 days\") may be operationally difficult if the Client has made copies to multiple employees or embedded the information into their own standard software or templates. Strict adherence to a 10-day window for full destruction of all copies (including fragments or derived works) could be unenforceable or cause business disruption.\n*   **Recommendation:** You may wish to consider adding a fallback provision for information that cannot be physically destroyed (e.g., \"to the extent permitted by law\" or \"upon Vendor's written confirmation that the information no longer needs to be retained\"), though this contradicts your instruction to avoid such qualifiers. Alternatively, consider if the 10-day timeline is practical for your specific operational workflow.",
+   "stop": "stop",
+   "in": 342,
+   "out": 334,
+   "tps": 52.3,
+   "secs": 6.7,
+   "seed": 1027852022,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Confidentiality**\n\nClient shall keep confidential all information Vendor shares, marked or not. This obligation shall last 7 years after termination. Client must return or destroy all copies within 10 days of Vendor's request.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a unilateral confidentiality obligation on the Client regarding information shared by the Vendor, but it does not define \"Confidential Information\" or \"information Vendor shares.\" Without a specific definition, the scope of what must be kept confidential is ambiguous, which could lead to disputes over what qualifies as confidential.\n*   **Recommendation:** Consider adding a brief definition of the covered information (e.g., \"non-public information relating to Vendor's business, technology, or customers\") before the first sentence to ensure clarity on the subject matter, while maintaining the one-sided nature requested.\n*   **Risk:** The destruction/return requirement (\"within 10 days\") may be operationally difficult if the Client has made copies to multiple employees or embedded the information into their own standard software or templates. Strict adherence to a 10-day window for full destruction of all copies (including fragments or derived works) could be unenforceable or cause business disruption.\n*   **Recommendation:** You may wish to consider adding a fallback provision for information that cannot be physically destroyed (e.g., \"to the extent permitted by law\" or \"upon Vendor's written confirmation that the information no longer needs to be retained\"), though this contradicts your instruction to avoid such qualifiers. Alternatively, consider if the 10-day timeline is practical for your specific operational workflow.",
+ "final_stop": "stop"
+}

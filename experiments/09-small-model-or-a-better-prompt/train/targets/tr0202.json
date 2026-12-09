@@ -1,0 +1,23 @@
+{
+ "id": "tr0202",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:27:27",
+ "tries": [
+  {
+   "text": "**Data Processing Clause**\n\nThe Supplier shall retain the Buyer's logs for a period of six (6) months thereafter deleting them. The Supplier shall retain anonymised statistics derived from the logs in perpetuity and shall be entitled to use such anonymised statistics for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Any Purpose\":** The term allowing the Supplier to use anonymised statistics for \"any purpose\" is exceptionally broad and creates significant reputational and compliance risks, as it could theoretically include secondary uses unrelated to the software service or even sensitive contexts. I recommend narrowing this to \"purposes related to the Service\" or \"business purposes\" to align with standard industry practice and limit potential liability.\n*   **Risk on \"In Perpetuity\":** Retaining data \"forever\" (in perpetuity) without a specific legal carve-out exposes the Supplier to regulatory risks, as data retention laws (such as GDPR) often impose maximum retention periods or require periodic reviews of data necessity. I recommend adding a qualifier such as \"unless required to be retained longer by applicable law\" or \"until such time as they are no longer required for the purposes set out above.\"\n*   **Missing Definition:** The draft assumes the Buyer and Supplier agree on what constitutes \"logs\" and \"anonymised statistics\" without defining them. Without clear definitions, there is a high risk of dispute regarding what data falls into these categories. I recommend adding a definitions section for these terms.\n*   **Missing Controller/Processor Designation:** The clause describes actions (keeping, deleting, using) but does not explicitly state whether the Supplier acts as a Data Processor or a joint Data Controller for the logs and statistics. This distinction is critical for determining liability and the scope of the Supplier's obligations under data protection laws.",
+   "stop": "stop",
+   "in": 356,
+   "out": 371,
+   "tps": 51.5,
+   "secs": 7.6,
+   "seed": 4288078891,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Processing Clause**\n\nThe Supplier shall retain the Buyer's logs for a period of six (6) months thereafter deleting them. The Supplier shall retain anonymised statistics derived from the logs in perpetuity and shall be entitled to use such anonymised statistics for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Any Purpose\":** The term allowing the Supplier to use anonymised statistics for \"any purpose\" is exceptionally broad and creates significant reputational and compliance risks, as it could theoretically include secondary uses unrelated to the software service or even sensitive contexts. I recommend narrowing this to \"purposes related to the Service\" or \"business purposes\" to align with standard industry practice and limit potential liability.\n*   **Risk on \"In Perpetuity\":** Retaining data \"forever\" (in perpetuity) without a specific legal carve-out exposes the Supplier to regulatory risks, as data retention laws (such as GDPR) often impose maximum retention periods or require periodic reviews of data necessity. I recommend adding a qualifier such as \"unless required to be retained longer by applicable law\" or \"until such time as they are no longer required for the purposes set out above.\"\n*   **Missing Definition:** The draft assumes the Buyer and Supplier agree on what constitutes \"logs\" and \"anonymised statistics\" without defining them. Without clear definitions, there is a high risk of dispute regarding what data falls into these categories. I recommend adding a definitions section for these terms.\n*   **Missing Controller/Processor Designation:** The clause describes actions (keeping, deleting, using) but does not explicitly state whether the Supplier acts as a Data Processor or a joint Data Controller for the logs and statistics. This distinction is critical for determining liability and the scope of the Supplier's obligations under data protection laws.",
+ "final_stop": "stop"
+}

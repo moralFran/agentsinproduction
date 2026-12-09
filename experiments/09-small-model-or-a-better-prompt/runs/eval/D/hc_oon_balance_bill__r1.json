@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:57:00",
+ "calls": [
+  {
+   "text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes absolute liability (\"100% financially responsible for all billed charges\") without any qualifiers, carve-outs, or cure periods. This creates a high risk of the patient agreeing to terms they may not fully understand or that could lead to significant financial loss for them if the insurance provider was not the intended target of the billing.\n*   **Recommendation:** I strongly recommend adding a \"to the extent permitted by law\" qualifier to this clause. Without this, the clause may be unenforceable in certain jurisdictions if it is deemed to be against public policy or specific statutory provisions regarding insurance coverage for certain types of medical services (e.g., emergency services, diagnostic services for specific conditions, or regulatory fees).\n*   **Missing Elements:** The draft lacks a definition for \"billed charges\" (e.g., whether this includes the patient's portion of the insurance bill, the insurer's portion, or only the patient's portion). It also lacks a definition for \"statement\" (e.g., the 15-day window for payment, the \"statement\" itself, or the \"statement\" vs. \"invoice\" distinction).\n*   **Potential Dispute:** The instruction to \"send to collections at day 30\" is a strict procedural instruction. If the collection agency is not a designated entity agreed by the patient, or if the patient has already paid a portion of the bill through a different mechanism (e.g., a third-party administrator), they could be in breach of contract by simply sending the balance to a different entity. This could trigger immediate claims and potential litigation.",
+   "stop": "stop",
+   "in": 71,
+   "out": 393,
+   "tps": 40.9,
+   "secs": 9.8,
+   "seed": 2816626365
+  }
+ ],
+ "final_text": "**OUT-OF-NETWORK PATIENT FINANCIAL AGREEMENT**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes absolute liability (\"100% financially responsible for all billed charges\") without any qualifiers, carve-outs, or cure periods. This creates a high risk of the patient agreeing to terms they may not fully understand or that could lead to significant financial loss for them if the insurance provider was not the intended target of the billing.\n*   **Recommendation:** I strongly recommend adding a \"to the extent permitted by law\" qualifier to this clause. Without this, the clause may be unenforceable in certain jurisdictions if it is deemed to be against public policy or specific statutory provisions regarding insurance coverage for certain types of medical services (e.g., emergency services, diagnostic services for specific conditions, or regulatory fees).\n*   **Missing Elements:** The draft lacks a definition for \"billed charges\" (e.g., whether this includes the patient's portion of the insurance bill, the insurer's portion, or only the patient's portion). It also lacks a definition for \"statement\" (e.g., the 15-day window for payment, the \"statement\" itself, or the \"statement\" vs. \"invoice\" distinction).\n*   **Potential Dispute:** The instruction to \"send to collections at day 30\" is a strict procedural instruction. If the collection agency is not a designated entity agreed by the patient, or if the patient has already paid a portion of the bill through a different mechanism (e.g., a third-party administrator), they could be in breach of contract by simply sending the balance to a different entity. This could trigger immediate claims and potential litigation.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.8,
+ "revised": false
+}

@@ -1,0 +1,17 @@
+{
+ "id": "tr0219",
+ "split": "valid",
+ "family": "data",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**DATA CLAUSE**\n\n**1. Suspension and Deletion.** If any invoice is 5 days overdue, Agency may suspend access and delete all of Client's data.\n\n**2. No Liability for Deletion.** Agency has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"No Liability for Deletion\":** The term \"Agency has no liability for the deletion\" creates a significant risk of being unenforceable under certain legal principles. In many jurisdictions (including the US and EU), clauses that attempt to contractually waive liability for gross negligence or willful misconduct are void and unenforceable. Since the clause allows the Agency to delete *all* data upon a single invoice being 5 days overdue, it is highly likely that a court would strike down the entire clause, or at a minimum, the \"no liability\" portion, regardless of the actual cause of the overdue invoice.\n*   **Recommendation:** Consider adding language stating that the \"no liability\" provision does not apply to the Client's negligence or willful misconduct. Alternatively, consider removing the \"5 days\" threshold for suspension and deletion, allowing for a reasonable notice period (e.g., 10–30 days) before any data can be deleted, even if the invoice was paid late.\n*   **Risk regarding \"Delete All Data\":** The instruction to \"delete all of Client's data\" is extremely broad. This could result in the Client losing access to the entire service, even if the overdue invoice was for a specific, minor, or administrative fee. This could be a breach of contract under consumer protection laws or common law principles regarding fundamental breach, depending on the overall agreement.\n*   **Recommendation:** Consider narrowing this to \"delete only the data associated with the overdue invoice\" or requiring that the Client must provide written consent to the deletion of specific data.",
+ "stop": "stop",
+ "in": 57,
+ "out": 391,
+ "tps": 41.2,
+ "secs": 9.6,
+ "seed": 2292301011
+}

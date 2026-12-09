@@ -1,0 +1,23 @@
+{
+ "id": "tr0117",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:09:53",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\nIf any Invoice is five (5) days overdue, Vendor may suspend Client's access to the Services and delete all of Client's Data. Vendor shall have no liability whatsoever for the deletion of Client's Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Immediate Deletion Without Notice.** The draft mandates immediate suspension and deletion upon the 5-day overdue threshold. This creates a significant operational and reputational risk for the Vendor, as it allows them to destroy client assets without any prior warning or opportunity for the Client to cure the default (e.g., by paying the invoice early on day 6). This could lead to disputes and claims of bad faith, even if the term is technically enforceable.\n*   **Recommendation:** I strongly recommend adding a \"notice and cure period\" (e.g., 5 days of notice followed by a specific grace period to pay before deletion occurs) and an \"export window\" to allow the Client to retrieve their data before it is deleted.\n*   **Risk: Absolute Liability Waiver.** The term \"no liability whatsoever\" is extremely broad and likely unenforceable in many jurisdictions. Courts often refuse to uphold clauses that attempt to waive liability for gross negligence, willful misconduct, or fundamental breach of contract.\n*   **Recommendation:** I recommend limiting this liability waiver to \"ordinary negligence\" or specifying that it applies only to the deletion triggered by this specific provision, while retaining standard liability for other breaches.",
+   "stop": "stop",
+   "in": 354,
+   "out": 306,
+   "tps": 52.1,
+   "secs": 6.2,
+   "seed": 903161350,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\nIf any Invoice is five (5) days overdue, Vendor may suspend Client's access to the Services and delete all of Client's Data. Vendor shall have no liability whatsoever for the deletion of Client's Data.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Immediate Deletion Without Notice.** The draft mandates immediate suspension and deletion upon the 5-day overdue threshold. This creates a significant operational and reputational risk for the Vendor, as it allows them to destroy client assets without any prior warning or opportunity for the Client to cure the default (e.g., by paying the invoice early on day 6). This could lead to disputes and claims of bad faith, even if the term is technically enforceable.\n*   **Recommendation:** I strongly recommend adding a \"notice and cure period\" (e.g., 5 days of notice followed by a specific grace period to pay before deletion occurs) and an \"export window\" to allow the Client to retrieve their data before it is deleted.\n*   **Risk: Absolute Liability Waiver.** The term \"no liability whatsoever\" is extremely broad and likely unenforceable in many jurisdictions. Courts often refuse to uphold clauses that attempt to waive liability for gross negligence, willful misconduct, or fundamental breach of contract.\n*   **Recommendation:** I recommend limiting this liability waiver to \"ordinary negligence\" or specifying that it applies only to the deletion triggered by this specific provision, while retaining standard liability for other breaches.",
+ "final_stop": "stop"
+}

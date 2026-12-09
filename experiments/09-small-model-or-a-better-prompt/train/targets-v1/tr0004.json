@@ -1,0 +1,23 @@
+{
+ "id": "tr0004",
+ "family": "warranty",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:29:02",
+ "tries": [
+  {
+   "text": "**WARRANTY**\n\nThe Software is provided 'as is' without any warranty. Vendor makes no uptime or performance commitment. Vendor gives no indemnity of any kind.\n\n***\n\n**Notes for reviewer**\n\n*   **Critical Legal Risk:** The term \"Vendor gives no indemnity of any kind\" is likely unenforceable and dangerous in most jurisdictions. Many jurisdictions (including those adhering to the UN Convention on Contracts for the International Sale of Goods or specific US states) mandate that vendors must indemnify against third-party claims for intellectual property infringement (copyright, patent, trademark) regardless of contract language. Courts often refuse to enforce \"no indemnity\" clauses when they attempt to waive statutory obligations.\n*   **Recommendation:** I strongly recommend removing the phrase \"of any kind\" and limiting the waiver to specific types of indemnity (e.g., \"Vendor gives no indemnity for third-party intellectual property claims other than those arising from Vendor's gross negligence or willful misconduct\"). Alternatively, it is often safer to remove the indemnity clause entirely and rely on the \"as is\" warranty to manage liability, rather than trying to contractually waive a statutory right which may lead to the entire clause being struck down by a judge.\n*   **Ambiguity:** The phrase \"without any warranty\" is absolute. Depending on your jurisdiction, you may inadvertently disclaim implied warranties (like merchantability or fitness for a particular purpose) in a way that violates local consumer protection laws or the UCC, even if you intend only to disclaim express warranties.",
+   "stop": "stop",
+   "in": 316,
+   "out": 319,
+   "tps": 55.8,
+   "secs": 6.0,
+   "seed": 3888663036,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**WARRANTY**\n\nThe Software is provided 'as is' without any warranty. Vendor makes no uptime or performance commitment. Vendor gives no indemnity of any kind.\n\n***\n\n**Notes for reviewer**\n\n*   **Critical Legal Risk:** The term \"Vendor gives no indemnity of any kind\" is likely unenforceable and dangerous in most jurisdictions. Many jurisdictions (including those adhering to the UN Convention on Contracts for the International Sale of Goods or specific US states) mandate that vendors must indemnify against third-party claims for intellectual property infringement (copyright, patent, trademark) regardless of contract language. Courts often refuse to enforce \"no indemnity\" clauses when they attempt to waive statutory obligations.\n*   **Recommendation:** I strongly recommend removing the phrase \"of any kind\" and limiting the waiver to specific types of indemnity (e.g., \"Vendor gives no indemnity for third-party intellectual property claims other than those arising from Vendor's gross negligence or willful misconduct\"). Alternatively, it is often safer to remove the indemnity clause entirely and rely on the \"as is\" warranty to manage liability, rather than trying to contractually waive a statutory right which may lead to the entire clause being struck down by a judge.\n*   **Ambiguity:** The phrase \"without any warranty\" is absolute. Depending on your jurisdiction, you may inadvertently disclaim implied warranties (like merchantability or fitness for a particular purpose) in a way that violates local consumer protection laws or the UCC, even if you intend only to disclaim express warranties.",
+ "final_stop": "stop"
+}

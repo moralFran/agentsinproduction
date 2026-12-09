@@ -1,0 +1,17 @@
+{
+ "id": "tr0031",
+ "split": "valid",
+ "family": "intellectual property",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Intellectual Property Provision**\n\nVendor shall retain all ownership rights to all work product. Client shall be granted a non-exclusive licence to use the final deliverables internally during the term only. The licence shall terminate automatically if Client is more than 45 days late on any payment.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"automatic\" termination clause for the vendor creates a high risk of a \"clawback\" or automatic termination event without the vendor's active involvement or notice of the breach. In standard commercial practice, agreements typically require a formal notice and an opportunity to cure (e.g., 30 days) before termination occurs, or they require that the client \"fail to cure\" the breach.\n*   **Recommendation:** I strongly recommend changing \"automatically\" to \"upon written notice\" or adding a requirement for \"notice and an opportunity to cure.\" Without these, the client may be in breach of contract and lose access to the work product they paid for, which could lead to disputes over whether the vendor acted in good faith or if the client had a chance to pay.\n*   **Risk:** The term \"work product\" is used. This is a term that can be interpreted broadly in some jurisdictions to include the Vendor's background intellectual property (e.g., the Vendor's codebase, libraries, and tools) that was created for the project. Standard practice is to explicitly define \"work product\" or explicitly state it is limited to \"Client's work product\" to avoid this dispute.\n*   **Risk:** The licence is \"non-exclusive\" and \"term only.\" While the request explicitly asked for these terms, ensure the commercial intent aligns with this. If the Client is a long-term partner, \"term only\" may be a deal-breaker for them, and \"non-exclusive\" may be a deal-breaker for the Vendor if the Client is also using the work product for business purposes.",
+ "stop": "stop",
+ "in": 68,
+ "out": 400,
+ "tps": 41.1,
+ "secs": 9.9,
+ "seed": 384707297
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0315",
+ "family": "service levels",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:26:43",
+ "tries": [
+  {
+   "text": "**Service Level Provision:** Vendor targets 99.9% monthly availability. If availability is below 99.9% but at least 97%, Client gets a credit of 10% of that month's fee; below 97%, the credit is 30% instead. Credits must be claimed within 60 days after month end. Credits are Client's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Sole Remedy Risk:** The term \"Credits are Client's sole remedy for unavailability\" severely limits the Client's rights. It prevents the Client from seeking damages for any losses (e.g., business interruption, data loss, or reputational harm) that exceed the calculated credit amount. In a professional services agreement, this should typically be limited to \"sole and exclusive remedy for non-material breaches\" or expanded to allow for termination and damages in cases of material failure or repeated breaches.\n*   **Missing Definitions:** The clause references \"monthly availability\" and \"month end\" without defining how these are calculated (e.g., whether \"availability\" means uptime percentage, successful transaction rate, or response time). Without clear definitions, the Vendor could manipulate metrics to stay just above the 97% threshold, avoiding the 30% credit.\n*   **Credit Application:** The draft does not specify how the credit is applied (e.g., as a credit against future fees, a refund, or a partial refund). This can lead to disputes regarding the timing and method of reimbursement.\n*   **Repeatability:** The clause does not address what happens if the Vendor fails to cure the unavailability in subsequent months. The \"sole remedy\" language may inadvertently prevent the Client from terminating the agreement for a pattern of underperformance.\n*   **One-Sided Term:** The provision is entirely one-sided, granting the Client credits while providing the Vendor with no corresponding recourse or obligations regarding their own performance metrics.",
+   "stop": "stop",
+   "in": 388,
+   "out": 402,
+   "tps": 54.5,
+   "secs": 7.7,
+   "seed": 1132669009,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level Provision:** Vendor targets 99.9% monthly availability. If availability is below 99.9% but at least 97%, Client gets a credit of 10% of that month's fee; below 97%, the credit is 30% instead. Credits must be claimed within 60 days after month end. Credits are Client's sole remedy for unavailability.\n\n**Notes for reviewer:**\n*   **Sole Remedy Risk:** The term \"Credits are Client's sole remedy for unavailability\" severely limits the Client's rights. It prevents the Client from seeking damages for any losses (e.g., business interruption, data loss, or reputational harm) that exceed the calculated credit amount. In a professional services agreement, this should typically be limited to \"sole and exclusive remedy for non-material breaches\" or expanded to allow for termination and damages in cases of material failure or repeated breaches.\n*   **Missing Definitions:** The clause references \"monthly availability\" and \"month end\" without defining how these are calculated (e.g., whether \"availability\" means uptime percentage, successful transaction rate, or response time). Without clear definitions, the Vendor could manipulate metrics to stay just above the 97% threshold, avoiding the 30% credit.\n*   **Credit Application:** The draft does not specify how the credit is applied (e.g., as a credit against future fees, a refund, or a partial refund). This can lead to disputes regarding the timing and method of reimbursement.\n*   **Repeatability:** The clause does not address what happens if the Vendor fails to cure the unavailability in subsequent months. The \"sole remedy\" language may inadvertently prevent the Client from terminating the agreement for a pattern of underperformance.\n*   **One-Sided Term:** The provision is entirely one-sided, granting the Client credits while providing the Vendor with no corresponding recourse or obligations regarding their own performance metrics.",
+ "final_stop": "stop"
+}

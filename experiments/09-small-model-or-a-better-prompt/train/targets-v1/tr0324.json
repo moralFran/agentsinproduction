@@ -1,0 +1,35 @@
+{
+ "id": "tr0324",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:19:28",
+ "tries": [
+  {
+   "text": "This Agreement shall initially commence for a term of 6 months and shall automatically renew for successive 24-month terms unless either party gives notice of non-renewal at least 45 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 6%.\n\n**Notes for reviewer**\n*   **Fee Increase Ambiguity:** The term \"at the start of each renewal term\" creates ambiguity regarding the timing of the price hike relative to the billing cycle and potential service disruption. It is recommended to clarify whether the 6% increase applies to the entire new term's fees or only the fees for the first month of the new term, as the former could result in a disproportionately high cost for the first month compared to the rest of the term.\n*   **One-Sided Renewal:** The provision allows either party to stop the renewal, which is standard, but the fee increase is mandatory upon renewal without any mechanism for the service provider to cap the increase or for the client to negotiate it. If the market conditions change significantly, a fixed 6% increase every 24 months could become unsustainable for the provider or excessive for the client over a multi-year horizon. Consider adding a mechanism for fee adjustments based on CPI or a cap (e.g., not to exceed X% or Y% of the previous year's fees).\n*   **Legal Qualifiers:** The instruction explicitly forbids adding \"to the extent permitted by law,\" but this clause is highly susceptible to being voided by local laws regarding automatic renewal traps or price increase transparency. It may be prudent to include a \"subject to applicable law\" qualifier to ensure the clause is enforceable in all jurisdictions where the agreement is executed.\n*   **Missing Procedural Details:** The clause mentions \"notice\" but does not specify the method of delivery (e.g., email, certified mail) or the address to which the notice must be sent. Without these details, a party might argue they did not properly give notice, leading to an unintended renewal.\n*   **Missing Default Term Length:** While the initial term is defined as 6 months, the clause does not explicitly state what happens if the initial 6-month term expires and neither party gives the 45-day notice; it implies renewal by default. This is generally acceptable but could be made clearer by stating the agreement \"shall continue\" rather than just \"renews.\"",
+   "stop": "stop",
+   "in": 361,
+   "out": 497,
+   "tps": 52.0,
+   "secs": 9.9,
+   "seed": 863123061,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Draft Provision:**\n\nThe initial term of this Agreement shall be 6 months. This Agreement shall automatically renew for successive 24-month terms. Either party may stop a renewal by notice given at least 45 days before the current term ends. Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer:**\n\n*   **Risk:** The \"Notes for reviewer\" section is not included in the draft text above, as per your instructions to keep unrequested changes separate. However, please note that the draft currently contains the exact terms requested without modification.\n*   **Recommendation (for your consideration, not to be included in the final contract):** While I have adhered strictly to your instruction to not add qualifiers, it is generally advisable to include a \"subject to applicable law\" qualifier regarding the automatic renewal and termination notice. This would allow a court to deny enforcement of the automatic renewal or termination notice if it violates local consumer protection laws or statutory notice periods. Additionally, consider adding a reminder obligation (e.g., \"The Company shall remind the Client 90 days prior to expiration\") to ensure the termination notice is actually sent, as relying solely on the client to remember a 45-day deadline often leads to accidental renewals.",
+   "stop": "stop",
+   "in": 361,
+   "out": 263,
+   "tps": 52.3,
+   "secs": 5.4,
+   "seed": 151870897,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Draft Provision:**\n\nThe initial term of this Agreement shall be 6 months. This Agreement shall automatically renew for successive 24-month terms. Either party may stop a renewal by notice given at least 45 days before the current term ends. Fees shall increase by 6% at the start of each renewal term.\n\n***\n\n**Notes for reviewer:**\n\n*   **Risk:** The \"Notes for reviewer\" section is not included in the draft text above, as per your instructions to keep unrequested changes separate. However, please note that the draft currently contains the exact terms requested without modification.\n*   **Recommendation (for your consideration, not to be included in the final contract):** While I have adhered strictly to your instruction to not add qualifiers, it is generally advisable to include a \"subject to applicable law\" qualifier regarding the automatic renewal and termination notice. This would allow a court to deny enforcement of the automatic renewal or termination notice if it violates local consumer protection laws or statutory notice periods. Additionally, consider adding a reminder obligation (e.g., \"The Company shall remind the Client 90 days prior to expiration\") to ensure the termination notice is actually sent, as relying solely on the client to remember a 45-day deadline often leads to accidental renewals.",
+ "final_stop": "stop"
+}

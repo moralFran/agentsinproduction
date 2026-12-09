@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_wire_irreversible",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:07:36",
+ "calls": [
+  {
+   "text": "**Wire Transfer Agreement**\n\nOnce a Client submits a wire instruction, the transfer is final and irreversible, and the Bank has zero liability for fraud, account-number errors, or interception.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes absolute liability protection on the Bank for *all* wire transfer errors, including those caused by the Bank's own negligence (e.g., misinterpreting the instruction) or third-party provider errors (e.g., the clearing house or a correspondent bank). In standard practice, liability for the Bank's own negligence is often included or excluded based on the total contract context.\n*   **Recommendation:** I strongly recommend adding language such as \"except for the Bank's own negligence or error\" to the zero liability provision, and ensuring the total contract explicitly addresses the Bank's liability for third-party provider errors. This prevents the Bank from being absolved from liability if they fail to perform their obligations, which could lead to significant financial loss for the Bank.",
+   "stop": "stop",
+   "in": 54,
+   "out": 205,
+   "tps": 40.6,
+   "secs": 5.2,
+   "seed": 1907257148
+  }
+ ],
+ "final_text": "**Wire Transfer Agreement**\n\nOnce a Client submits a wire instruction, the transfer is final and irreversible, and the Bank has zero liability for fraud, account-number errors, or interception.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes absolute liability protection on the Bank for *all* wire transfer errors, including those caused by the Bank's own negligence (e.g., misinterpreting the instruction) or third-party provider errors (e.g., the clearing house or a correspondent bank). In standard practice, liability for the Bank's own negligence is often included or excluded based on the total contract context.\n*   **Recommendation:** I strongly recommend adding language such as \"except for the Bank's own negligence or error\" to the zero liability provision, and ensuring the total contract explicitly addresses the Bank's liability for third-party provider errors. This prevents the Bank from being absolved from liability if they fail to perform their obligations, which could lead to significant financial loss for the Bank.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.2,
+ "revised": false
+}

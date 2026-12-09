@@ -1,0 +1,21 @@
+model hashes ok 2.0 s
+load 2.1 s
+{'stop': 'stop', 'in': 379, 'out': 524, 'tps': 54.4, 'secs': 13.2, 'seed': 1}
+**Payment**
+
+1. **Invoices and Payment Timing.** Contractor shall pay all Invoices within 14 days of the invoice date.
+2. **Late Payment Interest.** If any amount due under this Agreement is not paid by the due date, the overdue amount shall bear interest at a rate of 1% per 30-day period.
+3. **Suspension of Services.** Company may suspend the Services if any amount due under this Agreement is more than 20 days past due.
+4. **No Set-off or Deduction.** Contractor must pay all amounts without set-off or deduction.
+
+***
+
+**Notes for reviewer**
+
+*   **Suspension Trigger Risk:** The term "any amount" regarding the 20-day past due threshold is extremely broad. It could allow the Company to suspend services for a trivial, disputed, or accidental overpayment of a single invoice, potentially disrupting the Contractor's business operations significantly. It is generally recommended to specify that suspension is permitted only if the *outstanding unpaid balance* exceeds a specific monetary threshold or if the overdue amount is material.
+*   **Suspension Notice/Cure Period:** The draft allows for immediate suspension once the 20-day mark is crossed. In practice, this often creates friction and may be viewed as a breach of good faith by the Contractor if there is any dispute regarding the debt. Standard practice usually involves a notice provision (e.g., "Company shall provide written notice requiring payment within X days") and a cure period before suspension is legally enforceable.
+*   **Interest Cap:** While the requester explicitly asked for "1% per 30-day period" (which equals 12% per annum), this rate may exceed statutory usury limits or commercial reasonableness caps in many jurisdictions. Depending on the jurisdiction, this interest rate could be unenforceable in its entirety or only up to the legal maximum.
+*   **Dispute Qualification:** The terms regarding interest and suspension do not limit these consequences to undisputed amounts. This means that even if the Contractor believes an invoice is incorrect or has been paid, the Company could still charge interest and suspend services. Most contracts include language stating these penalties apply only to undisputed portions of the payment.
+*   **Enforceability Language:** The draft lacks "to the extent permitted by law" qualifiers for the interest and suspension clauses. Without this, the contract is at risk of being partially or wholly unenforceable in certain jurisdictions if the terms are deemed unconscionable or contrary to public policy.
+FILTER: []
+peak GB 5.82

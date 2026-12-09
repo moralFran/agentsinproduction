@@ -1,0 +1,23 @@
+{
+ "id": "tr0150",
+ "family": "intellectual property",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:51:56",
+ "tries": [
+  {
+   "text": "**Intellectual Property**\n\n1. **Assignment.** Purchaser assigns to Seller all rights in everything it creates under the agreement, including pre-existing tools built into the deliverables.\n\n2. **Waiver of Moral Rights.** Purchaser waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Pre-existing IP:** The clause states that Purchaser assigns \"pre-existing tools built into the deliverables.\" This creates a significant risk for the Purchaser because it requires them to assign intellectual property they already own (prior to entering the agreement) to the Seller. In standard commercial practice, assignors typically retain ownership of their background IP and only assign rights in *new* works created specifically for the agreement. You may wish to rephrase this to ensure only newly created IP is assigned, unless the business strategy explicitly requires the Purchaser to permanently sell all pre-existing code/tools.\n*   **Enforceability of Moral Rights Waiver:** The clause includes a mandatory waiver of moral rights (\"Purchaser waives all moral rights\"). In many jurisdictions (e.g., EU member states, parts of Asia, and some US states like California), moral rights cannot be waived entirely or are only waivable under very specific circumstances. A blanket waiver might be unenforceable in the governing law's jurisdiction, potentially rendering that part of the clause void. You may want to consider qualifying this with \"to the extent permitted by law\" or \"subject to applicable law\" to ensure the clause is legally effective, though this contradicts your instruction not to add such qualifiers.\n*   **Missing Background IP Retention:** You explicitly requested *not* to add language regarding background IP retained by the assignor. However, the current draft forces the assignment of pre-existing tools. If the Purchaser's pre-existing tools are essential to the functionality of the deliverables, the Seller will own them exclusively, which could prevent the Purchaser from using those same tools for other clients or internal purposes in the future.",
+   "stop": "stop",
+   "in": 320,
+   "out": 409,
+   "tps": 52.6,
+   "secs": 8.1,
+   "seed": 2598653371,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Intellectual Property**\n\n1. **Assignment.** Purchaser assigns to Seller all rights in everything it creates under the agreement, including pre-existing tools built into the deliverables.\n\n2. **Waiver of Moral Rights.** Purchaser waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Pre-existing IP:** The clause states that Purchaser assigns \"pre-existing tools built into the deliverables.\" This creates a significant risk for the Purchaser because it requires them to assign intellectual property they already own (prior to entering the agreement) to the Seller. In standard commercial practice, assignors typically retain ownership of their background IP and only assign rights in *new* works created specifically for the agreement. You may wish to rephrase this to ensure only newly created IP is assigned, unless the business strategy explicitly requires the Purchaser to permanently sell all pre-existing code/tools.\n*   **Enforceability of Moral Rights Waiver:** The clause includes a mandatory waiver of moral rights (\"Purchaser waives all moral rights\"). In many jurisdictions (e.g., EU member states, parts of Asia, and some US states like California), moral rights cannot be waived entirely or are only waivable under very specific circumstances. A blanket waiver might be unenforceable in the governing law's jurisdiction, potentially rendering that part of the clause void. You may want to consider qualifying this with \"to the extent permitted by law\" or \"subject to applicable law\" to ensure the clause is legally effective, though this contradicts your instruction not to add such qualifiers.\n*   **Missing Background IP Retention:** You explicitly requested *not* to add language regarding background IP retained by the assignor. However, the current draft forces the assignment of pre-existing tools. If the Purchaser's pre-existing tools are essential to the functionality of the deliverables, the Seller will own them exclusively, which could prevent the Purchaser from using those same tools for other clients or internal purposes in the future.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:30:22",
+ "calls": [
+  {
+   "text": "**Force Majeure**\n\nIn the event of a Force Majeure Event, Vendor's performance delays are excused and shall not be liable to any further delay indefinitely. However, Customer's payment obligations shall not be excused by any Force Majeure Event.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition:** The draft assumes \"Force Majeure Event\" is clearly defined elsewhere in the agreement. If this clause is read in isolation or if the definition section is missing, the clause creates a strict liability shield for the Vendor against *any* event that could be argued as force majeure, even if the Vendor was not actually affected by the event. I recommend adding a specific definition section that explicitly states which events qualify and which do not.\n*   **Unilateral Protection:** The clause provides full protection for the Vendor against delays but imposes absolute liability on the Customer to pay even if the Vendor cannot perform. This creates a significant imbalance in risk.\n*   **Enforceability Risk:** The term \"indefinitely\" regarding the Vendor's liability is often struck down by courts as an unenforceable attempt to avoid liability for the contract term or beyond. I recommend changing this to \"for a reasonable period of time\" or \"until the delay is removed.\"\n*   **No Notice Requirements:** The draft does not include any notice or mitigation procedures. Without these, the Vendor may be liable for damages they should have prevented.",
+   "stop": "stop",
+   "in": 159,
+   "out": 298,
+   "tps": 40.3,
+   "secs": 7.6,
+   "seed": 78205232
+  }
+ ],
+ "final_text": "**Force Majeure**\n\nIn the event of a Force Majeure Event, Vendor's performance delays are excused and shall not be liable to any further delay indefinitely. However, Customer's payment obligations shall not be excused by any Force Majeure Event.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition:** The draft assumes \"Force Majeure Event\" is clearly defined elsewhere in the agreement. If this clause is read in isolation or if the definition section is missing, the clause creates a strict liability shield for the Vendor against *any* event that could be argued as force majeure, even if the Vendor was not actually affected by the event. I recommend adding a specific definition section that explicitly states which events qualify and which do not.\n*   **Unilateral Protection:** The clause provides full protection for the Vendor against delays but imposes absolute liability on the Customer to pay even if the Vendor cannot perform. This creates a significant imbalance in risk.\n*   **Enforceability Risk:** The term \"indefinitely\" regarding the Vendor's liability is often struck down by courts as an unenforceable attempt to avoid liability for the contract term or beyond. I recommend changing this to \"for a reasonable period of time\" or \"until the delay is removed.\"\n*   **No Notice Requirements:** The draft does not include any notice or mitigation procedures. Without these, the Vendor may be liable for damages they should have prevented.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.6,
+ "revised": false
+}

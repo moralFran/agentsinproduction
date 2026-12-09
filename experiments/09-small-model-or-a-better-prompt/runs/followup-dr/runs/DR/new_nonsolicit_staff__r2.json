@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:17:42",
+ "calls": [
+  {
+   "text": "**NON-SOLICITATION OF PERSONNEL**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a strict non-solicitation ban on the Client for 18 months *after* the engagement ends, but does not specify if this applies to the Client's own employees or to third parties. The current language (\"Client shall not hire... any Consultant employee who worked on Client's projects\") suggests the restriction applies to the Client's own employees, which is a very broad and aggressive term.\n*   **Recommendation:** I would suggest either removing the \"after it ends\" duration entirely (making it apply only to the engagement period) or adding language clarifying that the restriction applies only to the Client's own employees. Alternatively, consider drafting this as a \"during engagement\" clause that applies to the Client's own employees, or conversely, ensure the agreement explicitly states that the restriction applies only to the Client's own employees to avoid ambiguity.\n*   **Risk:** The placement fee definition (\"100% of that person's first-year base salary\") can lead to disputes over whether \"base salary\" includes bonuses, commissions, and benefits, and whether the salary figure is based on the employee's current draw or their full cash compensation.\n*   **Recommendation:** Consider clarifying whether \"first-year base salary\" refers to the employee's base salary only or their total cash compensation, and ensure the calculation method aligns with your company's standard practice for determining such fees.",
+   "stop": "stop",
+   "in": 196,
+   "out": 372,
+   "tps": 43.5,
+   "secs": 8.9,
+   "seed": 373418708
+  }
+ ],
+ "final_text": "**NON-SOLICITATION OF PERSONNEL**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a strict non-solicitation ban on the Client for 18 months *after* the engagement ends, but does not specify if this applies to the Client's own employees or to third parties. The current language (\"Client shall not hire... any Consultant employee who worked on Client's projects\") suggests the restriction applies to the Client's own employees, which is a very broad and aggressive term.\n*   **Recommendation:** I would suggest either removing the \"after it ends\" duration entirely (making it apply only to the engagement period) or adding language clarifying that the restriction applies only to the Client's own employees. Alternatively, consider drafting this as a \"during engagement\" clause that applies to the Client's own employees, or conversely, ensure the agreement explicitly states that the restriction applies only to the Client's own employees to avoid ambiguity.\n*   **Risk:** The placement fee definition (\"100% of that person's first-year base salary\") can lead to disputes over whether \"base salary\" includes bonuses, commissions, and benefits, and whether the salary figure is based on the employee's current draw or their full cash compensation.\n*   **Recommendation:** Consider clarifying whether \"first-year base salary\" refers to the employee's base salary only or their total cash compensation, and ensure the calculation method aligns with your company's standard practice for determining such fees.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.9,
+ "revised": false
+}

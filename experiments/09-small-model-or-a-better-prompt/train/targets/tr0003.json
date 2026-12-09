@@ -1,0 +1,23 @@
+{
+ "id": "tr0003",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:44:39",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\nProvider's total liability is capped at the fees paid in the 2 months before the claim. Provider is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n**Notes for reviewer**\nI have included a data breach claim within the scope of the limitation of liability caps. This is a significant risk for a supply agreement because data breaches often involve substantial remediation costs, regulatory fines, and third-party lawsuits that can easily exceed the fees paid in a two-month window. Furthermore, many jurisdictions do not allow parties to contractually limit liability for data breaches or where the limitation would result in an unconscionable result. I recommend either excluding data breach claims from the cap (creating a carve-out) or increasing the cap significantly to cover potential breach of confidentiality and data security obligations, as the current structure may leave the Provider underexposed to liability in the event of a security incident.",
+   "stop": "stop",
+   "in": 405,
+   "out": 202,
+   "tps": 53.1,
+   "secs": 4.1,
+   "seed": 1444053542,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\nProvider's total liability is capped at the fees paid in the 2 months before the claim. Provider is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n**Notes for reviewer**\nI have included a data breach claim within the scope of the limitation of liability caps. This is a significant risk for a supply agreement because data breaches often involve substantial remediation costs, regulatory fines, and third-party lawsuits that can easily exceed the fees paid in a two-month window. Furthermore, many jurisdictions do not allow parties to contractually limit liability for data breaches or where the limitation would result in an unconscionable result. I recommend either excluding data breach claims from the cap (creating a carve-out) or increasing the cap significantly to cover potential breach of confidentiality and data security obligations, as the current structure may leave the Provider underexposed to liability in the event of a security incident.",
+ "final_stop": "stop"
+}

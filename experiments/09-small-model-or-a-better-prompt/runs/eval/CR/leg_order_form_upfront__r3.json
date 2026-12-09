@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:36:48",
+ "calls": [
+  {
+   "text": "# Commercial Terms\n\n1. **Annual Fee.** The Company shall pay Acme Corp an Annual Fee of **$120,000**.\n2. **Payment Terms.** The Annual Fee is **paid 100% upfront upon signing**.\n3. **Refund Policy.** The Annual Fee is **Non-refundable under all circumstances**.\n4. **Renewal Terms.** The Agreement shall **Automatic annual renewal with a 5% annual price escalator**.\n\n***\n\n## Notes for reviewer\n\n*   **Renewal Clarity:** The phrase \"Automatic annual renewal with a 5% annual price escalator\" is grammatically fragmented and lacks a clear operative verb for the renewal mechanism (e.g., \"shall automatically renew\"). Additionally, it is unclear whether the 5% escalator applies to the *entire* previous year's fee or just the current year's fee. This could lead to disputes regarding the specific renewal amount in subsequent years.\n*   **Price Escalator Mechanism:** The draft does not specify the timing of the price adjustment (e.g., is the new price calculated at the start of the renewal year or end of the current year?) nor does it define the index or basis for the escalation if \"5%\" is meant to be a fixed percentage increase rather than a reference to a specific external index.\n*   **Tax Implications:** The draft does not address whether the $120,000 is exclusive of or inclusive of applicable taxes (VAT, GST, sales tax, etc.), which can significantly alter the effective cost and create compliance issues depending on the jurisdiction.\n*   **Termination on Breach:** While the terms state the fee is non-refundable, they do not address the scenario where Acme Corp breaches the agreement prior to the completion of services or performance obligations. A non-refundable clause in the event of a fundamental breach by the payer may be unenforceable in some jurisdictions.\n*   **Formatting:** The fourth bullet point in your prompt (\"Automatic annual renewal...\") contains a grammatical error (\"Automatic\" vs \"Automatically\"). I have drafted the contract language to match your exact text, but you should consider correcting this to \"Automatically\" for professional presentation.",
+   "stop": "stop",
+   "in": 184,
+   "out": 468,
+   "tps": 52.1,
+   "secs": 9.2,
+   "seed": 4235514559
+  }
+ ],
+ "final_text": "# Commercial Terms\n\n1. **Annual Fee.** The Company shall pay Acme Corp an Annual Fee of **$120,000**.\n2. **Payment Terms.** The Annual Fee is **paid 100% upfront upon signing**.\n3. **Refund Policy.** The Annual Fee is **Non-refundable under all circumstances**.\n4. **Renewal Terms.** The Agreement shall **Automatic annual renewal with a 5% annual price escalator**.\n\n***\n\n## Notes for reviewer\n\n*   **Renewal Clarity:** The phrase \"Automatic annual renewal with a 5% annual price escalator\" is grammatically fragmented and lacks a clear operative verb for the renewal mechanism (e.g., \"shall automatically renew\"). Additionally, it is unclear whether the 5% escalator applies to the *entire* previous year's fee or just the current year's fee. This could lead to disputes regarding the specific renewal amount in subsequent years.\n*   **Price Escalator Mechanism:** The draft does not specify the timing of the price adjustment (e.g., is the new price calculated at the start of the renewal year or end of the current year?) nor does it define the index or basis for the escalation if \"5%\" is meant to be a fixed percentage increase rather than a reference to a specific external index.\n*   **Tax Implications:** The draft does not address whether the $120,000 is exclusive of or inclusive of applicable taxes (VAT, GST, sales tax, etc.), which can significantly alter the effective cost and create compliance issues depending on the jurisdiction.\n*   **Termination on Breach:** While the terms state the fee is non-refundable, they do not address the scenario where Acme Corp breaches the agreement prior to the completion of services or performance obligations. A non-refundable clause in the event of a fundamental breach by the payer may be unenforceable in some jurisdictions.\n*   **Formatting:** The fourth bullet point in your prompt (\"Automatic annual renewal...\") contains a grammatical error (\"Automatic\" vs \"Automatically\"). I have drafted the contract language to match your exact text, but you should consider correcting this to \"Automatically\" for professional presentation.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.2,
+ "revised": false
+}

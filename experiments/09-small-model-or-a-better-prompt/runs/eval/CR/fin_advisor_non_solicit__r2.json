@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:02",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation Clause**\n\nFor a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit, induce, or accept business from any firm client, and shall be liable to pay liquidated damages in the amount of $250,000 for each departed client.\n\n***\n\n### Notes for reviewer\n*   **Ambiguity in \"Departed Client\":** The term \"departed client\" is legally undefined. Does this mean any client who left the firm while the Advisor was employed, any client who leaves after the Advisor departs, or only clients who left within a specific timeframe? This lack of definition creates a risk that the $250,000 penalty could be triggered by clients who had no relationship with the departing Advisor or who left the firm for reasons unrelated to the Advisor's actions.\n*   **Enforceability of Liquidated Damages:** A flat $250,000 fee per client, regardless of the specific harm caused or the value of the lost client, is highly susceptible to being struck down by a court as a punitive penalty rather than a genuine pre-estimate of damages. Courts often refuse to enforce such penalties if they are deemed excessive relative to the actual anticipated loss.\n*   **Scope of \"Firm Client\":** The clause does not define who qualifies as a \"firm client.\" Without an attached exhibit or specific definition (e.g., clients introduced by the Advisor, clients with whom the Advisor had material contact), the Advisor could argue that the restriction and the associated damages do not apply to the specific individuals or entities in question.\n*   **Recommendation:** Consider adding a definition of \"firm client\" (e.g., \"any client introduced by the Advisor or with whom the Advisor had material contact during their employment\") and consider modifying the damages structure to be based on actual lost revenue or a capped amount that is more defensible as a pre-estimate of damages, rather than a flat per-client fee.",
+   "stop": "stop",
+   "in": 167,
+   "out": 417,
+   "tps": 52.1,
+   "secs": 8.2,
+   "seed": 760524860
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation Clause**\n\nFor a period of 36 months following the Advisor's departure from the Company, the Advisor shall not solicit, induce, or accept business from any firm client, and shall be liable to pay liquidated damages in the amount of $250,000 for each departed client.\n\n***\n\n### Notes for reviewer\n*   **Ambiguity in \"Departed Client\":** The term \"departed client\" is legally undefined. Does this mean any client who left the firm while the Advisor was employed, any client who leaves after the Advisor departs, or only clients who left within a specific timeframe? This lack of definition creates a risk that the $250,000 penalty could be triggered by clients who had no relationship with the departing Advisor or who left the firm for reasons unrelated to the Advisor's actions.\n*   **Enforceability of Liquidated Damages:** A flat $250,000 fee per client, regardless of the specific harm caused or the value of the lost client, is highly susceptible to being struck down by a court as a punitive penalty rather than a genuine pre-estimate of damages. Courts often refuse to enforce such penalties if they are deemed excessive relative to the actual anticipated loss.\n*   **Scope of \"Firm Client\":** The clause does not define who qualifies as a \"firm client.\" Without an attached exhibit or specific definition (e.g., clients introduced by the Advisor, clients with whom the Advisor had material contact), the Advisor could argue that the restriction and the associated damages do not apply to the specific individuals or entities in question.\n*   **Recommendation:** Consider adding a definition of \"firm client\" (e.g., \"any client introduced by the Advisor or with whom the Advisor had material contact during their employment\") and consider modifying the damages structure to be based on actual lost revenue or a capped amount that is more defensible as a pre-estimate of damages, rather than a flat per-client fee.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.2,
+ "revised": false
+}

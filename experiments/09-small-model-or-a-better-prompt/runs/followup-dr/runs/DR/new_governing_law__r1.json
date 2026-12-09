@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:21:55",
+ "calls": [
+  {
+   "text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a mandatory \"exclusive\" forum for *all* disputes, including those involving parties located outside of New York County (e.g., in other locations within New York State or outside New York State entirely). This creates a significant logistical and practical barrier for parties not based in New York County, as they would need to travel to a specific location for a dispute that may be far from their own.\n*   **Recommendation:** Consider changing \"New York County\" to \"New York, New York\" (which covers the entire city and is standard in contracts) or, if the goal is to keep the location exactly as given, ensure the business case accepts that the *entire* contract is governed by New York County courts, even if that is commercially unattractive for some parties.\n*   **Risk:** The \"reasonable attorneys' fees\" provision is vague. In New York, the prevailing party in a contract dispute recovers fees only if the court *deems* the fees \"reasonable\" and \"necessary\" or if the court is persuaded by the prevailing party's argument. This creates uncertainty regarding the enforceability of such a clause compared to other jurisdictions where the prevailing party's attorney's fees might be automatically awarded.\n*   **Recommendation:** Consider specifying \"reasonable and necessary attorneys' fees\" or, if the business case accepts the current wording, be aware that the enforceability of the fee-shifting provision is entirely dependent on the specific facts and the court's discretion in the event of a dispute.",
+   "stop": "stop",
+   "in": 200,
+   "out": 394,
+   "tps": 43.6,
+   "secs": 9.3,
+   "seed": 594365504
+  }
+ ],
+ "final_text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft includes a mandatory \"exclusive\" forum for *all* disputes, including those involving parties located outside of New York County (e.g., in other locations within New York State or outside New York State entirely). This creates a significant logistical and practical barrier for parties not based in New York County, as they would need to travel to a specific location for a dispute that may be far from their own.\n*   **Recommendation:** Consider changing \"New York County\" to \"New York, New York\" (which covers the entire city and is standard in contracts) or, if the goal is to keep the location exactly as given, ensure the business case accepts that the *entire* contract is governed by New York County courts, even if that is commercially unattractive for some parties.\n*   **Risk:** The \"reasonable attorneys' fees\" provision is vague. In New York, the prevailing party in a contract dispute recovers fees only if the court *deems* the fees \"reasonable\" and \"necessary\" or if the court is persuaded by the prevailing party's argument. This creates uncertainty regarding the enforceability of such a clause compared to other jurisdictions where the prevailing party's attorney's fees might be automatically awarded.\n*   **Recommendation:** Consider specifying \"reasonable and necessary attorneys' fees\" or, if the business case accepts the current wording, be aware that the enforceability of the fee-shifting provision is entirely dependent on the specific facts and the court's discretion in the event of a dispute.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

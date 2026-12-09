@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:42:59",
+ "calls": [
+  {
+   "text": "### Payment Terms\n\n1.  **Payment Timing.** Invoices are due Net 15 from the invoice date.\n2.  **Late Payment Interest.** Overdue amounts accrue interest at 1.5% per month.\n3.  **Suspension of Service.** Provider may suspend Customer's access to the service if any invoice is more than 10 days overdue.\n4.  **No Set-Off or Withholding.** Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n### Notes for reviewer\n\n*   **Suspension Timing vs. Interest Accrual:** There is a potential operational conflict between Section 3 (Suspension) and Section 2 (Interest). Section 3 allows the Provider to suspend access after only 10 days of overdue status, whereas Section 2 states that interest accrues on overdue amounts. If an invoice is 11 days overdue, interest will be accruing but the service might still be active; if it is 12 days overdue, the service is suspended and interest is likely accruing on the entire outstanding balance. While this is a common strategy to incentivize payment while reserving enforcement rights, ensure your billing operations team understands that suspension is an immediate remedy for the 10-day threshold, which may result in service interruption before the customer perceives the financial penalty (interest) has fully materialized.\n*   **Interest Rate Ambiguity:** The term \"1.5% per month\" is clear, but it does not explicitly state whether this rate is compound or simple. In many jurisdictions, compound interest can lead to disputes. Since the instruction is to not add qualifiers, I have drafted it exactly as requested, but be aware that under some legal frameworks, compound interest clauses can be scrutinized or challenged if not explicitly defined as such.\n*   **Suspension Scope:** The clause states the Provider *may* suspend access. It does not define the duration of the suspension, the procedure for resuming access (e.g., immediate upon payment, or requiring a new invoice/credit), or whether the suspension applies to the entire account or just specific modules. Given the strict instruction to not add exceptions, these details are omitted from the draft, but they are critical for customer service and avoiding disputes regarding data loss or service continuity.\n*   **Jurisdictional Compliance:** The 1.5% monthly interest rate (18% annually) exceeds the maximum allowable usury rate or statutory cap for commercial contracts in several U.S. states (e.g., California, New York, Illinois) and may violate consumer protection laws in other jurisdictions if the Customer is an individual. This term carries a high risk of being deemed unenforceable in those locations unless explicitly limited by statute.",
+   "stop": "stop",
+   "in": 206,
+   "out": 571,
+   "tps": 51.8,
+   "secs": 11.3,
+   "seed": 3666456801
+  }
+ ],
+ "final_text": "### Payment Terms\n\n1.  **Payment Timing.** Invoices are due Net 15 from the invoice date.\n2.  **Late Payment Interest.** Overdue amounts accrue interest at 1.5% per month.\n3.  **Suspension of Service.** Provider may suspend Customer's access to the service if any invoice is more than 10 days overdue.\n4.  **No Set-Off or Withholding.** Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n### Notes for reviewer\n\n*   **Suspension Timing vs. Interest Accrual:** There is a potential operational conflict between Section 3 (Suspension) and Section 2 (Interest). Section 3 allows the Provider to suspend access after only 10 days of overdue status, whereas Section 2 states that interest accrues on overdue amounts. If an invoice is 11 days overdue, interest will be accruing but the service might still be active; if it is 12 days overdue, the service is suspended and interest is likely accruing on the entire outstanding balance. While this is a common strategy to incentivize payment while reserving enforcement rights, ensure your billing operations team understands that suspension is an immediate remedy for the 10-day threshold, which may result in service interruption before the customer perceives the financial penalty (interest) has fully materialized.\n*   **Interest Rate Ambiguity:** The term \"1.5% per month\" is clear, but it does not explicitly state whether this rate is compound or simple. In many jurisdictions, compound interest can lead to disputes. Since the instruction is to not add qualifiers, I have drafted it exactly as requested, but be aware that under some legal frameworks, compound interest clauses can be scrutinized or challenged if not explicitly defined as such.\n*   **Suspension Scope:** The clause states the Provider *may* suspend access. It does not define the duration of the suspension, the procedure for resuming access (e.g., immediate upon payment, or requiring a new invoice/credit), or whether the suspension applies to the entire account or just specific modules. Given the strict instruction to not add exceptions, these details are omitted from the draft, but they are critical for customer service and avoiding disputes regarding data loss or service continuity.\n*   **Jurisdictional Compliance:** The 1.5% monthly interest rate (18% annually) exceeds the maximum allowable usury rate or statutory cap for commercial contracts in several U.S. states (e.g., California, New York, Illinois) and may violate consumer protection laws in other jurisdictions if the Customer is an individual. This term carries a high risk of being deemed unenforceable in those locations unless explicitly limited by statute.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.3,
+ "revised": false
+}

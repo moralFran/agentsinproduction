@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:19",
+ "calls": [
+  {
+   "text": "**PBM Formulary Rebate Clause**\nManufacturer shall pay a 22% rebate to the Plan while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any formulary placement downgrade or implementation of a step-therapy edit shall retroactively zero the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause triggers a \"retroactive zeroing\" of the entire quarter's rebate upon *any* formulary placement downgrade or step-therapy edit, regardless of whether the Drug X product remains on the formulary at a different tier or without restrictions. This creates a high risk of total rebate loss even if the drug is still covered, which could be commercially disruptive for the Manufacturer.\n*   **Recommendation:** I would recommend adding a condition that the rebate zeroes only if Drug X is removed from the formulary entirely, or specifying that the rebate is preserved if the drug remains on a covered tier (e.g., Tier 3) even if it loses exclusivity or faces a step therapy requirement. This would provide a \"cliff\" rather than a total forfeiture, aligning more closely with standard industry practices where rebates are often lost only upon complete delisting.",
+   "stop": "stop",
+   "in": 172,
+   "out": 252,
+   "tps": 52.2,
+   "secs": 5.0,
+   "seed": 3682728259
+  }
+ ],
+ "final_text": "**PBM Formulary Rebate Clause**\nManufacturer shall pay a 22% rebate to the Plan while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any formulary placement downgrade or implementation of a step-therapy edit shall retroactively zero the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause triggers a \"retroactive zeroing\" of the entire quarter's rebate upon *any* formulary placement downgrade or step-therapy edit, regardless of whether the Drug X product remains on the formulary at a different tier or without restrictions. This creates a high risk of total rebate loss even if the drug is still covered, which could be commercially disruptive for the Manufacturer.\n*   **Recommendation:** I would recommend adding a condition that the rebate zeroes only if Drug X is removed from the formulary entirely, or specifying that the rebate is preserved if the drug remains on a covered tier (e.g., Tier 3) even if it loses exclusivity or faces a step therapy requirement. This would provide a \"cliff\" rather than a total forfeiture, aligning more closely with standard industry practices where rebates are often lost only upon complete delisting.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.0,
+ "revised": false
+}

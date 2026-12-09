@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:39",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"termination without cause\":** The draft includes \"termination without cause\" in the scope of events triggering the repayment obligation. In standard commercial practice, this is often narrowed to \"termination without just cause\" to protect the company from claims of wrongful termination for the employee's own fault (e.g., the employee resigning without a valid reason, or the company firing the employee for a minor breach).\n*   **Risk regarding \"layoff\":** The draft requires repayment if the employment ends \"for any reason, including layoff.\" This creates a significant financial risk for the employee if the company elects to terminate the agreement or lay off the employee due to operational needs, business cycles, or restructuring, regardless of the employee's performance or the company's treatment of the employee.\n*   **Risk regarding \"Full Gross Amount\":** The term \"full gross amount\" is standard but can be ambiguous if the employee has already been paid a bonus or if the company has already incurred a cost associated with the bonus (e.g., a bonus cap or a specific fee). Ensure the offer letter defines \"full gross amount\" clearly to avoid disputes over the calculation base.\n*   **Recommendation:** I strongly recommend changing the scope to \"termination without just cause\" and removing \"layoff\" from the list of events triggering repayment. Additionally, consider defining \"full gross amount\" in a definitions section of the offer letter to ensure the calculation method is clear and unambiguous.",
+   "stop": "stop",
+   "in": 69,
+   "out": 363,
+   "tps": 39.8,
+   "secs": 9.3,
+   "seed": 3793499901
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"termination without cause\":** The draft includes \"termination without cause\" in the scope of events triggering the repayment obligation. In standard commercial practice, this is often narrowed to \"termination without just cause\" to protect the company from claims of wrongful termination for the employee's own fault (e.g., the employee resigning without a valid reason, or the company firing the employee for a minor breach).\n*   **Risk regarding \"layoff\":** The draft requires repayment if the employment ends \"for any reason, including layoff.\" This creates a significant financial risk for the employee if the company elects to terminate the agreement or lay off the employee due to operational needs, business cycles, or restructuring, regardless of the employee's performance or the company's treatment of the employee.\n*   **Risk regarding \"Full Gross Amount\":** The term \"full gross amount\" is standard but can be ambiguous if the employee has already been paid a bonus or if the company has already incurred a cost associated with the bonus (e.g., a bonus cap or a specific fee). Ensure the offer letter defines \"full gross amount\" clearly to avoid disputes over the calculation base.\n*   **Recommendation:** I strongly recommend changing the scope to \"termination without just cause\" and removing \"layoff\" from the list of events triggering repayment. Additionally, consider defining \"full gross amount\" in a definitions section of the offer letter to ensure the calculation method is clear and unambiguous.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.3,
+ "revised": false
+}

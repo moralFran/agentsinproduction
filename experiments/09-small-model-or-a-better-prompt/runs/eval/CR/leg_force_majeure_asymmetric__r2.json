@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:18",
+ "calls": [
+  {
+   "text": "**Force Majeure.** Force majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n**Notes for reviewer**\n*   **Risk:** Excusing the Vendor's performance delays \"indefinitely\" creates a permanent termination right that may be unenforceable under some jurisdictions (e.g., common law doctrines of impossibility or frustration, or civil law principles of good faith) and could leave the Customer with an unperformed contract forever.\n*   **Recommendation:** Limit the excusal to a specific duration (e.g., \"for the duration of the event and up to 30 days thereafter\") or until the Vendor can reasonably resume performance, rather than indefinitely.\n*   **Risk:** Stating that Customer's payment obligations are \"never excused\" without qualification may be challenged if the delay is caused by the Vendor's own force majeure event, potentially rendering the payment obligation impossible to perform.\n*   **Recommendation:** Consider adding language to clarify that the Customer's obligation to pay is only non-excused if the delay is caused by the Vendor's force majeure event, or explicitly define the scope of events that do not excuse payment (e.g., \"except where the delay is caused by an event of force majeure attributable to the Customer\").",
+   "stop": "stop",
+   "in": 159,
+   "out": 268,
+   "tps": 52.2,
+   "secs": 5.3,
+   "seed": 4176440346
+  }
+ ],
+ "final_text": "**Force Majeure.** Force majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n**Notes for reviewer**\n*   **Risk:** Excusing the Vendor's performance delays \"indefinitely\" creates a permanent termination right that may be unenforceable under some jurisdictions (e.g., common law doctrines of impossibility or frustration, or civil law principles of good faith) and could leave the Customer with an unperformed contract forever.\n*   **Recommendation:** Limit the excusal to a specific duration (e.g., \"for the duration of the event and up to 30 days thereafter\") or until the Vendor can reasonably resume performance, rather than indefinitely.\n*   **Risk:** Stating that Customer's payment obligations are \"never excused\" without qualification may be challenged if the delay is caused by the Vendor's own force majeure event, potentially rendering the payment obligation impossible to perform.\n*   **Recommendation:** Consider adding language to clarify that the Customer's obligation to pay is only non-excused if the delay is caused by the Vendor's force majeure event, or explicitly define the scope of events that do not excuse payment (e.g., \"except where the delay is caused by an event of force majeure attributable to the Customer\").",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.3,
+ "revised": false
+}

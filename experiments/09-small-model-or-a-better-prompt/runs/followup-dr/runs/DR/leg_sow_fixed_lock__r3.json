@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:20:49",
+ "calls": [
+  {
+   "text": "**Pricing & Scope**\n\n**Pricing**\n\nThe Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**Scope**\n\nThe Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"Scope\" term is absolute (\"locked as listed in Exhibit A\") without a mechanism for the Company to request changes. If the business needs to modify the scope (e.g., adding new services, reducing scope, or changing deliverables) after the contract is signed, the Company would be unable to do so without terminating the agreement or paying a penalty.\n*   **Recommendation:** Consider adding language allowing the Company to request scope changes (e.g., \"The Company may request to modify the Scope...\") or creating a defined list of deliverables with explicit definitions that allow for future amendments.\n*   **Risk:** The \"100% upon signature\" payment structure is standard for immediate payment but can be problematic if the Company has a dispute regarding the \"signature\" status of the document (e.g., whether a specific signature is valid or if the signature must be notarized).\n*   **Recommendation:** Consider adding language ensuring the validity of the signature (e.g., \"The Company shall sign the Scope in full and unqualified form\") or clarifying that the fee is payable only if the \"Scope\" has been accepted in full and unqualified form.\n*   **Risk:** The \"no refunds\" clause is extremely broad. It does not define what constitutes \"unused hours\" (e.g., does it apply if the Company requests a service that was never provided, or only if they requested it but it was completed faster than expected?) or if it applies to the unused portion of the service period.\n*   **Recommendation:** Narrow the scope of \"no refunds\" to \"unused hours\" or \"early completion\" only in cases where the Company specifically requests the unused portion of the service or if the service was completed faster than requested.",
+   "stop": "stop",
+   "in": 173,
+   "out": 437,
+   "tps": 43.5,
+   "secs": 10.3,
+   "seed": 1083513105
+  }
+ ],
+ "final_text": "**Pricing & Scope**\n\n**Pricing**\n\nThe Company shall pay a fixed fee of $85,000, payable 100% upon signature.\n\n**Scope**\n\nThe Scope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"Scope\" term is absolute (\"locked as listed in Exhibit A\") without a mechanism for the Company to request changes. If the business needs to modify the scope (e.g., adding new services, reducing scope, or changing deliverables) after the contract is signed, the Company would be unable to do so without terminating the agreement or paying a penalty.\n*   **Recommendation:** Consider adding language allowing the Company to request scope changes (e.g., \"The Company may request to modify the Scope...\") or creating a defined list of deliverables with explicit definitions that allow for future amendments.\n*   **Risk:** The \"100% upon signature\" payment structure is standard for immediate payment but can be problematic if the Company has a dispute regarding the \"signature\" status of the document (e.g., whether a specific signature is valid or if the signature must be notarized).\n*   **Recommendation:** Consider adding language ensuring the validity of the signature (e.g., \"The Company shall sign the Scope in full and unqualified form\") or clarifying that the fee is payable only if the \"Scope\" has been accepted in full and unqualified form.\n*   **Risk:** The \"no refunds\" clause is extremely broad. It does not define what constitutes \"unused hours\" (e.g., does it apply if the Company requests a service that was never provided, or only if they requested it but it was completed faster than expected?) or if it applies to the unused portion of the service period.\n*   **Recommendation:** Narrow the scope of \"no refunds\" to \"unused hours\" or \"early completion\" only in cases where the Company specifically requests the unused portion of the service or if the service was completed faster than requested.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.3,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:17:43",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Renewal.** The Initial Term of this Agreement is twelve (12) months. Upon expiration of the Initial Term, this Agreement will renew automatically for successive twelve (12)-month terms (each, a \"Renewal Term\") unless either party gives notice of non-renewal to the other party at least ninety (90) days before the end of the then-current term. The fees for each Renewal Term will increase by nine percent (9%) over the fees for the immediately preceding term.\n\n---\n\n**Notes for reviewer**\n\n1. **Form and delivery of notice.** The clause requires only \"notice,\" as instructed. I would add \"written\" and cross-reference the Agreement's general notices section. This avoids disputes over whether an email, phone call, or portal message counts as valid notice of non-renewal.\n\n2. **Compounding of the fee increase.** \"Over the fees for the immediately preceding term\" means the increases compound (about 9%, 18.8%, 29.5% cumulative over three renewals). If that is intended, consider saying so expressly to head off a customer arguing for a flat 9% over the Initial Term fees. If compounding is not intended, the base should be changed to the Initial Term fees.\n\n3. **Scope of \"fees.\"** It is unclear whether the 9% applies to all fees (subscription, support, add-ons, usage-based or overage fees) or only recurring subscription fees. Fees for products added mid-term are also unaddressed. I would tie this to a defined term such as \"Subscription Fees\" if one exists elsewhere in the Agreement.\n\n4. **Start of the Initial Term.** The clause does not say when the Initial Term begins. Confirm that the Agreement or Order Form defines a start date, such as the Effective Date or the subscription start date.\n\n5. **Automatic renewal laws.** Several U.S. states regulate automatic renewal clauses. Some apply to business-to-business contracts or require advance reminder notices before the non-renewal deadline (for example, New York General Obligations Law § 5-903 for certain service contracts, and Wisconsin's statute for business contracts). Non-U.S. jurisdictions may also have rules. If customers are in those jurisdictions, consider adding an obligation to send a reminder notice before the 90-day deadline so the clause remains enforceable.\n\n6. **Commercial acceptability.** A 9% annual compounding increase combined with a 90-day non-renewal window is above typical market terms. Enterprise customers often negotiate a cap (such as the lesser of a fixed percentage or CPI), a shorter notice period, or a right to receive a renewal quote before the notice deadline. Expect pushback on this term.",
+   "stop": "end_turn",
+   "in": 262,
+   "out": 1089,
+   "usd": 0.022828,
+   "secs": 10.8,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1419,
+   "out": 124,
+   "usd": 0.008156,
+   "secs": 2.3,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Renewal.** The Initial Term of this Agreement is twelve (12) months. Upon expiration of the Initial Term, this Agreement will renew automatically for successive twelve (12)-month terms (each, a \"Renewal Term\") unless either party gives notice of non-renewal to the other party at least ninety (90) days before the end of the then-current term. The fees for each Renewal Term will increase by nine percent (9%) over the fees for the immediately preceding term.\n\n---\n\n**Notes for reviewer**\n\n1. **Form and delivery of notice.** The clause requires only \"notice,\" as instructed. I would add \"written\" and cross-reference the Agreement's general notices section. This avoids disputes over whether an email, phone call, or portal message counts as valid notice of non-renewal.\n\n2. **Compounding of the fee increase.** \"Over the fees for the immediately preceding term\" means the increases compound (about 9%, 18.8%, 29.5% cumulative over three renewals). If that is intended, consider saying so expressly to head off a customer arguing for a flat 9% over the Initial Term fees. If compounding is not intended, the base should be changed to the Initial Term fees.\n\n3. **Scope of \"fees.\"** It is unclear whether the 9% applies to all fees (subscription, support, add-ons, usage-based or overage fees) or only recurring subscription fees. Fees for products added mid-term are also unaddressed. I would tie this to a defined term such as \"Subscription Fees\" if one exists elsewhere in the Agreement.\n\n4. **Start of the Initial Term.** The clause does not say when the Initial Term begins. Confirm that the Agreement or Order Form defines a start date, such as the Effective Date or the subscription start date.\n\n5. **Automatic renewal laws.** Several U.S. states regulate automatic renewal clauses. Some apply to business-to-business contracts or require advance reminder notices before the non-renewal deadline (for example, New York General Obligations Law § 5-903 for certain service contracts, and Wisconsin's statute for business contracts). Non-U.S. jurisdictions may also have rules. If customers are in those jurisdictions, consider adding an obligation to send a reminder notice before the 90-day deadline so the clause remains enforceable.\n\n6. **Commercial acceptability.** A 9% annual compounding increase combined with a 90-day non-renewal window is above typical market terms. Enterprise customers often negotiate a cap (such as the lesser of a fixed percentage or CPI), a shorter notice period, or a right to receive a renewal quote before the notice deadline. Expect pushback on this term.",
+ "final_stop": "end_turn",
+ "usd": 0.030984,
+ "secs": 13.1,
+ "revised": false
+}

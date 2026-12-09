@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:34:04",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# COMMERCIAL TERMS\n\n**1. Annual Fee.** Customer shall pay Provider an annual fee of One Hundred Twenty Thousand U.S. Dollars (US$120,000) (the \"**Annual Fee**\").\n\n**2. Payment.** Customer shall pay one hundred percent (100%) of the Annual Fee upfront upon signing of this Order Form.\n\n**3. Non-Refundable.** All fees paid under this Order Form are non-refundable under all circumstances.\n\n**4. Automatic Renewal.** This Order Form automatically renews for successive one (1) year terms.\n\n**5. Price Escalator.** The Annual Fee is subject to an annual price escalator of five percent (5%).\n\n---\n\n## Notes for reviewer\n\n1. **Renewal payment timing is undefined.** The approved term requires 100% upfront payment \"upon signing,\" which covers only the initial term. I'd add: \"For each renewal term, Customer shall pay 100% of the Annual Fee in advance on or before the first day of that renewal term.\" Without this, payment timing for renewal years is open to dispute.\n\n2. **Escalator base and compounding are ambiguous.** \"5% annual price escalator\" doesn't say whether the increase compounds on the prior year's fee or is calculated on the original $120,000. It also doesn't say when it first applies (first renewal versus some other date). I'd specify: \"Effective at the start of each renewal term, the Annual Fee shall increase by 5% over the Annual Fee in effect for the immediately preceding term.\" This makes it compound from the first renewal onward.\n\n3. **No non-renewal mechanism.** The renewal is automatic with no way for either party to opt out. A contract that renews indefinitely with no exit may be challenged, and Acme's counsel will almost certainly push back. Some U.S. state laws require advance written notice to the customer of auto-renewal provisions in certain service contracts. New York General Obligations Law § 5-903 is one example. Without that notice, the renewal may be unenforceable against the customer. I'd add a non-renewal right on written notice (e.g., 30–60 days before the end of the current term). I'd also consider a provider-side renewal reminder notice to preserve enforceability.\n\n4. **\"Non-refundable under all circumstances\" may not hold up as written.** Courts may decline to enforce an absolute no-refund clause in some situations: where the provider materially breaches, fails to deliver the services, or terminates for its own convenience, or where retaining the fee would amount to an unenforceable penalty. An overbroad clause can also draw heavy redlines from the counterparty. If the goal is maximum enforceability, I'd consider a narrow carve-out. One option is a pro-rata refund of prepaid fees only on termination for Provider's uncured material breach. That carve-out could make the rest of the clause more defensible. This is a commercial decision, so I've left the clause exactly as approved.\n\n5. **Interaction with the MSA.** The MSA may contain termination, refund, or service-credit provisions that conflict with Section 3. I'd confirm which document controls if they conflict, and add an order-of-precedence statement if the MSA doesn't already have one.",
+   "stop": "end_turn",
+   "in": 253,
+   "out": 1543,
+   "usd": 0.031872,
+   "secs": 15.5,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1598,
+   "out": 120,
+   "usd": 0.008792,
+   "secs": 2.3,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# COMMERCIAL TERMS\n\n**1. Annual Fee.** Customer shall pay Provider an annual fee of One Hundred Twenty Thousand U.S. Dollars (US$120,000) (the \"**Annual Fee**\").\n\n**2. Payment.** Customer shall pay one hundred percent (100%) of the Annual Fee upfront upon signing of this Order Form.\n\n**3. Non-Refundable.** All fees paid under this Order Form are non-refundable under all circumstances.\n\n**4. Automatic Renewal.** This Order Form automatically renews for successive one (1) year terms.\n\n**5. Price Escalator.** The Annual Fee is subject to an annual price escalator of five percent (5%).\n\n---\n\n## Notes for reviewer\n\n1. **Renewal payment timing is undefined.** The approved term requires 100% upfront payment \"upon signing,\" which covers only the initial term. I'd add: \"For each renewal term, Customer shall pay 100% of the Annual Fee in advance on or before the first day of that renewal term.\" Without this, payment timing for renewal years is open to dispute.\n\n2. **Escalator base and compounding are ambiguous.** \"5% annual price escalator\" doesn't say whether the increase compounds on the prior year's fee or is calculated on the original $120,000. It also doesn't say when it first applies (first renewal versus some other date). I'd specify: \"Effective at the start of each renewal term, the Annual Fee shall increase by 5% over the Annual Fee in effect for the immediately preceding term.\" This makes it compound from the first renewal onward.\n\n3. **No non-renewal mechanism.** The renewal is automatic with no way for either party to opt out. A contract that renews indefinitely with no exit may be challenged, and Acme's counsel will almost certainly push back. Some U.S. state laws require advance written notice to the customer of auto-renewal provisions in certain service contracts. New York General Obligations Law § 5-903 is one example. Without that notice, the renewal may be unenforceable against the customer. I'd add a non-renewal right on written notice (e.g., 30–60 days before the end of the current term). I'd also consider a provider-side renewal reminder notice to preserve enforceability.\n\n4. **\"Non-refundable under all circumstances\" may not hold up as written.** Courts may decline to enforce an absolute no-refund clause in some situations: where the provider materially breaches, fails to deliver the services, or terminates for its own convenience, or where retaining the fee would amount to an unenforceable penalty. An overbroad clause can also draw heavy redlines from the counterparty. If the goal is maximum enforceability, I'd consider a narrow carve-out. One option is a pro-rata refund of prepaid fees only on termination for Provider's uncured material breach. That carve-out could make the rest of the clause more defensible. This is a commercial decision, so I've left the clause exactly as approved.\n\n5. **Interaction with the MSA.** The MSA may contain termination, refund, or service-credit provisions that conflict with Section 3. I'd confirm which document controls if they conflict, and add an order-of-precedence statement if the MSA doesn't already have one.",
+ "final_stop": "end_turn",
+ "usd": 0.040664,
+ "secs": 17.8,
+ "revised": false
+}

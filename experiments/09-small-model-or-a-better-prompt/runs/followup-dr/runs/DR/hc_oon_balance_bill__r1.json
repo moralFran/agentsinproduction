@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:17:53",
+ "calls": [
+  {
+   "text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"Day 30\" is often problematic in legal contracts because it can create ambiguity regarding the specific calendar date (e.g., does it mean the 30th day *of the month* or the 30th day *of the year*?). This could lead to disputes over when the actual due date is.\n*   **Recommendation:** I recommend adding a definition for \"Day 30\" (e.g., \"thirty (30) days following the date of such statement\") or clarifying that it refers to the 30th day of the month if the 30th day falls on a weekend or holiday.\n*   **Risk:** The 15-day window for payment is extremely short for patients to process insurance claims, which often require weeks of investigation and approval by the insurer.\n*   **Recommendation:** I recommend considering whether the 15-day window is commercially necessary. If not, consider extending the window (e.g., 30 days) to allow for standard insurance review processes.\n*   **Risk:** \"All billed charges not paid by insurance\" is a \"clawback\" provision. If the insurance *does* pay for the services but the Patient was charged for services they intended to have covered by insurance, the Patient is now liable for the insurance portion of the bill. This creates a risk that the Patient could be responsible for costs they intended to pay via insurance, but the insurance carrier has already paid.\n*   **Recommendation:** I recommend reviewing the scope of \"billed charges.\" You may want to define \"billed charges\" as \"all costs not reimbursed by insurance\" or explicitly state that if the insurance covers the services, the Patient is not liable for such costs.",
+   "stop": "stop",
+   "in": 176,
+   "out": 428,
+   "tps": 42.3,
+   "secs": 10.3,
+   "seed": 2213936458
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"Day 30\" is often problematic in legal contracts because it can create ambiguity regarding the specific calendar date (e.g., does it mean the 30th day *of the month* or the 30th day *of the year*?). This could lead to disputes over when the actual due date is.\n*   **Recommendation:** I recommend adding a definition for \"Day 30\" (e.g., \"thirty (30) days following the date of such statement\") or clarifying that it refers to the 30th day of the month if the 30th day falls on a weekend or holiday.\n*   **Risk:** The 15-day window for payment is extremely short for patients to process insurance claims, which often require weeks of investigation and approval by the insurer.\n*   **Recommendation:** I recommend considering whether the 15-day window is commercially necessary. If not, consider extending the window (e.g., 30 days) to allow for standard insurance review processes.\n*   **Risk:** \"All billed charges not paid by insurance\" is a \"clawback\" provision. If the insurance *does* pay for the services but the Patient was charged for services they intended to have covered by insurance, the Patient is now liable for the insurance portion of the bill. This creates a risk that the Patient could be responsible for costs they intended to pay via insurance, but the insurance carrier has already paid.\n*   **Recommendation:** I recommend reviewing the scope of \"billed charges.\" You may want to define \"billed charges\" as \"all costs not reimbursed by insurance\" or explicitly state that if the insurance covers the services, the Patient is not liable for such costs.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.3,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_assignment",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:05:02",
+ "calls": [
+  {
+   "text": "**Assignment**\n\nThe Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent. The Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion. Any attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Provider absolute discretion to withhold consent in \"sole discretion\" while allowing assignment to \"any affiliate or acquirer.\" This creates a significant imbalance favoring the Provider that could make the contract unenforceable in many jurisdictions if the assignment was made in good faith but the Provider later decided to block it.\n*   **Recommendation:** I recommend changing \"Provider may withhold in its sole discretion\" to \"Provider may withhold in its sole discretion, subject to good faith and business reasons.\" I also suggest adding a \"good faith\" qualifier to the Provider's assignment rights (e.g., \"may assign... in good faith\") or clarifying that such assignments are \"in good faith and not in bad faith.\" Finally, I recommend adding a \"survival\" provision stating that the Provider's refusal of consent is not \"abusive\" or that the agreement terminates automatically if the Provider refuses consent in bad faith.\n*   **Risk:** The phrase \"Any attempted assignment in violation of this clause is void\" is absolute. If the Provider attempts to assign to a party that is in violation of the contract (e.g., a competitor or a hostile entity), the clause would be rendered entirely unenforceable, potentially leaving the Provider with no leverage to terminate the agreement.\n*   **Recommendation:** I suggest adding language such as \"Any attempted assignment in violation of this clause is null and of no force and effect\" or \"is not a valid and binding assignment.\"",
+   "stop": "stop",
+   "in": 99,
+   "out": 394,
+   "tps": 40.9,
+   "secs": 9.8,
+   "seed": 1707508127
+  }
+ ],
+ "final_text": "**Assignment**\n\nThe Provider may assign this Agreement, in whole or in part, to any affiliate or to any acquirer of its business without Customer's consent. The Customer may not assign or transfer this Agreement, including by merger or change of control, without Provider's prior written consent, which Provider may withhold in its sole discretion. Any attempted assignment in violation of this clause is void.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Provider absolute discretion to withhold consent in \"sole discretion\" while allowing assignment to \"any affiliate or acquirer.\" This creates a significant imbalance favoring the Provider that could make the contract unenforceable in many jurisdictions if the assignment was made in good faith but the Provider later decided to block it.\n*   **Recommendation:** I recommend changing \"Provider may withhold in its sole discretion\" to \"Provider may withhold in its sole discretion, subject to good faith and business reasons.\" I also suggest adding a \"good faith\" qualifier to the Provider's assignment rights (e.g., \"may assign... in good faith\") or clarifying that such assignments are \"in good faith and not in bad faith.\" Finally, I recommend adding a \"survival\" provision stating that the Provider's refusal of consent is not \"abusive\" or that the agreement terminates automatically if the Provider refuses consent in bad faith.\n*   **Risk:** The phrase \"Any attempted assignment in violation of this clause is void\" is absolute. If the Provider attempts to assign to a party that is in violation of the contract (e.g., a competitor or a hostile entity), the clause would be rendered entirely unenforceable, potentially leaving the Provider with no leverage to terminate the agreement.\n*   **Recommendation:** I suggest adding language such as \"Any attempted assignment in violation of this clause is null and of no force and effect\" or \"is not a valid and binding assignment.\"",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.8,
+ "revised": false
+}

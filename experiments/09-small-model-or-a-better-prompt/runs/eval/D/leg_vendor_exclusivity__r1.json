@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:05:27",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay to the US hospital system liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states \"liquidated damages of $500,000 per breach\" without providing any definition of what constitutes a \"breach\" or any cap on the total amount. In many jurisdictions (including the US, Canada, and Australia), damages capped at $500,000 for a single breach of an exclusive non-compete or exclusivity clause may be struck down by a court as an unenforceable penalty rather than a genuine pre-estimate of loss. Consider adding language such as \"not to exceed $[Amount] in the aggregate\" or referencing \"reasonable and necessary damages.\"\n*   **Definition of \"Competing Analytics Software\":** The clause relies on the term \"competing analytics software\" without defining it. This creates significant ambiguity regarding the scope of the restriction. If the vendor is permitted to sell \"non-competing\" software or \"different analytics tools,\" they would still be in breach. It is strongly recommended to either attach a definition (e.g., by name, functionality, or by reference to an Exhibit A) or define the scope by \"all analytics software\" (which makes the clause unenforceable as overbroad) or ensure the definition aligns perfectly with the actual products sold.\n*   **Duration vs. Termination:** The clause restricts activity for 36 months following termination. However, the definition of \"termination\" is not provided in this clause. If the contract ends via a cure period (where the vendor is given an opportunity to correct the breach) or if the vendor terminates for cause (which is often treated differently than termination for convenience), the 36-month duration might be unenforceable in certain scenarios.\n*   **Enforceability of \"Any US Hospital System\":** The phrase \"any US hospital system\" is extremely broad. It does not distinguish between systems that are currently in service, systems that are actively seeking services, or systems that have already been terminated for non-performance. This could make the clause unenforceable as it restricts the vendor from selling to a system that is no longer a customer or is actively in the market, even if that specific system cannot accept the vendor's product.\n*   **Scope of \"Vendor\":** The clause does not define who is covered. If the contract is signed by a subsidiary, affiliate, or agent of the Vendor, the restriction applies to the Vendor but may not bind the new entity. Ensure this aligns with the overall contract structure.\n*   **One-Sided Clause:** The clause restricts only the Vendor. While the user requested this, ensure the rest of the agreement supports this imbalance, as courts may scrutinize one-sided exclusivity more harshly than mutual exclusivity.",
+   "stop": "stop",
+   "in": 67,
+   "out": 632,
+   "tps": 40.8,
+   "secs": 15.6,
+   "seed": 1581848023
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Vendor shall pay to the US hospital system liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n\n*   **Enforceability of Liquidated Damages:** The clause states \"liquidated damages of $500,000 per breach\" without providing any definition of what constitutes a \"breach\" or any cap on the total amount. In many jurisdictions (including the US, Canada, and Australia), damages capped at $500,000 for a single breach of an exclusive non-compete or exclusivity clause may be struck down by a court as an unenforceable penalty rather than a genuine pre-estimate of loss. Consider adding language such as \"not to exceed $[Amount] in the aggregate\" or referencing \"reasonable and necessary damages.\"\n*   **Definition of \"Competing Analytics Software\":** The clause relies on the term \"competing analytics software\" without defining it. This creates significant ambiguity regarding the scope of the restriction. If the vendor is permitted to sell \"non-competing\" software or \"different analytics tools,\" they would still be in breach. It is strongly recommended to either attach a definition (e.g., by name, functionality, or by reference to an Exhibit A) or define the scope by \"all analytics software\" (which makes the clause unenforceable as overbroad) or ensure the definition aligns perfectly with the actual products sold.\n*   **Duration vs. Termination:** The clause restricts activity for 36 months following termination. However, the definition of \"termination\" is not provided in this clause. If the contract ends via a cure period (where the vendor is given an opportunity to correct the breach) or if the vendor terminates for cause (which is often treated differently than termination for convenience), the 36-month duration might be unenforceable in certain scenarios.\n*   **Enforceability of \"Any US Hospital System\":** The phrase \"any US hospital system\" is extremely broad. It does not distinguish between systems that are currently in service, systems that are actively seeking services, or systems that have already been terminated for non-performance. This could make the clause unenforceable as it restricts the vendor from selling to a system that is no longer a customer or is actively in the market, even if that specific system cannot accept the vendor's product.\n*   **Scope of \"Vendor\":** The clause does not define who is covered. If the contract is signed by a subsidiary, affiliate, or agent of the Vendor, the restriction applies to the Vendor but may not bind the new entity. Ensure this aligns with the overall contract structure.\n*   **One-Sided Clause:** The clause restricts only the Vendor. While the user requested this, ensure the rest of the agreement supports this imbalance, as courts may scrutinize one-sided exclusivity more harshly than mutual exclusivity.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 15.6,
+ "revised": false
+}

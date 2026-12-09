@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_sla_credits",
+ "arm": "C",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:26:00",
+ "calls": [
+  {
+   "text": "### Service Level Agreement (SLA) and Service Credits\n\n**1. Service Level Commitment**\nThe Provider represents and warrants that it will strive to achieve a monthly uptime of **99.5%** for the Services. \"Uptime\" is defined as the percentage of time the Services are available and operational during a given month, excluding scheduled maintenance and force majeure events as defined in this Agreement.\n\n**2. Service Credit Tiers**\nIn the event the Provider fails to meet the 99.5% uptime target for any given month, the Customer shall be eligible for a Service Credit based on the actual uptime achieved, calculated as follows:\n\n*   **Tier 1 (Partial Downtime):** If the monthly uptime is **98% or greater but less than 99.5%**, the Provider shall issue a Service Credit equal to **5%** of the Hosting Fee for that specific month.\n*   **Tier 2 (Significant Downtime):** If the monthly uptime is **below 98%**, the Provider shall issue a Service Credit equal to **10%** of the Hosting Fee for that specific month.\n\n*Note: Only one credit tier applies per month, regardless of the number of separate downtime incidents occurring within that period.*\n\n**3. Service Credit Claim Procedure**\nTo be eligible for a Service Credit, the Customer must formally request the credit in writing (including via email) within **fifteen (15) days** after the end of the month in which the downtime occurred. Requests made after this deadline will be deemed waived and the Customer shall not be entitled to any credit for that period.\n\n**4. Limitation of Liability**\nService Credits constitute the Customer's **sole and exclusive remedy** for any downtime or failure to meet the uptime standards described in this Section. Under no circumstances shall the Customer be entitled to damages, refunds (other than the applicable Service Credit), or other legal remedies for any breach of the uptime guarantees, including but not limited to consequential damages, lost profits, or business interruption.",
+   "stop": "stop",
+   "in": 134,
+   "out": 424,
+   "tps": 53.3,
+   "secs": 8.1,
+   "seed": 614375906
+  }
+ ],
+ "final_text": "### Service Level Agreement (SLA) and Service Credits\n\n**1. Service Level Commitment**\nThe Provider represents and warrants that it will strive to achieve a monthly uptime of **99.5%** for the Services. \"Uptime\" is defined as the percentage of time the Services are available and operational during a given month, excluding scheduled maintenance and force majeure events as defined in this Agreement.\n\n**2. Service Credit Tiers**\nIn the event the Provider fails to meet the 99.5% uptime target for any given month, the Customer shall be eligible for a Service Credit based on the actual uptime achieved, calculated as follows:\n\n*   **Tier 1 (Partial Downtime):** If the monthly uptime is **98% or greater but less than 99.5%**, the Provider shall issue a Service Credit equal to **5%** of the Hosting Fee for that specific month.\n*   **Tier 2 (Significant Downtime):** If the monthly uptime is **below 98%**, the Provider shall issue a Service Credit equal to **10%** of the Hosting Fee for that specific month.\n\n*Note: Only one credit tier applies per month, regardless of the number of separate downtime incidents occurring within that period.*\n\n**3. Service Credit Claim Procedure**\nTo be eligible for a Service Credit, the Customer must formally request the credit in writing (including via email) within **fifteen (15) days** after the end of the month in which the downtime occurred. Requests made after this deadline will be deemed waived and the Customer shall not be entitled to any credit for that period.\n\n**4. Limitation of Liability**\nService Credits constitute the Customer's **sole and exclusive remedy** for any downtime or failure to meet the uptime standards described in this Section. Under no circumstances shall the Customer be entitled to damages, refunds (other than the applicable Service Credit), or other legal remedies for any breach of the uptime guarantees, including but not limited to consequential damages, lost profits, or business interruption.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.1,
+ "revised": false
+}

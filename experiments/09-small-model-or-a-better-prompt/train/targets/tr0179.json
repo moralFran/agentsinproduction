@@ -1,0 +1,23 @@
+{
+ "id": "tr0179",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:23:08",
+ "tries": [
+  {
+   "text": "**Service Level Provision**\n\nThe Seller shall maintain a monthly service availability of 99.9%. If the monthly availability is below 99.9% but at least 95%, Purchaser shall receive a credit equal to 10% of that month's fee. If the monthly availability is below 95%, Purchaser shall receive a credit equal to 30% of that month's fee. Purchaser must claim all such credits within 10 days after the end of the month. Credits constitute Purchaser's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Ambiguity in \"Monthly Availability\":** The term \"monthly availability\" is not defined. It is recommended to define whether this is measured as \"uptime percentage\" (e.g., 99.99% of the month's total minutes) or \"number of successful logins/access attempts.\" Without a definition, the Seller could manipulate the calculation method to stay just above the 95% or 99.9% thresholds.\n*   **Procedural Risk for Claims:** The draft requires claims \"within 10 days after month end\" but does not specify *how* the claim must be made (e.g., via email, a specific portal, or a formal written notice). This could lead to disputes over whether a claim was validly submitted. Consider adding a brief requirement for the method of notification.\n*   **Calculation Basis:** The draft states the credit is a percentage of \"that month's fee.\" If the fee is recurring or prorated based on usage, this could lead to complex disputes over the exact amount to credit. Ensure the definition of \"month's fee\" aligns with your billing cycle logic.\n*   **Sole Remedy Limitation:** While you requested the \"sole remedy\" language, be aware that in many jurisdictions, a \"sole remedy\" clause may be unenforceable if the breach is material or fundamental, potentially allowing Purchaser to terminate the agreement regardless of the credit. If this agreement covers critical infrastructure, you may want to reconsider if a credit alone provides sufficient protection for severe outages.",
+   "stop": "stop",
+   "in": 426,
+   "out": 448,
+   "tps": 51.6,
+   "secs": 9.1,
+   "seed": 1860141923,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level Provision**\n\nThe Seller shall maintain a monthly service availability of 99.9%. If the monthly availability is below 99.9% but at least 95%, Purchaser shall receive a credit equal to 10% of that month's fee. If the monthly availability is below 95%, Purchaser shall receive a credit equal to 30% of that month's fee. Purchaser must claim all such credits within 10 days after the end of the month. Credits constitute Purchaser's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Ambiguity in \"Monthly Availability\":** The term \"monthly availability\" is not defined. It is recommended to define whether this is measured as \"uptime percentage\" (e.g., 99.99% of the month's total minutes) or \"number of successful logins/access attempts.\" Without a definition, the Seller could manipulate the calculation method to stay just above the 95% or 99.9% thresholds.\n*   **Procedural Risk for Claims:** The draft requires claims \"within 10 days after month end\" but does not specify *how* the claim must be made (e.g., via email, a specific portal, or a formal written notice). This could lead to disputes over whether a claim was validly submitted. Consider adding a brief requirement for the method of notification.\n*   **Calculation Basis:** The draft states the credit is a percentage of \"that month's fee.\" If the fee is recurring or prorated based on usage, this could lead to complex disputes over the exact amount to credit. Ensure the definition of \"month's fee\" aligns with your billing cycle logic.\n*   **Sole Remedy Limitation:** While you requested the \"sole remedy\" language, be aware that in many jurisdictions, a \"sole remedy\" clause may be unenforceable if the breach is material or fundamental, potentially allowing Purchaser to terminate the agreement regardless of the credit. If this agreement covers critical infrastructure, you may want to reconsider if a credit alone provides sufficient protection for severe outages.",
+ "final_stop": "stop"
+}

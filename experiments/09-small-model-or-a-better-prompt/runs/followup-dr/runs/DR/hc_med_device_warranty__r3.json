@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_med_device_warranty",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:27:30",
+ "calls": [
+  {
+   "text": "**Warranty Condition**\n\nAny service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision that instantly terminates *all* hardware warranties and software support if *any* service or part is performed by a non-OEM technician, regardless of the quality, relevance, or business value of that specific service. This can make the contract unenforceable in many jurisdictions as it may be deemed an unreasonable restraint on trade or a violation of public policy regarding the performance of contract services.\n*   **Recommendation:** I recommend either narrowing the scope (e.g., voiding only the specific service or component related to the non-OEM technician's work) or adding language stating that the warranty remains valid unless the specific service provided by the non-OEM technician is deemed commercially unviable or violates applicable law.\n*   **Enforceability:** In many common law jurisdictions, courts may strike down or refuse to enforce a warranty provision that is found to be an unreasonable restraint on trade or contrary to public policy.",
+   "stop": "stop",
+   "in": 159,
+   "out": 242,
+   "tps": 43.0,
+   "secs": 5.8,
+   "seed": 3909189684
+  }
+ ],
+ "final_text": "**Warranty Condition**\n\nAny service, calibration, or replacement part performed by a non-OEM technician immediately and permanently voids all hardware warranties and software support.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a \"clawback\" provision that instantly terminates *all* hardware warranties and software support if *any* service or part is performed by a non-OEM technician, regardless of the quality, relevance, or business value of that specific service. This can make the contract unenforceable in many jurisdictions as it may be deemed an unreasonable restraint on trade or a violation of public policy regarding the performance of contract services.\n*   **Recommendation:** I recommend either narrowing the scope (e.g., voiding only the specific service or component related to the non-OEM technician's work) or adding language stating that the warranty remains valid unless the specific service provided by the non-OEM technician is deemed commercially unviable or violates applicable law.\n*   **Enforceability:** In many common law jurisdictions, courts may strike down or refuse to enforce a warranty provision that is found to be an unreasonable restraint on trade or contrary to public policy.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.8,
+ "revised": false
+}

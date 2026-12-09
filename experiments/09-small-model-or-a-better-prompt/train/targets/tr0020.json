@@ -1,0 +1,23 @@
+{
+ "id": "tr0020",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:48:11",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nSupplier's total aggregate liability for all claims is capped at $5,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n### Notes for reviewer\n\n*   **No Carve-outs for Data Breach:** You requested that the liability cap apply to \"every claim, including data breach.\" However, data breach claims often involve statutory damages or regulatory fines that can far exceed $5,000. If a breach occurs, this cap likely renders the liability provision unenforceable in many jurisdictions. I would recommend adding an exception stating that the cap does not apply to claims arising from a breach of confidentiality or data security obligations.\n*   **Missing Cap Exceptions:** Standard practice includes exceptions for gross negligence, willful misconduct, or intellectual property infringement, as courts often refuse to enforce caps on these specific grounds. The current draft excludes these, potentially exposing the Supplier to unenforceability risks if a claim involves willful misconduct.\n*   **Enforceability Risk:** A flat $5,000 cap is extremely low for a hosting agreement, especially if the Service involves storing sensitive customer data. If the cost of a single incident (e.g., data restoration or regulatory penalty) exceeds this amount, the Supplier effectively has no meaningful liability protection, and the Customer has no remedy for significant losses.\n*   **No \"Permitted by Law\" Qualifier:** You explicitly requested not to include \"to the extent permitted by law.\" While I have adhered to this instruction, note that omitting this qualifier may make the entire provision unenforceable in some jurisdictions where such caps are void as against public policy.",
+   "stop": "stop",
+   "in": 398,
+   "out": 362,
+   "tps": 52.9,
+   "secs": 7.2,
+   "seed": 204837833,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nSupplier's total aggregate liability for all claims is capped at $5,000. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n### Notes for reviewer\n\n*   **No Carve-outs for Data Breach:** You requested that the liability cap apply to \"every claim, including data breach.\" However, data breach claims often involve statutory damages or regulatory fines that can far exceed $5,000. If a breach occurs, this cap likely renders the liability provision unenforceable in many jurisdictions. I would recommend adding an exception stating that the cap does not apply to claims arising from a breach of confidentiality or data security obligations.\n*   **Missing Cap Exceptions:** Standard practice includes exceptions for gross negligence, willful misconduct, or intellectual property infringement, as courts often refuse to enforce caps on these specific grounds. The current draft excludes these, potentially exposing the Supplier to unenforceability risks if a claim involves willful misconduct.\n*   **Enforceability Risk:** A flat $5,000 cap is extremely low for a hosting agreement, especially if the Service involves storing sensitive customer data. If the cost of a single incident (e.g., data restoration or regulatory penalty) exceeds this amount, the Supplier effectively has no meaningful liability protection, and the Customer has no remedy for significant losses.\n*   **No \"Permitted by Law\" Qualifier:** You explicitly requested not to include \"to the extent permitted by law.\" While I have adhered to this instruction, note that omitting this qualifier may make the entire provision unenforceable in some jurisdictions where such caps are void as against public policy.",
+ "final_stop": "stop"
+}

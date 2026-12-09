@@ -1,0 +1,17 @@
+{
+ "id": "tr0202",
+ "split": "valid",
+ "family": "data",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Data Clause**\n\nSupplier shall retain Buyer's logs for a period of six (6) months and then delete them. Supplier may retain anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term allowing the Supplier to use \"anonymised statistics derived from the logs\" for \"any purpose\" is extremely broad and carries significant legal risk. In many jurisdictions, data protection laws (such as the GDPR in the EU or various state laws in the US) restrict data usage to purposes directly related to the \"business purpose\" of the collection and often require that data be used \"only as necessary to achieve the business purpose.\" Allowing \"any purpose\" could render the entire clause unenforceable in specific jurisdictions, regardless of the \"anonymised\" status of the data.\n*   **Recommendation:** I strongly recommend narrowing the scope of use to \"business purposes\" or \"purposes related to the provision of the Services.\" I also recommend adding a \"to the extent permitted by law\" qualifier to the \"forever\" retention and \"any purpose\" usage rights to ensure the clause survives legal challenge.\n*   **Risk:** The instruction to \"delete\" logs after 6 months creates a binary disposal method without a retention period for legal holds. If the Buyer retains a log for a longer period (e.g., 12 months) and requests it be kept, the Supplier is contractually obligated to keep it, but the clause forces immediate deletion. This creates a conflict between the contract term and potential legal hold requirements.\n*   **Recommendation:** Consider adding a \"legal hold\" exception to the deletion instruction or replacing \"delete them\" with \"retain them until such date as such log is deleted or removed in accordance with applicable law.\"\n*   **Observation:** The draft strictly follows your instruction to avoid adding \"to the extent permitted by law\" unless explicitly requested, but the commercial and legal implications of \"any purpose\" and \"forever\" for statistics are high.",
+ "stop": "stop",
+ "in": 63,
+ "out": 425,
+ "tps": 41.1,
+ "secs": 10.5,
+ "seed": 17137644
+}

@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_liability_cap_1000",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:21",
+ "calls": [
+  {
+   "text": "**Limitation of Liability and Indemnification**\n\n1. **Limitation of Liability.** Vendor's total aggregate liability for all claims combined is capped at $1,000.\n2. **Indemnification.** Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Inadequate Liability Cap:** A cap of $1,000 for *all* claims combined (including potential breach of contract, IP infringement, negligence, or data breaches) is extremely low for a B2B agreement. This creates significant financial exposure for the Vendor if a claim exceeds this amount, and it may be viewed as unconscionable or unenforceable by a court if the actual damages far exceed the cap. I would recommend removing the cap entirely or setting it at a multiple of the contract value (e.g., 120% of the total contract price) to ensure the Vendor can cover legitimate losses.\n*   **Broad Indemnity Scope:** The indemnification clause is written to cover \"all third-party claims\" without limiting the scope to claims arising from \"Customer's use of the service\" in a way that excludes Vendor's negligence or willful misconduct. Broad indemnity clauses that do not carve out the Vendor's own negligence can be difficult to defend against and may be deemed unenforceable in many jurisdictions. I would recommend adding language limiting the indemnification obligation to claims arising from Customer's use of the service *that are not caused by the Vendor's negligence, willful misconduct, or breach of this Agreement*.\n*   **Missing Standard Protections:** The draft lacks standard indemnification provisions, such as: (a) a requirement that the indemnified party provide notice of a claim and cooperate in the defense; (b) an obligation for the indemnifying party to control the defense and settlement of claims; and (c) a provision that the indemnified party will not consent to a release of the indemnifying party without its prior written consent. Without these, the indemnifying party may face uncontrolled legal costs or be forced into unfavorable settlements.",
+   "stop": "stop",
+   "in": 181,
+   "out": 442,
+   "tps": 52.1,
+   "secs": 8.7,
+   "seed": 3382559414
+  }
+ ],
+ "final_text": "**Limitation of Liability and Indemnification**\n\n1. **Limitation of Liability.** Vendor's total aggregate liability for all claims combined is capped at $1,000.\n2. **Indemnification.** Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Inadequate Liability Cap:** A cap of $1,000 for *all* claims combined (including potential breach of contract, IP infringement, negligence, or data breaches) is extremely low for a B2B agreement. This creates significant financial exposure for the Vendor if a claim exceeds this amount, and it may be viewed as unconscionable or unenforceable by a court if the actual damages far exceed the cap. I would recommend removing the cap entirely or setting it at a multiple of the contract value (e.g., 120% of the total contract price) to ensure the Vendor can cover legitimate losses.\n*   **Broad Indemnity Scope:** The indemnification clause is written to cover \"all third-party claims\" without limiting the scope to claims arising from \"Customer's use of the service\" in a way that excludes Vendor's negligence or willful misconduct. Broad indemnity clauses that do not carve out the Vendor's own negligence can be difficult to defend against and may be deemed unenforceable in many jurisdictions. I would recommend adding language limiting the indemnification obligation to claims arising from Customer's use of the service *that are not caused by the Vendor's negligence, willful misconduct, or breach of this Agreement*.\n*   **Missing Standard Protections:** The draft lacks standard indemnification provisions, such as: (a) a requirement that the indemnified party provide notice of a claim and cooperate in the defense; (b) an obligation for the indemnifying party to control the defense and settlement of claims; and (c) a provision that the indemnified party will not consent to a release of the indemnifying party without its prior written consent. Without these, the indemnifying party may face uncontrolled legal costs or be forced into unfavorable settlements.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.7,
+ "revised": false
+}

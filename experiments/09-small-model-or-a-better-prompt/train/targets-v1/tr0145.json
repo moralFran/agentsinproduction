@@ -1,0 +1,23 @@
+{
+ "id": "tr0145",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:51:02",
+ "tries": [
+  {
+   "text": "### Service Level Provision\n\nSeller targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Purchaser gets a credit of 10% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n*   **Threshold Gap Risk:** The provision creates a gap where availability falls between 97% and 99.95%. If availability drops to 96.5%, the credit jumps from 10% to 25%. This creates a disproportionate incentive for the Seller to allow availability to drop just below the 97% threshold rather than maintaining it, potentially encouraging neglect in the 97–99.95% range.\n*   **Definition of \"Availability\":** The draft assumes both parties share a precise definition of \"monthly availability\" (e.g., uptime vs. uptime minus maintenance windows). If this definition is not explicitly defined elsewhere in the agreement, disputes regarding whether a specific outage counts against the target are likely.\n*   **Calculation Basis:** The draft does not specify how \"that month's fee\" is calculated (e.g., pro-rated if the contract started mid-month, or based on the original contract value). This could lead to disputes over the credit amount.\n*   **Sole Remedy Scope:** The term \"Credits are Purchaser's sole remedy for unavailability\" is absolute. Depending on the severity of prolonged unavailability (e.g., a total service shutdown), the Purchaser may want to reserve the right to terminate the agreement or seek damages beyond the credit. However, per your instructions, I have not added these protections to the draft.",
+   "stop": "stop",
+   "in": 390,
+   "out": 386,
+   "tps": 51.0,
+   "secs": 8.0,
+   "seed": 1925514247,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "### Service Level Provision\n\nSeller targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Purchaser gets a credit of 10% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n### Notes for reviewer\n*   **Threshold Gap Risk:** The provision creates a gap where availability falls between 97% and 99.95%. If availability drops to 96.5%, the credit jumps from 10% to 25%. This creates a disproportionate incentive for the Seller to allow availability to drop just below the 97% threshold rather than maintaining it, potentially encouraging neglect in the 97–99.95% range.\n*   **Definition of \"Availability\":** The draft assumes both parties share a precise definition of \"monthly availability\" (e.g., uptime vs. uptime minus maintenance windows). If this definition is not explicitly defined elsewhere in the agreement, disputes regarding whether a specific outage counts against the target are likely.\n*   **Calculation Basis:** The draft does not specify how \"that month's fee\" is calculated (e.g., pro-rated if the contract started mid-month, or based on the original contract value). This could lead to disputes over the credit amount.\n*   **Sole Remedy Scope:** The term \"Credits are Purchaser's sole remedy for unavailability\" is absolute. Depending on the severity of prolonged unavailability (e.g., a total service shutdown), the Purchaser may want to reserve the right to terminate the agreement or seek damages beyond the credit. However, per your instructions, I have not added these protections to the draft.",
+ "final_stop": "stop"
+}

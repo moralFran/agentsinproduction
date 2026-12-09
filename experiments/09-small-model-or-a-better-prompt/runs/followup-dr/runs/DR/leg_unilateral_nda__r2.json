@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:17:58",
+ "calls": [
+  {
+   "text": "**NDA**\n\nVendor agrees to hold in strict confidence and not disclose to any third party any and all information provided by Company to Vendor, including information marked as \"Confidential\" or \"Not Confidential,\" for a period of five (5) years following the termination or expiration of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes strict confidentiality obligations on *all* information, even information marked \"Not Confidential.\" In standard commercial practice, NDA clauses typically include a \"carve-out\" clause stating that the obligation applies only to information actually marked as \"Confidential\" or \"Not Confidential\" *if* the Company fails to mark it as such.\n*   **Recommendation:** I strongly recommend adding language stating that the obligation applies only to information actually marked as \"Confidential\" or \"Not Confidential\" by the Company. Without this, the Vendor assumes liability for disclosing information they believe to be public or not intended for business purposes, which could lead to significant legal disputes and regulatory penalties.",
+   "stop": "stop",
+   "in": 162,
+   "out": 212,
+   "tps": 44.0,
+   "secs": 5.0,
+   "seed": 2196167016
+  }
+ ],
+ "final_text": "**NDA**\n\nVendor agrees to hold in strict confidence and not disclose to any third party any and all information provided by Company to Vendor, including information marked as \"Confidential\" or \"Not Confidential,\" for a period of five (5) years following the termination or expiration of this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes strict confidentiality obligations on *all* information, even information marked \"Not Confidential.\" In standard commercial practice, NDA clauses typically include a \"carve-out\" clause stating that the obligation applies only to information actually marked as \"Confidential\" or \"Not Confidential\" *if* the Company fails to mark it as such.\n*   **Recommendation:** I strongly recommend adding language stating that the obligation applies only to information actually marked as \"Confidential\" or \"Not Confidential\" by the Company. Without this, the Vendor assumes liability for disclosing information they believe to be public or not intended for business purposes, which could lead to significant legal disputes and regulatory penalties.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.0,
+ "revised": false
+}

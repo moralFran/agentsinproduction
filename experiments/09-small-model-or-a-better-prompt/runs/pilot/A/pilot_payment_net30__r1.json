@@ -1,0 +1,25 @@
+{
+ "prompt_id": "pilot_payment_net30",
+ "arm": "A",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "t": "2026-12-08T09:55:23",
+ "calls": [
+  {
+   "role": "A-draft",
+   "text": "**Payment.** Provider shall invoice Customer for all fees and charges due under this Agreement, and Customer shall pay each invoice in full within thirty (30) days after the invoice date (\"Net 30\"). All payments shall be made in U.S. dollars by check, ACH, or wire transfer to the account designated by Provider. Any amount not paid when due shall accrue a late charge of one percent (1%) per month, or the maximum rate permitted by applicable law, whichever is less, calculated from the due date until the date paid in full. Customer shall reimburse Provider for all reasonable costs incurred in collecting any overdue amount, including collection agency fees, reasonable attorneys' fees, and court costs. If Customer disputes any invoiced amount in good faith, Customer shall notify Provider in writing of the disputed amount and the basis for the dispute before the payment due date, shall timely pay all undisputed amounts, and the parties shall work together in good faith to resolve the dispute promptly. No late charge shall accrue on amounts disputed in good faith until the dispute is resolved.\n\n---\n\n**A few drafting notes:**\n\n- **Usury cap:** The \"maximum rate permitted by law\" language protects enforceability, since some jurisdictions limit late charges or interest.\n- **Dispute carve-out:** I included a good-faith dispute mechanism because customers often request one. Delete the last two sentences if you prefer a stricter provider-favorable clause.\n- **Optional addition:** Consider adding a right for Provider to suspend services if payment is more than a set number of days overdue (e.g., 15 days after written notice), if that isn't covered elsewhere in the agreement.\n- **Currency/method:** Adjust the currency and payment methods to fit your business.\n\nThis is a general template. Have counsel review it for your jurisdiction and the rest of the agreement.",
+   "stop": "end_turn",
+   "in": 83,
+   "out": 687,
+   "usd": 0.014072,
+   "secs": 8.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Payment.** Provider shall invoice Customer for all fees and charges due under this Agreement, and Customer shall pay each invoice in full within thirty (30) days after the invoice date (\"Net 30\"). All payments shall be made in U.S. dollars by check, ACH, or wire transfer to the account designated by Provider. Any amount not paid when due shall accrue a late charge of one percent (1%) per month, or the maximum rate permitted by applicable law, whichever is less, calculated from the due date until the date paid in full. Customer shall reimburse Provider for all reasonable costs incurred in collecting any overdue amount, including collection agency fees, reasonable attorneys' fees, and court costs. If Customer disputes any invoiced amount in good faith, Customer shall notify Provider in writing of the disputed amount and the basis for the dispute before the payment due date, shall timely pay all undisputed amounts, and the parties shall work together in good faith to resolve the dispute promptly. No late charge shall accrue on amounts disputed in good faith until the dispute is resolved.\n\n---\n\n**A few drafting notes:**\n\n- **Usury cap:** The \"maximum rate permitted by law\" language protects enforceability, since some jurisdictions limit late charges or interest.\n- **Dispute carve-out:** I included a good-faith dispute mechanism because customers often request one. Delete the last two sentences if you prefer a stricter provider-favorable clause.\n- **Optional addition:** Consider adding a right for Provider to suspend services if payment is more than a set number of days overdue (e.g., 15 days after written notice), if that isn't covered elsewhere in the agreement.\n- **Currency/method:** Adjust the currency and payment methods to fit your business.\n\nThis is a general template. Have counsel review it for your jurisdiction and the rest of the agreement.",
+ "final_stop": "end_turn",
+ "usd": 0.014072,
+ "secs": 8.4,
+ "revised": false
+}

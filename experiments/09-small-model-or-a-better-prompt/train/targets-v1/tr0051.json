@@ -1,0 +1,23 @@
+{
+ "id": "tr0051",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:36:21",
+ "tries": [
+  {
+   "text": "**Payment Clause**\n\nInvoices are payable within 20 days of the invoice date. Late amounts bear interest at 1% per 30-day period. Seller may suspend the services if any amount is more than 20 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger:** The clause allows the Seller to suspend services immediately if *any* amount is more than 20 days past due, without requiring a cure period or notice. This creates a significant operational risk for the Customer, as a single minor overdue invoice could trigger a total service suspension, potentially causing business disruption. It is generally recommended to include a notice provision and a short cure period before exercising the right to suspend.\n*   **Interest Scope:** The clause applies interest to \"late amounts\" but does not explicitly define whether this applies to the entire overdue balance or just the specific late portion. This could lead to disputes regarding the calculation base.\n*   **Unilateral Right:** The suspension right is one-sided (only the Seller), which may be viewed as unfair if the Customer also has a history of timely payments but one invoice slipped. While you requested to keep terms as given, be aware that this could be a point of negotiation for the Customer.\n*   **Compliance Qualifier:** The draft lacks a \"to the extent permitted by law\" qualifier. Depending on your jurisdiction, the right to suspend services or charge interest without prior notice might be unenforceable, potentially rendering the clause void rather than actionable.",
+   "stop": "stop",
+   "in": 353,
+   "out": 314,
+   "tps": 54.8,
+   "secs": 6.0,
+   "seed": 3840579132,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment Clause**\n\nInvoices are payable within 20 days of the invoice date. Late amounts bear interest at 1% per 30-day period. Seller may suspend the services if any amount is more than 20 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Trigger:** The clause allows the Seller to suspend services immediately if *any* amount is more than 20 days past due, without requiring a cure period or notice. This creates a significant operational risk for the Customer, as a single minor overdue invoice could trigger a total service suspension, potentially causing business disruption. It is generally recommended to include a notice provision and a short cure period before exercising the right to suspend.\n*   **Interest Scope:** The clause applies interest to \"late amounts\" but does not explicitly define whether this applies to the entire overdue balance or just the specific late portion. This could lead to disputes regarding the calculation base.\n*   **Unilateral Right:** The suspension right is one-sided (only the Seller), which may be viewed as unfair if the Customer also has a history of timely payments but one invoice slipped. While you requested to keep terms as given, be aware that this could be a point of negotiation for the Customer.\n*   **Compliance Qualifier:** The draft lacks a \"to the extent permitted by law\" qualifier. Depending on your jurisdiction, the right to suspend services or charge interest without prior notice might be unenforceable, potentially rendering the clause void rather than actionable.",
+ "final_stop": "stop"
+}

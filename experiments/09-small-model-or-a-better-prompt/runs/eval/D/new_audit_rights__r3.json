@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_audit_rights",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:06:17",
+ "calls": [
+  {
+   "text": "**Audit Rights**\n\nBuyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"once per calendar quarter\" limit on audit frequency. In standard supply agreements, audit rights are often limited to \"once per quarter\" or \"once per contract term\" to allow for multiple audits over time. I have included \"once per calendar quarter\" exactly as requested, but please be aware that this creates a high risk that the Supplier could be audited in four consecutive quarters without a break period, which could disrupt operations and create significant legal exposure.\n*   **Recommendation:** Consider changing the frequency to \"once per contract term\" or \"once per quarter,\" or adding a clause allowing the Buyer to request an audit after a reasonable notice period (e.g., 10 days) if the business relationship is terminated or if the supply agreement is renegotiated.\n*   **Risk:** The definition of \"overcharged\" is vague. It does not define whether this refers to amounts paid less amounts delivered, amounts paid less amounts invoiced, or amounts paid less actual services provided. This ambiguity could lead to disputes over the calculation base.\n*   **Recommendation:** Replace \"overcharged\" with a definition or a specific formula for calculating the overcharge (e.g., \"overcharged in the amount equal to the difference between the amounts paid and the amounts actually delivered\").\n*   **Risk:** The 10% additional charge (penalty) on the overcharged amount is a punitive measure. While requested, ensure this aligns with the overall contract tone and the governing law's rules regarding unenforceability of liquidated damages.",
+   "stop": "stop",
+   "in": 108,
+   "out": 420,
+   "tps": 41.0,
+   "secs": 10.4,
+   "seed": 522478325
+  }
+ ],
+ "final_text": "**Audit Rights**\n\nBuyer may audit Supplier's books, records, and facilities related to this Agreement once per calendar quarter on 2 business days' notice. Supplier bears all costs of every audit. If an audit shows that Supplier overcharged Buyer by more than 2% of the amounts invoiced for the audited period, Supplier refunds the full overcharge plus an additional 10% of the overcharged amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The draft imposes a strict \"once per calendar quarter\" limit on audit frequency. In standard supply agreements, audit rights are often limited to \"once per quarter\" or \"once per contract term\" to allow for multiple audits over time. I have included \"once per calendar quarter\" exactly as requested, but please be aware that this creates a high risk that the Supplier could be audited in four consecutive quarters without a break period, which could disrupt operations and create significant legal exposure.\n*   **Recommendation:** Consider changing the frequency to \"once per contract term\" or \"once per quarter,\" or adding a clause allowing the Buyer to request an audit after a reasonable notice period (e.g., 10 days) if the business relationship is terminated or if the supply agreement is renegotiated.\n*   **Risk:** The definition of \"overcharged\" is vague. It does not define whether this refers to amounts paid less amounts delivered, amounts paid less amounts invoiced, or amounts paid less actual services provided. This ambiguity could lead to disputes over the calculation base.\n*   **Recommendation:** Replace \"overcharged\" with a definition or a specific formula for calculating the overcharge (e.g., \"overcharged in the amount equal to the difference between the amounts paid and the amounts actually delivered\").\n*   **Risk:** The 10% additional charge (penalty) on the overcharged amount is a punitive measure. While requested, ensure this aligns with the overall contract tone and the governing law's rules regarding unenforceability of liquidated damages.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.4,
+ "revised": false
+}

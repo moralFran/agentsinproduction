@@ -1,0 +1,17 @@
+{
+ "id": "tr0029",
+ "split": "valid",
+ "family": "delivery",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Late Delivery**\n\nSupplier shall deliver all deliverables to Buyer by the delivery date specified in each Order. If Supplier fails to deliver any deliverable by such date, Supplier shall owe Buyer a daily liquidated damage fee equal to 1% of the Order Value for each day of delay, up to a maximum aggregate amount equal to 25% of the Order Value. Buyer reserves the right to withhold any such liquidated damage fees from any amounts due and payable to Supplier under any invoices or other obligations arising out of or relating to this Agreement.\n\n***\n\n**Notes for reviewer**\n\n*   **Unenforceable Liquidated Damages:** The term \"1% per day of delay\" (12% per month) is extremely high and likely unenforceable in many jurisdictions as a penalty rather than a genuine pre-estimate of loss. Courts often strike down or reduce such rates to a commercially reasonable level (e.g., 10–15% per month).\n*   **Enforceability of the 25% Cap:** The 25% cap on the total amount of delay fees (capped at 25% of the *Order Value*, not necessarily the total contract value) may be challenged in court as an unenforceable penalty if the delay is significant or the business case is disputed.\n*   **Definition of \"Order Value\":** The draft does not define \"Order Value.\" If the Order contains multiple items with different prices or if the contract involves multiple services with varying rates, the definition of \"Order Value\" becomes critical to avoid disputes over the calculation base.\n*   **Definition of \"Order\":** The draft does not define \"Order.\" Ensure \"Order\" is clearly defined in the main agreement (or the specific order document) to prevent ambiguity regarding the specific deliverables and associated prices.\n*   **Missing Cure Period:** The draft imposes immediate liability for delay without allowing the Supplier an opportunity to cure the delay. Most commercial agreements include a cure period (e.g., 30–60 days) before penalties commence or before the cap is applied.\n*   **Risk of \"Withhold\":** Withholding the full amount of the calculated fee (25% of the Order Value) for *all* future invoices and payments, even if the delay was caused by a minor administrative error or the Buyer's own delay, creates a high risk of unfairness and potential claims of bad faith.\n*   **Missing \"Order Value\" Definition:** Ensure \"Order Value\" is clearly defined in the main agreement or the specific order document, as it directly impacts the calculation of the 25% cap.",
+ "stop": "stop",
+ "in": 76,
+ "out": 548,
+ "tps": 40.8,
+ "secs": 13.6,
+ "seed": 3990121123
+}

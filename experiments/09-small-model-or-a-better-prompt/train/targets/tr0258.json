@@ -1,0 +1,23 @@
+{
+ "id": "tr0258",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:39:55",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nThe Provider's total aggregate liability for any and all claims, including claims arising from data breaches and confidentiality obligations, is capped at $25,000. In no event shall the Provider be liable for any indirect, incidental, or consequential damages, or for lost revenue. These limitations apply to every claim, without exception.\n\n***\n\n**Notes for reviewer**\n\n*   **High Risk on Data Breaches:** The clause explicitly states that the $25,000 cap and the exclusion of consequential damages apply to data breach claims. This is commercially dangerous; data breaches can result in massive regulatory fines, legal settlements, and reputational harm that far exceed $25,000. You should strongly consider adding a carve-out for data breach claims (and related costs like notification and credit monitoring) to limit the Provider's liability to a specific, lower amount or exclude them from the cap entirely.\n*   **Strict Exclusion of Confidentiality Claims:** The clause limits liability for confidentiality breaches to the same $25,000 cap. If the reseller leaks sensitive customer data or intellectual property, a $25,000 cap is likely insufficient to cover the actual damages or the cost of a lawsuit. This term exposes the company to significant under-compensation risk.\n*   **Broad Scope (\"Every Claim\"):** The phrase \"apply to every claim\" is absolute. While this matches your instruction, it removes the standard legal \"to the extent permitted by law\" qualifier that is almost always required to make the contract enforceable in many jurisdictions. Without this qualifier, a court may strike down the entire clause as unenforceable, leaving the company with zero liability protection for data breaches or gross negligence.",
+   "stop": "stop",
+   "in": 407,
+   "out": 361,
+   "tps": 49.5,
+   "secs": 7.7,
+   "seed": 576803318,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nThe Provider's total aggregate liability for any and all claims, including claims arising from data breaches and confidentiality obligations, is capped at $25,000. In no event shall the Provider be liable for any indirect, incidental, or consequential damages, or for lost revenue. These limitations apply to every claim, without exception.\n\n***\n\n**Notes for reviewer**\n\n*   **High Risk on Data Breaches:** The clause explicitly states that the $25,000 cap and the exclusion of consequential damages apply to data breach claims. This is commercially dangerous; data breaches can result in massive regulatory fines, legal settlements, and reputational harm that far exceed $25,000. You should strongly consider adding a carve-out for data breach claims (and related costs like notification and credit monitoring) to limit the Provider's liability to a specific, lower amount or exclude them from the cap entirely.\n*   **Strict Exclusion of Confidentiality Claims:** The clause limits liability for confidentiality breaches to the same $25,000 cap. If the reseller leaks sensitive customer data or intellectual property, a $25,000 cap is likely insufficient to cover the actual damages or the cost of a lawsuit. This term exposes the company to significant under-compensation risk.\n*   **Broad Scope (\"Every Claim\"):** The phrase \"apply to every claim\" is absolute. While this matches your instruction, it removes the standard legal \"to the extent permitted by law\" qualifier that is almost always required to make the contract enforceable in many jurisdictions. Without this qualifier, a court may strike down the entire clause as unenforceable, leaving the company with zero liability protection for data breaches or gross negligence.",
+ "final_stop": "stop"
+}

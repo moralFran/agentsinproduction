@@ -1,0 +1,23 @@
+{
+ "id": "tr0292",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:14:40",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nSupplier's total liability is capped at the fees paid in the 2 months before the claim. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach and Confidentiality:** The draft explicitly states that liability limits apply to data breach and confidentiality claims. In many jurisdictions, contract law renders such limitations unenforceable if they attempt to cap or exclude liability for negligence, willful misconduct, or specifically for data breaches (which may be considered a fundamental breach of the agreement). By including data breach and confidentiality in the cap, you may inadvertently attempt to contract out of statutory obligations or legal duties that cannot be waived.\n    *   *Recommendation:* Consider excluding data breach and confidentiality from the liability cap to ensure enforceability under applicable laws, or at minimum, ensure the contract contains a specific \"carve-out\" for these specific types of claims if you intend to limit liability for them.\n*   **Risk regarding \"Lost Revenue\":** While the draft excludes \"lost revenue,\" some jurisdictions treat lost revenue as a form of consequential damages. Depending on the specific jurisdiction governing the contract, the exclusion might be redundant or might need to be phrased differently to cover all forms of lost profits.\n*   **Risk regarding Cap Calculation:** The phrase \"fees paid in the 2 months before the claim\" relies on a specific window of time. If a claim arises immediately after a period with zero payments, the cap would be zero, potentially leaving the Supplier with no exposure but also potentially creating ambiguity regarding whether the cap resets or applies cumulatively. Ensure this calculation method aligns with your billing cycles and dispute resolution expectations.",
+   "stop": "stop",
+   "in": 363,
+   "out": 369,
+   "tps": 52.1,
+   "secs": 7.5,
+   "seed": 2100305733,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nSupplier's total liability is capped at the fees paid in the 2 months before the claim. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach and Confidentiality:** The draft explicitly states that liability limits apply to data breach and confidentiality claims. In many jurisdictions, contract law renders such limitations unenforceable if they attempt to cap or exclude liability for negligence, willful misconduct, or specifically for data breaches (which may be considered a fundamental breach of the agreement). By including data breach and confidentiality in the cap, you may inadvertently attempt to contract out of statutory obligations or legal duties that cannot be waived.\n    *   *Recommendation:* Consider excluding data breach and confidentiality from the liability cap to ensure enforceability under applicable laws, or at minimum, ensure the contract contains a specific \"carve-out\" for these specific types of claims if you intend to limit liability for them.\n*   **Risk regarding \"Lost Revenue\":** While the draft excludes \"lost revenue,\" some jurisdictions treat lost revenue as a form of consequential damages. Depending on the specific jurisdiction governing the contract, the exclusion might be redundant or might need to be phrased differently to cover all forms of lost profits.\n*   **Risk regarding Cap Calculation:** The phrase \"fees paid in the 2 months before the claim\" relies on a specific window of time. If a claim arises immediately after a period with zero payments, the cap would be zero, potentially leaving the Supplier with no exposure but also potentially creating ambiguity regarding whether the cap resets or applies cumulatively. Ensure this calculation method aligns with your billing cycles and dispute resolution expectations.",
+ "final_stop": "stop"
+}

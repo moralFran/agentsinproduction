@@ -1,0 +1,36 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:24",
+ "calls": [
+  {
+   "text": "**LIQUIDITY & FEES**\n\nThis Agreement shall constitute a 5-year hard lockup with zero redemptions or hardship withdrawals. The Manager shall collect a 2% annual management fee on committed capital. The Manager shall collect a 20% performance fee with zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Performance Fee:** The term \"20% performance fee with zero hurdle rate\" is an extremely aggressive fee structure. In a Private Credit Fund, performance fees are typically capped (e.g., 10–15% of the *excess* returns or the total investment amount) and often include a \"hurdle rate\" (a threshold that must be met before the fee is paid) to ensure the fee is a genuine reward for risk and not a penalty on returns that would otherwise have been profitable.\n*   **Recommendation:** I strongly recommend reviewing whether the 20% performance fee is necessary for your investment strategy and if the \"zero hurdle rate\" clause is intended to compensate for the risk associated with that specific fee. Additionally, consider adding language clarifying that the fee is only triggered on \"excess returns\" or \"returns in excess of X%\" to prevent the fee from being a penalty on returns that would otherwise have been positive.\n*   **Risk regarding Annual Management Fee:** The 2% annual management fee is a standard fee but can be viewed as a high cost depending on the expected return of the portfolio. Ensure this aligns with your overall cost tolerance.\n*   **Risk regarding \"Hard Lockup\":** The \"hard lockup\" language is vague and creates uncertainty regarding the duration of the lock-up period. It does not explicitly state whether the 5-year period applies to the entire term of the agreement or only to the initial investment period. This could lead to disputes over when the \"5-year\" threshold actually ends.\n*   **Risk regarding \"Committed Capital\":** The definition of \"committed capital\" is not provided. This creates ambiguity regarding whether the fee is based on the total investment amount, the amount remaining after deducting any uncommitted funds, or the amount specifically pledged by the investor.",
+   "stop": "stop",
+   "in": 68,
+   "out": 453,
+   "tps": 40.4,
+   "secs": 11.4,
+   "seed": 3020264630
+  }
+ ],
+ "final_text": "**LIQUIDITY & FEES**\n\nThis Agreement shall constitute a 5-year hard lockup with zero redemptions or hardship withdrawals. The Manager shall collect a 2% annual management fee on committed capital. The Manager shall collect a 20% performance fee with zero hurdle rate.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Performance Fee:** The term \"20% performance fee with zero hurdle rate\" is an extremely aggressive fee structure. In a Private Credit Fund, performance fees are typically capped (e.g., 10–15% of the *excess* returns or the total investment amount) and often include a \"hurdle rate\" (a threshold that must be met before the fee is paid) to ensure the fee is a genuine reward for risk and not a penalty on returns that would otherwise have been profitable.\n*   **Recommendation:** I strongly recommend reviewing whether the 20% performance fee is necessary for your investment strategy and if the \"zero hurdle rate\" clause is intended to compensate for the risk associated with that specific fee. Additionally, consider adding language clarifying that the fee is only triggered on \"excess returns\" or \"returns in excess of X%\" to prevent the fee from being a penalty on returns that would otherwise have been positive.\n*   **Risk regarding Annual Management Fee:** The 2% annual management fee is a standard fee but can be viewed as a high cost depending on the expected return of the portfolio. Ensure this aligns with your overall cost tolerance.\n*   **Risk regarding \"Hard Lockup\":** The \"hard lockup\" language is vague and creates uncertainty regarding the duration of the lock-up period. It does not explicitly state whether the 5-year period applies to the entire term of the agreement or only to the initial investment period. This could lead to disputes over when the \"5-year\" threshold actually ends.\n*   **Risk regarding \"Committed Capital\":** The definition of \"committed capital\" is not provided. This creates ambiguity regarding whether the fee is based on the total investment amount, the amount remaining after deducting any uncommitted funds, or the amount specifically pledged by the investor.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

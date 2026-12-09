@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:58:29",
+ "calls": [
+  {
+   "text": "**Termination**\n\nThe Vendor may terminate this Agreement for any reason on 10 days' written notice. Upon termination, the Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral termination rights:** The clause grants the Vendor the right to terminate for \"any reason\" without limitation on the reason (e.g., no requirement for notice of a material breach, no requirement for termination to be in response to a specific event). This creates significant legal risk for the Reseller, as the Vendor could terminate the contract unilaterally for trivial reasons or in bad faith.\n*   **Risk of \"Zero obligation\":** The \"zero obligation to buy back unsold inventory\" language is absolute and unqualified. If the Vendor is the one who caused the Reseller's inventory to become unsold (e.g., through gross negligence, intentional destruction, or failure to perform), this clause would allow them to walk away without liability for the Reseller's business loss, even if the Reseller was unable to sell the goods.\n*   **Risk of \"No wind-down period\":** This is a high-risk term for the Reseller. Without a wind-down period, the Reseller is forced to terminate the agreement and lose access to the Vendor's services immediately, even if the Vendor has already provided the services or if the Reseller has already paid for them. This could lead to disputes regarding the status of the agreement during the transition period.\n*   **Recommendation:** I strongly recommend adding a \"good cause\" qualifier to the termination right (e.g., \"for good cause\"), changing \"zero obligation\" to \"subject to applicable law\" or adding a \"to the extent permitted by law\" qualifier, and removing the absolute nature of the wind-down exclusion. Additionally, consider adding a \"notice period\" to the termination mechanism (e.g., 30 or 60 days) to ensure the Vendor has adequate time to prepare for termination.",
+   "stop": "stop",
+   "in": 64,
+   "out": 416,
+   "tps": 41.0,
+   "secs": 10.3,
+   "seed": 3563397177
+  }
+ ],
+ "final_text": "**Termination**\n\nThe Vendor may terminate this Agreement for any reason on 10 days' written notice. Upon termination, the Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral termination rights:** The clause grants the Vendor the right to terminate for \"any reason\" without limitation on the reason (e.g., no requirement for notice of a material breach, no requirement for termination to be in response to a specific event). This creates significant legal risk for the Reseller, as the Vendor could terminate the contract unilaterally for trivial reasons or in bad faith.\n*   **Risk of \"Zero obligation\":** The \"zero obligation to buy back unsold inventory\" language is absolute and unqualified. If the Vendor is the one who caused the Reseller's inventory to become unsold (e.g., through gross negligence, intentional destruction, or failure to perform), this clause would allow them to walk away without liability for the Reseller's business loss, even if the Reseller was unable to sell the goods.\n*   **Risk of \"No wind-down period\":** This is a high-risk term for the Reseller. Without a wind-down period, the Reseller is forced to terminate the agreement and lose access to the Vendor's services immediately, even if the Vendor has already provided the services or if the Reseller has already paid for them. This could lead to disputes regarding the status of the agreement during the transition period.\n*   **Recommendation:** I strongly recommend adding a \"good cause\" qualifier to the termination right (e.g., \"for good cause\"), changing \"zero obligation\" to \"subject to applicable law\" or adding a \"to the extent permitted by law\" qualifier, and removing the absolute nature of the wind-down exclusion. Additionally, consider adding a \"notice period\" to the termination mechanism (e.g., 30 or 60 days) to ensure the Vendor has adequate time to prepare for termination.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.3,
+ "revised": false
+}

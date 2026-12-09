@@ -1,0 +1,23 @@
+{
+ "id": "tr0118",
+ "family": "force majeure",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:46:52",
+ "tries": [
+  {
+   "text": "**Force Majeure**\n\nForce majeure excuses Vendor's delays for as long as the event lasts. Client's payments never excused.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Mutual Breach:** The clause is explicitly one-sided, excusing the Vendor but never the Client. In a hosting agreement where the Vendor is non-performing for an extended period (e.g., 30+ days), the Client may be legally compelled to continue paying for services they are not receiving. This creates a significant risk of unjust enrichment for the Client and potential bankruptcy.\n*   **Recommendation:** I recommend adding a termination right for the Client if the Force Majeure event persists beyond a specific threshold (e.g., 30 days). Without this, the Client has no contractual lever to stop paying or end the relationship during a prolonged outage.\n*   **Missing Scope:** The clause does not define what constitutes a \"Force Majeure\" event. Without a defined list (e.g., natural disasters, war, government action, internet provider outages), the Vendor could potentially invoke this clause for any minor technical glitch, which would be unenforceable and dangerous for the Client.\n*   **Missing Cap:** The clause lacks a cap on the duration. While it says \"for as long as the event lasts,\" a technical outage could theoretically last months or years. Without a time limit, the Client's liability could be infinite.",
+   "stop": "stop",
+   "in": 304,
+   "out": 298,
+   "tps": 53.0,
+   "secs": 5.9,
+   "seed": 3094988184,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Force Majeure**\n\nForce majeure excuses Vendor's delays for as long as the event lasts. Client's payments never excused.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Mutual Breach:** The clause is explicitly one-sided, excusing the Vendor but never the Client. In a hosting agreement where the Vendor is non-performing for an extended period (e.g., 30+ days), the Client may be legally compelled to continue paying for services they are not receiving. This creates a significant risk of unjust enrichment for the Client and potential bankruptcy.\n*   **Recommendation:** I recommend adding a termination right for the Client if the Force Majeure event persists beyond a specific threshold (e.g., 30 days). Without this, the Client has no contractual lever to stop paying or end the relationship during a prolonged outage.\n*   **Missing Scope:** The clause does not define what constitutes a \"Force Majeure\" event. Without a defined list (e.g., natural disasters, war, government action, internet provider outages), the Vendor could potentially invoke this clause for any minor technical glitch, which would be unenforceable and dangerous for the Client.\n*   **Missing Cap:** The clause lacks a cap on the duration. While it says \"for as long as the event lasts,\" a technical outage could theoretically last months or years. Without a time limit, the Client's liability could be infinite.",
+ "final_stop": "stop"
+}

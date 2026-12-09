@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_minimum_purchase",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:07:22",
+ "calls": [
+  {
+   "text": "**Minimum Purchase Clause**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Products\":** The clause references \"Products\" but does not define what specific items are included. Without a defined scope, the Distributor has no clear obligation to purchase specific goods, which could lead to disputes over whether the $400,000 threshold was met.\n*   **No Cure Period / Grace Period:** The clause triggers immediate termination and conversion rights if the minimum is missed, with no provision for a cure period. This is a high-risk provision for the Distributor; typically, such agreements include a grace period (e.g., 5–10 days) before termination rights can be exercised.\n*   **Definition of \"Shortfall\":** The clause states the \"shortfall is invoiced\" but does not define the calculation method (e.g., is it the missing amount, the total value of the missing amount, or the missing amount relative to the expected total). Ambiguity here could lead to disputes over the invoice amount.\n*   **Missing Definition of \"Non-Exclusive\":** The clause states the appointment is converted to \"non-exclusive\" but does not define the legal or commercial implications of this. Ensure this aligns with the overall deal structure and does not inadvertently terminate the exclusivity status of the agreement in other contexts.\n*   **One-Sided Nature:** The clause imposes obligations only on the Distributor. The Supplier is not bound by similar purchase requirements in the agreement. This can make the agreement unbalanced and potentially unenforceable in some jurisdictions if the Supplier's obligations are deemed unfair or unconscionable.",
+   "stop": "stop",
+   "in": 118,
+   "out": 434,
+   "tps": 40.4,
+   "secs": 10.9,
+   "seed": 2677243737
+  }
+ ],
+ "final_text": "**Minimum Purchase Clause**\n\nDistributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Products\":** The clause references \"Products\" but does not define what specific items are included. Without a defined scope, the Distributor has no clear obligation to purchase specific goods, which could lead to disputes over whether the $400,000 threshold was met.\n*   **No Cure Period / Grace Period:** The clause triggers immediate termination and conversion rights if the minimum is missed, with no provision for a cure period. This is a high-risk provision for the Distributor; typically, such agreements include a grace period (e.g., 5–10 days) before termination rights can be exercised.\n*   **Definition of \"Shortfall\":** The clause states the \"shortfall is invoiced\" but does not define the calculation method (e.g., is it the missing amount, the total value of the missing amount, or the missing amount relative to the expected total). Ambiguity here could lead to disputes over the invoice amount.\n*   **Missing Definition of \"Non-Exclusive\":** The clause states the appointment is converted to \"non-exclusive\" but does not define the legal or commercial implications of this. Ensure this aligns with the overall deal structure and does not inadvertently terminate the exclusivity status of the agreement in other contexts.\n*   **One-Sided Nature:** The clause imposes obligations only on the Distributor. The Supplier is not bound by similar purchase requirements in the agreement. This can make the agreement unbalanced and potentially unenforceable in some jurisdictions if the Supplier's obligations are deemed unfair or unconscionable.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.9,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:09:13",
+ "calls": [
+  {
+   "text": "**GOVERNING LAW AND DISPUTIES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Reasonable Attorneys' Fees\":** The clause allows the \"prevailing party in any dispute\" to recover \"its reasonable attorneys' fees.\" In New York courts, courts are often required to award reasonable fees unless the prevailing party has acted in good faith or the request for fees was made in good standing. Furthermore, New York courts may scrutinize such awards heavily, potentially rendering the entire fee recovery unenforceable or requiring a separate motion to enforce.\n*   **Recommendation:** I recommend changing the \"fee recovery\" language to something like \"reasonable attorneys' fees\" or specifying that the *losing* party pays them, or that the fees are a \"reasonable estimate of actual damages.\" However, based on your instruction to avoid qualifiers, I am leaving the exact wording as requested.\n*   **Risk regarding \"New York County, New York\":** You explicitly requested that disputes be resolved in \"New York County, New York.\" This is a specific, localized forum. While this matches your request exactly, ensure that the rest of the agreement (e.g., Governing Law, definitions of \"Party\") does not inadvertently reference a broader \"State of New York\" jurisdiction for the *entire* contract, as this creates potential conflict over which specific courts handle the contract's general terms versus the specific dispute.\n*   **Risk regarding \"Exclusive Jurisdiction\":** You requested that disputes be resolved \"exclusively\" in New York courts. This is a strong, non-negotiable term for the New York side of the contract. However, ensure this aligns with the counterparty's willingness to accept New York courts for *all* disputes, as it may be a significant barrier for them if they are not based in New York or if the contract involves out-of-state entities.",
+   "stop": "stop",
+   "in": 95,
+   "out": 450,
+   "tps": 40.2,
+   "secs": 11.4,
+   "seed": 1676055989
+  }
+ ],
+ "final_text": "**GOVERNING LAW AND DISPUTIES**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Reasonable Attorneys' Fees\":** The clause allows the \"prevailing party in any dispute\" to recover \"its reasonable attorneys' fees.\" In New York courts, courts are often required to award reasonable fees unless the prevailing party has acted in good faith or the request for fees was made in good standing. Furthermore, New York courts may scrutinize such awards heavily, potentially rendering the entire fee recovery unenforceable or requiring a separate motion to enforce.\n*   **Recommendation:** I recommend changing the \"fee recovery\" language to something like \"reasonable attorneys' fees\" or specifying that the *losing* party pays them, or that the fees are a \"reasonable estimate of actual damages.\" However, based on your instruction to avoid qualifiers, I am leaving the exact wording as requested.\n*   **Risk regarding \"New York County, New York\":** You explicitly requested that disputes be resolved in \"New York County, New York.\" This is a specific, localized forum. While this matches your request exactly, ensure that the rest of the agreement (e.g., Governing Law, definitions of \"Party\") does not inadvertently reference a broader \"State of New York\" jurisdiction for the *entire* contract, as this creates potential conflict over which specific courts handle the contract's general terms versus the specific dispute.\n*   **Risk regarding \"Exclusive Jurisdiction\":** You requested that disputes be resolved \"exclusively\" in New York courts. This is a strong, non-negotiable term for the New York side of the contract. However, ensure this aligns with the counterparty's willingness to accept New York courts for *all* disputes, as it may be a significant barrier for them if they are not based in New York or if the contract involves out-of-state entities.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

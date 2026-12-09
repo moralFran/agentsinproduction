@@ -1,0 +1,23 @@
+{
+ "id": "tr0267",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:41:22",
+ "tries": [
+  {
+   "text": "Supplier must deliver by the date in each order. If Supplier fails to deliver by the date in each order, Supplier owes Buyer 3% of the order value for each day of delay, up to 10% of the order value. Buyer may withhold these amounts from Supplier's invoices.\n\n**Notes for reviewer**\n*   **Caps on Liability:** The clause caps total damages at 10% of the order value. If an order is delayed by more than 33 days (10% / 3%), the penalty exceeds the cap, but the Supplier is only liable for the cap. This creates a strong incentive for the Supplier to delay delivery beyond 33 days without further financial consequence. Consider either increasing the cap or removing it entirely if the business accepts that risk.\n*   **Definition of \"Order Value\":** The term \"order value\" is not defined. If an order contains multiple items with different prices or if the contract value differs from the specific order value, this could lead to disputes over the calculation base. Consider explicitly defining \"order value\" as \"the total contract price\" or \"the total price of the specific items in the affected order.\"\n*   **Compounding Interest:** The clause does not account for interest on the accrued penalties. If the Buyer is unable to withhold the full amount from a single invoice, the unpaid penalty will accrue without interest, potentially reducing the effective deterrent.\n*   **Unilateral Right to Withhold:** The clause grants the Buyer a unilateral right to withhold funds without specifying conditions (e.g., if the Buyer is also in breach or has already paid). Consider adding language ensuring the right to withhold only applies if the Buyer has not already paid the full amount due under the invoice.",
+   "stop": "stop",
+   "in": 376,
+   "out": 358,
+   "tps": 51.5,
+   "secs": 7.4,
+   "seed": 3638359689,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "Supplier must deliver by the date in each order. If Supplier fails to deliver by the date in each order, Supplier owes Buyer 3% of the order value for each day of delay, up to 10% of the order value. Buyer may withhold these amounts from Supplier's invoices.\n\n**Notes for reviewer**\n*   **Caps on Liability:** The clause caps total damages at 10% of the order value. If an order is delayed by more than 33 days (10% / 3%), the penalty exceeds the cap, but the Supplier is only liable for the cap. This creates a strong incentive for the Supplier to delay delivery beyond 33 days without further financial consequence. Consider either increasing the cap or removing it entirely if the business accepts that risk.\n*   **Definition of \"Order Value\":** The term \"order value\" is not defined. If an order contains multiple items with different prices or if the contract value differs from the specific order value, this could lead to disputes over the calculation base. Consider explicitly defining \"order value\" as \"the total contract price\" or \"the total price of the specific items in the affected order.\"\n*   **Compounding Interest:** The clause does not account for interest on the accrued penalties. If the Buyer is unable to withhold the full amount from a single invoice, the unpaid penalty will accrue without interest, potentially reducing the effective deterrent.\n*   **Unilateral Right to Withhold:** The clause grants the Buyer a unilateral right to withhold funds without specifying conditions (e.g., if the Buyer is also in breach or has already paid). Consider adding language ensuring the right to withhold only applies if the Buyer has not already paid the full amount due under the invoice.",
+ "final_stop": "stop"
+}

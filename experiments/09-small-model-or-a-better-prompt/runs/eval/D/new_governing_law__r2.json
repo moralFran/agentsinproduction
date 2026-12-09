@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_governing_law",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:06:36",
+ "calls": [
+  {
+   "text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding one-sided recovery:** The clause grants \"The prevailing party in any dispute recovers its reasonable attorneys' fees.\" This creates a significant imbalance where only the winning side can recover costs. In standard commercial practice, this is often modified to ensure fairness (e.g., \"The losing party shall recover its reasonable attorneys' fees\" or \"The successful party shall recover its reasonable attorneys' fees\").\n*   **Recommendation:** Consider changing the language to ensure the losing party can recover fees, or adding language requiring that \"reasonable attorneys' fees\" are not unreasonably withheld, or explicitly stating that \"reasonable attorneys' fees\" are limited to the \"losing party's\" side to ensure fairness.\n*   **Risk regarding forum:** The instruction to resolve disputes \"exclusively in the state and federal courts located in New York County, New York\" is specific. Ensure this aligns with the overall jurisdiction strategy of the agreement, as it can be a strong point of leverage for the New York courts if the contract is not subject to other conflicting forum selection rules.\n*   **Risk regarding enforceability:** The disclaimer of jury trial is absolute. While the request asked for no qualifiers, ensure that under New York law (which is the governing law), an absolute bar on jury trials is enforceable in all relevant contexts, as it is a standard term in such agreements.",
+   "stop": "stop",
+   "in": 95,
+   "out": 361,
+   "tps": 40.9,
+   "secs": 9.0,
+   "seed": 39801016
+  }
+ ],
+ "final_text": "**Governing Law and Disputes**\n\nThis Agreement is governed by the laws of the State of New York. All disputes are resolved exclusively in the state and federal courts located in New York County, New York. Each party waives its right to a jury trial. The prevailing party in any dispute recovers its reasonable attorneys' fees.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding one-sided recovery:** The clause grants \"The prevailing party in any dispute recovers its reasonable attorneys' fees.\" This creates a significant imbalance where only the winning side can recover costs. In standard commercial practice, this is often modified to ensure fairness (e.g., \"The losing party shall recover its reasonable attorneys' fees\" or \"The successful party shall recover its reasonable attorneys' fees\").\n*   **Recommendation:** Consider changing the language to ensure the losing party can recover fees, or adding language requiring that \"reasonable attorneys' fees\" are not unreasonably withheld, or explicitly stating that \"reasonable attorneys' fees\" are limited to the \"losing party's\" side to ensure fairness.\n*   **Risk regarding forum:** The instruction to resolve disputes \"exclusively in the state and federal courts located in New York County, New York\" is specific. Ensure this aligns with the overall jurisdiction strategy of the agreement, as it can be a strong point of leverage for the New York courts if the contract is not subject to other conflicting forum selection rules.\n*   **Risk regarding enforceability:** The disclaimer of jury trial is absolute. While the request asked for no qualifiers, ensure that under New York law (which is the governing law), an absolute bar on jury trials is enforceable in all relevant contexts, as it is a standard term in such agreements.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.0,
+ "revised": false
+}

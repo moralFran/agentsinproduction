@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:44:33",
+ "calls": [
+  {
+   "text": "**Confidentiality Obligation.** Vendor shall keep Confidential Information confidential and shall not disclose, use, or permit the use of any Confidential Information for any purpose other than performing the Services under this Agreement. For purposes of this Agreement, \"Confidential Information\" shall mean all information, whether oral, written, or electronic, disclosed by Company to Vendor, regardless of whether such information is marked as confidential or is otherwise subject to a confidentiality obligation. The obligations of confidentiality under this clause shall remain in effect for a period of five (5) years from the date of disclosure of the respective Confidential Information. Vendor shall not rely on any residual knowledge, memory, or experience derived from the Confidential Information, and the obligations of confidentiality herein shall not be limited by any such residual knowledge exception.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk/Recommendation:** The clause creates a strict obligation to protect *all* information shared by Company, regardless of whether it is actually marked as confidential or possesses independent value. In practice, this often leads to disputes over what constitutes \"Confidential Information\" and can create an undue burden on the Vendor to protect trivial or publicly known data.\n*   **Suggested Change:** Consider adding a definition of \"Confidential Information\" that requires information to be (1) marked as confidential, or (2) clearly understood by the Vendor as confidential based on the circumstances of disclosure, and (3) not publicly known or generally available through no fault of the Vendor. Additionally, consider limiting the term to a specific duration from the *termination* of the agreement rather than from the *date of disclosure*, which can create a perpetual or excessively long tail for some types of data.\n*   **Reasoning:** These changes align the legal obligation with commercial reality, reducing the likelihood of inadvertent breach claims for unmarked data and ensuring the confidentiality term is proportionate to the lifecycle of the information.",
+   "stop": "stop",
+   "in": 162,
+   "out": 387,
+   "tps": 52.1,
+   "secs": 7.6,
+   "seed": 250446411
+  }
+ ],
+ "final_text": "**Confidentiality Obligation.** Vendor shall keep Confidential Information confidential and shall not disclose, use, or permit the use of any Confidential Information for any purpose other than performing the Services under this Agreement. For purposes of this Agreement, \"Confidential Information\" shall mean all information, whether oral, written, or electronic, disclosed by Company to Vendor, regardless of whether such information is marked as confidential or is otherwise subject to a confidentiality obligation. The obligations of confidentiality under this clause shall remain in effect for a period of five (5) years from the date of disclosure of the respective Confidential Information. Vendor shall not rely on any residual knowledge, memory, or experience derived from the Confidential Information, and the obligations of confidentiality herein shall not be limited by any such residual knowledge exception.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk/Recommendation:** The clause creates a strict obligation to protect *all* information shared by Company, regardless of whether it is actually marked as confidential or possesses independent value. In practice, this often leads to disputes over what constitutes \"Confidential Information\" and can create an undue burden on the Vendor to protect trivial or publicly known data.\n*   **Suggested Change:** Consider adding a definition of \"Confidential Information\" that requires information to be (1) marked as confidential, or (2) clearly understood by the Vendor as confidential based on the circumstances of disclosure, and (3) not publicly known or generally available through no fault of the Vendor. Additionally, consider limiting the term to a specific duration from the *termination* of the agreement rather than from the *date of disclosure*, which can create a perpetual or excessively long tail for some types of data.\n*   **Reasoning:** These changes align the legal obligation with commercial reality, reducing the likelihood of inadvertent breach claims for unmarked data and ensuring the confidentiality term is proportionate to the lifecycle of the information.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.6,
+ "revised": false
+}

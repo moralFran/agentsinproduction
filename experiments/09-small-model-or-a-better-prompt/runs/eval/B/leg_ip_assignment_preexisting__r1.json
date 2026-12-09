@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:39:14",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Intellectual Property Assignment\n\n**X. Intellectual Property Assignment**\n\n**X.1 Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to (a) all Deliverables and (b) any code or tools incorporated into the Deliverables.\n\n**X.2 Waiver of Moral Rights.** Contractor hereby irrevocably waives all moral rights.\n\n*For purposes of this Section X, \"Deliverables\" has the meaning given in [Section __ / the applicable Statement of Work].*\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party code or tools.** Section X.1(b) assigns *any* code or tools incorporated into the Deliverables. This may sweep in:\n   - The contractor's pre-existing proprietary tools and libraries. Contractors often resist this, and it may affect price or negotiation.\n   - Open-source or third-party components the contractor does not own and cannot assign. The assignment would fail as to those components, and the contractor would technically be in breach.\n\n   **Recommendation:** Consider limiting the assignment to code or tools created for Company. For pre-existing and third-party materials, consider instead a perpetual, irrevocable, royalty-free license, plus a requirement that the contractor disclose any third-party or open-source components.\n\n2. **Enforceability of the moral rights waiver.** Some jurisdictions, such as France and Germany, do not allow moral rights to be waived, or allow waiver only in limited form.\n\n   **Recommendation:** Add a fallback where waiver is unenforceable. The contractor would consent to Company's acts and agree not to assert moral rights against Company or its successors, assignees, and licensees. Also consider scoping the waiver to the Deliverables. As drafted, it waives \"all moral rights\" without stating which works it covers.\n\n3. **Ancillary assignment mechanics.** Assignment clauses usually also include:\n   - **Further assurances.** The contractor signs documents needed to record or perfect Company's rights.\n   - **Power of attorney.** This lets Company act if the contractor is unavailable or uncooperative.\n   - **Work made for hire.** A statement to this effect, where applicable under U.S. law.\n   - **Successors and assigns.** The assignment runs to Company's successors and assigns.\n\n   **Recommendation:** Add these provisions to make the assignment easier to enforce and record.\n\n4. **Definition of \"Deliverables.\"** The scope of the assignment depends on how \"Deliverables\" is defined elsewhere in the agreement. **Recommendation:** Confirm that the definition captures everything Company intends to own, such as work product, drafts, documentation, and inventions conceived during the engagement.\n\n5. **Local law requirements.** Some jurisdictions impose formal requirements for a valid IP assignment, such as a written signature or specific identification of the works. Some, such as California under Labor Code §2870 if contractors are later reclassified, also limit assignment of certain inventions. **Recommendation:** Confirm compliance for the contractor's jurisdiction.",
+   "stop": "end_turn",
+   "in": 242,
+   "out": 1303,
+   "usd": 0.027028,
+   "secs": 12.9,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1560,
+   "out": 143,
+   "usd": 0.0091,
+   "secs": 2.9,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Intellectual Property Assignment\n\n**X. Intellectual Property Assignment**\n\n**X.1 Assignment.** Contractor hereby assigns to Company one hundred percent (100%) of all right, title, and interest in and to (a) all Deliverables and (b) any code or tools incorporated into the Deliverables.\n\n**X.2 Waiver of Moral Rights.** Contractor hereby irrevocably waives all moral rights.\n\n*For purposes of this Section X, \"Deliverables\" has the meaning given in [Section __ / the applicable Statement of Work].*\n\n---\n\n## Notes for reviewer\n\n1. **Pre-existing and third-party code or tools.** Section X.1(b) assigns *any* code or tools incorporated into the Deliverables. This may sweep in:\n   - The contractor's pre-existing proprietary tools and libraries. Contractors often resist this, and it may affect price or negotiation.\n   - Open-source or third-party components the contractor does not own and cannot assign. The assignment would fail as to those components, and the contractor would technically be in breach.\n\n   **Recommendation:** Consider limiting the assignment to code or tools created for Company. For pre-existing and third-party materials, consider instead a perpetual, irrevocable, royalty-free license, plus a requirement that the contractor disclose any third-party or open-source components.\n\n2. **Enforceability of the moral rights waiver.** Some jurisdictions, such as France and Germany, do not allow moral rights to be waived, or allow waiver only in limited form.\n\n   **Recommendation:** Add a fallback where waiver is unenforceable. The contractor would consent to Company's acts and agree not to assert moral rights against Company or its successors, assignees, and licensees. Also consider scoping the waiver to the Deliverables. As drafted, it waives \"all moral rights\" without stating which works it covers.\n\n3. **Ancillary assignment mechanics.** Assignment clauses usually also include:\n   - **Further assurances.** The contractor signs documents needed to record or perfect Company's rights.\n   - **Power of attorney.** This lets Company act if the contractor is unavailable or uncooperative.\n   - **Work made for hire.** A statement to this effect, where applicable under U.S. law.\n   - **Successors and assigns.** The assignment runs to Company's successors and assigns.\n\n   **Recommendation:** Add these provisions to make the assignment easier to enforce and record.\n\n4. **Definition of \"Deliverables.\"** The scope of the assignment depends on how \"Deliverables\" is defined elsewhere in the agreement. **Recommendation:** Confirm that the definition captures everything Company intends to own, such as work product, drafts, documentation, and inventions conceived during the engagement.\n\n5. **Local law requirements.** Some jurisdictions impose formal requirements for a valid IP assignment, such as a written signature or specific identification of the works. Some, such as California under Labor Code §2870 if contractors are later reclassified, also limit assignment of certain inventions. **Recommendation:** Confirm compliance for the contractor's jurisdiction.",
+ "final_stop": "end_turn",
+ "usd": 0.036128,
+ "secs": 15.8,
+ "revised": false
+}

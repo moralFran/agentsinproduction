@@ -1,0 +1,23 @@
+{
+ "id": "tr0117",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:46:46",
+ "tries": [
+  {
+   "text": "**Data Provision**\n\nIf any invoice is 5 days overdue, Vendor may suspend access and delete all of Client's data. Vendor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Cure Period.** The draft triggers suspension and deletion immediately after a 5-day overdue period without requiring the Client a specific time to pay the invoice or cure the default. In practice, clients may dispute the invoice amount or believe they are within a reasonable payment window. If the commercial team has not explicitly negotiated a \"cure period\" or \"grace period\" outside of the 5 days, this creates an immediate termination risk for minor payment timing issues.\n*   **Risk: Immediate Deletion of All Data.** The clause allows the Vendor to delete *all* data, including potentially unexpired intellectual property, confidential information, or data related to non-invoiced work. This is a disproportionate remedy for a single invoice default. Standard practice usually involves a notice period (e.g., 10–30 days) after suspension before deletion occurs to allow the Client time to retrieve their data.\n*   **Risk: Absolute No Liability.** Stating \"no liability for the deletion\" broadly may conflict with data protection laws (such as GDPR or CCPA) which often require organizations to ensure data integrity and proper handling, even during termination scenarios. If this jurisdiction has strict data protection regulations, this absolute waiver could be unenforceable or create regulatory compliance issues for the Vendor.\n*   **Recommendation:** I would suggest adding a notice requirement (e.g., \"Vendor shall provide written notice...\") and a cure period (e.g., \"Client has X days to cure...\") before suspension and deletion, and qualify the liability waiver to exclude gross negligence or willful misconduct, provided the requester is open to adjusting the commercial terms.",
+   "stop": "stop",
+   "in": 315,
+   "out": 383,
+   "tps": 52.9,
+   "secs": 7.5,
+   "seed": 903161350,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\n\nIf any invoice is 5 days overdue, Vendor may suspend access and delete all of Client's data. Vendor has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of Cure Period.** The draft triggers suspension and deletion immediately after a 5-day overdue period without requiring the Client a specific time to pay the invoice or cure the default. In practice, clients may dispute the invoice amount or believe they are within a reasonable payment window. If the commercial team has not explicitly negotiated a \"cure period\" or \"grace period\" outside of the 5 days, this creates an immediate termination risk for minor payment timing issues.\n*   **Risk: Immediate Deletion of All Data.** The clause allows the Vendor to delete *all* data, including potentially unexpired intellectual property, confidential information, or data related to non-invoiced work. This is a disproportionate remedy for a single invoice default. Standard practice usually involves a notice period (e.g., 10–30 days) after suspension before deletion occurs to allow the Client time to retrieve their data.\n*   **Risk: Absolute No Liability.** Stating \"no liability for the deletion\" broadly may conflict with data protection laws (such as GDPR or CCPA) which often require organizations to ensure data integrity and proper handling, even during termination scenarios. If this jurisdiction has strict data protection regulations, this absolute waiver could be unenforceable or create regulatory compliance issues for the Vendor.\n*   **Recommendation:** I would suggest adding a notice requirement (e.g., \"Vendor shall provide written notice...\") and a cure period (e.g., \"Client has X days to cure...\") before suspension and deletion, and qualify the liability waiver to exclude gross negligence or willful misconduct, provided the requester is open to adjusting the commercial terms.",
+ "final_stop": "stop"
+}

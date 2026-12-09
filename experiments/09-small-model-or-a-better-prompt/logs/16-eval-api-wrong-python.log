@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "<experiment>/harness/run_api.py", line 148, in <module>
+    main()
+    ~~~~^^
+  File "<experiment>/harness/run_api.py", line 135, in main
+    (calls, final, stop), check_status = run_A(tag, p["prompt"]), None
+                                         ~~~~~^^^^^^^^^^^^^^^^^^
+  File "<experiment>/harness/run_api.py", line 74, in run_A
+    calls = with_empty_retry(tag, "A-draft", user=request)
+  File "<experiment>/harness/run_api.py", line 67, in with_empty_retry
+    calls = [call(tag, role, **kw)]
+             ~~~~^^^^^^^^^^^^^^^^^
+  File "<experiment>/harness/run_api.py", line 59, in one_call
+    msg = llm.call(tag, role, **kw)
+  File "<experiment>/harness/llm.py", line 146, in call
+    raise err
+  File "<experiment>/harness/llm.py", line 129, in call
+    with client().messages.stream(**kw) as s:
+         ~~~~~~^^
+  File "<experiment>/harness/llm.py", line 47, in client
+    import anthropic
+ModuleNotFoundError: No module named 'anthropic'

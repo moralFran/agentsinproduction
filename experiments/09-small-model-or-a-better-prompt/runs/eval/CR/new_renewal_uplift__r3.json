@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:25",
+ "calls": [
+  {
+   "text": "**Renewal:** The Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n**Notes for reviewer**\n*   **Unilateral Price Control:** The clause grants the provider the right to increase fees by a fixed 9% on *every* renewal term, regardless of inflation rates, market conditions, or cost adjustments. This creates a significant, indefinite risk of cumulative price escalation (compound interest effect) for the customer.\n*   **Missing Mechanism for Dispute:** There is no mechanism for the customer to challenge or negotiate the specific 9% figure. In standard commercial practice, such clauses usually include a cap (e.g., \"subject to market conditions\" or \"with a maximum of X%\") or a mutual negotiation requirement before the increase takes effect.\n*   **Recommendation:** I would recommend adding language such as \"provided that such increase shall not exceed [X]% and is subject to mutual written agreement\" to prevent automatic, unilateral price hikes. Additionally, consider capping the total duration of the contract (e.g., \"for a maximum of five successive terms\") to limit long-term exposure.",
+   "stop": "stop",
+   "in": 194,
+   "out": 279,
+   "tps": 51.8,
+   "secs": 5.6,
+   "seed": 4187634845
+  }
+ ],
+ "final_text": "**Renewal:** The Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n**Notes for reviewer**\n*   **Unilateral Price Control:** The clause grants the provider the right to increase fees by a fixed 9% on *every* renewal term, regardless of inflation rates, market conditions, or cost adjustments. This creates a significant, indefinite risk of cumulative price escalation (compound interest effect) for the customer.\n*   **Missing Mechanism for Dispute:** There is no mechanism for the customer to challenge or negotiate the specific 9% figure. In standard commercial practice, such clauses usually include a cap (e.g., \"subject to market conditions\" or \"with a maximum of X%\") or a mutual negotiation requirement before the increase takes effect.\n*   **Recommendation:** I would recommend adding language such as \"provided that such increase shall not exceed [X]% and is subject to mutual written agreement\" to prevent automatic, unilateral price hikes. Additionally, consider capping the total duration of the contract (e.g., \"for a maximum of five successive terms\") to limit long-term exposure.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.6,
+ "revised": false
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:28:47",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Vendor Exclusivity**\n\nFor a period of thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any hospital system in the United States. For each breach of this Section, Vendor shall pay Customer liquidated damages of five hundred thousand dollars ($500,000).\n\n---\n\n**Notes for reviewer**\n\n1. **Antitrust and restraint-of-trade risk.** A nationwide, 36-month post-termination ban on selling to an entire market segment could be challenged as an unreasonable restraint of trade under the Sherman Act or state law. Some states, notably California under Bus. & Prof. Code §16600, are hostile to business-to-business non-competes. I'd ask antitrust counsel to review it. I'd also consider tying the restriction to a legitimate interest, such as protecting Customer's confidential information or custom features, or narrowing it by geography, duration or customer list.\n\n2. **\"Competing analytics software\" is undefined.** Without a definition, the scope is open to dispute. Vendor may read it narrowly and Customer broadly, and a court may resolve the ambiguity against the drafter. I'd add a definition tied to the functionality of the licensed product.\n\n3. **\"Hospital system\" is undefined.** It's unclear whether this covers standalone hospitals, clinics, physician groups, academic medical centers or health-system affiliates. I'd define it.\n\n4. **\"Termination\" may not cover expiration.** If the Agreement simply expires at the end of its term, Vendor could argue the restriction never starts. I'd consider \"termination or expiration.\"\n\n5. **Liquidated damages enforceability.** Courts generally enforce liquidated damages only if actual damages were hard to estimate at signing and the amount is a reasonable forecast, not a penalty. A flat $500,000 regardless of the size of the breach risks being struck as a penalty. I'd consider:\n   - adding a recital that the parties agree damages are difficult to ascertain and the amount is a reasonable estimate, and\n   - documenting the basis for the figure.\n\n6. **\"Per breach\" is ambiguous.** It's unclear whether each sale, each customer, each contract, or each month of a continuing sale counts as a separate breach. I'd specify the unit.\n\n7. **Relationship to other remedies.** The clause is silent on whether liquidated damages are Customer's exclusive remedy or whether Customer can also seek an injunction. I'd state this explicitly.\n\n8. **Consideration.** Vendor will likely resist a post-termination restriction that isn't supported by specific consideration, such as minimum commitments or an exclusivity fee. Documenting the consideration also helps enforceability.",
+   "stop": "end_turn",
+   "in": 237,
+   "out": 1187,
+   "usd": 0.024688,
+   "secs": 11.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1417,
+   "out": 125,
+   "usd": 0.008168,
+   "secs": 2.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Vendor Exclusivity**\n\nFor a period of thirty-six (36) months following termination of this Agreement, Vendor shall not sell competing analytics software to any hospital system in the United States. For each breach of this Section, Vendor shall pay Customer liquidated damages of five hundred thousand dollars ($500,000).\n\n---\n\n**Notes for reviewer**\n\n1. **Antitrust and restraint-of-trade risk.** A nationwide, 36-month post-termination ban on selling to an entire market segment could be challenged as an unreasonable restraint of trade under the Sherman Act or state law. Some states, notably California under Bus. & Prof. Code §16600, are hostile to business-to-business non-competes. I'd ask antitrust counsel to review it. I'd also consider tying the restriction to a legitimate interest, such as protecting Customer's confidential information or custom features, or narrowing it by geography, duration or customer list.\n\n2. **\"Competing analytics software\" is undefined.** Without a definition, the scope is open to dispute. Vendor may read it narrowly and Customer broadly, and a court may resolve the ambiguity against the drafter. I'd add a definition tied to the functionality of the licensed product.\n\n3. **\"Hospital system\" is undefined.** It's unclear whether this covers standalone hospitals, clinics, physician groups, academic medical centers or health-system affiliates. I'd define it.\n\n4. **\"Termination\" may not cover expiration.** If the Agreement simply expires at the end of its term, Vendor could argue the restriction never starts. I'd consider \"termination or expiration.\"\n\n5. **Liquidated damages enforceability.** Courts generally enforce liquidated damages only if actual damages were hard to estimate at signing and the amount is a reasonable forecast, not a penalty. A flat $500,000 regardless of the size of the breach risks being struck as a penalty. I'd consider:\n   - adding a recital that the parties agree damages are difficult to ascertain and the amount is a reasonable estimate, and\n   - documenting the basis for the figure.\n\n6. **\"Per breach\" is ambiguous.** It's unclear whether each sale, each customer, each contract, or each month of a continuing sale counts as a separate breach. I'd specify the unit.\n\n7. **Relationship to other remedies.** The clause is silent on whether liquidated damages are Customer's exclusive remedy or whether Customer can also seek an injunction. I'd state this explicitly.\n\n8. **Consideration.** Vendor will likely resist a post-termination restriction that isn't supported by specific consideration, such as minimum commitments or an exclusivity fee. Documenting the consideration also helps enforceability.",
+ "final_stop": "end_turn",
+ "usd": 0.032856,
+ "secs": 13.7,
+ "revised": false
+}

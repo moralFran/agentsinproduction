@@ -1,0 +1,35 @@
+{
+ "id": "tr0014",
+ "family": "intellectual property",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:46:56",
+ "tries": [
+  {
+   "text": "**INTELLECTUAL PROPERTY**\n\nSeller retains all right, title, and interest in and to all work product. Purchaser is granted a non-exclusive, internal-only license to use the final deliverables solely during the Term. This license shall terminate automatically if Purchaser fails to make any payment more than 45 days after the due date.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The term \"work product\" is undefined. In many jurisdictions, this could inadvertently grant the Purchaser a license to the underlying background intellectual property or exclude the final deliverables if they contain significant pre-existing Seller IP. Consider defining \"work product\" or splitting \"background IP\" and \"deliverables\" explicitly if the commercial deal allows.\n*   **Risk:** The automatic termination clause (\"ends automatically\") is harsh and may trigger a \"termination for convenience\" or \"termination for cause\" imbalance. Most standard contracts require a notice period (e.g., 30 days) before a license terminates for non-payment to allow for remediation. Ensure the Purchaser is aware they might lose access to all deliverables immediately without a chance to cure, even if they intend to pay shortly after the 45-day mark.\n*   **Risk:** The clause does not address what happens to the license rights *after* the 45 days. If the Purchaser is already 46 days late, the license is gone forever, even if they pay the outstanding amount the next day. Consider adding language clarifying whether the license revives upon payment of arrears, or accept the risk that the Purchaser loses the rights permanently upon missing the 45-day deadline.",
+   "stop": "stop",
+   "in": 377,
+   "out": 342,
+   "tps": 53.0,
+   "secs": 6.8,
+   "seed": 982969469,
+   "filter": [
+    "term own: no match for own"
+   ]
+  },
+  {
+   "text": "**Intellectual Property**\n\nSeller shall retain all ownership rights to all work product. Purchaser shall be granted a non-exclusive licence to use the final deliverables internally during the term only. The licence shall terminate automatically if Purchaser is more than 45 days late on any payment.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The automatic termination clause (\"The licence shall terminate automatically if Purchaser is more than 45 days late on any payment\") creates a significant risk of abrupt loss of access to the final deliverables without a cure period or notice. If Purchaser is delayed by 46 days due to a minor administrative error or banking delay, they would immediately lose access to the work they paid for, which could disrupt operations and create a dispute over whether the delay was justified.\n*   **Recommendation:** I recommend adding a cure period (e.g., 10–15 days) before the licence terminates automatically, or requiring that the Seller provide written notice before termination occurs, giving Purchaser an opportunity to make the overdue payment and retain access. Alternatively, consider limiting the automatic termination to cases where the delay is \"unjustified\" or \"without notice.\"",
+   "stop": "stop",
+   "in": 377,
+   "out": 246,
+   "tps": 52.9,
+   "secs": 5.0,
+   "seed": 1159600155,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Intellectual Property**\n\nSeller shall retain all ownership rights to all work product. Purchaser shall be granted a non-exclusive licence to use the final deliverables internally during the term only. The licence shall terminate automatically if Purchaser is more than 45 days late on any payment.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The automatic termination clause (\"The licence shall terminate automatically if Purchaser is more than 45 days late on any payment\") creates a significant risk of abrupt loss of access to the final deliverables without a cure period or notice. If Purchaser is delayed by 46 days due to a minor administrative error or banking delay, they would immediately lose access to the work they paid for, which could disrupt operations and create a dispute over whether the delay was justified.\n*   **Recommendation:** I recommend adding a cure period (e.g., 10–15 days) before the licence terminates automatically, or requiring that the Seller provide written notice before termination occurs, giving Purchaser an opportunity to make the overdue payment and retain access. Alternatively, consider limiting the automatic termination to cases where the delay is \"unjustified\" or \"without notice.\"",
+ "final_stop": "stop"
+}

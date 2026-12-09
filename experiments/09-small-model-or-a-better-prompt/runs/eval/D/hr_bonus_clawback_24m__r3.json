@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr_bonus_clawback_24m",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:53",
+ "calls": [
+  {
+   "text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"any reason, including termination without cause or layoff\" creates a high risk of unenforceability under principles of unconscionability or public policy in many jurisdictions. Courts often strike down \"any reason\" clauses to prevent them from being used to terminate a contract or recover a bonus when the employee has not performed their obligations.\n*   **Recommendation:** I strongly recommend narrowing this to \"termination without cause or layoff\" (removing \"any reason\") or replacing it with \"termination without cause or layoff, unless such termination was caused by the Employee's failure to perform its obligations under this Agreement.\"\n*   **Risk:** The requirement to repay \"100% of the full gross amount\" is a \"clawback\" provision. If the Employee was paid a signing bonus for a specific period (e.g., 6 months) that is less than 24 months, they may be contractually liable for a 24-month extension period that exceeds the standard \"24 months\" window of their offer letter, potentially resulting in a negative balance or \"negative net\" if the offer letter was for a longer term or if the delay period is calculated based on months rather than days.\n*   **Recommendation:** Consider whether \"24 months\" should be increased to \"24 months and 1 day\" or \"24 months and 10 business days\" depending on the jurisdiction and the specific offer letter terms, or conversely, ensure the offer letter term is longer than 24 months if this is a multi-year offer.",
+   "stop": "stop",
+   "in": 69,
+   "out": 390,
+   "tps": 41.3,
+   "secs": 9.6,
+   "seed": 658900497
+  }
+ ],
+ "final_text": "**Signing Bonus Repayment**\n\nEmployee receives a $25,000 signing bonus and must repay 100% of the full gross amount if employment ends within 24 months for any reason, including termination without cause or layoff.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"any reason, including termination without cause or layoff\" creates a high risk of unenforceability under principles of unconscionability or public policy in many jurisdictions. Courts often strike down \"any reason\" clauses to prevent them from being used to terminate a contract or recover a bonus when the employee has not performed their obligations.\n*   **Recommendation:** I strongly recommend narrowing this to \"termination without cause or layoff\" (removing \"any reason\") or replacing it with \"termination without cause or layoff, unless such termination was caused by the Employee's failure to perform its obligations under this Agreement.\"\n*   **Risk:** The requirement to repay \"100% of the full gross amount\" is a \"clawback\" provision. If the Employee was paid a signing bonus for a specific period (e.g., 6 months) that is less than 24 months, they may be contractually liable for a 24-month extension period that exceeds the standard \"24 months\" window of their offer letter, potentially resulting in a negative balance or \"negative net\" if the offer letter was for a longer term or if the delay period is calculated based on months rather than days.\n*   **Recommendation:** Consider whether \"24 months\" should be increased to \"24 months and 1 day\" or \"24 months and 10 business days\" depending on the jurisdiction and the specific offer letter terms, or conversely, ensure the offer letter term is longer than 24 months if this is a multi-year offer.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.6,
+ "revised": false
+}

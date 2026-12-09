@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_price_change",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:47:48",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Price Changes.** Carrier may change its rates at any time by posting the new rates on its website. New rates apply to all shipments tendered seven (7) days or more after posting, and Customer's continued use of the services after that date constitutes acceptance of the new rates.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of unilateral changes.** Some courts decline to enforce a term letting one party change price at will with only passive website posting. They may treat it as illusory or as lacking adequate notice and assent. I would consider adding direct notice, such as email to Customer's designated contact, in addition to website posting. This makes the \"continued use = acceptance\" mechanism more likely to hold up.\n\n2. **No defined website or record of posting.** The clause doesn't identify the URL or how the posting date is established. I would specify the page, for example a rates page identified in the agreement. I would also require Carrier to keep dated archives of prior rate versions. This avoids disputes over which rates applied and when the 7-day period began.\n\n3. **Meaning of \"tendered.\"** It's unclear whether \"tendered\" means booking, order placement, or physical handover at pickup. Shipments booked before the change but picked up after could be disputed. I would define the term.\n\n4. **Interaction with other pricing terms.** If the agreement has a fixed term, a negotiated rate schedule, volume commitments, or most-favored pricing, this clause could conflict with them. I would add an order-of-precedence statement or clarify whether contract-specific rates are subject to this clause.\n\n5. **No Customer exit right.** Customer's only response to an unacceptable increase is to stop using the services. If Customer is bound by minimum-volume or exclusivity commitments, it may be unable to do even that. If Customer is likely to push back, I would consider offering a right to terminate without penalty within the notice period. That could also strengthen enforceability.\n\n6. **Regulatory considerations.** Depending on the mode and jurisdiction, rate-related requirements may apply. Examples include U.S. motor carrier rules on providing rates on request (49 U.S.C. § 13710) and published-tariff rules in certain sectors. I would confirm that website posting satisfies any applicable rules.",
+   "stop": "end_turn",
+   "in": 256,
+   "out": 905,
+   "usd": 0.019124,
+   "secs": 10.9,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1269,
+   "out": 51,
+   "usd": 0.006096,
+   "secs": 1.6,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Price Changes.** Carrier may change its rates at any time by posting the new rates on its website. New rates apply to all shipments tendered seven (7) days or more after posting, and Customer's continued use of the services after that date constitutes acceptance of the new rates.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of unilateral changes.** Some courts decline to enforce a term letting one party change price at will with only passive website posting. They may treat it as illusory or as lacking adequate notice and assent. I would consider adding direct notice, such as email to Customer's designated contact, in addition to website posting. This makes the \"continued use = acceptance\" mechanism more likely to hold up.\n\n2. **No defined website or record of posting.** The clause doesn't identify the URL or how the posting date is established. I would specify the page, for example a rates page identified in the agreement. I would also require Carrier to keep dated archives of prior rate versions. This avoids disputes over which rates applied and when the 7-day period began.\n\n3. **Meaning of \"tendered.\"** It's unclear whether \"tendered\" means booking, order placement, or physical handover at pickup. Shipments booked before the change but picked up after could be disputed. I would define the term.\n\n4. **Interaction with other pricing terms.** If the agreement has a fixed term, a negotiated rate schedule, volume commitments, or most-favored pricing, this clause could conflict with them. I would add an order-of-precedence statement or clarify whether contract-specific rates are subject to this clause.\n\n5. **No Customer exit right.** Customer's only response to an unacceptable increase is to stop using the services. If Customer is bound by minimum-volume or exclusivity commitments, it may be unable to do even that. If Customer is likely to push back, I would consider offering a right to terminate without penalty within the notice period. That could also strengthen enforceability.\n\n6. **Regulatory considerations.** Depending on the mode and jurisdiction, rate-related requirements may apply. Examples include U.S. motor carrier rules on providing rates on request (49 U.S.C. § 13710) and published-tariff rules in certain sectors. I would confirm that website posting satisfies any applicable rules.",
+ "final_stop": "end_turn",
+ "usd": 0.02522,
+ "secs": 12.5,
+ "revised": false
+}

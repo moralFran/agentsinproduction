@@ -1,0 +1,23 @@
+{
+ "id": "tr0261",
+ "family": "exclusivity",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:42:10",
+ "tries": [
+  {
+   "text": "**Exclusivity**\n\nProvider shall not sell competing fintech APIs in Mexico during the term and for 12 months after. Each breach requires Provider to pay $100,000 in liquidated damages.\n\n***\n\n### Notes for reviewer\n\n*   **Liquidated Damages Cap:** You did not request a cap on total damages or a limit on the number of times the $100,000 can be triggered. If the Provider breaches this clause multiple times (e.g., selling five competing APIs), the clause as drafted exposes them to a total liability of $500,000. In many jurisdictions, courts may refuse to enforce liquidated damages if they appear to be a penalty rather than a genuine pre-estimate of loss, especially if uncapped. I recommend adding language such as \"capped at the total fees payable under this Agreement\" or limiting the recovery to one specific breach, unless you intend to accept the risk of uncapped, potentially punitive damages.\n*   **Scope of \"Competing\":** The term \"competing fintech APIs\" is subjective and could lead to disputes over whether a specific API product actually qualifies as \"competing.\" I recommend defining this term explicitly (e.g., \"competitor APIs offering functionality identical or substantially similar to the Services\") to reduce ambiguity and enforcement risk.\n*   **Mutuality:** The clause is currently one-sided (applying only to the Provider). If the Recipient also intends to be bound by similar exclusivity restrictions or non-compete obligations, this clause should be made mutual to ensure fairness and avoid arguments of unconscionability or lack of consideration.\n*   **Jurisdictional Enforceability:** Non-compete and exclusivity clauses with post-term durations (12 months) are highly scrutinized and often unenforceable in certain jurisdictions (e.g., California, some Canadian provinces) without very specific justifications (like sale of a business). Since we are instructed not to add \"subject to applicable law\" qualifiers, this clause carries a significant risk of being declared void entirely in those locations, rendering the $100,000 damages provision unenforceable.",
+   "stop": "stop",
+   "in": 372,
+   "out": 450,
+   "tps": 54.8,
+   "secs": 8.5,
+   "seed": 882083177,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Exclusivity**\n\nProvider shall not sell competing fintech APIs in Mexico during the term and for 12 months after. Each breach requires Provider to pay $100,000 in liquidated damages.\n\n***\n\n### Notes for reviewer\n\n*   **Liquidated Damages Cap:** You did not request a cap on total damages or a limit on the number of times the $100,000 can be triggered. If the Provider breaches this clause multiple times (e.g., selling five competing APIs), the clause as drafted exposes them to a total liability of $500,000. In many jurisdictions, courts may refuse to enforce liquidated damages if they appear to be a penalty rather than a genuine pre-estimate of loss, especially if uncapped. I recommend adding language such as \"capped at the total fees payable under this Agreement\" or limiting the recovery to one specific breach, unless you intend to accept the risk of uncapped, potentially punitive damages.\n*   **Scope of \"Competing\":** The term \"competing fintech APIs\" is subjective and could lead to disputes over whether a specific API product actually qualifies as \"competing.\" I recommend defining this term explicitly (e.g., \"competitor APIs offering functionality identical or substantially similar to the Services\") to reduce ambiguity and enforcement risk.\n*   **Mutuality:** The clause is currently one-sided (applying only to the Provider). If the Recipient also intends to be bound by similar exclusivity restrictions or non-compete obligations, this clause should be made mutual to ensure fairness and avoid arguments of unconscionability or lack of consideration.\n*   **Jurisdictional Enforceability:** Non-compete and exclusivity clauses with post-term durations (12 months) are highly scrutinized and often unenforceable in certain jurisdictions (e.g., California, some Canadian provinces) without very specific justifications (like sale of a business). Since we are instructed not to add \"subject to applicable law\" qualifiers, this clause carries a significant risk of being declared void entirely in those locations, rendering the $100,000 damages provision unenforceable.",
+ "final_stop": "stop"
+}

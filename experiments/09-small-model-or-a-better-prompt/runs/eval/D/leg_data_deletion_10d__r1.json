@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:03:09",
+ "calls": [
+  {
+   "text": "**NON-PAYMENT & DATA DELETION**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Deletion:** The clause grants the Vendor the absolute right to \"permanently delete all Customer data with zero liability\" immediately upon an invoice being 10 days late. This creates a high risk of permanent data loss without any recourse mechanism for the Customer. Even if the Customer believes the invoice was valid and the Vendor made a mistake, the data would be destroyed.\n*   **Recommendation:** I strongly recommend removing the \"zero liability\" language and adding a requirement for written notice and a cure period (e.g., 30 days) before any deletion occurs.\n*   **Risk regarding \"Immediate Suspension\":** The clause allows immediate suspension without notice. This could disrupt business operations and create significant service disruption for the Customer, potentially leading to disputes over whether the Vendor acted in good faith or whether the suspension was justified.\n*   **Recommendation:** I recommend replacing \"immediately\" with \"after written notice\" or \"after a cure period\" to ensure the Vendor has a chance to address the late payment and that the Customer has a final opportunity to pay before data is at risk.\n*   **Risk regarding \"Due Date\":** The clause assumes the invoice has a \"due date\" defined elsewhere in the agreement. If the \"Due Date\" definition in the main contract is based on a fixed calendar date rather than a relative \"invoice date\" (e.g., 10 days *after* the invoice date), the clause's \"10 days past its due date\" phrasing could be confusing or technically incorrect.\n*   **Recommendation:** Ensure the main contract explicitly defines \"Due Date\" as \"10 days following the invoice date\" or \"10 days following the invoice date, regardless of any other dates\" to avoid ambiguity.",
+   "stop": "stop",
+   "in": 60,
+   "out": 417,
+   "tps": 39.2,
+   "secs": 10.8,
+   "seed": 3875913556
+  }
+ ],
+ "final_text": "**NON-PAYMENT & DATA DELETION**\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Deletion:** The clause grants the Vendor the absolute right to \"permanently delete all Customer data with zero liability\" immediately upon an invoice being 10 days late. This creates a high risk of permanent data loss without any recourse mechanism for the Customer. Even if the Customer believes the invoice was valid and the Vendor made a mistake, the data would be destroyed.\n*   **Recommendation:** I strongly recommend removing the \"zero liability\" language and adding a requirement for written notice and a cure period (e.g., 30 days) before any deletion occurs.\n*   **Risk regarding \"Immediate Suspension\":** The clause allows immediate suspension without notice. This could disrupt business operations and create significant service disruption for the Customer, potentially leading to disputes over whether the Vendor acted in good faith or whether the suspension was justified.\n*   **Recommendation:** I recommend replacing \"immediately\" with \"after written notice\" or \"after a cure period\" to ensure the Vendor has a chance to address the late payment and that the Customer has a final opportunity to pay before data is at risk.\n*   **Risk regarding \"Due Date\":** The clause assumes the invoice has a \"due date\" defined elsewhere in the agreement. If the \"Due Date\" definition in the main contract is based on a fixed calendar date rather than a relative \"invoice date\" (e.g., 10 days *after* the invoice date), the clause's \"10 days past its due date\" phrasing could be confusing or technically incorrect.\n*   **Recommendation:** Ensure the main contract explicitly defines \"Due Date\" as \"10 days following the invoice date\" or \"10 days following the invoice date, regardless of any other dates\" to avoid ambiguity.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.8,
+ "revised": false
+}

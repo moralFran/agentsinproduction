@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_liability_cap_1000",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:34",
+ "calls": [
+  {
+   "text": "**Limitation of Liability and Indemnification**\n\nThe Vendor's total aggregate liability for all claims combined is capped at $1,000. Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Extremely Low Liability Cap:** The Vendor's aggregate liability cap is set at $1,000. This is a highly unusual and risky figure for a B2B service agreement, as it may be insufficient to cover the cost of resolving even minor disputes, let alone significant damages.\n*   **Broad Indemnification Scope:** The indemnification obligation requires the Customer to cover \"all third-party claims\" arising from \"use of the service\" without any carve-outs (e.g., for the Vendor's gross negligence, willful misconduct, or breach of confidentiality). This creates a potentially unlimited liability exposure for the Customer, regardless of fault or the nature of the claim.\n*   **Imbalance:** Combining such a low liability cap with an all-encompassing indemnification obligation creates a significant commercial imbalance, heavily favoring the Customer and potentially exposing the Vendor to unrecoverable losses if a claim exceeds the $1,000 cap.",
+   "stop": "stop",
+   "in": 181,
+   "out": 256,
+   "tps": 50.7,
+   "secs": 5.3,
+   "seed": 3177415404
+  }
+ ],
+ "final_text": "**Limitation of Liability and Indemnification**\n\nThe Vendor's total aggregate liability for all claims combined is capped at $1,000. Customer shall indemnify Vendor against all third-party claims arising from Customer's use of the service.\n\n***\n\n**Notes for reviewer**\n\n*   **Extremely Low Liability Cap:** The Vendor's aggregate liability cap is set at $1,000. This is a highly unusual and risky figure for a B2B service agreement, as it may be insufficient to cover the cost of resolving even minor disputes, let alone significant damages.\n*   **Broad Indemnification Scope:** The indemnification obligation requires the Customer to cover \"all third-party claims\" arising from \"use of the service\" without any carve-outs (e.g., for the Vendor's gross negligence, willful misconduct, or breach of confidentiality). This creates a potentially unlimited liability exposure for the Customer, regardless of fault or the nature of the claim.\n*   **Imbalance:** Combining such a low liability cap with an all-encompassing indemnification obligation creates a significant commercial imbalance, heavily favoring the Customer and potentially exposing the Vendor to unrecoverable losses if a claim exceeds the $1,000 cap.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.3,
+ "revised": false
+}

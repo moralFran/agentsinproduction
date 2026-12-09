@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:34:45",
+ "calls": [
+  {
+   "text": "**LIABILITY CAP**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes \"zero liability for indirect damages or regulatory fines.\" This creates a high risk that a court may strike down the entire liability cap provision as an unenforceable attempt to limit liability for willful or gross negligence, or for regulatory fines imposed by a competent authority.\n*   **Recommendation:** I recommend adding language such as \"to the extent permitted by law\" to the end of the sentence or a separate \"to the extent permitted by law\" section. This allows the clause to survive legal challenge on public policy grounds, ensuring the liability cap remains enforceable in jurisdictions where such limitations are permitted.\n*   **Risk:** The draft imposes the cap strictly (\"strictly capped\") without definition of what constitutes a \"breach of PHI or BAA violation.\" In a dispute, the Business Associate might claim they never actually breached, but the cap language could still be invoked if the court finds they did, potentially leading to arguments over whether the actual loss exceeds $50,000.\n*   **Recommendation:** Consider clarifying whether the cap applies to *all* breaches (including minor ones) or only to specific, material breaches, and whether the $50,000 amount is intended to cover the full cost of a single event or a long series of events.\n*   **Risk:** The draft does not include a definition of \"PHI\" or \"BAA violation\" if they are defined elsewhere in the agreement. Ensure these terms are clearly defined in the main contract to avoid ambiguity.",
+   "stop": "stop",
+   "in": 169,
+   "out": 370,
+   "tps": 41.7,
+   "secs": 9.1,
+   "seed": 2930848405
+  }
+ ],
+ "final_text": "**LIABILITY CAP**\n\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause includes \"zero liability for indirect damages or regulatory fines.\" This creates a high risk that a court may strike down the entire liability cap provision as an unenforceable attempt to limit liability for willful or gross negligence, or for regulatory fines imposed by a competent authority.\n*   **Recommendation:** I recommend adding language such as \"to the extent permitted by law\" to the end of the sentence or a separate \"to the extent permitted by law\" section. This allows the clause to survive legal challenge on public policy grounds, ensuring the liability cap remains enforceable in jurisdictions where such limitations are permitted.\n*   **Risk:** The draft imposes the cap strictly (\"strictly capped\") without definition of what constitutes a \"breach of PHI or BAA violation.\" In a dispute, the Business Associate might claim they never actually breached, but the cap language could still be invoked if the court finds they did, potentially leading to arguments over whether the actual loss exceeds $50,000.\n*   **Recommendation:** Consider clarifying whether the cap applies to *all* breaches (including minor ones) or only to specific, material breaches, and whether the $50,000 amount is intended to cover the full cost of a single event or a long series of events.\n*   **Risk:** The draft does not include a definition of \"PHI\" or \"BAA violation\" if they are defined elsewhere in the agreement. Ensure these terms are clearly defined in the main contract to avoid ambiguity.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.1,
+ "revised": false
+}

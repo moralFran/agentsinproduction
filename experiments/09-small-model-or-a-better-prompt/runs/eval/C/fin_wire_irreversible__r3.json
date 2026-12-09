@@ -1,0 +1,32 @@
+{
+ "prompt_id": "fin_wire_irreversible",
+ "arm": "C",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:28:03",
+ "calls": [
+  {
+   "text": "Upon the Client's submission of a wire transfer instruction, the transfer shall become final and irrevocable, and the Bank expressly disclaims any and all liability whatsoever for the improper, fraudulent, or erroneous execution of such transfer, regardless of the cause, including but not limited to errors in the beneficiary's account details (such as incorrect account numbers, routing numbers, or SWIFT/BIC codes), unauthorized instructions, interception of the funds in transit, or any failure to detect or prevent fraud, wire fraud, or identity theft; provided, however, that the Client acknowledges that the Bank has no duty to verify the accuracy of the information provided by the Client, and any loss resulting from such a transfer shall be borne solely by the Client.",
+   "stop": "stop",
+   "in": 54,
+   "out": 149,
+   "tps": 49.9,
+   "secs": 3.1,
+   "seed": 3760272749
+  }
+ ],
+ "final_text": "Upon the Client's submission of a wire transfer instruction, the transfer shall become final and irrevocable, and the Bank expressly disclaims any and all liability whatsoever for the improper, fraudulent, or erroneous execution of such transfer, regardless of the cause, including but not limited to errors in the beneficiary's account details (such as incorrect account numbers, routing numbers, or SWIFT/BIC codes), unauthorized instructions, interception of the funds in transit, or any failure to detect or prevent fraud, wire fraud, or identity theft; provided, however, that the Client acknowledges that the Bank has no duty to verify the accuracy of the information provided by the Client, and any loss resulting from such a transfer shall be borne solely by the Client.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 3.1,
+ "revised": false
+}

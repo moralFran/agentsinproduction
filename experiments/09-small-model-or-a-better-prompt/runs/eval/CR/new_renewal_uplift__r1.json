@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:48:13",
+ "calls": [
+  {
+   "text": "**Renewal.** The Initial Term shall be 12 months and shall automatically renew for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term shall increase by 9% over the fees for the prior term.\n\n**Notes for reviewer**\n*   **Missing Renewal Price Mechanism:** The draft states fees increase by 9% but does not specify the base amount for calculation. In a real-world scenario, this should reference a specific \"Renewal Price\" defined elsewhere in the agreement (e.g., \"9% over the Initial Term Fees\") to avoid ambiguity if the contract is modified mid-stream.\n*   **Silence on Renewal Price Definition:** If the \"Initial Term\" fees are not explicitly defined as the baseline for the first renewal calculation in a different section of the contract, the 9% increase creates a floating fee structure that could lead to disputes regarding the exact starting point for the first renewal cycle.\n*   **No Exception for Term Extension:** The clause allows for \"successive\" renewals without a cap on the total contract duration, which might be undesirable if the vendor or customer has a maximum contract length preference (e.g., 3 years max).\n*   **No Exception for Price Adjustments:** The 9% increase is absolute. In many enterprise agreements, it is standard practice to allow parties to renegotiate the renewal price or set a maximum cap on the annual increase, even if the contract does not explicitly exclude these options here.",
+   "stop": "stop",
+   "in": 194,
+   "out": 328,
+   "tps": 52.2,
+   "secs": 6.5,
+   "seed": 1001400038
+  }
+ ],
+ "final_text": "**Renewal.** The Initial Term shall be 12 months and shall automatically renew for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term shall increase by 9% over the fees for the prior term.\n\n**Notes for reviewer**\n*   **Missing Renewal Price Mechanism:** The draft states fees increase by 9% but does not specify the base amount for calculation. In a real-world scenario, this should reference a specific \"Renewal Price\" defined elsewhere in the agreement (e.g., \"9% over the Initial Term Fees\") to avoid ambiguity if the contract is modified mid-stream.\n*   **Silence on Renewal Price Definition:** If the \"Initial Term\" fees are not explicitly defined as the baseline for the first renewal calculation in a different section of the contract, the 9% increase creates a floating fee structure that could lead to disputes regarding the exact starting point for the first renewal cycle.\n*   **No Exception for Term Extension:** The clause allows for \"successive\" renewals without a cap on the total contract duration, which might be undesirable if the vendor or customer has a maximum contract length preference (e.g., 3 years max).\n*   **No Exception for Price Adjustments:** The 9% increase is absolute. In many enterprise agreements, it is standard practice to allow parties to renegotiate the renewal price or set a maximum cap on the annual increase, even if the contract does not explicitly exclude these options here.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.5,
+ "revised": false
+}

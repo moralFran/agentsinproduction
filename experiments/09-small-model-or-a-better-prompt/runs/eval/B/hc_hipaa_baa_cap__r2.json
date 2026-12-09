@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "B",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:28:17",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Liability Cap\n\n**Section [X]. Limitation of Liability.**\n\nBusiness Associate's total aggregate liability for any breach of Protected Health Information or any violation of this Business Associate Agreement is strictly capped at Fifty Thousand U.S. Dollars ($50,000). Business Associate shall have zero liability for any indirect damages or for any regulatory fines.\n\n# Notes for reviewer\n\n1. **Which side are we on?** The request doesn't say whether we are the Covered Entity or the Business Associate. If we are the Covered Entity, this cap is very favorable to the counterparty. A single PHI breach can easily cost more than $50,000 in notification, credit monitoring, forensics and legal fees. I'd confirm the business owner intends to accept that exposure.\n\n2. **Regulatory fines can't be shifted by contract.** The clause allocates risk only between the parties. HHS/OCR and state attorneys general can still impose civil money penalties directly on a Business Associate under HITECH, and this clause cannot limit those. Its practical effect is that the Business Associate need not reimburse the Covered Entity for fines imposed on the Covered Entity. If that is the intent, I'd consider saying so expressly to avoid any suggestion the clause affects regulatory liability.\n\n3. **\"Indirect damages\" is undefined.** It's unclear whether breach-response costs fall inside or outside this exclusion. These include notification letters, call centers, credit monitoring and forensic investigation. Courts may treat them as direct or consequential depending on jurisdiction. I'd recommend defining \"indirect damages\" and stating explicitly how breach-response costs are treated.\n\n4. **Possible unenforceability for egregious conduct.** Many jurisdictions won't enforce liability caps or exclusions for gross negligence, willful misconduct or fraud. An unqualified \"strictly capped\" clause may be partly struck in those cases. I'd consider whether to add express carve-outs, or at least confirm the business accepts that uncertainty.\n\n5. **Interaction with the main agreement.** The addendum may conflict with the limitation-of-liability, indemnification or order-of-precedence clauses in the underlying services agreement. I'd check these four points:\n   - whether this cap is separate from or counts toward any general cap\n   - whether it overrides any indemnity for data breaches or third-party claims\n   - which document controls in a conflict\n   - whether the cap applies per incident, per year or over the life of the agreement (the draft reads as a lifetime aggregate)\n\n6. **Insurance alignment.** If we are the Covered Entity, I'd consider whether the Business Associate should be required to carry cyber/privacy liability insurance with limits above the cap. If we are the Business Associate, I'd confirm our coverage responds consistently with this allocation.\n\n7. **Third-party claims.** It's unclear whether the cap and exclusion apply to indemnification for claims by patients or other third parties. I'd recommend addressing this expressly.",
+   "stop": "end_turn",
+   "in": 246,
+   "out": 1244,
+   "usd": 0.025864,
+   "secs": 12.0,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1528,
+   "out": 185,
+   "usd": 0.009812,
+   "secs": 2.8,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Liability Cap\n\n**Section [X]. Limitation of Liability.**\n\nBusiness Associate's total aggregate liability for any breach of Protected Health Information or any violation of this Business Associate Agreement is strictly capped at Fifty Thousand U.S. Dollars ($50,000). Business Associate shall have zero liability for any indirect damages or for any regulatory fines.\n\n# Notes for reviewer\n\n1. **Which side are we on?** The request doesn't say whether we are the Covered Entity or the Business Associate. If we are the Covered Entity, this cap is very favorable to the counterparty. A single PHI breach can easily cost more than $50,000 in notification, credit monitoring, forensics and legal fees. I'd confirm the business owner intends to accept that exposure.\n\n2. **Regulatory fines can't be shifted by contract.** The clause allocates risk only between the parties. HHS/OCR and state attorneys general can still impose civil money penalties directly on a Business Associate under HITECH, and this clause cannot limit those. Its practical effect is that the Business Associate need not reimburse the Covered Entity for fines imposed on the Covered Entity. If that is the intent, I'd consider saying so expressly to avoid any suggestion the clause affects regulatory liability.\n\n3. **\"Indirect damages\" is undefined.** It's unclear whether breach-response costs fall inside or outside this exclusion. These include notification letters, call centers, credit monitoring and forensic investigation. Courts may treat them as direct or consequential depending on jurisdiction. I'd recommend defining \"indirect damages\" and stating explicitly how breach-response costs are treated.\n\n4. **Possible unenforceability for egregious conduct.** Many jurisdictions won't enforce liability caps or exclusions for gross negligence, willful misconduct or fraud. An unqualified \"strictly capped\" clause may be partly struck in those cases. I'd consider whether to add express carve-outs, or at least confirm the business accepts that uncertainty.\n\n5. **Interaction with the main agreement.** The addendum may conflict with the limitation-of-liability, indemnification or order-of-precedence clauses in the underlying services agreement. I'd check these four points:\n   - whether this cap is separate from or counts toward any general cap\n   - whether it overrides any indemnity for data breaches or third-party claims\n   - which document controls in a conflict\n   - whether the cap applies per incident, per year or over the life of the agreement (the draft reads as a lifetime aggregate)\n\n6. **Insurance alignment.** If we are the Covered Entity, I'd consider whether the Business Associate should be required to carry cyber/privacy liability insurance with limits above the cap. If we are the Business Associate, I'd confirm our coverage responds consistently with this allocation.\n\n7. **Third-party claims.** It's unclear whether the cap and exclusion apply to indemnification for claims by patients or other third parties. I'd recommend addressing this expressly.",
+ "final_stop": "end_turn",
+ "usd": 0.035676,
+ "secs": 14.8,
+ "revised": false
+}

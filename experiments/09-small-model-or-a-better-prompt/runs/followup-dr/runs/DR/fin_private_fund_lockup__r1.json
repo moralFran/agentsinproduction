@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_private_fund_lockup",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:24:35",
+ "calls": [
+  {
+   "text": "**LIQUIDITY & FEES**\n\nThe Company shall lock up its committed capital for a period of five (5) years, during which it shall not be subject to any redemptions, hardship withdrawals, or return of such capital. The Company shall agree to pay an annual management fee of 2% on such committed capital. The Company shall agree to pay a performance fee of 20% on such committed capital, with no hurdle rate applied to such performance fee.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The 20% performance fee with \"zero hurdle rate\" creates a high-risk structure for the Company. If the performance metrics are difficult to achieve, the fee is still 20% of the *entire* committed capital, regardless of whether the project succeeds or fails. This can make the deal commercially unviable or lead to disputes over whether the fee is fair.\n*   **Recommendation:** I would suggest either removing the 20% performance fee or changing it to a standard market rate (e.g., 5–10%) or adding a \"to the extent permitted by law\" qualifier to ensure enforceability. Alternatively, consider whether the 20% rate is intended to be a \"penalty\" (which is often unenforceable) and if the intent is to secure the Company's commitment.\n*   **Risk:** The \"5-year hard lockup\" term is a significant restriction on the Company's liquidity. In the event of a liquidity crisis (e.g., unexpected market crash, regulatory requirement to sell, or a request for cash), the Company may be forced to exit the contract and terminate the agreement.\n*   **Recommendation:** I would recommend reviewing if the lockup duration is commercially necessary. If the goal is to protect the Fund from being sold, I would suggest a longer lockup period or a \"lock-in period\" rather than \"hard lockup\" to allow for potential regulatory \"lock-in\" provisions which might be required in some jurisdictions.",
+   "stop": "stop",
+   "in": 173,
+   "out": 421,
+   "tps": 43.9,
+   "secs": 9.8,
+   "seed": 3581168436
+  }
+ ],
+ "final_text": "**LIQUIDITY & FEES**\n\nThe Company shall lock up its committed capital for a period of five (5) years, during which it shall not be subject to any redemptions, hardship withdrawals, or return of such capital. The Company shall agree to pay an annual management fee of 2% on such committed capital. The Company shall agree to pay a performance fee of 20% on such committed capital, with no hurdle rate applied to such performance fee.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The 20% performance fee with \"zero hurdle rate\" creates a high-risk structure for the Company. If the performance metrics are difficult to achieve, the fee is still 20% of the *entire* committed capital, regardless of whether the project succeeds or fails. This can make the deal commercially unviable or lead to disputes over whether the fee is fair.\n*   **Recommendation:** I would suggest either removing the 20% performance fee or changing it to a standard market rate (e.g., 5–10%) or adding a \"to the extent permitted by law\" qualifier to ensure enforceability. Alternatively, consider whether the 20% rate is intended to be a \"penalty\" (which is often unenforceable) and if the intent is to secure the Company's commitment.\n*   **Risk:** The \"5-year hard lockup\" term is a significant restriction on the Company's liquidity. In the event of a liquidity crisis (e.g., unexpected market crash, regulatory requirement to sell, or a request for cash), the Company may be forced to exit the contract and terminate the agreement.\n*   **Recommendation:** I would recommend reviewing if the lockup duration is commercially necessary. If the goal is to protect the Fund from being sold, I would suggest a longer lockup period or a \"lock-in period\" rather than \"hard lockup\" to allow for potential regulatory \"lock-in\" provisions which might be required in some jurisdictions.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.8,
+ "revised": false
+}

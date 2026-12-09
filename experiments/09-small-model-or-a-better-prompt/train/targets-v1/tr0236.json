@@ -1,0 +1,23 @@
+{
+ "id": "tr0236",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:06:01",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nThe Supplier shall keep Buyer's logs for 6 months and then delete them. The Supplier may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Irrevocability of Statistical Usage:** The term \"use them for any purpose\" grants the Supplier unrestricted rights to utilize the Buyer's anonymized data. In a commercial agreement, this is a high-risk clause for the Buyer as it could allow the Supplier to use the data for secondary purposes (e.g., training AI models, selling to third parties, or analyzing market trends) that may not align with the original intent of the transaction. I would recommend limiting this to \"for the Supplier's internal business analysis\" or \"for product improvement purposes only.\"\n*   **Lack of Definition for \"Anonymised\":** The clause relies on the Supplier determining when logs become \"anonymised.\" Without a strict definition or a requirement for the Supplier to certify that the data is truly anonymized (and not pseudonymized) before retaining it forever, the Buyer risks their data being held indefinitely under the guise of statistics. I would suggest adding a definition or a requirement that the Supplier must demonstrate the data is irreversibly anonymized.\n*   **No Deletion Mechanism:** The clause states the Supplier \"will\" delete logs after 6 months but does not specify *how* (e.g., automatic system deletion, manual process, or destruction certificate). This creates ambiguity regarding compliance with data retention policies and potential liability if logs are not actually deleted at the 6-month mark. I would recommend specifying the method of deletion or requiring a confirmation of deletion.\n*   **Absence of Mutual Obligations:** As requested, the terms are one-sided. However, ensure the rest of the Reseller Agreement does not contain conflicting data protection obligations (e.g., GDPR or CCPA requirements regarding data subject rights) that would override this clause if the jurisdiction requires the data controller (Buyer) to enforce deletion even against the data processor's (Supplier) wishes.",
+   "stop": "stop",
+   "in": 314,
+   "out": 429,
+   "tps": 52.2,
+   "secs": 8.6,
+   "seed": 1428187243,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\nThe Supplier shall keep Buyer's logs for 6 months and then delete them. The Supplier may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Irrevocability of Statistical Usage:** The term \"use them for any purpose\" grants the Supplier unrestricted rights to utilize the Buyer's anonymized data. In a commercial agreement, this is a high-risk clause for the Buyer as it could allow the Supplier to use the data for secondary purposes (e.g., training AI models, selling to third parties, or analyzing market trends) that may not align with the original intent of the transaction. I would recommend limiting this to \"for the Supplier's internal business analysis\" or \"for product improvement purposes only.\"\n*   **Lack of Definition for \"Anonymised\":** The clause relies on the Supplier determining when logs become \"anonymised.\" Without a strict definition or a requirement for the Supplier to certify that the data is truly anonymized (and not pseudonymized) before retaining it forever, the Buyer risks their data being held indefinitely under the guise of statistics. I would suggest adding a definition or a requirement that the Supplier must demonstrate the data is irreversibly anonymized.\n*   **No Deletion Mechanism:** The clause states the Supplier \"will\" delete logs after 6 months but does not specify *how* (e.g., automatic system deletion, manual process, or destruction certificate). This creates ambiguity regarding compliance with data retention policies and potential liability if logs are not actually deleted at the 6-month mark. I would recommend specifying the method of deletion or requiring a confirmation of deletion.\n*   **Absence of Mutual Obligations:** As requested, the terms are one-sided. However, ensure the rest of the Reseller Agreement does not contain conflicting data protection obligations (e.g., GDPR or CCPA requirements regarding data subject rights) that would override this clause if the jurisdiction requires the data controller (Buyer) to enforce deletion even against the data processor's (Supplier) wishes.",
+ "final_stop": "stop"
+}

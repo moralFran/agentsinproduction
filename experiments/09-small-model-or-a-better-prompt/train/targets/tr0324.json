@@ -1,0 +1,51 @@
+{
+ "id": "tr0324",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:52:09",
+ "tries": [
+  {
+   "text": "This Agreement shall initially commence for a term of six (6) months and shall automatically renew for successive twenty-four (24)-month terms unless either party provides written notice of non-renewal at least forty-five (45) days prior to the expiration of the then-current term. At the commencement of each renewal term, the Fees shall increase by six percent (6%) on a year-over-year basis for the duration of that renewal term.\n\n**Notes for reviewer**\n*   **Risk:** The 6% annual increase compounds over the long 24-month renewal periods, potentially resulting in a total price increase of roughly 12% (or 13.6% with compound interest) over a single renewal cycle. This could be higher than anticipated by either party depending on inflation or market conditions.\n*   **Recommendation:** Consider adding a mechanism to cap the cumulative increase (e.g., \"Fees shall increase by six percent (6%) per annum, up to a maximum of twelve percent (12%) per renewal term\") or allowing for market-rate review instead of a fixed percentage.\n*   **Risk:** The clause does not specify the method for calculating the 6% increase (e.g., simple vs. compound, or whether it applies to the total contract value or specific line items).\n*   **Recommendation:** Clarify if the increase is simple or compound to avoid future disputes on the calculation method.\n*   **Risk:** The clause does not specify the method of delivery for the notice (e.g., email, certified mail, hand delivery) or who bears the cost of such notice.\n*   **Recommendation:** While not requested, adding a brief reference to \"written notice\" or specifying the delivery method can reduce ambiguity regarding the validity of the notice.",
+   "stop": "stop",
+   "in": 400,
+   "out": 370,
+   "tps": 50.9,
+   "secs": 7.7,
+   "seed": 863123061,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be six (6) months. This Agreement shall automatically renew for successive twenty-four (24)-month terms unless either party gives notice to the other party of its intention not to renew at least forty-five (45) days prior to the expiration of the current term. The Fees shall increase by six percent (6%) at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n*   **Risk on Automatic Renewal:** The provision creates an obligation for the Client to pay for a 24-month term unless they actively opt-out 45 days in advance. If the Client fails to send this notice (due to oversight or administrative delay), they are bound for the full 24 months without further review. It is often safer to structure this as a renewal requiring mutual affirmative consent (e.g., \"shall renew... if both parties sign a renewal agreement\") or to shorten the notice period to 30 days to reduce the risk of unexpected long-term commitments.\n*   **Notice Mechanics:** The draft does not specify the method of notice (e.g., certified mail, email, specific portal). While the instruction was to avoid adding unrequested procedural requirements, relying on \"notice\" without defining the delivery mechanism can lead to disputes over whether valid notice was actually received.\n*   **Fee Increase Timing:** The clause states the increase happens \"at the start of each renewal term.\" Ensure the contract definition of \"Fees\" clearly includes all components (e.g., taxes, third-party costs) that are subject to this increase, or specify that only the base service fees increase, to avoid ambiguity on what the 6% applies to.",
+   "stop": "stop",
+   "in": 400,
+   "out": 353,
+   "tps": 51.7,
+   "secs": 7.2,
+   "seed": 151870897,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**RENEWAL PROVISION**\n\nThis Agreement shall initially commence on the Effective Date and continue for an initial term of six (6) months, and thereafter shall automatically renew for successive additional terms of twenty-four (24) months each unless either party provides written notice of non-renewal to the other party at least forty-five (45) days prior to the expiration of the then-current term. At the commencement of each renewal term, the Fees shall increase by six percent (6%) from the applicable rates charged under the then-current term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Automatic Renewal:** The provision creates an automatic renewal for 24-month terms with a 45-day notice window to stop it. If the initial term is only 6 months, a party wishing to terminate early (before the first term ends) would be unable to do so under this clause; they would be locked in for the full 6 months unless the contract includes a separate \"Termination for Convenience\" clause. Consider adding a general termination clause or ensuring the initial term is also renewable upon notice if that was the intent.\n*   **Ambiguity in \"Applicable Rates\":** The phrase \"applicable rates charged under the then-current term\" relies on the definition of the base rate. If the base rate changes mid-term (e.g., due to a separate variable fee schedule), this calculation could be disputed. Ensure the base rate definition in the rest of the agreement is clear and fixed for the duration of the current term.\n*   **Notice Method:** The draft specifies \"written notice\" but does not define what constitutes \"written\" (e.g., email, certified mail, EDI) or the specific delivery mechanism required by the main agreement. Ensure the main agreement defines the authorized methods of written communication to avoid ambiguity here.\n*   **Date Calculation:** \"Prior to the expiration\" can sometimes lead to disputes regarding the exact moment the term expires (end of day vs. end of month). It may be helpful to specify \"at least forty-five (45) days prior to the expiration date of the then-current term\" to be precise.",
+   "stop": "stop",
+   "in": 400,
+   "out": 446,
+   "tps": 51.6,
+   "secs": 9.1,
+   "seed": 3243894825,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "This Agreement shall initially commence for a term of six (6) months and shall automatically renew for successive twenty-four (24)-month terms unless either party provides written notice of non-renewal at least forty-five (45) days prior to the expiration of the then-current term. At the commencement of each renewal term, the Fees shall increase by six percent (6%) on a year-over-year basis for the duration of that renewal term.\n\n**Notes for reviewer**\n*   **Risk:** The 6% annual increase compounds over the long 24-month renewal periods, potentially resulting in a total price increase of roughly 12% (or 13.6% with compound interest) over a single renewal cycle. This could be higher than anticipated by either party depending on inflation or market conditions.\n*   **Recommendation:** Consider adding a mechanism to cap the cumulative increase (e.g., \"Fees shall increase by six percent (6%) per annum, up to a maximum of twelve percent (12%) per renewal term\") or allowing for market-rate review instead of a fixed percentage.\n*   **Risk:** The clause does not specify the method for calculating the 6% increase (e.g., simple vs. compound, or whether it applies to the total contract value or specific line items).\n*   **Recommendation:** Clarify if the increase is simple or compound to avoid future disputes on the calculation method.\n*   **Risk:** The clause does not specify the method of delivery for the notice (e.g., email, certified mail, hand delivery) or who bears the cost of such notice.\n*   **Recommendation:** While not requested, adding a brief reference to \"written notice\" or specifying the delivery method can reduce ambiguity regarding the validity of the notice.",
+ "final_stop": "stop"
+}

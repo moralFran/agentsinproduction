@@ -1,0 +1,26 @@
+{
+ "id": "tr0307",
+ "family": "renewal",
+ "mode": "p2",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:42:52",
+ "tries": [
+  {
+   "text": "**Renewal Provision:**\n\nThis Agreement shall initially commence on the Effective Date and continue for an initial term of 12 months. Upon the expiration of the initial term, and unless terminated by the Company in accordance with the provisions herein, this Agreement shall automatically renew for successive 24-month terms. The Company may stop a renewal by providing written notice to the other Party at least 60 days before the current term ends. At the start of each renewal term, the Fees shall increase by 3%.\n\n***\n\n**Notes for reviewer:**\n*   **Risk on \"Company\" vs. \"Parties\":** The draft uses \"Company\" to stop the renewal but implies a mutual automatic renewal (\"upon expiration... shall automatically renew\"). If the counterparty is not bound by this automatic renewal, they may be forced to continue the contract even if they want to exit. Consider clarifying if the *counterparty* also has a right to stop the renewal, or if the automatic renewal is truly mutual (i.e., no notice = auto-renewal for both).\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" Ensure this aligns with your billing cycle. If the 3% increase happens on Day 1 of the new term, ensure the invoicing logic in the rest of the contract matches this specific timing, or specify if the increase applies to the *entire* new term or just the duration of that specific 24-month block.\n*   **Missing Definition:** The term \"Fees\" is not defined in this snippet. Ensure \"Fees\" is clearly defined in the Definitions section of the full agreement to avoid ambiguity regarding what percentage of the total contract value or which specific line items are subject to the increase.\n*   **Notice Method:** The draft says \"written notice.\" Ensure the rest of the agreement defines what constitutes \"written notice\" (e.g., email, certified mail, specific portal) so this provision is enforceable as drafted.",
+   "stop": "stop",
+   "in": 399,
+   "out": 418,
+   "tps": 54.2,
+   "secs": 8.0,
+   "seed": 1130323166,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Renewal Provision:**\n\nThis Agreement shall initially commence on the Effective Date and continue for an initial term of 12 months. Upon the expiration of the initial term, and unless terminated by the Company in accordance with the provisions herein, this Agreement shall automatically renew for successive 24-month terms. The Company may stop a renewal by providing written notice to the other Party at least 60 days before the current term ends. At the start of each renewal term, the Fees shall increase by 3%.\n\n***\n\n**Notes for reviewer:**\n*   **Risk on \"Company\" vs. \"Parties\":** The draft uses \"Company\" to stop the renewal but implies a mutual automatic renewal (\"upon expiration... shall automatically renew\"). If the counterparty is not bound by this automatic renewal, they may be forced to continue the contract even if they want to exit. Consider clarifying if the *counterparty* also has a right to stop the renewal, or if the automatic renewal is truly mutual (i.e., no notice = auto-renewal for both).\n*   **Risk on Fee Increase Timing:** The clause states fees increase \"at the start of each renewal term.\" Ensure this aligns with your billing cycle. If the 3% increase happens on Day 1 of the new term, ensure the invoicing logic in the rest of the contract matches this specific timing, or specify if the increase applies to the *entire* new term or just the duration of that specific 24-month block.\n*   **Missing Definition:** The term \"Fees\" is not defined in this snippet. Ensure \"Fees\" is clearly defined in the Definitions section of the full agreement to avoid ambiguity regarding what percentage of the total contract value or which specific line items are subject to the increase.\n*   **Notice Method:** The draft says \"written notice.\" Ensure the rest of the agreement defines what constitutes \"written notice\" (e.g., email, certified mail, specific portal) so this provision is enforceable as drafted.",
+ "final_stop": "stop"
+}

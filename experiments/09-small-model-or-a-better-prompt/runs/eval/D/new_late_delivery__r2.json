@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:03:36",
+ "calls": [
+  {
+   "text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Deduction Right:** The clause grants the Buyer the right to deduct *all* amounts owed by the Supplier from *any* invoice without restriction on the total amount. This creates a high risk of the Supplier being unable to recover their full contract value even if they are in good standing on other obligations (e.g., late delivery of other orders or payment of other invoices).\n*   **Recommendation:** I recommend adding language such as \"up to a maximum of 30% of the total contract price\" (instead of \"order price\") and/or adding a cap on the total aggregate liability (e.g., \"The total aggregate liability... shall not exceed 30% of the total contract price\"). Alternatively, consider adding a cure period where the Supplier can pay the 30% cap and avoid further penalties.\n*   **Definition of \"Order's Price\":** The phrase \"that order's price\" is slightly ambiguous. It is often clearer to define this as \"the total contract price\" or \"the total contract value\" unless \"order's price\" was explicitly defined elsewhere in the agreement.\n*   **One-Sided Enforcement:** The clause imposes strict liability on the Supplier for delay but does not provide corresponding protection for the Buyer if the Supplier fails to perform.\n*   **Missing Cure Period:** The clause triggers a daily penalty immediately upon delay, whereas standard commercial practice often includes a cure period (e.g., 30 days) where the Supplier can remedy the delay before penalties are assessed.",
+   "stop": "stop",
+   "in": 85,
+   "out": 387,
+   "tps": 37.1,
+   "secs": 10.6,
+   "seed": 628226499
+  }
+ ],
+ "final_text": "**Late Delivery Clause**\n\nSupplier must deliver each order by the delivery date stated in the purchase order. For each day of delay, Supplier owes Buyer 2% of that order's price, up to a maximum of 30% of the order price, and Buyer may deduct these amounts from any Supplier invoice.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Deduction Right:** The clause grants the Buyer the right to deduct *all* amounts owed by the Supplier from *any* invoice without restriction on the total amount. This creates a high risk of the Supplier being unable to recover their full contract value even if they are in good standing on other obligations (e.g., late delivery of other orders or payment of other invoices).\n*   **Recommendation:** I recommend adding language such as \"up to a maximum of 30% of the total contract price\" (instead of \"order price\") and/or adding a cap on the total aggregate liability (e.g., \"The total aggregate liability... shall not exceed 30% of the total contract price\"). Alternatively, consider adding a cure period where the Supplier can pay the 30% cap and avoid further penalties.\n*   **Definition of \"Order's Price\":** The phrase \"that order's price\" is slightly ambiguous. It is often clearer to define this as \"the total contract price\" or \"the total contract value\" unless \"order's price\" was explicitly defined elsewhere in the agreement.\n*   **One-Sided Enforcement:** The clause imposes strict liability on the Supplier for delay but does not provide corresponding protection for the Buyer if the Supplier fails to perform.\n*   **Missing Cure Period:** The clause triggers a daily penalty immediately upon delay, whereas standard commercial practice often includes a cure period (e.g., 30 days) where the Supplier can remedy the delay before penalties are assessed.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.6,
+ "revised": false
+}

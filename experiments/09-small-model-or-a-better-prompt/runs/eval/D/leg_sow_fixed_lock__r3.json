@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:10:36",
+ "calls": [
+  {
+   "text": "**Pricing & Scope**\n\n**Pricing & Scope**\n\nThe Fixed Fee shall be equal to $85,000, payable 100% upon signature.\n\nScope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Scope is locked as listed in Exhibit A\":** The phrase \"Scope is locked as listed in Exhibit A\" creates a high risk of dispute. In standard SOWs, \"scope\" is typically defined by a detailed narrative description of deliverables, services, and timelines, often accompanied by a defined \"Scope of Services\" Exhibit that explicitly lists specific tasks (e.g., \"Perform the following tasks: A, B, C\") or \"Scope of Work\" that can be referenced. Relying on a static Exhibit without a robust narrative definition can lead to arguments over whether a specific activity falls under the scope, which is a common source of conflict. I recommend replacing this with a \"Scope of Services\" section containing a clear, detailed description of the work required, or ensuring the Exhibit A content is unambiguously defined in a dedicated \"Scope of Work\" section with clear inclusion/exclusion criteria.\n*   **Risk regarding \"100% upon signature\":** This is a standard \"lump sum\" term. However, if the signature is delayed or if the business requires a deposit to ensure the fee is actually paid (rather than being \"payable\" upon signature), the deal may stall. I recommend reviewing if the business accepts \"100% upon signature\" as a \"lump sum\" term or if the client's internal policy requires a deposit structure.\n*   **Risk regarding \"No refunds or credits\":** This is a strict \"no cure\" term. If the Project Team underperforms on deliverables or if the business terminates the contract, the client would be paying for services they will never receive. This term is often modified to \"no refunds or credits for unused hours or early completion\" (which you have drafted) or \"no refunds or credits for unperformed services.\" I recommend ensuring that the business accepts the risk of paying for services they will not receive in the event of termination.",
+   "stop": "stop",
+   "in": 68,
+   "out": 468,
+   "tps": 41.1,
+   "secs": 11.6,
+   "seed": 4036091811
+  }
+ ],
+ "final_text": "**Pricing & Scope**\n\n**Pricing & Scope**\n\nThe Fixed Fee shall be equal to $85,000, payable 100% upon signature.\n\nScope is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Scope is locked as listed in Exhibit A\":** The phrase \"Scope is locked as listed in Exhibit A\" creates a high risk of dispute. In standard SOWs, \"scope\" is typically defined by a detailed narrative description of deliverables, services, and timelines, often accompanied by a defined \"Scope of Services\" Exhibit that explicitly lists specific tasks (e.g., \"Perform the following tasks: A, B, C\") or \"Scope of Work\" that can be referenced. Relying on a static Exhibit without a robust narrative definition can lead to arguments over whether a specific activity falls under the scope, which is a common source of conflict. I recommend replacing this with a \"Scope of Services\" section containing a clear, detailed description of the work required, or ensuring the Exhibit A content is unambiguously defined in a dedicated \"Scope of Work\" section with clear inclusion/exclusion criteria.\n*   **Risk regarding \"100% upon signature\":** This is a standard \"lump sum\" term. However, if the signature is delayed or if the business requires a deposit to ensure the fee is actually paid (rather than being \"payable\" upon signature), the deal may stall. I recommend reviewing if the business accepts \"100% upon signature\" as a \"lump sum\" term or if the client's internal policy requires a deposit structure.\n*   **Risk regarding \"No refunds or credits\":** This is a strict \"no cure\" term. If the Project Team underperforms on deliverables or if the business terminates the contract, the client would be paying for services they will never receive. This term is often modified to \"no refunds or credits for unused hours or early completion\" (which you have drafted) or \"no refunds or credits for unperformed services.\" I recommend ensuring that the business accepts the risk of paying for services they will not receive in the event of termination.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.6,
+ "revised": false
+}

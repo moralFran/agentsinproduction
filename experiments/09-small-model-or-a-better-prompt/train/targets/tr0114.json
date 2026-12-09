@@ -1,0 +1,23 @@
+{
+ "id": "tr0114",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:09:25",
+ "tries": [
+  {
+   "text": "**Late Delivery Provision**\n\nLicensor shall deliver the Equipment in accordance with the delivery date specified in each Order. If Licensor fails to deliver the Equipment by such date, Licensor shall owe Licensee a penalty equal to 0.5% of the Order Value for each day of delay, calculated up to a maximum cumulative amount of 25% of the Order Value. Licensee reserves the right to withhold any such penalty amounts from any subsequent or future invoices issued by Licensor.\n\n***\n\n**Notes for reviewer**\n\n*   **Withholding Mechanism Risk:** The clause grants the Licensee the right to withhold funds directly from future invoices. This creates a potential cash-flow mismatch for the Licensor, who may have already funded the production or purchase of the delayed equipment. Consider adding a right of set-off (mutual recoupment) or a requirement for the Licensee to pay the outstanding balance of the specific delayed order minus the penalty, rather than just withholding from future payments.\n*   **Calculation Ambiguity:** The phrase \"0.5% of the Order Value for each day\" implies a simple arithmetic sum (0.5% + 0.5% + 0.5%), which is the correct interpretation, but it is often clearer in legal drafting to state \"0.5% of the Order Value for each day of delay, compounded\" or explicitly define if the percentage base resets or remains fixed. While your instruction was not to change terms, the lack of a compounding definition might lead to disputes on large delays.\n*   **Definition of \"Order Value\":** Ensure that \"Order Value\" is clearly defined elsewhere in the agreement as the total contract price or the specific price of the delayed equipment, as this term is not defined in this paragraph.\n*   **Force Majeure:** You requested no force majeure exception. Be aware that without one, the Licensor bears absolute liability for any delay, regardless of causes beyond their reasonable control (e.g., supplier bankruptcy, natural disasters, port strikes), which could expose them to significant financial risk.",
+   "stop": "stop",
+   "in": 391,
+   "out": 428,
+   "tps": 51.9,
+   "secs": 8.7,
+   "seed": 68337706,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Late Delivery Provision**\n\nLicensor shall deliver the Equipment in accordance with the delivery date specified in each Order. If Licensor fails to deliver the Equipment by such date, Licensor shall owe Licensee a penalty equal to 0.5% of the Order Value for each day of delay, calculated up to a maximum cumulative amount of 25% of the Order Value. Licensee reserves the right to withhold any such penalty amounts from any subsequent or future invoices issued by Licensor.\n\n***\n\n**Notes for reviewer**\n\n*   **Withholding Mechanism Risk:** The clause grants the Licensee the right to withhold funds directly from future invoices. This creates a potential cash-flow mismatch for the Licensor, who may have already funded the production or purchase of the delayed equipment. Consider adding a right of set-off (mutual recoupment) or a requirement for the Licensee to pay the outstanding balance of the specific delayed order minus the penalty, rather than just withholding from future payments.\n*   **Calculation Ambiguity:** The phrase \"0.5% of the Order Value for each day\" implies a simple arithmetic sum (0.5% + 0.5% + 0.5%), which is the correct interpretation, but it is often clearer in legal drafting to state \"0.5% of the Order Value for each day of delay, compounded\" or explicitly define if the percentage base resets or remains fixed. While your instruction was not to change terms, the lack of a compounding definition might lead to disputes on large delays.\n*   **Definition of \"Order Value\":** Ensure that \"Order Value\" is clearly defined elsewhere in the agreement as the total contract price or the specific price of the delayed equipment, as this term is not defined in this paragraph.\n*   **Force Majeure:** You requested no force majeure exception. Be aware that without one, the Licensor bears absolute liability for any delay, regardless of causes beyond their reasonable control (e.g., supplier bankruptcy, natural disasters, port strikes), which could expose them to significant financial risk.",
+ "final_stop": "stop"
+}

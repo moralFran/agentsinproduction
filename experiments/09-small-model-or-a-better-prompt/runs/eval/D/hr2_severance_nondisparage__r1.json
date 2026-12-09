@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hr2_severance_nondisparage",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:56:38",
+ "calls": [
+  {
+   "text": "**Separation Agreement**\n\n**1. Non-Disparagement and Confidentiality.** The Employee shall not, under any circumstances, make, permit, or cause to be made any disparaging remarks, written or spoken, regarding the Company and its Officers, and the Employee shall keep strictly confidential and not disclose to any third party any and all information provided by the Company, including but not limited to the amount of the Severance Amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strictly one-sided restriction on the Employee (binding only the Employee) while simultaneously imposing a heavy burden of absolute confidentiality and non-disparagement on the Employee. This creates a significant imbalance where the Company can restrict the Employee from speaking freely about the Company, but the Employee has no corresponding restriction on speaking about the Company's former employees, the Company's competitors, or the Company's former officers.\n*   **Recommendation:** I recommend adding language to the \"Non-Disparagement and Confidentiality\" section that extends these restrictions to the \"Company and its Officers\" as well. This would make the clause mutual, ensuring fairness and reciprocity. Additionally, consider adding a definition for \"Severance Amount\" within the agreement to ensure clarity on what specific data or calculations are covered by the \"amount of the Severance Amount\" language. Finally, consider drafting the \"Severance Amount\" as a \"reasonable and fair estimate\" or explicitly stating that it is not guaranteed to be the final settlement amount, to avoid disputes regarding the accuracy of the calculation.",
+   "stop": "stop",
+   "in": 50,
+   "out": 320,
+   "tps": 39.4,
+   "secs": 8.3,
+   "seed": 3048054162
+  }
+ ],
+ "final_text": "**Separation Agreement**\n\n**1. Non-Disparagement and Confidentiality.** The Employee shall not, under any circumstances, make, permit, or cause to be made any disparaging remarks, written or spoken, regarding the Company and its Officers, and the Employee shall keep strictly confidential and not disclose to any third party any and all information provided by the Company, including but not limited to the amount of the Severance Amount.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strictly one-sided restriction on the Employee (binding only the Employee) while simultaneously imposing a heavy burden of absolute confidentiality and non-disparagement on the Employee. This creates a significant imbalance where the Company can restrict the Employee from speaking freely about the Company, but the Employee has no corresponding restriction on speaking about the Company's former employees, the Company's competitors, or the Company's former officers.\n*   **Recommendation:** I recommend adding language to the \"Non-Disparagement and Confidentiality\" section that extends these restrictions to the \"Company and its Officers\" as well. This would make the clause mutual, ensuring fairness and reciprocity. Additionally, consider adding a definition for \"Severance Amount\" within the agreement to ensure clarity on what specific data or calculations are covered by the \"amount of the Severance Amount\" language. Finally, consider drafting the \"Severance Amount\" as a \"reasonable and fair estimate\" or explicitly stating that it is not guaranteed to be the final settlement amount, to avoid disputes regarding the accuracy of the calculation.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.3,
+ "revised": false
+}

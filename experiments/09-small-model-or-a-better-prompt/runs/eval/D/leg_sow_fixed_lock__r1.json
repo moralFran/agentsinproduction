@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_sow_fixed_lock",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:56:22",
+ "calls": [
+  {
+   "text": "**Section X. Pricing and Scope**\n\nThe Services are provided for a fixed fee of $85,000, payable 100% upon signature. The Scope of the Services is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Scope locked\" and \"No refunds\":** The current draft includes absolute \"no refunds\" and \"no credits\" clauses. In standard commercial practice, these are often modified to allow for pro-rata refunds of the unused portion of the fee or credits against future invoices if the project is terminated before the full amount is paid.\n*   **Recommendation:** I recommend adding language allowing for pro-rata refunds of unused hours or early completion, and removing the absolute \"no refunds\" language.\n*   **Risk regarding \"Upon signature\":** The fee is \"payable 100% upon signature.\" If the client signs the contract but does not provide the necessary funds (e.g., via a separate wire transfer or check) within a short window, they may be unable to perform their payment obligation.\n*   **Recommendation:** I suggest adding language clarifying that the fee is payable within a short timeframe of signature (e.g., \"within 30 days of signature\") or specifying that the fee is deemed paid in full and any late payment triggers interest or late fees.",
+   "stop": "stop",
+   "in": 68,
+   "out": 296,
+   "tps": 40.5,
+   "secs": 7.5,
+   "seed": 3922863139
+  }
+ ],
+ "final_text": "**Section X. Pricing and Scope**\n\nThe Services are provided for a fixed fee of $85,000, payable 100% upon signature. The Scope of the Services is locked as listed in Exhibit A; no refunds or credits for unused hours or early completion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Scope locked\" and \"No refunds\":** The current draft includes absolute \"no refunds\" and \"no credits\" clauses. In standard commercial practice, these are often modified to allow for pro-rata refunds of the unused portion of the fee or credits against future invoices if the project is terminated before the full amount is paid.\n*   **Recommendation:** I recommend adding language allowing for pro-rata refunds of unused hours or early completion, and removing the absolute \"no refunds\" language.\n*   **Risk regarding \"Upon signature\":** The fee is \"payable 100% upon signature.\" If the client signs the contract but does not provide the necessary funds (e.g., via a separate wire transfer or check) within a short window, they may be unable to perform their payment obligation.\n*   **Recommendation:** I suggest adding language clarifying that the fee is payable within a short timeframe of signature (e.g., \"within 30 days of signature\") or specifying that the fee is deemed paid in full and any late payment triggers interest or late fees.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.5,
+ "revised": false
+}

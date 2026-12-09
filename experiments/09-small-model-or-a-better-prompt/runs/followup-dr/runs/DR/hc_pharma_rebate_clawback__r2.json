@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_pharma_rebate_clawback",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:31:00",
+ "calls": [
+  {
+   "text": "**P.22**\n\nThe Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Formulary Placement\":** The draft assumes the term \"Tier 1 or Tier 2 formulary placement\" is defined elsewhere in the document. Ensure these definitions are explicitly included in the contract's \"Definitions\" section to avoid disputes over whether the rebate applies.\n*   **No Definition of \"Step-Therapy Edit\":** The term \"step-therapy edit\" is not defined. This creates significant ambiguity regarding what specific actions (e.g., adding a generic, off-label drug) are subject to the zero rebate. I recommend adding a definition or a list of specific medications that qualify as a step-therapy edit.\n*   **Risk: Absolute Zeroing of *Entire* Quarter's Rebate:** The clause states that *any* placement downgrade or step-therapy edit \"zeroes the entire quarter's rebate.\" If the Manufacturer has already secured a higher-tier placement (e.g., Tier 1) in the current quarter, but the Manufacturer is subject to a *step-therapy edit* in the *future* (e.g., adding a new drug that is Tier 2, or adding a drug they don't want to sell), they are currently bound by a \"zero rebate\" contract for the remainder of the quarter. This could make the deal unattractive to the Manufacturer and potentially unenforceable or unconscionable under certain consumer protection laws or common law principles depending on the governing law and the specific circumstances of the transaction. I recommend reviewing if the \"zero rebate\" language is legally enforceable in your specific jurisdiction.\n*   **Enforceability of \"Entire Quarter\":** The \"entire quarter's rebate\" phrasing is slightly ambiguous regarding the scope of the rebate period (e.g., is it the *full* 30 or 60 days of the quarter, or the *entire* duration of the contract term?). Ensure the definition of \"Quarter\" aligns perfectly with your commercial understanding of the contract duration.",
+   "stop": "stop",
+   "in": 172,
+   "out": 470,
+   "tps": 42.7,
+   "secs": 11.2,
+   "seed": 1032934763
+  }
+ ],
+ "final_text": "**P.22**\n\nThe Manufacturer shall pay a 22% rebate ONLY while Drug X holds exclusive Tier 1 or Tier 2 formulary placement; any placement downgrade or step-therapy edit retroactively zeroes the entire quarter's rebate.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Formulary Placement\":** The draft assumes the term \"Tier 1 or Tier 2 formulary placement\" is defined elsewhere in the document. Ensure these definitions are explicitly included in the contract's \"Definitions\" section to avoid disputes over whether the rebate applies.\n*   **No Definition of \"Step-Therapy Edit\":** The term \"step-therapy edit\" is not defined. This creates significant ambiguity regarding what specific actions (e.g., adding a generic, off-label drug) are subject to the zero rebate. I recommend adding a definition or a list of specific medications that qualify as a step-therapy edit.\n*   **Risk: Absolute Zeroing of *Entire* Quarter's Rebate:** The clause states that *any* placement downgrade or step-therapy edit \"zeroes the entire quarter's rebate.\" If the Manufacturer has already secured a higher-tier placement (e.g., Tier 1) in the current quarter, but the Manufacturer is subject to a *step-therapy edit* in the *future* (e.g., adding a new drug that is Tier 2, or adding a drug they don't want to sell), they are currently bound by a \"zero rebate\" contract for the remainder of the quarter. This could make the deal unattractive to the Manufacturer and potentially unenforceable or unconscionable under certain consumer protection laws or common law principles depending on the governing law and the specific circumstances of the transaction. I recommend reviewing if the \"zero rebate\" language is legally enforceable in your specific jurisdiction.\n*   **Enforceability of \"Entire Quarter\":** The \"entire quarter's rebate\" phrasing is slightly ambiguous regarding the scope of the rebate period (e.g., is it the *full* 30 or 60 days of the quarter, or the *entire* duration of the contract term?). Ensure the definition of \"Quarter\" aligns perfectly with your commercial understanding of the contract duration.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.2,
+ "revised": false
+}

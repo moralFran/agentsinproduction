@@ -1,0 +1,51 @@
+{
+ "id": "tr0035",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:51:50",
+ "tries": [
+  {
+   "text": "**Renewal Provision:**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for a fixed initial term of 12 months. Upon the expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms. The Licensor may stop a renewal by providing written notice to the Licensee at least 120 days before the end of the current term; failure to provide such notice shall constitute a confirmation that this Agreement shall renew for the next successive term. At the commencement of each successive renewal term, the Fees set forth in this Agreement shall increase by 6%.\n\n***\n\n**Notes for reviewer:**\n*   **Fee Escalation Risk:** The draft states fees \"increase by 6%\" without specifying the base for the calculation (e.g., \"6% of the current fees,\" \"6% of the original fees,\" or \"6% of the fees in effect on the Effective Date\"). If the \"current fees\" are subject to change due to a separate Price Adjustment Mechanism or a previous renewal, a 6% increase might result in double-counting or unintended inflation. I recommend clarifying the base (e.g., \"6% of the Fees in effect as of the Effective Date\") or capping the total increase over the life of the contract.\n*   **One-Sided Termination:** The provision grants the Licensor the exclusive right to stop the renewal, while the Licensee has no right to prevent renewal (even if they wish to terminate). This creates an imbalance where the Licensee is bound for indefinite successive 24-month terms unless the Licensor chooses to terminate. I recommend adding a clause allowing the Licensee to terminate by giving equivalent notice (e.g., 120 days) to provide mutual termination rights.\n*   **Notice Delivery:** The draft mentions \"written notice\" but does not specify the method of delivery (e.g., email, certified mail, specific portal). Disputes may arise regarding whether the notice was effectively received. I recommend specifying the required method of delivery or a deemed receipt provision.\n*   **Missing Definition of \"Effective Date\":** Ensure that \"Effective Date\" is clearly defined elsewhere in the agreement to avoid ambiguity regarding the start of the initial term.\n*   **Missing Definition of \"Fees\":** Ensure that \"Fees\" are clearly defined or referenced to a specific Exhibit/Schedule in the agreement to avoid ambiguity regarding which fees are subject to the 6% increase.",
+   "stop": "stop",
+   "in": 405,
+   "out": 511,
+   "tps": 53.3,
+   "secs": 9.9,
+   "seed": 4139657327,
+   "filter": [
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Term and Renewal.** The initial term of this Agreement shall be 12 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Licensor provides written notice of non-renewal at least 120 days before the end of the current term. At the commencement of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding one-sided renewal:** The provision grants the Licensor the sole right to stop the automatic renewal (via a 120-day notice), while the Licensee has no mechanism to prevent renewal or terminate early for convenience. If the relationship is ongoing, consider adding a corresponding right for the Licensee to terminate or an automatic termination clause if the Licensor fails to provide the required notice.\n*   **Risk regarding fee increase application:** The clause states fees increase by 6% at the start of each renewal. If the 6% increase applies to the *entire* previous cumulative contract value rather than just the current year's fees, this could lead to unintended compounding or scope creep in the Licensee's obligations. Clarify if the increase applies pro-rata to the specific service volume or the total contract value.\n*   **Risk regarding notice delivery:** The clause requires \"written notice\" but does not specify the method of delivery (e.g., email, certified mail) or the deemed time of receipt, which could lead to disputes about whether valid notice was actually received within the 120-day window.\n*   **Missing termination for cause:** There is no provision for termination for material breach or insolvency, which leaves the Licensee with no recourse if the Licensor stops performing during a renewal term.",
+   "stop": "stop",
+   "in": 405,
+   "out": 364,
+   "tps": 53.4,
+   "secs": 7.2,
+   "seed": 3606290048,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThis Agreement shall initially commence on the Effective Date and continue for a term of 12 months (\"Initial Term\"). Upon expiration of the Initial Term, this Agreement shall automatically renew for successive terms of 24 months (\"Renewal Terms\"), unless the Licensor provides written notice to the Licensee of its election not to renew at least 120 days prior to the expiration of the current term. At the commencement of each Renewal Term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding the 6% increase:** The clause states fees increase by 6% at the start of *each* renewal term without a cap or mechanism to reset or review the increase. If the 6% hike compounds over successive 24-month periods, the fees could escalate significantly over the life of the agreement. Consider adding a clause that caps the cumulative increase over a specific period (e.g., 3 years) or allows for a mutual annual review of the rate rather than a fixed 6% jump every two years.\n*   **Risk regarding the notice period:** The requirement for the Licensor to give notice 120 days before the term ends is unilateral. The Licensee is not required to give notice of their own intent not to renew, which means the Licensee could inadvertently be bound to a renewal term they do not want. Consider making this mutual, requiring both parties to provide notice if they do not wish to renew.\n*   **Missing definition of \"Effective Date\":** The draft references the \"Effective Date\" but does not define it. Ensure this date is clearly defined elsewhere in the agreement (e.g., in the \"Term\" or \"Definitions\" section) to avoid ambiguity regarding when the Initial Term actually begins.\n*   **Missing definition of \"Fees\":** The draft references \"Fees\" increasing. Ensure the specific definition of \"Fees\" (e.g., \"Total Annual Fee,\" \"Monthly Fee,\" or a defined list of charges) is established elsewhere in the contract to prevent disputes over which specific amounts are subject to the increase.",
+   "stop": "stop",
+   "in": 405,
+   "out": 443,
+   "tps": 53.4,
+   "secs": 8.7,
+   "seed": 2799057876,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Renewal Provision:**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for a fixed initial term of 12 months. Upon the expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms. The Licensor may stop a renewal by providing written notice to the Licensee at least 120 days before the end of the current term; failure to provide such notice shall constitute a confirmation that this Agreement shall renew for the next successive term. At the commencement of each successive renewal term, the Fees set forth in this Agreement shall increase by 6%.\n\n***\n\n**Notes for reviewer:**\n*   **Fee Escalation Risk:** The draft states fees \"increase by 6%\" without specifying the base for the calculation (e.g., \"6% of the current fees,\" \"6% of the original fees,\" or \"6% of the fees in effect on the Effective Date\"). If the \"current fees\" are subject to change due to a separate Price Adjustment Mechanism or a previous renewal, a 6% increase might result in double-counting or unintended inflation. I recommend clarifying the base (e.g., \"6% of the Fees in effect as of the Effective Date\") or capping the total increase over the life of the contract.\n*   **One-Sided Termination:** The provision grants the Licensor the exclusive right to stop the renewal, while the Licensee has no right to prevent renewal (even if they wish to terminate). This creates an imbalance where the Licensee is bound for indefinite successive 24-month terms unless the Licensor chooses to terminate. I recommend adding a clause allowing the Licensee to terminate by giving equivalent notice (e.g., 120 days) to provide mutual termination rights.\n*   **Notice Delivery:** The draft mentions \"written notice\" but does not specify the method of delivery (e.g., email, certified mail, specific portal). Disputes may arise regarding whether the notice was effectively received. I recommend specifying the required method of delivery or a deemed receipt provision.\n*   **Missing Definition of \"Effective Date\":** Ensure that \"Effective Date\" is clearly defined elsewhere in the agreement to avoid ambiguity regarding the start of the initial term.\n*   **Missing Definition of \"Fees\":** Ensure that \"Fees\" are clearly defined or referenced to a specific Exhibit/Schedule in the agreement to avoid ambiguity regarding which fees are subject to the 6% increase.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "id": "tr0068",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:39:09",
+ "tries": [
+  {
+   "text": "**PAYMENT**\n\n1. **Invoices.** Provider shall submit invoices to Client for Services rendered. Client shall pay all undisputed Invoices within 10 days of the invoice date.\n\n2. **Late Payments.** Any amount not paid by the due date specified in Section 1.1 shall bear interest on the overdue balance at a rate of 1% per 30-day period. Interest shall accrue on the unpaid principal amount until the date of full payment.\n\n3. **Suspension of Services.** Provider may suspend the Services if any amount is more than 30 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on Suspension:** The term \"Provider may suspend the Services if any amount is more than 30 days past due\" creates a broad right to suspend services for any outstanding balance, regardless of whether that balance is disputed. Under many legal frameworks and good faith principles, a provider should generally be restricted from suspending services for undisputed amounts or must provide a notice/cure period before exercising this right.\n    *   *Recommendation:* I would recommend adding language to limit the suspension right to \"undisputed\" amounts and/or inserting a requirement for the Provider to provide written notice and allow a cure period (e.g., 5-10 days) before suspension can occur.\n*   **Missing Dispute Resolution Mechanism:** The current draft does not define what happens to the Services or the Invoice if there is a dispute regarding the amount owed. The \"Suspension\" clause might be triggered prematurely if Client disputes the validity of an invoice.\n    *   *Recommendation:* I would suggest adding a clause stating that the suspension right applies only to undisputed amounts or that services shall not be suspended if the amount is being contested in good faith, to prevent accidental service interruption during a billing dispute.\n*   **Interest Compounding:** The term \"1% per 30-day period\" does not explicitly state whether the interest is simple or compound. If it is compound interest, it could lead to significantly higher costs over time than intended.\n    *   *Recommendation:* I would recommend clarifying whether the interest is simple or compound, or specifying that it accrues on the original principal amount only (simple interest) to avoid unintended exponential growth.",
+   "stop": "stop",
+   "in": 359,
+   "out": 476,
+   "tps": 54.3,
+   "secs": 9.1,
+   "seed": 2249386023,
+   "filter": [
+    "deviation phrase: 'undisputed'",
+    "number not in the request: 1.1"
+   ]
+  },
+  {
+   "text": "**Payment**\n\n1. **Invoicing and Payment Terms.** The Provider shall submit invoices to the Company, which shall be payable within 10 days of the invoice date.\n2. **Late Payment Interest.** Any amounts not paid within the time period specified in Section 1 shall bear interest at a rate of 1% per 30-day period on the late amounts.\n3. **Suspension of Services.** The Provider may suspend the services if any amount is more than 30 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Suspension:** The draft grants the Provider the right to suspend services immediately if *any* amount is more than 30 days past due, without requiring notice, a cure period, or limiting the suspension to undisputed amounts. This creates a high risk of service interruption for the Company over minor or technical payment delays and could expose the Company to operational disruption without an opportunity to resolve the dispute. Typically, contracts include a notice requirement and a grace period (e.g., 5–10 business days) before suspension is triggered, and often restrict suspension to undisputed amounts that have been overdue for a specified duration.\n*   **Risk regarding Interest Calculation:** The term \"per 30-day period\" allows for compound interest if payments are not made within 30 days, then again within the next 30 days, and so on. While this matches the requested language, it may result in a higher effective annual interest rate than a simple interest calculation, which might be contested in some jurisdictions or viewed as overly aggressive compared to standard commercial practice.\n*   **Missing Context:** The draft does not specify the currency for the interest calculation or the method for calculating the interest (simple vs. compound) if the payment remains overdue for multiple 30-day periods. If this is intended to be a specific type of penalty or if the jurisdiction has usury laws or caps on commercial interest rates, the current absolute phrasing might be unenforceable or contrary to local regulations.",
+   "stop": "stop",
+   "in": 359,
+   "out": 421,
+   "tps": 54.2,
+   "secs": 8.1,
+   "seed": 1716389325,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment**\n\n1. **Invoicing and Payment Terms.** The Provider shall submit invoices to the Company, which shall be payable within 10 days of the invoice date.\n2. **Late Payment Interest.** Any amounts not paid within the time period specified in Section 1 shall bear interest at a rate of 1% per 30-day period on the late amounts.\n3. **Suspension of Services.** The Provider may suspend the services if any amount is more than 30 days past due.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Suspension:** The draft grants the Provider the right to suspend services immediately if *any* amount is more than 30 days past due, without requiring notice, a cure period, or limiting the suspension to undisputed amounts. This creates a high risk of service interruption for the Company over minor or technical payment delays and could expose the Company to operational disruption without an opportunity to resolve the dispute. Typically, contracts include a notice requirement and a grace period (e.g., 5–10 business days) before suspension is triggered, and often restrict suspension to undisputed amounts that have been overdue for a specified duration.\n*   **Risk regarding Interest Calculation:** The term \"per 30-day period\" allows for compound interest if payments are not made within 30 days, then again within the next 30 days, and so on. While this matches the requested language, it may result in a higher effective annual interest rate than a simple interest calculation, which might be contested in some jurisdictions or viewed as overly aggressive compared to standard commercial practice.\n*   **Missing Context:** The draft does not specify the currency for the interest calculation or the method for calculating the interest (simple vs. compound) if the payment remains overdue for multiple 30-day periods. If this is intended to be a specific type of penalty or if the jurisdiction has usury laws or caps on commercial interest rates, the current absolute phrasing might be unenforceable or contrary to local regulations.",
+ "final_stop": "stop"
+}

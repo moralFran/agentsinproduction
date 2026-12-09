@@ -1,0 +1,17 @@
+{
+ "id": "tr0089",
+ "split": "valid",
+ "family": "warranty",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Warranty Clause**\n\n**1. Warranty.** Agency warrants that the Equipment will materially conform to its documentation for 90 days after delivery.\n\n**2.Remedies.** Client's sole and exclusive remedy for any nonconforming item is repair or replacement of the nonconforming item.\n\n**3.Disclaimers.** All other warranties, express or implied, including but not limited to merchantability and fitness for a particular purpose, are expressly disclaimed by Agency.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Materially Conform\" vs. \"All Other Warranties Disclaimed\":** The draft creates a strict exclusion of \"all other warranties\" (including merchantability and fitness for a particular purpose) while simultaneously including \"materially conform\" as a warranty term. In standard commercial practice, this combination is often reversed to ensure that *all* implied warranties (like merchantability) are excluded, while \"materially conform\" is either removed from the clause entirely (if the agreement requires absolute compliance) or redefined as \"conform substantially.\" If the business goal is to strictly avoid liability for implied warranties regardless of materiality, you should consider removing \"materially conform\" from the definition of what is warranted and replacing \"All other warranties\" with \"No other warranties.\"\n*   **Risk regarding \"90 Days After Delivery\":** The phrase \"90 days after delivery\" can lead to disputes over when the clock starts (e.g., is it the day of receipt, the day of installation, or the day the carrier accepts the load?). If the delivery is delayed, the 90-day period may expire before the Equipment is actually inspected, potentially rendering the warranty void or causing a breach of contract claim. This term is often modified to \"90 days of receipt\" or \"90 days of installation\" to ensure clarity.\n*   **Risk regarding \"Express or Implied\":** While the draft explicitly states \"express or implied,\" some jurisdictions may deem certain implied warranties (like merchantability) unenforceable even if not explicitly disclaimed, depending on the specific contract context. However, per your instructions, I have kept the legal qualifier exactly as provided without softening.\n*   **Risk regarding \"No Other Express or Implied Warranty\":** Similar to \"All other warranties disclaimed,\" this clause attempts to eliminate *all* implied warranties, including those that cannot be disclaimed by law (e.g., merchantability in some jurisdictions, or fitness for a particular purpose if the item was defective at the time of delivery). This could make the entire Warranty Clause void and unenforceable in those jurisdictions, potentially leaving the Agency with no remedy for the Client if the Equipment is defective.",
+ "stop": "stop",
+ "in": 62,
+ "out": 561,
+ "tps": 40.7,
+ "secs": 13.9,
+ "seed": 4167273569
+}

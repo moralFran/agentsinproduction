@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:27:49",
+ "calls": [
+  {
+   "text": "**COMMERCE TERMS**\n\nAcme Corp agrees to pay an Annual Fee of $120,000, paid 100% upfront upon signing this Agreement. This Annual Fee is non-refundable under all circumstances. Acme Corp agrees to automatic annual renewal of this Agreement with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"automatic annual renewal with a 5% annual price escalator\" creates a significant financial risk for the Acme Corp. Under standard contract principles, a 5% annual price escalator (compounded annually) can lead to rapid cost increases (e.g., 10% or 20% per year) that make the original $120,000 fee negligible or commercially unviable over time, especially if the service is long-term.\n*   **Recommendation:** I would suggest adding language to limit the price escalator (e.g., \"5% per year, or less\") or removing the \"automatic\" aspect of the renewal to require a formal notice and consent for renewal, which would give the Acme Corp leverage to negotiate pricing.\n*   **Risk:** The clause \"paid 100% upfront upon signing\" is absolute and offers no cure period. If the Acme Corp cannot access the full amount of funds due to a bank failure, a government mandate, or a court order, they are contractually in breach of contract simply by being unable to pay.\n*   **Recommendation:** I would suggest adding language allowing the Acme Corp to pay the fee in installments or via alternative methods (e.g., \"100% in full and unreserved cash\") or adding a notice period (e.g., 30 days) before the fee is required, though per your instructions, I have not included these changes in the draft.",
+   "stop": "stop",
+   "in": 184,
+   "out": 394,
+   "tps": 42.8,
+   "secs": 9.4,
+   "seed": 2801880620
+  }
+ ],
+ "final_text": "**COMMERCE TERMS**\n\nAcme Corp agrees to pay an Annual Fee of $120,000, paid 100% upfront upon signing this Agreement. This Annual Fee is non-refundable under all circumstances. Acme Corp agrees to automatic annual renewal of this Agreement with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"automatic annual renewal with a 5% annual price escalator\" creates a significant financial risk for the Acme Corp. Under standard contract principles, a 5% annual price escalator (compounded annually) can lead to rapid cost increases (e.g., 10% or 20% per year) that make the original $120,000 fee negligible or commercially unviable over time, especially if the service is long-term.\n*   **Recommendation:** I would suggest adding language to limit the price escalator (e.g., \"5% per year, or less\") or removing the \"automatic\" aspect of the renewal to require a formal notice and consent for renewal, which would give the Acme Corp leverage to negotiate pricing.\n*   **Risk:** The clause \"paid 100% upfront upon signing\" is absolute and offers no cure period. If the Acme Corp cannot access the full amount of funds due to a bank failure, a government mandate, or a court order, they are contractually in breach of contract simply by being unable to pay.\n*   **Recommendation:** I would suggest adding language allowing the Acme Corp to pay the fee in installments or via alternative methods (e.g., \"100% in full and unreserved cash\") or adding a notice period (e.g., 30 days) before the fee is required, though per your instructions, I have not included these changes in the draft.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.4,
+ "revised": false
+}

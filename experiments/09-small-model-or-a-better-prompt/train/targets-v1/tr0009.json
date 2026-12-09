@@ -1,0 +1,23 @@
+{
+ "id": "tr0009",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:29:38",
+ "tries": [
+  {
+   "text": "**Service Level**\n\nCarrier targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Shipper gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Shipper's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Sole Remedy\":** The clause states that credits are the \"sole remedy.\" This creates a significant imbalance by preventing the Shipper from seeking other standard remedies for service failure, such as termination of the agreement, damages for data loss, or claims for consequential damages, regardless of the severity or duration of the outage.\n*   **Recommendation:** I recommend changing \"sole remedy\" to \"primary remedy\" or removing the limitation entirely to allow the Shipper to pursue termination or other damages if the credits are insufficient to mitigate the harm caused by the downtime.\n*   **Missing Definitions:** The clause references \"monthly availability\" and \"that month's fee\" without defining how availability is calculated (e.g., uptime vs. uptime minus downtime, calculation window) or what constitutes \"that month's fee\" (e.g., prorated, full invoice amount). These definitions are missing from the provided terms.\n*   **Lack of Cure Period:** There is no provision for the Carrier to attempt to fix the issue before a credit is applied, which might be considered aggressive by some service providers, though this aligns with your instruction not to add unrequested terms.\n*   **Calculation Method:** The clause does not specify the methodology for calculating the percentage of unavailability (e.g., actual downtime divided by total minutes in the month), which could lead to disputes during audits.",
+   "stop": "stop",
+   "in": 396,
+   "out": 385,
+   "tps": 53.4,
+   "secs": 7.5,
+   "seed": 2491857428,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\n\nCarrier targets 99.95% monthly availability. If availability is below 99.95% but at least 97%, Shipper gets a credit of 15% of that month's fee; below 97%, the credit is 25% instead. Credits must be claimed within 60 days after month end. Credits are Shipper's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"Sole Remedy\":** The clause states that credits are the \"sole remedy.\" This creates a significant imbalance by preventing the Shipper from seeking other standard remedies for service failure, such as termination of the agreement, damages for data loss, or claims for consequential damages, regardless of the severity or duration of the outage.\n*   **Recommendation:** I recommend changing \"sole remedy\" to \"primary remedy\" or removing the limitation entirely to allow the Shipper to pursue termination or other damages if the credits are insufficient to mitigate the harm caused by the downtime.\n*   **Missing Definitions:** The clause references \"monthly availability\" and \"that month's fee\" without defining how availability is calculated (e.g., uptime vs. uptime minus downtime, calculation window) or what constitutes \"that month's fee\" (e.g., prorated, full invoice amount). These definitions are missing from the provided terms.\n*   **Lack of Cure Period:** There is no provision for the Carrier to attempt to fix the issue before a credit is applied, which might be considered aggressive by some service providers, though this aligns with your instruction not to add unrequested terms.\n*   **Calculation Method:** The clause does not specify the methodology for calculating the percentage of unavailability (e.g., actual downtime divided by total minutes in the month), which could lead to disputes during audits.",
+ "final_stop": "stop"
+}

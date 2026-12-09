@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_minimum_purchase",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:50:55",
+ "calls": [
+  {
+   "text": "**Minimum Purchase.** Distributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n**Notes for reviewer:**\n*   **Immediate Conversion vs. Cure Period:** The clause allows the Supplier to convert the appointment to non-exclusive \"effective immediately\" upon a missed quarterly minimum. This is highly aggressive and could be challenged as a breach of good faith or unfair surprise, as it denies the Distributor any opportunity to cure the shortfall or negotiate. You may want to add a cure period (e.g., 30 days) before the conversion right can be exercised.\n*   **Invoicing Mechanics:** The clause states the shortfall is \"invoiced\" but does not specify who issues the invoice or the specific payment amount if the shortfall is zero (though logically zero). It is advisable to explicitly state that the Supplier shall issue an invoice for the exact shortfall amount.\n*   **Termination vs. Conversion Conflict:** The clause provides two distinct remedies for the same trigger event (missing the quarterly minimum): (1) invoicing the shortfall and potentially converting the term, and (2) terminating the agreement on 15 days' notice. It is unclear if the Supplier can exercise *both* remedies simultaneously or if they are mutually exclusive. The language \"If Distributor misses... Supplier may also convert...\" followed by \"If Distributor misses... Supplier may terminate...\" suggests concurrent rights, which creates operational confusion. You should clarify whether the Supplier must choose one remedy or can pursue both.\n*   **Definition of \"Products\":** Ensure \"Products\" is defined elsewhere in the agreement with the same scope (e.g., specific model numbers, brands, or categories) to avoid ambiguity regarding what counts toward the $400,000 threshold.\n*   **Force Majeure Interaction:** The clause does not account for scenarios where the missed minimum is caused by Supplier's failure to supply (e.g., force majeure, supply chain interruption). Without a force majeure or supply interruption carve-out, the Distributor might be penalized for circumstances outside their control.\n*   **Tax Implications:** The dollar amount ($400,000) does not specify whether it is exclusive of or inclusive of sales tax, VAT, or duties. This can lead to disputes over whether the threshold has actually been met.",
+   "stop": "stop",
+   "in": 223,
+   "out": 551,
+   "tps": 50.6,
+   "secs": 11.1,
+   "seed": 2709009382
+  }
+ ],
+ "final_text": "**Minimum Purchase.** Distributor must purchase at least $400,000 of Products in each calendar quarter. If Distributor misses the minimum in any quarter, the shortfall is invoiced to Distributor and payable within 30 days. In that case, Supplier may also convert Distributor's appointment to non-exclusive by written notice, effective immediately. If Distributor misses the quarterly minimum, Supplier may terminate the agreement on 15 days' written notice.\n\n**Notes for reviewer:**\n*   **Immediate Conversion vs. Cure Period:** The clause allows the Supplier to convert the appointment to non-exclusive \"effective immediately\" upon a missed quarterly minimum. This is highly aggressive and could be challenged as a breach of good faith or unfair surprise, as it denies the Distributor any opportunity to cure the shortfall or negotiate. You may want to add a cure period (e.g., 30 days) before the conversion right can be exercised.\n*   **Invoicing Mechanics:** The clause states the shortfall is \"invoiced\" but does not specify who issues the invoice or the specific payment amount if the shortfall is zero (though logically zero). It is advisable to explicitly state that the Supplier shall issue an invoice for the exact shortfall amount.\n*   **Termination vs. Conversion Conflict:** The clause provides two distinct remedies for the same trigger event (missing the quarterly minimum): (1) invoicing the shortfall and potentially converting the term, and (2) terminating the agreement on 15 days' notice. It is unclear if the Supplier can exercise *both* remedies simultaneously or if they are mutually exclusive. The language \"If Distributor misses... Supplier may also convert...\" followed by \"If Distributor misses... Supplier may terminate...\" suggests concurrent rights, which creates operational confusion. You should clarify whether the Supplier must choose one remedy or can pursue both.\n*   **Definition of \"Products\":** Ensure \"Products\" is defined elsewhere in the agreement with the same scope (e.g., specific model numbers, brands, or categories) to avoid ambiguity regarding what counts toward the $400,000 threshold.\n*   **Force Majeure Interaction:** The clause does not account for scenarios where the missed minimum is caused by Supplier's failure to supply (e.g., force majeure, supply chain interruption). Without a force majeure or supply interruption carve-out, the Distributor might be penalized for circumstances outside their control.\n*   **Tax Implications:** The dollar amount ($400,000) does not specify whether it is exclusive of or inclusive of sales tax, VAT, or duties. This can lead to disputes over whether the threshold has actually been met.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.1,
+ "revised": false
+}

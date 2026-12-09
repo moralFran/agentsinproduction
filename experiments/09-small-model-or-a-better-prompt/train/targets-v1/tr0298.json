@@ -1,0 +1,23 @@
+{
+ "id": "tr0298",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:15:54",
+ "tries": [
+  {
+   "text": "**Service Level**\n\nLicensor targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Licensee gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 30 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition:** The clause references \"availability\" without defining what it means (e.g., uptime percentage, specific services included). This will likely lead to disputes over whether the system was actually available. I recommend adding a definition section or a specific reference to an agreed-upon definition in a Schedule.\n*   **Credit Application Mechanics:** The clause states the Licensee gets a credit but does not specify *how* that credit is applied (e.g., applied to future invoices, refund immediately, or carried forward indefinitely). I recommend specifying the method of application.\n*   **Credit Carry-Forward:** The clause does not state what happens to unused credits after the 30-day claim window or at the end of the contract term. I recommend clarifying if credits expire or must be used by a specific date.\n*   **Scope of \"Monthly\":** It is unclear if \"monthly\" refers to a calendar month or a billing cycle. If billing cycles do not align with calendar months, this target could be mathematically impossible or misleading.\n*   **Sole Remedy Consequence:** Since credits are the \"sole remedy,\" the Licensee cannot terminate the agreement even if service fails for an extended period (e.g., 6 months of 0% availability). This creates a significant imbalance favoring the Licensor. I recommend considering a termination right for prolonged or severe breaches, or at least ensuring the sole remedy language is conditioned on the Licensor having an opportunity to cure.",
+   "stop": "stop",
+   "in": 388,
+   "out": 403,
+   "tps": 52.1,
+   "secs": 8.1,
+   "seed": 4149300501,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\n\nLicensor targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Licensee gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 30 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition:** The clause references \"availability\" without defining what it means (e.g., uptime percentage, specific services included). This will likely lead to disputes over whether the system was actually available. I recommend adding a definition section or a specific reference to an agreed-upon definition in a Schedule.\n*   **Credit Application Mechanics:** The clause states the Licensee gets a credit but does not specify *how* that credit is applied (e.g., applied to future invoices, refund immediately, or carried forward indefinitely). I recommend specifying the method of application.\n*   **Credit Carry-Forward:** The clause does not state what happens to unused credits after the 30-day claim window or at the end of the contract term. I recommend clarifying if credits expire or must be used by a specific date.\n*   **Scope of \"Monthly\":** It is unclear if \"monthly\" refers to a calendar month or a billing cycle. If billing cycles do not align with calendar months, this target could be mathematically impossible or misleading.\n*   **Sole Remedy Consequence:** Since credits are the \"sole remedy,\" the Licensee cannot terminate the agreement even if service fails for an extended period (e.g., 6 months of 0% availability). This creates a significant imbalance favoring the Licensor. I recommend considering a termination right for prolonged or severe breaches, or at least ensuring the sole remedy language is conditioned on the Licensor having an opportunity to cure.",
+ "final_stop": "stop"
+}

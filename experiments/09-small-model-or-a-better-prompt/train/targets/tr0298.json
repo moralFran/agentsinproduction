@@ -1,0 +1,23 @@
+{
+ "id": "tr0298",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:47:25",
+ "tries": [
+  {
+   "text": "**Service Level**\n\nThe Licensor targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Licensee gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 30 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n**Notes for reviewer**\n\n*   **Remedy Limitation:** The clause states \"Credits are Licensee's sole remedy for unavailability.\" This creates a significant imbalance because it bars the Licensee from exercising other standard contractual remedies, such as terminating the agreement or seeking damages for breach of contract, even if the unavailability causes substantial harm or business interruption. In most commercial contexts, limiting the remedy to a service credit is viewed as overly favorable to the Licensor and may be unenforceable in certain jurisdictions if it prevents the non-breaching party from pursuing actual damages. I recommend either removing the \"sole remedy\" language or expanding the remedy to include termination rights or direct damages, depending on the desired risk allocation.\n*   **Definition of Availability:** The clause relies on the term \"monthly availability\" without defining how it is calculated (e.g., does it include scheduled maintenance? Does it exclude specific endpoints?). This ambiguity could lead to disputes over whether the 99.9% target was actually met.\n*   **Basis for Credit:** The clause specifies the credit as a percentage of \"that month's fee.\" It is unclear if this refers to the entire monthly invoice amount or a pro-rated portion based on the number of affected services/users. Clarifying the basis of the calculation is necessary to avoid confusion during credit application.\n*   **Notice Requirements:** The clause requires credits to be claimed \"within 30 days after month end\" but does not specify who must initiate the claim or what evidence must be provided to substantiate the claim. Without a defined notice procedure, the Licensor may dispute the validity of a claim, potentially delaying the credit or leading to unnecessary litigation regarding the timeline.",
+   "stop": "stop",
+   "in": 427,
+   "out": 437,
+   "tps": 51.6,
+   "secs": 9.0,
+   "seed": 4149300501,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\n\nThe Licensor targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Licensee gets a credit of 10% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 30 days after month end. Credits are Licensee's sole remedy for unavailability.\n\n**Notes for reviewer**\n\n*   **Remedy Limitation:** The clause states \"Credits are Licensee's sole remedy for unavailability.\" This creates a significant imbalance because it bars the Licensee from exercising other standard contractual remedies, such as terminating the agreement or seeking damages for breach of contract, even if the unavailability causes substantial harm or business interruption. In most commercial contexts, limiting the remedy to a service credit is viewed as overly favorable to the Licensor and may be unenforceable in certain jurisdictions if it prevents the non-breaching party from pursuing actual damages. I recommend either removing the \"sole remedy\" language or expanding the remedy to include termination rights or direct damages, depending on the desired risk allocation.\n*   **Definition of Availability:** The clause relies on the term \"monthly availability\" without defining how it is calculated (e.g., does it include scheduled maintenance? Does it exclude specific endpoints?). This ambiguity could lead to disputes over whether the 99.9% target was actually met.\n*   **Basis for Credit:** The clause specifies the credit as a percentage of \"that month's fee.\" It is unclear if this refers to the entire monthly invoice amount or a pro-rated portion based on the number of affected services/users. Clarifying the basis of the calculation is necessary to avoid confusion during credit application.\n*   **Notice Requirements:** The clause requires credits to be claimed \"within 30 days after month end\" but does not specify who must initiate the claim or what evidence must be provided to substantiate the claim. Without a defined notice procedure, the Licensor may dispute the validity of a claim, potentially delaying the credit or leading to unnecessary litigation regarding the timeline.",
+ "final_stop": "stop"
+}

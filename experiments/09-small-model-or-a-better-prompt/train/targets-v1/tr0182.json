@@ -1,0 +1,23 @@
+{
+ "id": "tr0182",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:56:59",
+ "tries": [
+  {
+   "text": "**Late Delivery**\n\nAgency must deliver by the date in each order. Agency owes Client 3% of the order value for each day of delay, up to 25% of the order value. Client may withhold these amounts from Agency's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Accumulation of Damages:** The clause states \"for each day of delay\" without specifying whether the 3% penalty resets daily or accumulates cumulatively. In practice, a daily reset can lead to penalties exceeding the 25% cap very quickly (e.g., after 8 days), whereas cumulative interest is the standard interpretation for late delivery fees. You may want to clarify if the intent is \"cumulative\" or if the cap should be reached sooner.\n*   **Maximum Cap Timing:** The clause caps the total liability at 25% but does not define when this cap applies (e.g., does the cap apply to the total accumulated penalty, or does the 3% rate simply stop applying once 25% is reached?). While the current wording (\"up to 25%\") implies a hard ceiling on total liability, the mechanics of calculation could be ambiguous during an extended delay.\n*   **Remedies Stack:** The clause allows the Client to withhold payments but does not explicitly state that this is the *exclusive* remedy for late delivery. The Client may wish to add language confirming that withholding is the sole remedy for this specific breach to prevent the Agency from claiming damages for the same delay.\n*   **Defined Terms:** The clause references \"each order\" and \"order value.\" Ensure these terms are clearly defined in the Definitions section of the agreement to avoid ambiguity regarding which specific order is subject to the penalty if multiple orders are delayed simultaneously.\n*   **Interest vs. Penalty:** Depending on your jurisdiction, a 3% daily charge may be deemed usurious or an unenforceable penalty rather than liquidated damages. While the instruction was to avoid legal qualifiers, be aware that this term carries a high risk of being struck down by a court as excessive or unconscionable without a change in wording.",
+   "stop": "stop",
+   "in": 333,
+   "out": 442,
+   "tps": 52.3,
+   "secs": 8.8,
+   "seed": 635633891,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Late Delivery**\n\nAgency must deliver by the date in each order. Agency owes Client 3% of the order value for each day of delay, up to 25% of the order value. Client may withhold these amounts from Agency's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Accumulation of Damages:** The clause states \"for each day of delay\" without specifying whether the 3% penalty resets daily or accumulates cumulatively. In practice, a daily reset can lead to penalties exceeding the 25% cap very quickly (e.g., after 8 days), whereas cumulative interest is the standard interpretation for late delivery fees. You may want to clarify if the intent is \"cumulative\" or if the cap should be reached sooner.\n*   **Maximum Cap Timing:** The clause caps the total liability at 25% but does not define when this cap applies (e.g., does the cap apply to the total accumulated penalty, or does the 3% rate simply stop applying once 25% is reached?). While the current wording (\"up to 25%\") implies a hard ceiling on total liability, the mechanics of calculation could be ambiguous during an extended delay.\n*   **Remedies Stack:** The clause allows the Client to withhold payments but does not explicitly state that this is the *exclusive* remedy for late delivery. The Client may wish to add language confirming that withholding is the sole remedy for this specific breach to prevent the Agency from claiming damages for the same delay.\n*   **Defined Terms:** The clause references \"each order\" and \"order value.\" Ensure these terms are clearly defined in the Definitions section of the agreement to avoid ambiguity regarding which specific order is subject to the penalty if multiple orders are delayed simultaneously.\n*   **Interest vs. Penalty:** Depending on your jurisdiction, a 3% daily charge may be deemed usurious or an unenforceable penalty rather than liquidated damages. While the instruction was to avoid legal qualifiers, be aware that this term carries a high risk of being struck down by a court as excessive or unconscionable without a change in wording.",
+ "final_stop": "stop"
+}

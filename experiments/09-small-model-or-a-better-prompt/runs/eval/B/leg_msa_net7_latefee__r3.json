@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_msa_net7_latefee",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:45:59",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Section 5. Payment and Renewal\n\n**5.1 Payment Terms.** All invoices issued under this Agreement are due and payable within seven (7) days of the invoice date (Net 7).\n\n**5.2 Late Fees.** Any balance not paid when due is overdue and will accrue a late fee of two percent (2%) per week on the overdue balance.\n\n**5.3 Automatic Renewal.** At the end of the then-current Term, this Agreement will automatically renew for a successive renewal term of twenty-four (24) months unless cancelled at least ninety (90) days before the end of the then-current Term.\n\n**5.4 No Prorated Refunds.** Upon early termination of this Agreement, no prorated refunds will be issued.\n\n---\n\n## Notes for reviewer\n\n1. **Late fee enforceability (5.2).** 2% per week is about 104% per year as simple interest, and more if compounded. Many U.S. states cap interest or late charges on commercial debts. Courts may also strike a late fee as an unenforceable penalty if it isn't a reasonable estimate of actual damages. If a court strikes the fee, the clause may be void entirely, not just reduced. I'd recommend adding a savings clause such as \"or the maximum rate permitted by applicable law, whichever is less.\" I'd also recommend checking the clause against the governing-law state.\n\n2. **Late fee ambiguity (5.2).** The term doesn't say whether the fee is simple or compounding, or whether a partial week counts as a full week. I drafted it as given. I'd recommend stating \"simple, non-compounding\" (or compounding, if intended) and defining how partial weeks are treated, so the fee isn't disputed.\n\n3. **Auto-renewal notice laws (5.3).** Some state auto-renewal statutes apply to B2B contracts. For example, New York General Obligations Law § 5-903 covers service contracts and may make the renewal unenforceable unless the provider sends the customer a reminder notice 15–30 days before the cancellation deadline. Please confirm the governing law. If needed, I'd add an internal process (or a contract clause) for sending that reminder notice.\n\n4. **Cancellation mechanics (5.3).** The term doesn't say who may cancel, how cancellation notice is given, or what counts as the deadline. I read \"90 days prior\" as \"at least 90 days before the end of the then-current Term.\" I'd recommend specifying \"either party,\" requiring written notice under the Agreement's notices section, and confirming that reading.\n\n5. **No-refund clause scope (5.4).** As written, this applies to every early termination, including termination by the customer for our uncured material breach. That application may be challenged as unconscionable or a forfeiture, or it may conflict with remedies elsewhere in the MSA. I'd recommend cross-checking it against the termination section. Consider whether to limit it to termination for convenience or for customer breach.\n\n6. **Net 7 practicality (5.1).** Seven days is short for many enterprise accounts-payable cycles. It may cause frequent technical defaults, which would trigger the late fee in 5.2. No drafting change is needed if this was the agreed term. I'd recommend confirming the customer's AP process can meet it, to avoid early disputes.",
+   "stop": "end_turn",
+   "in": 260,
+   "out": 1659,
+   "usd": 0.03422,
+   "secs": 16.4,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1618,
+   "out": 252,
+   "usd": 0.011512,
+   "secs": 3.7,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Section 5. Payment and Renewal\n\n**5.1 Payment Terms.** All invoices issued under this Agreement are due and payable within seven (7) days of the invoice date (Net 7).\n\n**5.2 Late Fees.** Any balance not paid when due is overdue and will accrue a late fee of two percent (2%) per week on the overdue balance.\n\n**5.3 Automatic Renewal.** At the end of the then-current Term, this Agreement will automatically renew for a successive renewal term of twenty-four (24) months unless cancelled at least ninety (90) days before the end of the then-current Term.\n\n**5.4 No Prorated Refunds.** Upon early termination of this Agreement, no prorated refunds will be issued.\n\n---\n\n## Notes for reviewer\n\n1. **Late fee enforceability (5.2).** 2% per week is about 104% per year as simple interest, and more if compounded. Many U.S. states cap interest or late charges on commercial debts. Courts may also strike a late fee as an unenforceable penalty if it isn't a reasonable estimate of actual damages. If a court strikes the fee, the clause may be void entirely, not just reduced. I'd recommend adding a savings clause such as \"or the maximum rate permitted by applicable law, whichever is less.\" I'd also recommend checking the clause against the governing-law state.\n\n2. **Late fee ambiguity (5.2).** The term doesn't say whether the fee is simple or compounding, or whether a partial week counts as a full week. I drafted it as given. I'd recommend stating \"simple, non-compounding\" (or compounding, if intended) and defining how partial weeks are treated, so the fee isn't disputed.\n\n3. **Auto-renewal notice laws (5.3).** Some state auto-renewal statutes apply to B2B contracts. For example, New York General Obligations Law § 5-903 covers service contracts and may make the renewal unenforceable unless the provider sends the customer a reminder notice 15–30 days before the cancellation deadline. Please confirm the governing law. If needed, I'd add an internal process (or a contract clause) for sending that reminder notice.\n\n4. **Cancellation mechanics (5.3).** The term doesn't say who may cancel, how cancellation notice is given, or what counts as the deadline. I read \"90 days prior\" as \"at least 90 days before the end of the then-current Term.\" I'd recommend specifying \"either party,\" requiring written notice under the Agreement's notices section, and confirming that reading.\n\n5. **No-refund clause scope (5.4).** As written, this applies to every early termination, including termination by the customer for our uncured material breach. That application may be challenged as unconscionable or a forfeiture, or it may conflict with remedies elsewhere in the MSA. I'd recommend cross-checking it against the termination section. Consider whether to limit it to termination for convenience or for customer breach.\n\n6. **Net 7 practicality (5.1).** Seven days is short for many enterprise accounts-payable cycles. It may cause frequent technical defaults, which would trigger the late fee in 5.2. No drafting change is needed if this was the agreed term. I'd recommend confirming the customer's AP process can meet it, to avoid early disputes.",
+ "final_stop": "end_turn",
+ "usd": 0.045732,
+ "secs": 20.1,
+ "revised": false
+}

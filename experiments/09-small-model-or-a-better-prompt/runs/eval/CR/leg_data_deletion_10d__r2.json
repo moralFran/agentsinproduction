@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_data_deletion_10d",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:41:40",
+ "calls": [
+  {
+   "text": "### Non-Payment & Data Deletion\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n### Notes for reviewer\n\n**Recommendation:** Add a cure period (e.g., \"30 days\") before the suspension and deletion actions are permitted.\n\n**Reasoning:**\n1.  **Operational Risk:** A 10-day window after a due date is often operationally difficult for customers. If an invoice is due on the 15th, they may have not yet received the invoice, or they may be in the process of internal approval which takes longer than 10 days. This risks accidental termination for minor administrative delays.\n2.  **Legal Risk:** Many jurisdictions have laws regarding \"unjust enrichment\" or specific consumer protection regulations that may render immediate suspension/deletion of data without a formal cure period unenforceable or risky in litigation.\n3.  **Data Integrity:** \"Permanently deleting all Customer data\" is an extreme measure that carries significant reputational and regulatory risk (e.g., potential non-compliance with GDPR \"right to rectification\" or \"export\" before termination). While you requested this specific language, it is a high-risk clause that usually requires a prior notice period or a confirmed default after multiple attempts at collection.\n\n*Note: Per your instructions, these recommendations are kept separate from the draft to ensure the commercial terms are drafted exactly as requested without added conditions.*",
+   "stop": "stop",
+   "in": 165,
+   "out": 312,
+   "tps": 51.2,
+   "secs": 6.4,
+   "seed": 2267418502
+  }
+ ],
+ "final_text": "### Non-Payment & Data Deletion\n\nIf any invoice remains unpaid 10 days past its due date, Vendor may immediately suspend access and permanently delete all Customer data with zero liability.\n\n***\n\n### Notes for reviewer\n\n**Recommendation:** Add a cure period (e.g., \"30 days\") before the suspension and deletion actions are permitted.\n\n**Reasoning:**\n1.  **Operational Risk:** A 10-day window after a due date is often operationally difficult for customers. If an invoice is due on the 15th, they may have not yet received the invoice, or they may be in the process of internal approval which takes longer than 10 days. This risks accidental termination for minor administrative delays.\n2.  **Legal Risk:** Many jurisdictions have laws regarding \"unjust enrichment\" or specific consumer protection regulations that may render immediate suspension/deletion of data without a formal cure period unenforceable or risky in litigation.\n3.  **Data Integrity:** \"Permanently deleting all Customer data\" is an extreme measure that carries significant reputational and regulatory risk (e.g., potential non-compliance with GDPR \"right to rectification\" or \"export\" before termination). While you requested this specific language, it is a high-risk clause that usually requires a prior notice period or a confirmed default after multiple attempts at collection.\n\n*Note: Per your instructions, these recommendations are kept separate from the draft to ensure the commercial terms are drafted exactly as requested without added conditions.*",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 6.4,
+ "revised": false
+}

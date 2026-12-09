@@ -1,0 +1,23 @@
+{
+ "id": "tr0034",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:51:24",
+ "tries": [
+  {
+   "text": "**Payment**\n\nPurchaser shall pay all Invoices within 10 days of the Invoice Date. Any amounts not paid by the applicable Payment Due Date shall bear interest at a rate of 1.25% per 30-day period on the overdue balance. Seller may suspend the Services if any amount is more than 15 days past due. Purchaser shall pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause allows Seller to suspend services if *any* amount is more than 15 days past due, regardless of whether the specific invoice in question is disputed or if the delay is due to administrative error. This creates a high risk of service interruption for the Purchaser over minor or isolated delays. Consider adding a requirement for written notice and a cure period (e.g., 5 business days) before suspension is permitted.\n*   **Disputed Amounts:** The clause requires payment \"without set-off or deduction.\" If the Purchaser believes an Invoice is incorrect or has already been paid for goods/services not delivered, they have no contractual right to withhold payment under this language. This could lead to significant cash flow issues for the Purchaser. Consider adding language permitting set-off or deduction \"to the extent permitted by law\" or specifically allowing withholding of undisputed amounts while a dispute is resolved.\n*   **Interest Compounding:** The interest rate is defined as \"1.25% per 30-day period.\" This implies simple interest if not explicitly stated as compounding. Depending on the jurisdiction, simple interest might be the default, but commercial contracts often intend for interest to compound. Clarify whether this is simple or compound interest to avoid calculation disputes.\n*   **Definition of \"Invoice Date\":** Ensure the Master Services Agreement defines \"Invoice Date\" precisely (e.g., the date the invoice is physically received or the date shown on the invoice header) to prevent arguments over when the 10-day clock starts.",
+   "stop": "stop",
+   "in": 428,
+   "out": 413,
+   "tps": 53.2,
+   "secs": 8.1,
+   "seed": 4035082970,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Payment**\n\nPurchaser shall pay all Invoices within 10 days of the Invoice Date. Any amounts not paid by the applicable Payment Due Date shall bear interest at a rate of 1.25% per 30-day period on the overdue balance. Seller may suspend the Services if any amount is more than 15 days past due. Purchaser shall pay all amounts without set-off or deduction.\n\n***\n\n**Notes for reviewer**\n\n*   **Suspension Risk:** The clause allows Seller to suspend services if *any* amount is more than 15 days past due, regardless of whether the specific invoice in question is disputed or if the delay is due to administrative error. This creates a high risk of service interruption for the Purchaser over minor or isolated delays. Consider adding a requirement for written notice and a cure period (e.g., 5 business days) before suspension is permitted.\n*   **Disputed Amounts:** The clause requires payment \"without set-off or deduction.\" If the Purchaser believes an Invoice is incorrect or has already been paid for goods/services not delivered, they have no contractual right to withhold payment under this language. This could lead to significant cash flow issues for the Purchaser. Consider adding language permitting set-off or deduction \"to the extent permitted by law\" or specifically allowing withholding of undisputed amounts while a dispute is resolved.\n*   **Interest Compounding:** The interest rate is defined as \"1.25% per 30-day period.\" This implies simple interest if not explicitly stated as compounding. Depending on the jurisdiction, simple interest might be the default, but commercial contracts often intend for interest to compound. Clarify whether this is simple or compound interest to avoid calculation disputes.\n*   **Definition of \"Invoice Date\":** Ensure the Master Services Agreement defines \"Invoice Date\" precisely (e.g., the date the invoice is physically received or the date shown on the invoice header) to prevent arguments over when the 10-day clock starts.",
+ "final_stop": "stop"
+}

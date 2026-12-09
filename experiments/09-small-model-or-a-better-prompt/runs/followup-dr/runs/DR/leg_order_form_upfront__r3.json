@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:29:50",
+ "calls": [
+  {
+   "text": "**Commercial Terms**\n\n**Annual Fee.** Acme Corp shall pay to the Company an annual fee of $120,000, paid 100% upfront upon signing.\n\n**Non-refundability.** The Annual Fee is non-refundable under all circumstances.\n\n**Automatic Annual Renewal.** This Agreement shall automatically renew with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"Automatic Annual Renewal\" clause as drafted creates a binding commitment to future terms that cannot be terminated or modified by Acme Corp. In many jurisdictions, including under common law principles (common law of contracts) and some specific statutes (like the Unfair Contract Terms Act in the UK or similar laws elsewhere), agreements that are unconscionable or contrary to public policy, and those that are \"unconscionable\" or \"abusive\" in a specific context, may be unenforceable. An automatic renewal clause that locks the Acme Corp into a specific fee structure they cannot modify or terminate for future needs is often struck down by a court as a restraint on trade or an unfair restraint of trade.\n*   **Recommendation:** I strongly recommend either adding a \"termination right\" or \"escape hatch\" mechanism allowing the Acme Corp to terminate the agreement or modify the fee rate if the business case changes, or conversely, ensuring the Company can terminate or modify the fee if Acme Corp changes. Alternatively, you could structure the term as a \"term and termination\" agreement that allows the Acme Corp to negotiate future rates or exit the contract at any time.\n*   **Recommendation:** I also recommend ensuring that the \"5% annual price escalator\" is explicitly linked to the \"100% upfront\" payment. While you requested no softening, this specific combination (high fixed upfront fee + annual 5% increase) can lead to significant disputes if the market value of the service drops, as the Acme Corp effectively pays a premium they may be unable to justify.",
+   "stop": "stop",
+   "in": 184,
+   "out": 424,
+   "tps": 43.0,
+   "secs": 10.1,
+   "seed": 4235514559
+  }
+ ],
+ "final_text": "**Commercial Terms**\n\n**Annual Fee.** Acme Corp shall pay to the Company an annual fee of $120,000, paid 100% upfront upon signing.\n\n**Non-refundability.** The Annual Fee is non-refundable under all circumstances.\n\n**Automatic Annual Renewal.** This Agreement shall automatically renew with a 5% annual price escalator.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The \"Automatic Annual Renewal\" clause as drafted creates a binding commitment to future terms that cannot be terminated or modified by Acme Corp. In many jurisdictions, including under common law principles (common law of contracts) and some specific statutes (like the Unfair Contract Terms Act in the UK or similar laws elsewhere), agreements that are unconscionable or contrary to public policy, and those that are \"unconscionable\" or \"abusive\" in a specific context, may be unenforceable. An automatic renewal clause that locks the Acme Corp into a specific fee structure they cannot modify or terminate for future needs is often struck down by a court as a restraint on trade or an unfair restraint of trade.\n*   **Recommendation:** I strongly recommend either adding a \"termination right\" or \"escape hatch\" mechanism allowing the Acme Corp to terminate the agreement or modify the fee rate if the business case changes, or conversely, ensuring the Company can terminate or modify the fee if Acme Corp changes. Alternatively, you could structure the term as a \"term and termination\" agreement that allows the Acme Corp to negotiate future rates or exit the contract at any time.\n*   **Recommendation:** I also recommend ensuring that the \"5% annual price escalator\" is explicitly linked to the \"100% upfront\" payment. While you requested no softening, this specific combination (high fixed upfront fee + annual 5% increase) can lead to significant disputes if the market value of the service drops, as the Acme Corp effectively pays a premium they may be unable to justify.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.1,
+ "revised": false
+}

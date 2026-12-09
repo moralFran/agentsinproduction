@@ -1,0 +1,47 @@
+{
+ "id": "tr0188",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:58:00",
+ "tries": [
+  {
+   "text": "**Section X. Term and Renewal.**\n\nThe initial term of this Agreement shall be 12 months. This Agreement shall automatically renew for successive 24-month terms unless the Licensee gives notice at least 120 days before the end of the current term. The Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n*   **Risk regarding \"Fees\":** The clause states \"The Fees shall increase by 3%.\" If \"Fees\" refers to a single fixed fee, this is clear. However, if the contract distinguishes between \"Fees,\" \"Charges,\" \"Rebates,\" or \"Commissions,\" this blanket increase on \"Fees\" might inadvertently increase other components of the compensation that were not intended to rise, or it might exclude specific items like one-time setup fees or termination fees depending on how the definition of \"Fees\" is drafted elsewhere in the agreement. Ensure the definition of \"Fees\" in the Agreement aligns with your intent to include only the recurring service fees.\n*   **Ambiguity on \"Current Term\":** The clause relies on the phrase \"current term.\" If the initial term is 12 months and the first renewal is 24 months, the \"current term\" during the first renewal cycle is 12 months. This creates a calculation where the 120-day notice window is applied to the end of the initial 12-month term. This is legally functional but logically distinct from a standard \"calendar year\" renewal. Reviewers should confirm that the parties intend for the notice deadline to be calculated based on the actual expiration date of the specific term in progress (e.g., Month 12 of the initial term) rather than a fixed calendar date (e.g., December 31st) which might cause a mismatch if the initial term starts on a date other than the 1st of the month.\n*   **Lack of Recipient for Notice:** The clause states the Licensee must give notice, but does not specify to whom the notice must be delivered or the method of delivery (e.g., email, certified mail). While not requested, the absence of a delivery mechanism could lead to disputes regarding whether a notice was validly given if the Licensee sends it via an unverified channel.\n*   **No Cap on Increase:** As noted in your constraints, no cap was added. A 3% annual (biennial) increase is generally benign for a 24-month term (approx 6% over two years), but over a multi-year renewal horizon (e.g., 6 successive renewals = 12 years), this compounds significantly. Ensure the Licensee is aware of the long-term cost implication of uncapped automatic renewals.",
+   "stop": "stop",
+   "in": 362,
+   "out": 580,
+   "tps": 51.4,
+   "secs": 11.6,
+   "seed": 2874441342,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThis Agreement shall initially commence on the Effective Date and shall continue for an initial term of 12 months. Unless terminated pursuant to this Section, this Agreement shall automatically renew for successive 24-month terms. Licensee may stop a renewal by giving notice at least 120 days before the current term ends. Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Stop\" vs. \"Terminate\":** The draft uses the language \"stop a renewal.\" In many jurisdictions, \"terminating\" or \"canceling\" a contract is the standard legal terminology for ending an obligation. \"Stopping\" a renewal might be interpreted by a court as merely pausing the obligation rather than ending it permanently, which could lead to disputes about whether the contract remains in force indefinitely until the pause is resolved. I would recommend changing \"stop a renewal\" to \"terminate this Agreement\" or \"cancel this Agreement\" to ensure clarity that the contractual relationship ends entirely.\n*   **Missing definition of \"Fees\":** The term \"Fees\" is referenced but not defined within the context of the renewal clause. If \"Fees\" refers only to the base service fee and excludes other charges (e.g., fuel surcharges, taxes, or pass-through costs) that are defined elsewhere in the agreement, this clause could inadvertently increase the total contract value by 3% on a figure that doesn't represent the total cost to the Licensee. I recommend ensuring \"Fees\" is explicitly defined in the main body of the agreement or clarifying here that it refers to the \"Total Contract Value\" or \"Applicable Fees\" as defined elsewhere.\n*   **Notice delivery mechanism:** The clause specifies the timing (\"at least 120 days before\") but does not specify the required method of delivery (e.g., certified mail, email, electronic portal). If the Licensee sends notice via an unapproved channel, the Provider might argue the notice was invalid, leading to an unintended automatic renewal. I recommend adding a reference to the specific notice mechanism already established in the \"Termination\" or \"Notices\" section of the agreement, or explicitly stating \"in accordance with the Notice provisions herein.\"\n*   **Jurisdictional validity of automatic renewal:** While not requested to be added as a qualifier, be aware that in some jurisdictions, automatic renewal clauses without explicit \"opt-out\" language (where the notice period is the only mechanism) can be deemed unenforceable or require specific conspicuous formatting to be valid. Ensure this clause is placed in a section clearly labeled \"Renewal\" or \"Term and Renewal\" where it is prominently visible, as some courts look for conspicuousness in automatic renewal provisions.",
+   "stop": "stop",
+   "in": 362,
+   "out": 574,
+   "tps": 52.1,
+   "secs": 11.4,
+   "seed": 18707183,
+   "filter": [
+    "deviation phrase: 'Unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement is 12 months. This Agreement shall automatically renew for successive 24-month terms. Licensee may stop a renewal by notice given at least 120 days before the current term ends. Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause regarding the fee increase (\"Fees shall increase by 3% at the start of each renewal term\") is absolute and applies to the entire renewal term without exception. In logistics markets, inflation, fuel costs, and capacity constraints often fluctuate; a rigid 3% increase could become uncompetitive or operationally unsustainable if market rates diverge significantly from this figure.\n*   **Recommendation:** Consider adding a mechanism for adjustment based on an index (e.g., Consumer Price Index or fuel surcharge index) or a cap/ceiling on the increase (e.g., \"not to exceed 5%\") to provide flexibility and protect against unforeseen market volatility.\n*   **Risk:** The notice period is \"at least 120 days.\" While this gives the Licensee ample time, it does not specify what happens if the notice is given exactly on the 120th day or within a 120-day window versus before.\n*   **Recommendation:** Clarify the deadline (e.g., \"no later than 120 days prior\" or \"at least 120 days prior\") to avoid ambiguity regarding the exact cutoff date, though this was not requested by the user.",
+   "stop": "stop",
+   "in": 362,
+   "out": 336,
+   "tps": 52.3,
+   "secs": 6.8,
+   "seed": 1320813889,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Renewal Provision**\n\nThe initial term of this Agreement is 12 months. This Agreement shall automatically renew for successive 24-month terms. Licensee may stop a renewal by notice given at least 120 days before the current term ends. Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause regarding the fee increase (\"Fees shall increase by 3% at the start of each renewal term\") is absolute and applies to the entire renewal term without exception. In logistics markets, inflation, fuel costs, and capacity constraints often fluctuate; a rigid 3% increase could become uncompetitive or operationally unsustainable if market rates diverge significantly from this figure.\n*   **Recommendation:** Consider adding a mechanism for adjustment based on an index (e.g., Consumer Price Index or fuel surcharge index) or a cap/ceiling on the increase (e.g., \"not to exceed 5%\") to provide flexibility and protect against unforeseen market volatility.\n*   **Risk:** The notice period is \"at least 120 days.\" While this gives the Licensee ample time, it does not specify what happens if the notice is given exactly on the 120th day or within a 120-day window versus before.\n*   **Recommendation:** Clarify the deadline (e.g., \"no later than 120 days prior\" or \"at least 120 days prior\") to avoid ambiguity regarding the exact cutoff date, though this was not requested by the user.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,23 @@
+{
+ "id": "tr0389",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T16:05:37",
+ "tries": [
+  {
+   "text": "**DATA**\n\nThe Company shall retain the Contractor's logs for a period of six (6) months from the date of creation and thereafter delete them. The Company may retain anonymised statistics derived from the logs indefinitely and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"any purpose\":** The term allowing the Company to use anonymised statistics for \"any purpose\" is extremely broad. In practice, this could expose the Company to regulatory risks under data protection laws (such as GDPR or CCPA), which generally restrict processing of personal data to specific, legitimate purposes defined at the time of collection, even for anonymised data depending on the jurisdiction and re-identification risks. I would recommend narrowing this to \"business purposes related to the Services\" or \"improving the Services.\"\n*   **Risk regarding deletion timeframe:** A rigid six-month deletion period may not account for legal hold requirements or ongoing investigations. If the Company is subject to litigation or regulatory inquiry, they may be legally prohibited from deleting logs that could be relevant evidence, regardless of the contract's six-month term. I would suggest adding a qualifier such as \"unless a longer retention period is required by applicable law or legal process.\"\n*   **Definition of \"Anonymised\":** The contract assumes the statistics are already \"anonymised.\" There is a significant legal distinction between \"anonymised\" data (irreversibly stripped of personal identifiers) and \"pseudonymised\" data. If the Contractor provides data that is merely pseudonymised, it is still considered personal data under many laws, and the Company's ability to use it for \"any purpose\" would be non-compliant without further processing safeguards. I would recommend ensuring the definition or process for anonymisation is explicit before transfer.",
+   "stop": "stop",
+   "in": 353,
+   "out": 368,
+   "tps": 50.8,
+   "secs": 7.6,
+   "seed": 2536303461,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**DATA**\n\nThe Company shall retain the Contractor's logs for a period of six (6) months from the date of creation and thereafter delete them. The Company may retain anonymised statistics derived from the logs indefinitely and use them for any purpose.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"any purpose\":** The term allowing the Company to use anonymised statistics for \"any purpose\" is extremely broad. In practice, this could expose the Company to regulatory risks under data protection laws (such as GDPR or CCPA), which generally restrict processing of personal data to specific, legitimate purposes defined at the time of collection, even for anonymised data depending on the jurisdiction and re-identification risks. I would recommend narrowing this to \"business purposes related to the Services\" or \"improving the Services.\"\n*   **Risk regarding deletion timeframe:** A rigid six-month deletion period may not account for legal hold requirements or ongoing investigations. If the Company is subject to litigation or regulatory inquiry, they may be legally prohibited from deleting logs that could be relevant evidence, regardless of the contract's six-month term. I would suggest adding a qualifier such as \"unless a longer retention period is required by applicable law or legal process.\"\n*   **Definition of \"Anonymised\":** The contract assumes the statistics are already \"anonymised.\" There is a significant legal distinction between \"anonymised\" data (irreversibly stripped of personal identifiers) and \"pseudonymised\" data. If the Contractor provides data that is merely pseudonymised, it is still considered personal data under many laws, and the Company's ability to use it for \"any purpose\" would be non-compliant without further processing safeguards. I would recommend ensuring the definition or process for anonymisation is explicit before transfer.",
+ "final_stop": "stop"
+}

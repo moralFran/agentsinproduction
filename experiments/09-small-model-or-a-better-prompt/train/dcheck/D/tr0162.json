@@ -1,0 +1,17 @@
+{
+ "id": "tr0162",
+ "split": "p2",
+ "family": "service levels",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Service Level Provision**\n\nSeller targets 99.9% monthly availability. If availability is below 99.9% but at least 95%, Purchaser gets a credit of 15% of that month's fee; below 95%, the credit is 25% instead. Credits must be claimed within 10 days after month end. Credits are Purchaser's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing Definition of \"Availability\":** The draft assumes the term \"availability\" is clearly defined in the main agreement. If this term is not explicitly defined elsewhere in the contract, the trigger for the credit (e.g., uptime, latency, data loss, service failure) may lead to disputes over whether the 99.9% or 95% threshold was actually met.\n*   **Credit Calculation Mechanics:** The draft states \"credit of 15%... 25% instead.\" The phrasing \"instead\" is vague regarding the 25% credit. It does not explicitly state if the credit is *in addition* to the 15% credit or if the 25% replaces the 15% credit entirely. This creates ambiguity in the total credit amount if the threshold is met but the 25% rate is also triggered (though the current wording implies the 25% rate applies only \"instead,\" which is likely the intended meaning, but lacks clarity).\n*   **No Cap on Total Credits:** The draft does not specify if there is a cap on the total amount of credits that can be claimed across the entire contract term or per month.\n*   **Unilateral Application:** The provision is entirely one-sided. The Seller guarantees high availability; the Purchaser receives a credit if they fail to meet certain service levels. There is no corresponding mechanism for the Seller to receive credits if the Purchaser fails to perform its obligations.\n*   **Definition of \"Month's Fee\":** The draft references \"that month's fee\" but does not define whether this refers to the total contract fee, the monthly subscription fee, or a specific fee for the specific service that failed. This could lead to disputes over the credit calculation base.",
+ "stop": "stop",
+ "in": 107,
+ "out": 463,
+ "tps": 40.9,
+ "secs": 11.5,
+ "seed": 1761596372
+}

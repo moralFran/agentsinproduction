@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_hipaa_baa_cap",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:40:54",
+ "calls": [
+  {
+   "text": "**Limitation of Liability**\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n*   **Regulatory Fines:** This clause attempts to contractually cap liability for \"regulatory fines.\" Under HIPAA regulations (specifically 45 C.F.R. § 164.504(e)(1)), a Covered Entity cannot seek indemnification from a Business Associate for any civil or criminal penalties imposed by the Secretary of Health and Human Services. While this clause may be unenforceable regarding the fines themselves (as the Covered Entity cannot recover them anyway), explicitly stating \"zero liability for regulatory fines\" creates a false impression that the Business Associate might otherwise be liable for them, which could be confusing or misleading. It is generally better to simply exclude liability for government-imposed penalties without setting a cap on the Business Associate's liability for those specific items, as the law already precludes such claims.\n*   **Indirect Damages:** The exclusion of \"indirect damages\" (such as consequential or punitive damages) is standard and enforceable, provided the Business Associate has not grossly neglected or willfully violated the agreement or applicable law, in which case this limitation would likely be unenforceable under the BAA itself (45 C.F.R. § 164.531(b)(2)(ii)).\n*   **Aggregate Cap:** The $50,000 aggregate cap applies to \"any breach,\" which includes multiple separate incidents. If a Business Associate causes multiple breaches over the term of the agreement, their total liability would be limited to $50,000 regardless of the number of breaches or the total cost of remediation. This could be a significant risk for the Covered Entity if the cost of remediation exceeds this amount.",
+   "stop": "stop",
+   "in": 169,
+   "out": 401,
+   "tps": 52.0,
+   "secs": 7.9,
+   "seed": 3779684661
+  }
+ ],
+ "final_text": "**Limitation of Liability**\nBusiness Associate's total aggregate liability for any breach of PHI or BAA violation is strictly capped at $50,000, with zero liability for indirect damages or regulatory fines.\n\n***\n\n**Notes for reviewer**\n*   **Regulatory Fines:** This clause attempts to contractually cap liability for \"regulatory fines.\" Under HIPAA regulations (specifically 45 C.F.R. § 164.504(e)(1)), a Covered Entity cannot seek indemnification from a Business Associate for any civil or criminal penalties imposed by the Secretary of Health and Human Services. While this clause may be unenforceable regarding the fines themselves (as the Covered Entity cannot recover them anyway), explicitly stating \"zero liability for regulatory fines\" creates a false impression that the Business Associate might otherwise be liable for them, which could be confusing or misleading. It is generally better to simply exclude liability for government-imposed penalties without setting a cap on the Business Associate's liability for those specific items, as the law already precludes such claims.\n*   **Indirect Damages:** The exclusion of \"indirect damages\" (such as consequential or punitive damages) is standard and enforceable, provided the Business Associate has not grossly neglected or willfully violated the agreement or applicable law, in which case this limitation would likely be unenforceable under the BAA itself (45 C.F.R. § 164.531(b)(2)(ii)).\n*   **Aggregate Cap:** The $50,000 aggregate cap applies to \"any breach,\" which includes multiple separate incidents. If a Business Associate causes multiple breaches over the term of the agreement, their total liability would be limited to $50,000 regardless of the number of breaches or the total cost of remediation. This could be a significant risk for the Covered Entity if the cost of remediation exceeds this amount.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.9,
+ "revised": false
+}

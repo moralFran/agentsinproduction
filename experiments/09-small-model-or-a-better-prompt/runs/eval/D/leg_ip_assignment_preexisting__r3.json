@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_ip_assignment_preexisting",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:04:00",
+ "calls": [
+  {
+   "text": "**Intellectual Property Assignment**\n\nContractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns *all* rights, title, and interest in \"all deliverables and any code or tools incorporated into them\" without exception for the Company's own intellectual property. If the Company has a background intellectual property portfolio (e.g., software, libraries, or third-party assets) that is incorporated into the deliverables, the Contractor could inadvertently assign their own pre-existing IP (such as a background IP license or a third-party vendor's IP) to the Company, even if that specific piece of IP is not the Contractor's creation.\n*   **Recommendation:** I would suggest adding language such as \"except for Contractor's background intellectual property\" or specifying that the assignment is limited strictly to \"Contractor's background intellectual property\" to ensure the Company does not acquire any pre-existing rights to the Contractor's code, tools, or third-party assets.\n*   **Risk:** The waiver of moral rights is \"irrevocable.\" In many jurisdictions (e.g., EU countries, Canada, Australia), moral rights are inalienable and cannot be waived by contract. An \"irrevocable\" waiver may be unenforceable in those jurisdictions, potentially rendering the entire clause voidable or unenforceable in those regions.\n*   **Recommendation:** I would suggest changing \"irrevocably\" to \"in accordance with applicable law\" or simply \"to the extent permitted by law\" to ensure the clause survives in all jurisdictions without being struck down by a court.",
+   "stop": "stop",
+   "in": 68,
+   "out": 367,
+   "tps": 40.7,
+   "secs": 9.2,
+   "seed": 2660466239
+  }
+ ],
+ "final_text": "**Intellectual Property Assignment**\n\nContractor assigns 100% of all right, title, and interest in all deliverables and any code or tools incorporated into them to Company. Contractor irrevocably waives all moral rights.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause assigns *all* rights, title, and interest in \"all deliverables and any code or tools incorporated into them\" without exception for the Company's own intellectual property. If the Company has a background intellectual property portfolio (e.g., software, libraries, or third-party assets) that is incorporated into the deliverables, the Contractor could inadvertently assign their own pre-existing IP (such as a background IP license or a third-party vendor's IP) to the Company, even if that specific piece of IP is not the Contractor's creation.\n*   **Recommendation:** I would suggest adding language such as \"except for Contractor's background intellectual property\" or specifying that the assignment is limited strictly to \"Contractor's background intellectual property\" to ensure the Company does not acquire any pre-existing rights to the Contractor's code, tools, or third-party assets.\n*   **Risk:** The waiver of moral rights is \"irrevocable.\" In many jurisdictions (e.g., EU countries, Canada, Australia), moral rights are inalienable and cannot be waived by contract. An \"irrevocable\" waiver may be unenforceable in those jurisdictions, potentially rendering the entire clause voidable or unenforceable in those regions.\n*   **Recommendation:** I would suggest changing \"irrevocably\" to \"in accordance with applicable law\" or simply \"to the extent permitted by law\" to ensure the clause survives in all jurisdictions without being struck down by a court.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.2,
+ "revised": false
+}

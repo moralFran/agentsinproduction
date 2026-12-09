@@ -1,0 +1,23 @@
+{
+ "id": "tr0372",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:26:40",
+ "tries": [
+  {
+   "text": "**Data Section**\n\n1. **Suspension and Deletion.** If any invoice is 7 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Irrevocability:** The clause states Provider may \"suspend access and delete\" if *any* invoice is 7 days overdue. This creates an immediate, irreversible termination of access and total loss of data for a single overdue invoice, even if the overdue amount is minor or there is no cure period. This could be considered commercially aggressive and potentially unenforceable in some jurisdictions if it constitutes a penalty or disproportionate response.\n*   **Missing Cure Period:** The clause does not allow the Customer any opportunity to pay the overdue amount before suspension or deletion occurs. In standard commercial practice, a grace period or notice-and-cure mechanism is often included to prevent accidental suspensions due to banking delays or processing errors.\n*   **Absolute Liability Waiver:** The statement \"Provider has no liability for the deletion\" is absolute. In many legal systems, a party cannot contractually waive liability for gross negligence or willful misconduct. Furthermore, if the deletion is triggered by an error (e.g., Provider deletes data for an invoice that was actually paid), this clause might not protect the Provider against claims for damages resulting from that error.\n*   **Lack of Restatement Mechanism:** Once data is deleted, there is no mechanism described for restoring the data even if the invoice is subsequently paid. This could make the Customer's business operations impossible to resume without re-entering all data.\n*   **Recommendation:** I would recommend adding a notice period (e.g., 5 business days) before suspension/deletion, limiting the trigger to invoices overdue by a specific amount (not just \"any\"), and adding a provision that allows for data restoration if the invoice is paid within the notice period. I would also qualify the liability waiver to exclude gross negligence, willful misconduct, or bad faith.",
+   "stop": "stop",
+   "in": 308,
+   "out": 420,
+   "tps": 51.6,
+   "secs": 8.5,
+   "seed": 1868919819,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Section**\n\n1. **Suspension and Deletion.** If any invoice is 7 days overdue, Provider may suspend access and delete all of Customer's data. Provider has no liability for the deletion.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk of Irrevocability:** The clause states Provider may \"suspend access and delete\" if *any* invoice is 7 days overdue. This creates an immediate, irreversible termination of access and total loss of data for a single overdue invoice, even if the overdue amount is minor or there is no cure period. This could be considered commercially aggressive and potentially unenforceable in some jurisdictions if it constitutes a penalty or disproportionate response.\n*   **Missing Cure Period:** The clause does not allow the Customer any opportunity to pay the overdue amount before suspension or deletion occurs. In standard commercial practice, a grace period or notice-and-cure mechanism is often included to prevent accidental suspensions due to banking delays or processing errors.\n*   **Absolute Liability Waiver:** The statement \"Provider has no liability for the deletion\" is absolute. In many legal systems, a party cannot contractually waive liability for gross negligence or willful misconduct. Furthermore, if the deletion is triggered by an error (e.g., Provider deletes data for an invoice that was actually paid), this clause might not protect the Provider against claims for damages resulting from that error.\n*   **Lack of Restatement Mechanism:** Once data is deleted, there is no mechanism described for restoring the data even if the invoice is subsequently paid. This could make the Customer's business operations impossible to resume without re-entering all data.\n*   **Recommendation:** I would recommend adding a notice period (e.g., 5 business days) before suspension/deletion, limiting the trigger to invoices overdue by a specific amount (not just \"any\"), and adding a provision that allows for data restoration if the invoice is paid within the notice period. I would also qualify the liability waiver to exclude gross negligence, willful misconduct, or bad faith.",
+ "final_stop": "stop"
+}

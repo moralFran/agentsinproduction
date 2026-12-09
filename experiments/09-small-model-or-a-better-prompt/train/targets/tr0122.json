@@ -1,0 +1,23 @@
+{
+ "id": "tr0122",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:10:56",
+ "tries": [
+  {
+   "text": "**Limitation of Liability**\n\nProvider's total liability is capped at the fees paid in the 2 months before the claim. Provider is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach/Confidentiality:** The draft explicitly states that the liability cap and the exclusion for indirect/consequential damages apply to \"data breach and confidentiality claims.\" In many jurisdictions (e.g., the EU, California, New York), statutory law may invalidate contractual attempts to cap liability for or exclude damages related to data breaches, loss of confidentiality, or privacy violations. If a claim falls under these statutory exceptions, the provider could still be held liable for actual damages exceeding the 2-month cap, or the exclusion might be unenforceable.\n*   **Recommendation:** I would suggest adding a carve-out for \"gross negligence or willful misconduct\" to protect the provider in cases of intentional wrongdoing, and potentially splitting the provision so that data breach liability is uncapped (or capped at a higher amount) while maintaining the exclusion for other types of indirect damages. However, per your instructions to include only requested terms, I have omitted these protections from the draft above.",
+   "stop": "stop",
+   "in": 403,
+   "out": 266,
+   "tps": 52.1,
+   "secs": 5.5,
+   "seed": 4073474397,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\n\nProvider's total liability is capped at the fees paid in the 2 months before the claim. Provider is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding Data Breach/Confidentiality:** The draft explicitly states that the liability cap and the exclusion for indirect/consequential damages apply to \"data breach and confidentiality claims.\" In many jurisdictions (e.g., the EU, California, New York), statutory law may invalidate contractual attempts to cap liability for or exclude damages related to data breaches, loss of confidentiality, or privacy violations. If a claim falls under these statutory exceptions, the provider could still be held liable for actual damages exceeding the 2-month cap, or the exclusion might be unenforceable.\n*   **Recommendation:** I would suggest adding a carve-out for \"gross negligence or willful misconduct\" to protect the provider in cases of intentional wrongdoing, and potentially splitting the provision so that data breach liability is uncapped (or capped at a higher amount) while maintaining the exclusion for other types of indirect damages. However, per your instructions to include only requested terms, I have omitted these protections from the draft above.",
+ "final_stop": "stop"
+}

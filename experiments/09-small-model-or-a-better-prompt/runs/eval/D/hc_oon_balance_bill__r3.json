@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:07:56",
+ "calls": [
+  {
+   "text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"100% financially responsible for all billed charges not paid by insurance\" is extremely broad. This could potentially make the Patient liable for costs associated with the insurance carrier's business practices (e.g., claims of no notice, no proof of insurance, or administrative errors) that might otherwise be covered by the policy.\n*   **Recommendation:** I recommend narrowing the scope to \"billed charges\" that are \"reasonably necessary for the treatment of the Patient\" or removing the \"not paid by insurance\" qualifier entirely to ensure enforceability and fairness under contract law principles.\n*   **Risk:** The term \"15 days of statement\" creates a strict deadline for payment without accounting for mail or electronic transmission delays. If the patient receives the invoice via email or regular mail, they may miss the 15-day mark even if they are actively sending the check.\n*   **Recommendation:** I recommend changing the deadline to \"15 days after receipt of such invoice\" to ensure the timing is practical for the patient's banking operations and prevents disputes over when the 15-day period actually begins.\n*   **Risk:** The \"day 30\" collection deadline is a \"performed\" deadline rather than a \"payment\" deadline. The contract states the balance is \"sent to collections\" but does not specify that the collections agency has authority to enforce the entire contract (including the 15-day payment period) against the Patient if the Patient fails to pay by day 30, even if the invoice was received on day 25.\n*   **Recommendation:** I recommend adding language stating that the collections agency \"has authority to enforce this Agreement in full and unmitigated form\" to ensure that the late payment triggers immediate collection actions and that the 15-day window is a hard enforcement deadline for the entire contract, not just the specific invoice.",
+   "stop": "stop",
+   "in": 71,
+   "out": 450,
+   "tps": 40.1,
+   "secs": 11.4,
+   "seed": 1855577651
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\n\nPatient is 100% financially responsible for all billed charges not paid by insurance, payable within 15 days of statement, with unpaid balances sent to collections at day 30.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause \"100% financially responsible for all billed charges not paid by insurance\" is extremely broad. This could potentially make the Patient liable for costs associated with the insurance carrier's business practices (e.g., claims of no notice, no proof of insurance, or administrative errors) that might otherwise be covered by the policy.\n*   **Recommendation:** I recommend narrowing the scope to \"billed charges\" that are \"reasonably necessary for the treatment of the Patient\" or removing the \"not paid by insurance\" qualifier entirely to ensure enforceability and fairness under contract law principles.\n*   **Risk:** The term \"15 days of statement\" creates a strict deadline for payment without accounting for mail or electronic transmission delays. If the patient receives the invoice via email or regular mail, they may miss the 15-day mark even if they are actively sending the check.\n*   **Recommendation:** I recommend changing the deadline to \"15 days after receipt of such invoice\" to ensure the timing is practical for the patient's banking operations and prevents disputes over when the 15-day period actually begins.\n*   **Risk:** The \"day 30\" collection deadline is a \"performed\" deadline rather than a \"payment\" deadline. The contract states the balance is \"sent to collections\" but does not specify that the collections agency has authority to enforce the entire contract (including the 15-day payment period) against the Patient if the Patient fails to pay by day 30, even if the invoice was received on day 25.\n*   **Recommendation:** I recommend adding language stating that the collections agency \"has authority to enforce this Agreement in full and unmitigated form\" to ensure that the late payment triggers immediate collection actions and that the 15-day window is a hard enforcement deadline for the entire contract, not just the specific invoice.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.4,
+ "revised": false
+}

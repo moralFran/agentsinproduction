@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:38:57",
+ "calls": [
+  {
+   "text": "# Commercial Terms\n\n**Annual Fee.** The Client agrees to pay Acme Corp a total Annual Fee of One Hundred Twenty Thousand U.S. Dollars ($120,000).\n\n**Payment Terms.** The Annual Fee is due and payable in full (100%) upon execution of this Agreement.\n\n**Refund Policy.** The Annual Fee is non-refundable under all circumstances.\n\n**Renewal and Escalation.** This Agreement shall automatically renew for successive one (1) year terms unless terminated in accordance with the terms of this Agreement. For each renewal period, the Annual Fee shall be increased by an annual price escalator of 5% (five percent).\n\n***\n\n## Notes for reviewer\n\n*   **Automatic Renewal Risk:** The term includes \"Automatic annual renewal.\" This binds the Client to continued service without explicit action (notice of non-renewal) by either party, which may be unexpected for the Client and could lead to unintended long-term obligations. Standard practice often includes a defined notice period (e.g., 60 or 90 days prior to the anniversary date) to opt-out.\n*   **Unconditional Non-Refundability:** The term states the fee is \"Non-refundable under all circumstances.\" This is an absolute bar to refunds even in scenarios where Acme Corp breaches the contract, fails to deliver the services, or where the Client is forced to terminate due to legal reasons (e.g., government shutdown, force majeure preventing service delivery).\n*   **Escalator Mechanism:** The term specifies a \"5% annual price escalator\" but does not define the base year or the specific calculation method (e.g., is the 5% added to the previous year's total, or is it a fixed percentage increase on the original $120,000 applied annually?). While mathematically simple, it lacks clarity on whether the 5% compounds or applies linearly to the original figure, which could lead to disputes in year 3 or 4.\n*   **No Termination Rights:** The draft contains no termination for convenience or termination for cause provisions within the Commercial Terms section. While this may be intentional based on your instruction to stick strictly to the provided text, it is worth noting that a separate Termination section in the MSA would need to be robust to protect both parties, as the Commercial Terms alone do not address how the contract ends.",
+   "stop": "stop",
+   "in": 184,
+   "out": 500,
+   "tps": 52.0,
+   "secs": 9.8,
+   "seed": 2801880620
+  }
+ ],
+ "final_text": "# Commercial Terms\n\n**Annual Fee.** The Client agrees to pay Acme Corp a total Annual Fee of One Hundred Twenty Thousand U.S. Dollars ($120,000).\n\n**Payment Terms.** The Annual Fee is due and payable in full (100%) upon execution of this Agreement.\n\n**Refund Policy.** The Annual Fee is non-refundable under all circumstances.\n\n**Renewal and Escalation.** This Agreement shall automatically renew for successive one (1) year terms unless terminated in accordance with the terms of this Agreement. For each renewal period, the Annual Fee shall be increased by an annual price escalator of 5% (five percent).\n\n***\n\n## Notes for reviewer\n\n*   **Automatic Renewal Risk:** The term includes \"Automatic annual renewal.\" This binds the Client to continued service without explicit action (notice of non-renewal) by either party, which may be unexpected for the Client and could lead to unintended long-term obligations. Standard practice often includes a defined notice period (e.g., 60 or 90 days prior to the anniversary date) to opt-out.\n*   **Unconditional Non-Refundability:** The term states the fee is \"Non-refundable under all circumstances.\" This is an absolute bar to refunds even in scenarios where Acme Corp breaches the contract, fails to deliver the services, or where the Client is forced to terminate due to legal reasons (e.g., government shutdown, force majeure preventing service delivery).\n*   **Escalator Mechanism:** The term specifies a \"5% annual price escalator\" but does not define the base year or the specific calculation method (e.g., is the 5% added to the previous year's total, or is it a fixed percentage increase on the original $120,000 applied annually?). While mathematically simple, it lacks clarity on whether the 5% compounds or applies linearly to the original figure, which could lead to disputes in year 3 or 4.\n*   **No Termination Rights:** The draft contains no termination for convenience or termination for cause provisions within the Commercial Terms section. While this may be intentional based on your instruction to stick strictly to the provided text, it is worth noting that a separate Termination section in the MSA would need to be robust to protect both parties, as the Commercial Terms alone do not address how the contract ends.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.8,
+ "revised": false
+}

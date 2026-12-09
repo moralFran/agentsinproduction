@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:50:04",
+ "calls": [
+  {
+   "text": "### Payment Terms\n\n1.  **Invoicing and Payment Due Date.** Provider shall invoice Customer on the date services are delivered or on the date specified in the Agreement. Each Invoice shall be due and payable by Customer within fifteen (15) days (\"Net 15\") from the invoice date.\n2.  **Interest on Overdue Amounts.** Any unpaid amount due and payable under this Agreement that is not paid by the applicable due date shall accrue interest at the rate of 1.5% per month (or pro-rata for periods less than one month) on the overdue balance until such time as the amount is paid in full.\n3.  **Suspension of Service.** Provider reserves the right to suspend Customer's access to the Service immediately if any Invoice remains unpaid for a period exceeding ten (10) days after the applicable due date.\n4.  **No Right of Setoff.** Customer expressly agrees that it shall have no right to withhold, set off, or counterclaim any payment due under this Agreement against any claim it may have against Provider, whether arising from this Agreement or any other agreement or relationship, regardless of the amount or validity of such claim.\n\n***\n\n### Notes for reviewer\n\n*   **Suspension Mechanism:** The clause states the Provider *may* suspend access. From a commercial risk perspective, this gives the Provider discretion to choose whether to suspend or not, even if the invoice is 11 days overdue. Consider changing this to \"Provider shall suspend\" to ensure the remedy is automatic and mandatory upon the breach of the 10-day threshold.\n*   **Interest Cap:** The term allows interest to accrue at 1.5% per month indefinitely (approx. 18% APR). Depending on your jurisdiction, this might exceed statutory usury limits or statutory default interest caps. If your operations team intends for interest to be capped at a specific rate or duration (e.g., until 30 days overdue), this term needs to be modified to comply with local law and prevent unenforceability.\n*   **Setoff Language:** The \"No Right of Setoff\" clause is absolute (\"Customer may not...\"). While standard for SaaS, if there is a possibility of a significant, undisputed debt owed by the Provider to the Customer (e.g., a major refund or IP indemnity), an absolute prohibition could be contentious during negotiations. Ensure the Commercial Terms team is comfortable with a blanket waiver of setoff rights.",
+   "stop": "stop",
+   "in": 206,
+   "out": 512,
+   "tps": 52.0,
+   "secs": 10.1,
+   "seed": 1697779274
+  }
+ ],
+ "final_text": "### Payment Terms\n\n1.  **Invoicing and Payment Due Date.** Provider shall invoice Customer on the date services are delivered or on the date specified in the Agreement. Each Invoice shall be due and payable by Customer within fifteen (15) days (\"Net 15\") from the invoice date.\n2.  **Interest on Overdue Amounts.** Any unpaid amount due and payable under this Agreement that is not paid by the applicable due date shall accrue interest at the rate of 1.5% per month (or pro-rata for periods less than one month) on the overdue balance until such time as the amount is paid in full.\n3.  **Suspension of Service.** Provider reserves the right to suspend Customer's access to the Service immediately if any Invoice remains unpaid for a period exceeding ten (10) days after the applicable due date.\n4.  **No Right of Setoff.** Customer expressly agrees that it shall have no right to withhold, set off, or counterclaim any payment due under this Agreement against any claim it may have against Provider, whether arising from this Agreement or any other agreement or relationship, regardless of the amount or validity of such claim.\n\n***\n\n### Notes for reviewer\n\n*   **Suspension Mechanism:** The clause states the Provider *may* suspend access. From a commercial risk perspective, this gives the Provider discretion to choose whether to suspend or not, even if the invoice is 11 days overdue. Consider changing this to \"Provider shall suspend\" to ensure the remedy is automatic and mandatory upon the breach of the 10-day threshold.\n*   **Interest Cap:** The term allows interest to accrue at 1.5% per month indefinitely (approx. 18% APR). Depending on your jurisdiction, this might exceed statutory usury limits or statutory default interest caps. If your operations team intends for interest to be capped at a specific rate or duration (e.g., until 30 days overdue), this term needs to be modified to comply with local law and prevent unenforceability.\n*   **Setoff Language:** The \"No Right of Setoff\" clause is absolute (\"Customer may not...\"). While standard for SaaS, if there is a possibility of a significant, undisputed debt owed by the Provider to the Customer (e.g., a major refund or IP indemnity), an absolute prohibition could be contentious during negotiations. Ensure the Commercial Terms team is comfortable with a blanket waiver of setoff rights.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.1,
+ "revised": false
+}

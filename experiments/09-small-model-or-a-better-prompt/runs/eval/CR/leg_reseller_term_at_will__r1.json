@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_reseller_term_at_will",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:39:55",
+ "calls": [
+  {
+   "text": "**Termination**\n\n1. **Termination for Any Reason**\n   The Vendor may terminate this Agreement for any reason on 10 days' written notice.\n\n2. **Effect of Termination**\n   Upon termination, the Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Termination for Any Reason:** The clause grants the Vendor the right to terminate the agreement for *any* reason (including no reason or discriminatory reasons) with only 10 days' notice. This creates a significant imbalance of power and may be unenforceable or legally risky in many jurisdictions, as it fails to provide the Reseller with a \"termination for cause\" protection.\n*   **Zero Obligation on Inventory/Wind-down:** The clause explicitly states there is \"zero obligation\" to buy back inventory or provide a wind-down period. This exposes the Reseller to significant financial risk (loss of all unsold stock) and operational disruption (immediate cessation of sales) without any transitional support. This is a highly aggressive term that could make the agreement unattractive to potential resellers and may be scrutinized heavily by legal counsel regarding fairness and potential unconscionability.\n*   **Recommendation:** I would recommend revising the termination clause to include specific \"Termination for Cause\" triggers (e.g., breach of material terms, insolvency, IP infringement) and extending the notice period for \"Termination without Cause\" to 90 or 180 days. Additionally, I would strongly advise against the \"zero obligation\" language; instead, consider drafting a mechanism for a reasonable wind-down period and a proportional credit or buy-back arrangement for unsold inventory generated under the agreement.",
+   "stop": "stop",
+   "in": 169,
+   "out": 366,
+   "tps": 52.3,
+   "secs": 7.2,
+   "seed": 2676075034
+  }
+ ],
+ "final_text": "**Termination**\n\n1. **Termination for Any Reason**\n   The Vendor may terminate this Agreement for any reason on 10 days' written notice.\n\n2. **Effect of Termination**\n   Upon termination, the Vendor has zero obligation to buy back unsold inventory or provide a wind-down period.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Termination for Any Reason:** The clause grants the Vendor the right to terminate the agreement for *any* reason (including no reason or discriminatory reasons) with only 10 days' notice. This creates a significant imbalance of power and may be unenforceable or legally risky in many jurisdictions, as it fails to provide the Reseller with a \"termination for cause\" protection.\n*   **Zero Obligation on Inventory/Wind-down:** The clause explicitly states there is \"zero obligation\" to buy back inventory or provide a wind-down period. This exposes the Reseller to significant financial risk (loss of all unsold stock) and operational disruption (immediate cessation of sales) without any transitional support. This is a highly aggressive term that could make the agreement unattractive to potential resellers and may be scrutinized heavily by legal counsel regarding fairness and potential unconscionability.\n*   **Recommendation:** I would recommend revising the termination clause to include specific \"Termination for Cause\" triggers (e.g., breach of material terms, insolvency, IP infringement) and extending the notice period for \"Termination without Cause\" to 90 or 180 days. Additionally, I would strongly advise against the \"zero obligation\" language; instead, consider drafting a mechanism for a reasonable wind-down period and a proportional credit or buy-back arrangement for unsold inventory generated under the agreement.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 7.2,
+ "revised": false
+}

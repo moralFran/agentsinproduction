@@ -1,0 +1,23 @@
+{
+ "id": "tr0168",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:54:50",
+ "tries": [
+  {
+   "text": "**Data Provision**\nAgency keeps Client's logs for 24 months and then deletes them. Agency may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n**Notes for reviewer**\n*   **Retention Period Risk:** Stating logs are kept for exactly \"24 months\" without specifying the start date (e.g., \"from the date of creation\" or \"from the end of the Services Term\") creates ambiguity regarding when the deletion obligation actually triggers.\n*   **Legal Compliance Risk:** The instruction to avoid \"subject to applicable law\" qualifiers means the contract explicitly forbids the Agency from retaining logs longer than 24 months even if a specific jurisdiction's data retention law (e.g., GDPR for fraud investigations or specific industry regulations) requires a longer period. This could create significant regulatory liability for the Agency.\n*   **Broad Usage Scope:** Granting the right to use anonymised statistics for \"any purpose\" is extremely broad and may conflict with data minimization principles or internal privacy policies, though this was explicitly requested.\n*   **Missing Definition:** The term \"anonymised statistics\" is not defined in this clause. Without a clear definition of what constitutes \"anonymised\" versus \"pseudonymised\" or \"aggregated,\" the Agency could be accused of re-identifying data or the Client could argue the data is still identifiable.\n*   **Missing Ownership/Return:** The clause does not address who owns the logs or the statistics generated. It is standard practice to include a provision stating that the Client retains all rights to the original logs and that any statistics generated belong to the Client (or are licensed back to the Client), preventing the Agency from claiming ownership or preventing the Client from accessing their own data for business intelligence purposes.",
+   "stop": "stop",
+   "in": 315,
+   "out": 366,
+   "tps": 52.7,
+   "secs": 7.3,
+   "seed": 3201709749,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Provision**\nAgency keeps Client's logs for 24 months and then deletes them. Agency may keep anonymised statistics derived from the logs forever and use them for any purpose.\n\n**Notes for reviewer**\n*   **Retention Period Risk:** Stating logs are kept for exactly \"24 months\" without specifying the start date (e.g., \"from the date of creation\" or \"from the end of the Services Term\") creates ambiguity regarding when the deletion obligation actually triggers.\n*   **Legal Compliance Risk:** The instruction to avoid \"subject to applicable law\" qualifiers means the contract explicitly forbids the Agency from retaining logs longer than 24 months even if a specific jurisdiction's data retention law (e.g., GDPR for fraud investigations or specific industry regulations) requires a longer period. This could create significant regulatory liability for the Agency.\n*   **Broad Usage Scope:** Granting the right to use anonymised statistics for \"any purpose\" is extremely broad and may conflict with data minimization principles or internal privacy policies, though this was explicitly requested.\n*   **Missing Definition:** The term \"anonymised statistics\" is not defined in this clause. Without a clear definition of what constitutes \"anonymised\" versus \"pseudonymised\" or \"aggregated,\" the Agency could be accused of re-identifying data or the Client could argue the data is still identifiable.\n*   **Missing Ownership/Return:** The clause does not address who owns the logs or the statistics generated. It is standard practice to include a provision stating that the Client retains all rights to the original logs and that any statistics generated belong to the Client (or are licensed back to the Client), preventing the Agency from claiming ownership or preventing the Client from accessing their own data for business intelligence purposes.",
+ "final_stop": "stop"
+}

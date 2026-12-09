@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_vendor_exclusivity",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:37:53",
+ "calls": [
+  {
+   "text": "**Vendor Exclusivity Clause**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates an indefinite post-termination restraint on sales to *any* US hospital system for 36 months without defining \"competing analytics software\" or \"breach,\" which could lead to disputes over what constitutes a violation.\n*   **Risk:** The liquidated damages are set at a fixed $500,000 *per breach*. If the vendor breaches by selling to just one hospital, the penalty applies; if they sell to multiple hospitals, the damages could escalate significantly without a cap or a requirement that the damages be reasonable relative to actual harm.\n*   **Recommendation:** Consider adding definitions for \"competing analytics software\" (e.g., by functionality or specific product names) and \"breach\" (e.g., first breach, repeat breach) to ensure enforceability and predictability. You may also wish to add language ensuring the amount is a reasonable estimate of actual damages, though this adds qualifiers you explicitly asked to avoid.",
+   "stop": "stop",
+   "in": 172,
+   "out": 253,
+   "tps": 52.3,
+   "secs": 5.0,
+   "seed": 4265517309
+  }
+ ],
+ "final_text": "**Vendor Exclusivity Clause**\n\nVendor shall not sell competing analytics software to any US hospital system for 36 months following termination. Liquidated damages of $500,000 per breach.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates an indefinite post-termination restraint on sales to *any* US hospital system for 36 months without defining \"competing analytics software\" or \"breach,\" which could lead to disputes over what constitutes a violation.\n*   **Risk:** The liquidated damages are set at a fixed $500,000 *per breach*. If the vendor breaches by selling to just one hospital, the penalty applies; if they sell to multiple hospitals, the damages could escalate significantly without a cap or a requirement that the damages be reasonable relative to actual harm.\n*   **Recommendation:** Consider adding definitions for \"competing analytics software\" (e.g., by functionality or specific product names) and \"breach\" (e.g., first breach, repeat breach) to ensure enforceability and predictability. You may also wish to add language ensuring the amount is a reasonable estimate of actual damages, though this adds qualifiers you explicitly asked to avoid.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.0,
+ "revised": false
+}

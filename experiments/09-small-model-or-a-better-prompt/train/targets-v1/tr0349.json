@@ -1,0 +1,23 @@
+{
+ "id": "tr0349",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:22:58",
+ "tries": [
+  {
+   "text": "**Service Level**\nThe Provider shall target 99.95% monthly availability. If availability is below 99.95% but at least 97%, Customer gets a credit of 15% of that month's fee; below 97%, the credit is 30% instead. Credits must be claimed within 10 days after month end. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer**\n- **Missing specific definition of \"availability\":** The clause references \"monthly availability\" but does not define the metric (e.g., percentage of time the service is operational, percentage of successful transactions, etc.). Without a definition, disputes regarding whether the threshold was met are likely.\n- **Ambiguity in \"below 99.95% but at least 97%\":** While mathematically clear in isolation, this phrasing creates a gap if availability is exactly 99.95% (no credit) versus 99.94% (15% credit). Consider clarifying if the target is inclusive or exclusive of the boundary value to prevent disputes at the exact threshold.\n- **Risk of \"sole remedy\" without defined \"unavailability\":** Similar to the availability metric, if the contract does not previously define what constitutes \"unavailability\" (e.g., total outage vs. degraded performance), the \"sole remedy\" clause may be difficult to enforce or argue against.\n- **No definition of \"month\":** The clause refers to \"that month's fee\" and \"month end.\" The contract should explicitly define whether a \"month\" means a calendar month or a billing cycle to avoid calculation errors during leap years or irregular billing periods.",
+   "stop": "stop",
+   "in": 389,
+   "out": 359,
+   "tps": 52.1,
+   "secs": 7.3,
+   "seed": 1398454227,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Service Level**\nThe Provider shall target 99.95% monthly availability. If availability is below 99.95% but at least 97%, Customer gets a credit of 15% of that month's fee; below 97%, the credit is 30% instead. Credits must be claimed within 10 days after month end. Credits are Customer's sole remedy for unavailability.\n\n**Notes for reviewer**\n- **Missing specific definition of \"availability\":** The clause references \"monthly availability\" but does not define the metric (e.g., percentage of time the service is operational, percentage of successful transactions, etc.). Without a definition, disputes regarding whether the threshold was met are likely.\n- **Ambiguity in \"below 99.95% but at least 97%\":** While mathematically clear in isolation, this phrasing creates a gap if availability is exactly 99.95% (no credit) versus 99.94% (15% credit). Consider clarifying if the target is inclusive or exclusive of the boundary value to prevent disputes at the exact threshold.\n- **Risk of \"sole remedy\" without defined \"unavailability\":** Similar to the availability metric, if the contract does not previously define what constitutes \"unavailability\" (e.g., total outage vs. degraded performance), the \"sole remedy\" clause may be difficult to enforce or argue against.\n- **No definition of \"month\":** The clause refers to \"that month's fee\" and \"month end.\" The contract should explicitly define whether a \"month\" means a calendar month or a billing cycle to avoid calculation errors during leap years or irregular billing periods.",
+ "final_stop": "stop"
+}

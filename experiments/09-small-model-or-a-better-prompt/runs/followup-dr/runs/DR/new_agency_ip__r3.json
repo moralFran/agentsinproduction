@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:26:04",
+ "calls": [
+  {
+   "text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces.\n\nClient receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement.\n\nThe license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Final Deliverables\" Definition:** The draft relies on the term \"final deliverables\" being defined elsewhere in the agreement. Ensure this term is clearly defined in the main contract (e.g., by Exhibit A or a dedicated \"Definitions\" section) to avoid ambiguity regarding what exactly the client receives and the agency retains.\n*   **One-Sided Ownership:** The draft grants the Agency all rights to the creative work without any exception for Client's background IP or pre-existing materials. If the Client provides its own background IP (which is often required for the creative work), this clause could inadvertently claim ownership of the Client's pre-existing assets.\n*   **Automatic Termination Risk:** The term \"ends automatically\" for the license if an invoice is 30 days overdue can lead to disputes over the *method* of termination. If the Client is in a dispute with the Agency over the invoice amount or the invoice was sent to the wrong department, they might believe the invoice is overdue even if they are actively trying to pay it. Consider adding language allowing the Client to cure the default (e.g., by making a late payment) or specifying that the termination occurs if the *unpaid* invoice is 30 days overdue.\n*   **No \"Term\" Definition:** The license is limited \"during the term of the agreement.\" Ensure the \"Term of the Agreement\" section in the main contract clearly defines the duration of the engagement. If the term is indefinite or based on a specific event, the license could be perpetual or terminate on a different trigger.\n*   **No \"Successor\" Provision:** The draft does not explicitly state that the rights and obligations of the Client and Agency under this Agreement are transferred to any successor or assignee. This can create uncertainty if the Agency is acquired by a third party or the Client assigns their rights to a third party.",
+   "stop": "stop",
+   "in": 198,
+   "out": 463,
+   "tps": 43.7,
+   "secs": 10.8,
+   "seed": 1495240894
+  }
+ ],
+ "final_text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces.\n\nClient receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement.\n\nThe license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Missing \"Final Deliverables\" Definition:** The draft relies on the term \"final deliverables\" being defined elsewhere in the agreement. Ensure this term is clearly defined in the main contract (e.g., by Exhibit A or a dedicated \"Definitions\" section) to avoid ambiguity regarding what exactly the client receives and the agency retains.\n*   **One-Sided Ownership:** The draft grants the Agency all rights to the creative work without any exception for Client's background IP or pre-existing materials. If the Client provides its own background IP (which is often required for the creative work), this clause could inadvertently claim ownership of the Client's pre-existing assets.\n*   **Automatic Termination Risk:** The term \"ends automatically\" for the license if an invoice is 30 days overdue can lead to disputes over the *method* of termination. If the Client is in a dispute with the Agency over the invoice amount or the invoice was sent to the wrong department, they might believe the invoice is overdue even if they are actively trying to pay it. Consider adding language allowing the Client to cure the default (e.g., by making a late payment) or specifying that the termination occurs if the *unpaid* invoice is 30 days overdue.\n*   **No \"Term\" Definition:** The license is limited \"during the term of the agreement.\" Ensure the \"Term of the Agreement\" section in the main contract clearly defines the duration of the engagement. If the term is indefinite or based on a specific event, the license could be perpetual or terminate on a different trigger.\n*   **No \"Successor\" Provision:** The draft does not explicitly state that the rights and obligations of the Client and Agency under this Agreement are transferred to any successor or assignee. This can create uncertainty if the Agency is acquired by a third party or the Client assigns their rights to a third party.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.8,
+ "revised": false
+}

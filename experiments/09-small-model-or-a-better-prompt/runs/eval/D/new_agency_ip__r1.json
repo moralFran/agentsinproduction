@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:53:16",
+ "calls": [
+  {
+   "text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Agency ownership of *all* creative work, source files, and templates without any condition on whether the work was commissioned by the Agency, created independently by the Agency, or a combination of both. This creates a high risk that the Agency may own and claim ownership of the Client's own business assets (such as logos, trade secrets, or pre-existing design assets) if the contract does not explicitly define the scope of the \"creative work\" or \"source files\" based on prior agreement or a defined list of deliverables.\n*   **Recommendation:** I strongly recommend adding language to the first sentence (e.g., \"excluding the Client's own business assets, trade secrets, and pre-existing design assets\") or explicitly stating that the ownership extends only to the deliverables \"created, developed, or produced by the Agency\" or \"in accordance with the Services Agreement.\"\n*   **Risk:** The term \"final deliverables\" is vague and could be interpreted to include draft versions, work-in-progress materials, or concepts that are not fully approved or finalized. This may lead to disputes over whether the specific material actually qualifies as a \"final deliverable\" and thus falls under the license grant.\n*   **Recommendation:** Consider specifying that the license applies only to the \"approved final deliverables\" or \"completed deliverables\" to ensure clarity and prevent future arguments regarding the status of the work.\n*   **Risk:** The \"automatic end\" clause for the license is a \"hard stop\" provision. If the invoice is 30 days overdue, the license terminates immediately without any opportunity to cure the default (e.g., via partial payment or a cure period). This could make the agreement commercially unviable for the Client even if they are in the process of paying the invoice.\n*   **Recommendation:** I recommend adding a \"cure period\" (e.g., 5–10 business days) before the license ends automatically, or removing the \"automatic end\" trigger entirely and requiring the license to terminate upon \"written notice\" after a cure period. Alternatively, consider whether the 30-day threshold is a strict \"cut-off\" that should be reduced to a standard \"net 30 days\" or if the business accepts the risk of having the license terminate if they are 30 days late on one invoice.",
+   "stop": "stop",
+   "in": 93,
+   "out": 564,
+   "tps": 40.0,
+   "secs": 14.3,
+   "seed": 2516586509
+  }
+ ],
+ "final_text": "**Ownership**\n\nAgency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Agency ownership of *all* creative work, source files, and templates without any condition on whether the work was commissioned by the Agency, created independently by the Agency, or a combination of both. This creates a high risk that the Agency may own and claim ownership of the Client's own business assets (such as logos, trade secrets, or pre-existing design assets) if the contract does not explicitly define the scope of the \"creative work\" or \"source files\" based on prior agreement or a defined list of deliverables.\n*   **Recommendation:** I strongly recommend adding language to the first sentence (e.g., \"excluding the Client's own business assets, trade secrets, and pre-existing design assets\") or explicitly stating that the ownership extends only to the deliverables \"created, developed, or produced by the Agency\" or \"in accordance with the Services Agreement.\"\n*   **Risk:** The term \"final deliverables\" is vague and could be interpreted to include draft versions, work-in-progress materials, or concepts that are not fully approved or finalized. This may lead to disputes over whether the specific material actually qualifies as a \"final deliverable\" and thus falls under the license grant.\n*   **Recommendation:** Consider specifying that the license applies only to the \"approved final deliverables\" or \"completed deliverables\" to ensure clarity and prevent future arguments regarding the status of the work.\n*   **Risk:** The \"automatic end\" clause for the license is a \"hard stop\" provision. If the invoice is 30 days overdue, the license terminates immediately without any opportunity to cure the default (e.g., via partial payment or a cure period). This could make the agreement commercially unviable for the Client even if they are in the process of paying the invoice.\n*   **Recommendation:** I recommend adding a \"cure period\" (e.g., 5–10 business days) before the license ends automatically, or removing the \"automatic end\" trigger entirely and requiring the license to terminate upon \"written notice\" after a cure period. Alternatively, consider whether the 30-day threshold is a strict \"cut-off\" that should be reduced to a standard \"net 30 days\" or if the business accepts the risk of having the license terminate if they are 30 days late on one invoice.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 14.3,
+ "revised": false
+}

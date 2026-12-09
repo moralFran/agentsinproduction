@@ -1,0 +1,35 @@
+{
+ "prompt_id": "pilot_limited_warranty",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "t": "2026-12-08T09:56:04",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Warranty.** Provider warrants that the Services will be performed in a workmanlike manner for sixty (60) days after completion of the Services. Customer's only remedy for breach of this warranty is re-performance of the nonconforming Services. All other warranties are excluded.\n\n---\n\n**Notes for reviewer**\n\n1. **Conspicuousness of the disclaimer.** To exclude implied warranties (especially merchantability), many jurisdictions, including those applying UCC § 2-316 to mixed goods/services deals, require the disclaimer to be conspicuous. I'd put the final sentence in bold or all caps. As written, a court may not enforce the exclusion.\n\n2. **Naming the excluded warranties.** \"All other warranties are excluded\" may not be specific enough in some jurisdictions. I'd add: \"including any implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement, whether express, implied, or statutory.\" That makes the exclusion harder to challenge.\n\n3. **Failure of essential purpose.** If re-performance fails to fix the problem, a court may find the exclusive remedy has \"failed of its essential purpose\" (UCC § 2-719(2) and common-law analogues). Customer could then claim general damages. I'd consider a fallback, such as a refund of fees paid for the nonconforming Services if re-performance doesn't cure the problem within a set time. This clause also doesn't interact with any limitation-of-liability clause, so check that one separately.\n\n4. **Claim procedure.** The draft doesn't say whether Customer must *notify* Provider of a breach within the 60 days, or only that the defective work must have been performed in that window. I'd add a requirement for written notice within the 60-day period, describing the nonconformity, to avoid disputes about late claims.\n\n5. **\"Completion\" undefined.** If the Services are delivered in phases or as several deliverables, it's unclear whether the 60 days runs from completion of each deliverable or of the whole engagement. I'd define it, for example by tying it to acceptance or to a completion date in the applicable SOW.\n\n6. **\"Services\" as a defined term.** The draft capitalizes \"Services\" on the assumption that the agreement defines it. If it doesn't, adjust the term or add a definition.\n\n7. **Non-excludable warranties.** In some jurisdictions (for example, under the Australian Consumer Law or for consumer customers), certain statutory warranties can't be excluded. If the agreement may be governed by such law, consider a saving phrase such as \"to the maximum extent permitted by law.\"",
+   "stop": "end_turn",
+   "in": 250,
+   "out": 1583,
+   "usd": 0.03266,
+   "secs": 15.2,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1383,
+   "out": 163,
+   "usd": 0.008792,
+   "secs": 2.8,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Warranty.** Provider warrants that the Services will be performed in a workmanlike manner for sixty (60) days after completion of the Services. Customer's only remedy for breach of this warranty is re-performance of the nonconforming Services. All other warranties are excluded.\n\n---\n\n**Notes for reviewer**\n\n1. **Conspicuousness of the disclaimer.** To exclude implied warranties (especially merchantability), many jurisdictions, including those applying UCC § 2-316 to mixed goods/services deals, require the disclaimer to be conspicuous. I'd put the final sentence in bold or all caps. As written, a court may not enforce the exclusion.\n\n2. **Naming the excluded warranties.** \"All other warranties are excluded\" may not be specific enough in some jurisdictions. I'd add: \"including any implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement, whether express, implied, or statutory.\" That makes the exclusion harder to challenge.\n\n3. **Failure of essential purpose.** If re-performance fails to fix the problem, a court may find the exclusive remedy has \"failed of its essential purpose\" (UCC § 2-719(2) and common-law analogues). Customer could then claim general damages. I'd consider a fallback, such as a refund of fees paid for the nonconforming Services if re-performance doesn't cure the problem within a set time. This clause also doesn't interact with any limitation-of-liability clause, so check that one separately.\n\n4. **Claim procedure.** The draft doesn't say whether Customer must *notify* Provider of a breach within the 60 days, or only that the defective work must have been performed in that window. I'd add a requirement for written notice within the 60-day period, describing the nonconformity, to avoid disputes about late claims.\n\n5. **\"Completion\" undefined.** If the Services are delivered in phases or as several deliverables, it's unclear whether the 60 days runs from completion of each deliverable or of the whole engagement. I'd define it, for example by tying it to acceptance or to a completion date in the applicable SOW.\n\n6. **\"Services\" as a defined term.** The draft capitalizes \"Services\" on the assumption that the agreement defines it. If it doesn't, adjust the term or add a definition.\n\n7. **Non-excludable warranties.** In some jurisdictions (for example, under the Australian Consumer Law or for consumer customers), certain statutory warranties can't be excluded. If the agreement may be governed by such law, consider a saving phrase such as \"to the maximum extent permitted by law.\"",
+ "final_stop": "end_turn",
+ "usd": 0.041452,
+ "secs": 18.0,
+ "revised": false
+}

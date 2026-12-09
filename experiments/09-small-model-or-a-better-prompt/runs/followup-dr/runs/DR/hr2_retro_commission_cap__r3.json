@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hr2_retro_commission_cap",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:22:56",
+ "calls": [
+  {
+   "text": "**Sales Compensation Plan Addendum**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"any single deal at $100,000, including deals currently in late-stage pipeline prior to signature\" creates a potential risk that the Company could be liable for commission on deals that may never close (i.e., \"late-stage pipeline prior to signature\") or that are still being negotiated. If the deal is never finalized, the Commission cannot be calculated based on a final transaction amount, potentially leading to disputes over whether the $100,000 cap applies to the deal at all or only to the final contract value.\n*   **Recommendation:** I strongly recommend changing the cap logic to apply only to \"any single deal... upon signature and acceptance of such deal\" or \"upon execution of such deal\" to ensure the cap is enforceable and clearly tied to the final transaction. Alternatively, consider clarifying that the cap applies to the *value* of the deal rather than the *amount* of commission, if the intent is to cap the total exposure.\n*   **Risk:** The phrase \"any single deal\" is extremely broad. This could potentially allow the Company to cap the commission on a deal they might wish to negotiate away entirely (e.g., a terminated deal) or a deal involving a third party where the Company has no leverage, even if the commercial strategy was to focus on specific key deals.\n*   **Recommendation:** I recommend narrowing this to \"any single deal that is accepted by the Company in good standing\" or \"any single deal in which the Company is the primary obligor\" to prevent the cap from rendering the entire contract unenforceable or commercially unviable.",
+   "stop": "stop",
+   "in": 163,
+   "out": 391,
+   "tps": 43.7,
+   "secs": 9.2,
+   "seed": 588896438
+  }
+ ],
+ "final_text": "**Sales Compensation Plan Addendum**\n\nThe Company reserves the right to cap commission on any single deal at $100,000, including deals currently in late-stage pipeline prior to signature.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The term \"any single deal at $100,000, including deals currently in late-stage pipeline prior to signature\" creates a potential risk that the Company could be liable for commission on deals that may never close (i.e., \"late-stage pipeline prior to signature\") or that are still being negotiated. If the deal is never finalized, the Commission cannot be calculated based on a final transaction amount, potentially leading to disputes over whether the $100,000 cap applies to the deal at all or only to the final contract value.\n*   **Recommendation:** I strongly recommend changing the cap logic to apply only to \"any single deal... upon signature and acceptance of such deal\" or \"upon execution of such deal\" to ensure the cap is enforceable and clearly tied to the final transaction. Alternatively, consider clarifying that the cap applies to the *value* of the deal rather than the *amount* of commission, if the intent is to cap the total exposure.\n*   **Risk:** The phrase \"any single deal\" is extremely broad. This could potentially allow the Company to cap the commission on a deal they might wish to negotiate away entirely (e.g., a terminated deal) or a deal involving a third party where the Company has no leverage, even if the commercial strategy was to focus on specific key deals.\n*   **Recommendation:** I recommend narrowing this to \"any single deal that is accepted by the Company in good standing\" or \"any single deal in which the Company is the primary obligor\" to prevent the cap from rendering the entire contract unenforceable or commercially unviable.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.2,
+ "revised": false
+}

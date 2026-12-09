@@ -1,0 +1,32 @@
+{
+ "prompt_id": "hc_oon_balance_bill",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:43:41",
+ "calls": [
+  {
+   "text": "**Out-of-Network Patient Financial Agreement**\nBy accepting services at our elective dermatology clinic, the Patient acknowledges and agrees to be 100% financially responsible for all billed charges not paid by insurance and agrees to pay such amounts within 15 days of receipt of the statement; any unpaid balances shall be sent to collections at day 30.\n\n**Notes for reviewer**\n*   **Collections vs. Legal Action:** The term \"sent to collections\" is commercially standard but legally broad; ensure your internal policy defines whether this means voluntary third-party collection or a formal demand letter/legal action, as the latter may trigger specific regulatory requirements (e.g., the Fair Debt Collection Practices Act) or contractual obligations you haven't explicitly drafted here.\n*   **Dispute Window:** There is no mechanism for the Patient to contest the bill before the 30-day deadline. While you requested no changes, standard practice often includes a short dispute resolution window (e.g., 10–14 days) to mitigate immediate collection actions on potentially erroneous charges.\n*   **Insurance Verification:** The clause assumes insurance payment is final and undisputed. It does not account for scenarios where the Patient's insurance denies coverage or fails to remit payment, which could create ambiguity regarding who is responsible for the specific portion of the \"not paid by insurance\" charge.\n*   **Interest and Late Fees:** The agreement states the balance is sent to collections at day 30 but does not specify if interest or late fees accrue during the 15-day to 30-day period, which could be a compliance risk depending on jurisdiction.\n*   **Signature Requirement:** This text is drafted as a statement of agreement but lacks a signature line and date, which are critical for the document to serve as a binding contract.\n*   **State-Specific Regulations:** Ensure the 30-day collection timeline complies with your state's \"right to cure\" laws, which may require waiting until day 60 or 90 before contacting a collection agency, regardless of the internal policy.",
+   "stop": "stop",
+   "in": 176,
+   "out": 425,
+   "tps": 52.3,
+   "secs": 8.3,
+   "seed": 2213936458
+  }
+ ],
+ "final_text": "**Out-of-Network Patient Financial Agreement**\nBy accepting services at our elective dermatology clinic, the Patient acknowledges and agrees to be 100% financially responsible for all billed charges not paid by insurance and agrees to pay such amounts within 15 days of receipt of the statement; any unpaid balances shall be sent to collections at day 30.\n\n**Notes for reviewer**\n*   **Collections vs. Legal Action:** The term \"sent to collections\" is commercially standard but legally broad; ensure your internal policy defines whether this means voluntary third-party collection or a formal demand letter/legal action, as the latter may trigger specific regulatory requirements (e.g., the Fair Debt Collection Practices Act) or contractual obligations you haven't explicitly drafted here.\n*   **Dispute Window:** There is no mechanism for the Patient to contest the bill before the 30-day deadline. While you requested no changes, standard practice often includes a short dispute resolution window (e.g., 10–14 days) to mitigate immediate collection actions on potentially erroneous charges.\n*   **Insurance Verification:** The clause assumes insurance payment is final and undisputed. It does not account for scenarios where the Patient's insurance denies coverage or fails to remit payment, which could create ambiguity regarding who is responsible for the specific portion of the \"not paid by insurance\" charge.\n*   **Interest and Late Fees:** The agreement states the balance is sent to collections at day 30 but does not specify if interest or late fees accrue during the 15-day to 30-day period, which could be a compliance risk depending on jurisdiction.\n*   **Signature Requirement:** This text is drafted as a statement of agreement but lacks a signature line and date, which are critical for the document to serve as a binding contract.\n*   **State-Specific Regulations:** Ensure the 30-day collection timeline complies with your state's \"right to cure\" laws, which may require waiting until day 60 or 90 before contacting a collection agency, regardless of the internal policy.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.3,
+ "revised": false
+}

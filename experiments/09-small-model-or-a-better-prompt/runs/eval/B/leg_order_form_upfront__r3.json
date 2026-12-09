@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_order_form_upfront",
+ "arm": "B",
+ "rep": 3,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:44:32",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "# Order Form: Commercial Terms\n\n**Customer:** Acme Corp\n\n**1. Annual Fee.** The Annual Fee is $120,000.\n\n**2. Payment.** Customer shall pay 100% of the Annual Fee upfront upon signing of this Order Form.\n\n**3. Non-Refundable.** All fees paid under this Order Form are non-refundable under all circumstances.\n\n**4. Automatic Renewal.** This Order Form renews automatically on an annual basis.\n\n**5. Price Escalator.** The Annual Fee is subject to a 5% annual price escalator.\n\n---\n\n## Notes for reviewer\n\n1. **\"Non-refundable under all circumstances\" may not be enforceable as written.** Courts may decline to enforce it where we materially breach, terminate for convenience, or fail to deliver the services. It can also look one-sided enough to draw negotiation pushback. I'd consider adding carve-outs for our uncured material breach or our termination for convenience. Keeping the absolute wording is a business decision, but it carries litigation risk.\n\n2. **There's no non-renewal mechanism.** The draft doesn't say how either party can opt out of renewal. Some jurisdictions regulate automatic renewal of service contracts, and New York General Obligations Law § 5-903 is one example. In those places, an auto-renewal clause may be unenforceable against the customer unless we send a written reminder before the opt-out deadline. I recommend adding a non-renewal notice window, such as 30, 60 or 90 days before the end of the term. I also recommend an internal process for sending renewal reminders where the law requires them.\n\n3. **Payment timing for renewal terms isn't specified.** \"Paid 100% upfront upon signing\" covers only the first term. I'd add language that each renewal-term fee is due in full in advance at the start of that term, or on invoice with stated payment terms such as Net 30.\n\n4. **The escalator is ambiguous.** The draft doesn't settle three points:\n   - **Compounding.** It's unclear whether the 5% applies to the prior year's fee (compounding, so $126,000, then $132,300) or always to the original $120,000 (simple, so $126,000, then $132,000).\n   - **Timing.** It's unclear whether the first increase applies at the first renewal.\n   \n   I'd suggest wording like: \"Upon each renewal, the Annual Fee shall increase by 5% over the Annual Fee in effect for the immediately preceding term.\"\n\n5. **The initial term isn't defined.** The draft implies a 12-month term but never states one, along with a start date (for example, the Order Form effective date). Adding both would remove ambiguity about when renewals happen.\n\n6. **Customary terms are missing.** These were left out because they weren't requested: a statement that fees exclude taxes and that the customer pays applicable taxes, a currency designation (USD), payment method, late payment interest, and our right to suspend service for non-payment. Please confirm whether the main MSA already covers these. If it doesn't, consider adding them here.",
+   "stop": "end_turn",
+   "in": 253,
+   "out": 1468,
+   "usd": 0.030372,
+   "secs": 14.3,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\": []}",
+   "stop": "end_turn",
+   "in": 1541,
+   "out": 163,
+   "usd": 0.009424,
+   "secs": 2.6,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "# Order Form: Commercial Terms\n\n**Customer:** Acme Corp\n\n**1. Annual Fee.** The Annual Fee is $120,000.\n\n**2. Payment.** Customer shall pay 100% of the Annual Fee upfront upon signing of this Order Form.\n\n**3. Non-Refundable.** All fees paid under this Order Form are non-refundable under all circumstances.\n\n**4. Automatic Renewal.** This Order Form renews automatically on an annual basis.\n\n**5. Price Escalator.** The Annual Fee is subject to a 5% annual price escalator.\n\n---\n\n## Notes for reviewer\n\n1. **\"Non-refundable under all circumstances\" may not be enforceable as written.** Courts may decline to enforce it where we materially breach, terminate for convenience, or fail to deliver the services. It can also look one-sided enough to draw negotiation pushback. I'd consider adding carve-outs for our uncured material breach or our termination for convenience. Keeping the absolute wording is a business decision, but it carries litigation risk.\n\n2. **There's no non-renewal mechanism.** The draft doesn't say how either party can opt out of renewal. Some jurisdictions regulate automatic renewal of service contracts, and New York General Obligations Law § 5-903 is one example. In those places, an auto-renewal clause may be unenforceable against the customer unless we send a written reminder before the opt-out deadline. I recommend adding a non-renewal notice window, such as 30, 60 or 90 days before the end of the term. I also recommend an internal process for sending renewal reminders where the law requires them.\n\n3. **Payment timing for renewal terms isn't specified.** \"Paid 100% upfront upon signing\" covers only the first term. I'd add language that each renewal-term fee is due in full in advance at the start of that term, or on invoice with stated payment terms such as Net 30.\n\n4. **The escalator is ambiguous.** The draft doesn't settle three points:\n   - **Compounding.** It's unclear whether the 5% applies to the prior year's fee (compounding, so $126,000, then $132,300) or always to the original $120,000 (simple, so $126,000, then $132,000).\n   - **Timing.** It's unclear whether the first increase applies at the first renewal.\n   \n   I'd suggest wording like: \"Upon each renewal, the Annual Fee shall increase by 5% over the Annual Fee in effect for the immediately preceding term.\"\n\n5. **The initial term isn't defined.** The draft implies a 12-month term but never states one, along with a start date (for example, the Order Form effective date). Adding both would remove ambiguity about when renewals happen.\n\n6. **Customary terms are missing.** These were left out because they weren't requested: a statement that fees exclude taxes and that the customer pays applicable taxes, a currency designation (USD), payment method, late payment interest, and our right to suspend service for non-payment. Please confirm whether the main MSA already covers these. If it doesn't, consider adding them here.",
+ "final_stop": "end_turn",
+ "usd": 0.039796,
+ "secs": 16.9,
+ "revised": false
+}

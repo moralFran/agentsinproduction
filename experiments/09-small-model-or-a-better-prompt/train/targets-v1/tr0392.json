@@ -1,0 +1,23 @@
+{
+ "id": "tr0392",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:29:38",
+ "tries": [
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 6 months. This Agreement shall automatically renew for successive 6-month terms. The Provider may stop a renewal by notice given at least 30 days before the current term ends. Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on automatic renewal:** The provision stipulates automatic renewal without an opt-out mechanism for the Customer. If the Customer fails to provide the required notice exactly 30 days prior to the end of the term (e.g., due to internal scheduling errors or system latency), the contract will renew for another 6-month term anyway, potentially binding the Customer to terms they no longer want. Consider adding a specific deadline (e.g., \"by 5:00 PM on the last day of the 30-day notice period\") or a mutual right to terminate to prevent accidental renewal.\n*   **Ambiguity in \"Fees increase\":** The instruction states \"Fees increase 3%,\" but does not specify the base amount (e.g., is the increase applied to the original contract price, the current price if there have been other adjustments, or a specific list price?). Without a defined base, disputes could arise regarding the calculation of the new fee.\n*   **One-sided termination:** The provision grants the Provider the right to stop renewal while the Customer has no right to terminate early or upon non-renewal, other than the automatic expiration if notice is given. This creates an imbalance where the Provider can walk away easily, but the Customer is forced to continue paying unless they act precisely on time.\n*   **Missing definition of \"Fees\":** The draft does not define which fees are subject to the 3% increase (e.g., all fees, only license fees, excluding support or implementation fees). This could lead to unintended cost increases on ancillary services.",
+   "stop": "stop",
+   "in": 361,
+   "out": 403,
+   "tps": 52.1,
+   "secs": 8.1,
+   "seed": 3583380048,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 6 months. This Agreement shall automatically renew for successive 6-month terms. The Provider may stop a renewal by notice given at least 30 days before the current term ends. Fees shall increase by 3% at the start of each renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on automatic renewal:** The provision stipulates automatic renewal without an opt-out mechanism for the Customer. If the Customer fails to provide the required notice exactly 30 days prior to the end of the term (e.g., due to internal scheduling errors or system latency), the contract will renew for another 6-month term anyway, potentially binding the Customer to terms they no longer want. Consider adding a specific deadline (e.g., \"by 5:00 PM on the last day of the 30-day notice period\") or a mutual right to terminate to prevent accidental renewal.\n*   **Ambiguity in \"Fees increase\":** The instruction states \"Fees increase 3%,\" but does not specify the base amount (e.g., is the increase applied to the original contract price, the current price if there have been other adjustments, or a specific list price?). Without a defined base, disputes could arise regarding the calculation of the new fee.\n*   **One-sided termination:** The provision grants the Provider the right to stop renewal while the Customer has no right to terminate early or upon non-renewal, other than the automatic expiration if notice is given. This creates an imbalance where the Provider can walk away easily, but the Customer is forced to continue paying unless they act precisely on time.\n*   **Missing definition of \"Fees\":** The draft does not define which fees are subject to the 3% increase (e.g., all fees, only license fees, excluding support or implementation fees). This could lead to unintended cost increases on ancillary services.",
+ "final_stop": "stop"
+}

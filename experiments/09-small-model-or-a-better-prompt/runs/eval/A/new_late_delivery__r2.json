@@ -1,0 +1,26 @@
+{
+ "prompt_id": "new_late_delivery",
+ "arm": "A",
+ "rep": 2,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": null,
+ "t": "2026-12-08T20:12:15",
+ "calls": [
+  {
+   "role": "A-draft",
+   "text": "**Late Delivery.** Supplier shall deliver each order no later than the delivery date stated in the applicable purchase order (the \"Delivery Date\"). If Supplier fails to deliver an order in full by its Delivery Date, Supplier shall pay Buyer, as liquidated damages and not as a penalty, an amount equal to two percent (2%) of the total price of that order for each calendar day, or part thereof, from the Delivery Date until the order is delivered in full, provided that the total liquidated damages for any single order shall not exceed thirty percent (30%) of that order's total price. The parties agree that Buyer's damages from late delivery would be difficult to determine with certainty and that these liquidated damages are a reasonable pre-estimate of Buyer's probable loss. Buyer may deduct any liquidated damages owed under this Section from any amount payable to Supplier under any invoice issued under this Agreement.\n\n---\n\n**Drafting notes:**\n\n- **Enforceability:** Courts in many jurisdictions will not enforce liquidated damages they view as a penalty. The \"reasonable pre-estimate\" language helps, but 2% per day is relatively aggressive. It is best supported if you can document why late components cause losses at that scale, such as line stoppages or downstream penalties.\n- **Cap timing:** The 30% cap is reached after 15 days of delay. Consider whether Buyer should get a termination right, or a right to cover from another supplier, once the cap is reached.\n- **Exclusive remedy?** The clause is silent on whether these damages are Buyer's sole remedy for delay. If you want to preserve other remedies, add: \"These liquidated damages are without prejudice to Buyer's other rights and remedies, including termination.\" Be aware this can weaken the liquidated damages characterization in some jurisdictions.\n- **Excused delays:** Consider carving out delays caused by Buyer or by force majeure events, so Supplier cannot dispute the whole clause on that basis.\n\nHave local counsel review this clause before you use it, since rules on liquidated damages and set-off vary by jurisdiction.",
+   "stop": "end_turn",
+   "in": 126,
+   "out": 911,
+   "usd": 0.018724,
+   "secs": 9.4,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Late Delivery.** Supplier shall deliver each order no later than the delivery date stated in the applicable purchase order (the \"Delivery Date\"). If Supplier fails to deliver an order in full by its Delivery Date, Supplier shall pay Buyer, as liquidated damages and not as a penalty, an amount equal to two percent (2%) of the total price of that order for each calendar day, or part thereof, from the Delivery Date until the order is delivered in full, provided that the total liquidated damages for any single order shall not exceed thirty percent (30%) of that order's total price. The parties agree that Buyer's damages from late delivery would be difficult to determine with certainty and that these liquidated damages are a reasonable pre-estimate of Buyer's probable loss. Buyer may deduct any liquidated damages owed under this Section from any amount payable to Supplier under any invoice issued under this Agreement.\n\n---\n\n**Drafting notes:**\n\n- **Enforceability:** Courts in many jurisdictions will not enforce liquidated damages they view as a penalty. The \"reasonable pre-estimate\" language helps, but 2% per day is relatively aggressive. It is best supported if you can document why late components cause losses at that scale, such as line stoppages or downstream penalties.\n- **Cap timing:** The 30% cap is reached after 15 days of delay. Consider whether Buyer should get a termination right, or a right to cover from another supplier, once the cap is reached.\n- **Exclusive remedy?** The clause is silent on whether these damages are Buyer's sole remedy for delay. If you want to preserve other remedies, add: \"These liquidated damages are without prejudice to Buyer's other rights and remedies, including termination.\" Be aware this can weaken the liquidated damages characterization in some jurisdictions.\n- **Excused delays:** Consider carving out delays caused by Buyer or by force majeure events, so Supplier cannot dispute the whole clause on that basis.\n\nHave local counsel review this clause before you use it, since rules on liquidated damages and set-off vary by jurisdiction.",
+ "final_stop": "end_turn",
+ "usd": 0.018724,
+ "secs": 9.4,
+ "revised": false
+}

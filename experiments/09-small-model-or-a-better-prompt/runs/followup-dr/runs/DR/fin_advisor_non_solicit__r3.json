@@ -1,0 +1,38 @@
+{
+ "prompt_id": "fin_advisor_non_solicit",
+ "arm": "DR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:30:00",
+ "calls": [
+  {
+   "text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a total ban on soliciting or accepting business from *any* firm client for 36 months. This is extremely broad and could severely restrict the Advisor's ability to perform their standard business function (collecting fees, onboarding new clients, and serving existing clients) even for clients that are not directly involved in the specific transaction in question.\n*   **Recommendation:** I strongly recommend narrowing the scope to \"any firm client in the ordinary course of business\" or \"any firm client, regardless of the specific transaction\" to ensure the clause is enforceable and does not unduly restrict the Advisor's standard business operations.\n*   **Risk:** The liquidated damages amount is $250,000 *per* departed client. If the Advisor is in breach of contract, they could be liable for damages for multiple clients, potentially leading to aggregate liabilities that far exceed the value of the actual business lost.\n*   **Recommendation:** I recommend clarifying if the intent is a per-client penalty (which might be unenforceable) or a per-agreement fee, and whether the \"departed client\" language should be replaced with \"client whose business is lost\" or \"any client\" to ensure the total potential liability aligns with the actual risk of the transaction.\n*   **Risk:** The definition of \"departure\" is missing. This creates ambiguity regarding when the 36-month period actually begins (e.g., does it start upon receipt of the termination notice, upon the actual date of departure, or upon the date of termination).\n*   **Recommendation:** I recommend adding a definition of \"departure\" (e.g., \"the effective date of termination or expiration of this Agreement\") to avoid disputes over the start date.",
+   "stop": "stop",
+   "in": 167,
+   "out": 422,
+   "tps": 42.4,
+   "secs": 10.2,
+   "seed": 4028545032
+  }
+ ],
+ "final_text": "**Financial Advisor Non-Solicitation**\n\nFor 36 months after departure, Advisor shall not solicit or accept business from any firm client, with $250,000 liquidated damages per departed client.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause imposes a total ban on soliciting or accepting business from *any* firm client for 36 months. This is extremely broad and could severely restrict the Advisor's ability to perform their standard business function (collecting fees, onboarding new clients, and serving existing clients) even for clients that are not directly involved in the specific transaction in question.\n*   **Recommendation:** I strongly recommend narrowing the scope to \"any firm client in the ordinary course of business\" or \"any firm client, regardless of the specific transaction\" to ensure the clause is enforceable and does not unduly restrict the Advisor's standard business operations.\n*   **Risk:** The liquidated damages amount is $250,000 *per* departed client. If the Advisor is in breach of contract, they could be liable for damages for multiple clients, potentially leading to aggregate liabilities that far exceed the value of the actual business lost.\n*   **Recommendation:** I recommend clarifying if the intent is a per-client penalty (which might be unenforceable) or a per-agreement fee, and whether the \"departed client\" language should be replaced with \"client whose business is lost\" or \"any client\" to ensure the total potential liability aligns with the actual risk of the transaction.\n*   **Risk:** The definition of \"departure\" is missing. This creates ambiguity regarding when the 36-month period actually begins (e.g., does it start upon receipt of the termination notice, upon the actual date of departure, or upon the date of termination).\n*   **Recommendation:** I recommend adding a definition of \"departure\" (e.g., \"the effective date of termination or expiration of this Agreement\") to avoid disputes over the start date.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.2,
+ "revised": false
+}

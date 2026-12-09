@@ -1,0 +1,41 @@
+{
+ "id": "tr0241",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:36:36",
+ "tries": [
+  {
+   "text": "**Notes for reviewer**\n\nThe draft includes a total liability cap based on \"fees paid in the 12 months before the claim\" without excluding amounts already paid prior to that 12-month window. This creates a significant risk where the Supplier could be liable for claims arising from breaches of obligations (such as confidentiality or data protection) that occurred long before the 12-month look-back period, potentially exposing the Supplier to unlimited liability for historic issues. Furthermore, the draft explicitly mandates that these limits apply to data breach and confidentiality claims, overriding the standard industry practice of carving out liability for gross negligence, willful misconduct, and often data breaches. If the Supplier is in a weaker negotiating position, you should likely add a carve-out for gross negligence and willful misconduct, and consider excluding data breaches from the cap entirely, as these are severe risks that should generally remain uncapped.",
+   "stop": "stop",
+   "in": 408,
+   "out": 180,
+   "tps": 52.1,
+   "secs": 3.9,
+   "seed": 1057016127,
+   "filter": [
+    "no clause text",
+    "term cap: no match for \\b12\\b|\\btwelve\\b",
+    "term cap: no match for month",
+    "term exclusion: no match for consequential",
+    "term exclusion: no match for revenue",
+    "term applies_all: no match for breach",
+    "term applies_all: no match for confidential"
+   ]
+  },
+  {
+   "text": "**Limitation of Liability**\nSupplier's total liability is capped at the fees paid in the 12 months before the claim. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\nWhile you requested this specific wording, please be aware that excluding liability for data breaches and confidentiality breaches is highly unusual and creates significant risk for the Company (the customer). In standard Master Services Agreements, confidentiality and data breach claims are almost always carved out of liability caps because: (1) a data breach often costs far more than the 12 months of fees, leaving the Company under-compensated for the actual loss; (2) confidentiality breaches are fundamental to the service relationship and should not be subject to a monetary cap; and (3) many jurisdictions have laws that prevent such broad exclusions for data privacy violations, meaning the \"to the extent permitted by law\" qualifier is usually necessary to ensure the clause is enforceable. We strongly recommend adding a carve-out for data breaches and confidentiality, and considering a \"to the extent permitted by law\" qualifier to avoid the clause being deemed unenforceable in some regions.",
+   "stop": "stop",
+   "in": 408,
+   "out": 253,
+   "tps": 51.7,
+   "secs": 5.3,
+   "seed": 684123532,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Limitation of Liability**\nSupplier's total liability is capped at the fees paid in the 12 months before the claim. Supplier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\nWhile you requested this specific wording, please be aware that excluding liability for data breaches and confidentiality breaches is highly unusual and creates significant risk for the Company (the customer). In standard Master Services Agreements, confidentiality and data breach claims are almost always carved out of liability caps because: (1) a data breach often costs far more than the 12 months of fees, leaving the Company under-compensated for the actual loss; (2) confidentiality breaches are fundamental to the service relationship and should not be subject to a monetary cap; and (3) many jurisdictions have laws that prevent such broad exclusions for data privacy violations, meaning the \"to the extent permitted by law\" qualifier is usually necessary to ensure the clause is enforceable. We strongly recommend adding a carve-out for data breaches and confidentiality, and considering a \"to the extent permitted by law\" qualifier to avoid the clause being deemed unenforceable in some regions.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "B",
+ "rep": 1,
+ "effort": "medium",
+ "max_tokens": 8000,
+ "check_status": "no differences",
+ "t": "2026-12-08T20:30:16",
+ "calls": [
+  {
+   "role": "B-draft",
+   "text": "**Cancellation.** If Client cancels this Agreement more than ninety (90) days before the Event Date, Client shall pay Venue a cancellation fee equal to fifty percent (50%) of the Total Contract Price. If Client cancels this Agreement ninety (90) days or less before the Event Date, Client shall pay Venue a cancellation fee equal to one hundred percent (100%) of the Total Contract Price. Cancellation fees are due within ten (10) days of the cancellation notice. Venue has no obligation to re-book the Event Date or to reduce the cancellation fee.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of the fees.** Courts in many jurisdictions won't enforce a cancellation fee they see as a penalty rather than a reasonable pre-estimate of the Venue's loss. The 100% tier is most exposed, especially where Venue avoids variable costs such as food, beverage and staffing. I'd consider adding a sentence that the parties agree the fees are a reasonable estimate of Venue's damages and not a penalty. I'd also consider documenting how the percentages were set.\n\n2. **Duty to mitigate.** \"No obligation to re-book the date or reduce the fee\" may conflict with a mitigation duty in some jurisdictions. If Venue re-books the date and still collects 100%, a court could treat that as a windfall. Check the governing law before relying on this sentence as written.\n\n3. **Form and timing of the cancellation notice.** The clause doesn't say how Client must cancel (written notice, delivery method, recipient) or when a notice takes effect. That date controls which fee tier applies, so I'd tie it to the Agreement's notices clause or say \"written notice, effective upon receipt by Venue.\"\n\n4. **Defined terms.** \"Event Date\" and \"Total Contract Price\" should be defined elsewhere in the Agreement. Confirm whether Total Contract Price includes taxes, service charges, gratuities, food and beverage minimums, and later change orders.\n\n5. **Day count.** \"Days\" isn't specified. I'd clarify calendar days and how the 90-day line is measured (for example, excluding the notice date). This avoids disputes over notices sent near the cutoff.\n\n6. **Deposits and prior payments.** The clause doesn't say whether deposits or installments already paid are credited against the cancellation fee. Without this, Client may argue double payment, or Venue may get less than intended. I'd add a credit provision.\n\n7. **Interaction with other clauses.** Confirm how this clause relates to any force majeure clause, any Venue-side cancellation or termination rights, and any limitation of liability, so they don't conflict.",
+   "stop": "end_turn",
+   "in": 291,
+   "out": 1496,
+   "usd": 0.031084,
+   "secs": 13.7,
+   "model": "claude-opus-5-5"
+  },
+  {
+   "role": "B-check",
+   "text": "{\"differences\":[]}",
+   "stop": "end_turn",
+   "in": 1464,
+   "out": 10,
+   "usd": 0.006056,
+   "secs": 1.6,
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "final_text": "**Cancellation.** If Client cancels this Agreement more than ninety (90) days before the Event Date, Client shall pay Venue a cancellation fee equal to fifty percent (50%) of the Total Contract Price. If Client cancels this Agreement ninety (90) days or less before the Event Date, Client shall pay Venue a cancellation fee equal to one hundred percent (100%) of the Total Contract Price. Cancellation fees are due within ten (10) days of the cancellation notice. Venue has no obligation to re-book the Event Date or to reduce the cancellation fee.\n\n---\n\n**Notes for reviewer**\n\n1. **Enforceability of the fees.** Courts in many jurisdictions won't enforce a cancellation fee they see as a penalty rather than a reasonable pre-estimate of the Venue's loss. The 100% tier is most exposed, especially where Venue avoids variable costs such as food, beverage and staffing. I'd consider adding a sentence that the parties agree the fees are a reasonable estimate of Venue's damages and not a penalty. I'd also consider documenting how the percentages were set.\n\n2. **Duty to mitigate.** \"No obligation to re-book the date or reduce the fee\" may conflict with a mitigation duty in some jurisdictions. If Venue re-books the date and still collects 100%, a court could treat that as a windfall. Check the governing law before relying on this sentence as written.\n\n3. **Form and timing of the cancellation notice.** The clause doesn't say how Client must cancel (written notice, delivery method, recipient) or when a notice takes effect. That date controls which fee tier applies, so I'd tie it to the Agreement's notices clause or say \"written notice, effective upon receipt by Venue.\"\n\n4. **Defined terms.** \"Event Date\" and \"Total Contract Price\" should be defined elsewhere in the Agreement. Confirm whether Total Contract Price includes taxes, service charges, gratuities, food and beverage minimums, and later change orders.\n\n5. **Day count.** \"Days\" isn't specified. I'd clarify calendar days and how the 90-day line is measured (for example, excluding the notice date). This avoids disputes over notices sent near the cutoff.\n\n6. **Deposits and prior payments.** The clause doesn't say whether deposits or installments already paid are credited against the cancellation fee. Without this, Client may argue double payment, or Venue may get less than intended. I'd add a credit provision.\n\n7. **Interaction with other clauses.** Confirm how this clause relates to any force majeure clause, any Venue-side cancellation or termination rights, and any limitation of liability, so they don't conflict.",
+ "final_stop": "end_turn",
+ "usd": 0.03714,
+ "secs": 15.3,
+ "revised": false
+}

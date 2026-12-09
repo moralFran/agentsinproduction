@@ -1,0 +1,24 @@
+# written by build/lora_setup.py config; see its docstring
+model: "<ssd>/models/qwen3.5-9b-mlx-4bit"
+train: true
+fine_tune_type: lora
+data: "<experiment>/train/sft"
+adapter_path: "<ssd>/v10/adapters/run1"
+seed: 20261208
+num_layers: 32
+batch_size: 2
+grad_accumulation_steps: 2   # 2 x 2 = 4 examples per optimizer update
+iters: 456            # 3 epochs x 152 micro-batches (304 examples / 2) = 228 updates
+learning_rate: 0.0001
+optimizer: adam
+mask_prompt: true
+max_seq_length: 2048
+grad_checkpoint: true     # recompute activations in the backward pass: same gradients, less memory
+steps_per_report: 10
+steps_per_eval: 76
+val_batches: -1           # the whole validation set (34 examples)
+save_every: 76
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.0

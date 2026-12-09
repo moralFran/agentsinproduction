@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_payment_net15_suspend",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:49:40",
+ "calls": [
+  {
+   "text": "**Payment Terms**\n\n1. **Invoicing and Payment Due Date.** Invoices are due Net 15 from the invoice date.\n2. **Late Payment Interest.** Overdue amounts accrue interest at 1.5% per month.\n3. **Suspension of Access.** Provider may suspend Customer's access to the service if any invoice is more than 10 days overdue.\n4. **No Set-Off or Withholding.** Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n**Notes for reviewer**\n*   **Suspension vs. Termination:** The term allows the Provider to *suspend* access for invoices overdue by more than 10 days. Depending on your internal policies and the materiality of the account, this may be too aggressive. If an invoice is only 11 days late, the customer loses access for the entire service. Consider whether you want to limit this right to a specific number of invoices (e.g., \"any *unpaid* invoice\") or a specific total amount (e.g., \"if total unpaid invoices exceed $X\") to avoid suspending creditworthy customers due to minor administrative delays or one-off disputes.\n*   **Interest Rate:** A 1.5% monthly interest rate equates to 18% per annum. Ensure this aligns with your company's Treasury/Finance department's standard late fee policy and local usury laws or lending regulations, as some jurisdictions cap contractual interest rates.\n*   **Definition of \"Overdue\":** The clause states amounts accrue interest if they are \"overdue.\" Ensure the definition of \"overdue\" is consistent with the \"Net 15\" term. If an invoice is issued on Day 1 and paid on Day 16, it is 1 day overdue; if paid on Day 15, it is on time. The current language is clear, but ensure the system logic matches this strict interpretation.\n*   **Force Majeure/Dispute Exception:** While the instruction was to add no exceptions, be aware that in many jurisdictions, a suspension right triggered by a dispute (even a claimed debt) may be unenforceable unless there is a specific dispute resolution mechanism (like arbitration) or a cure period that allows the customer to contest the debt before suspension occurs.",
+   "stop": "stop",
+   "in": 206,
+   "out": 486,
+   "tps": 51.3,
+   "secs": 9.7,
+   "seed": 1498894467
+  }
+ ],
+ "final_text": "**Payment Terms**\n\n1. **Invoicing and Payment Due Date.** Invoices are due Net 15 from the invoice date.\n2. **Late Payment Interest.** Overdue amounts accrue interest at 1.5% per month.\n3. **Suspension of Access.** Provider may suspend Customer's access to the service if any invoice is more than 10 days overdue.\n4. **No Set-Off or Withholding.** Customer may not withhold or set off any payment against amounts it claims Provider owes it.\n\n***\n\n**Notes for reviewer**\n*   **Suspension vs. Termination:** The term allows the Provider to *suspend* access for invoices overdue by more than 10 days. Depending on your internal policies and the materiality of the account, this may be too aggressive. If an invoice is only 11 days late, the customer loses access for the entire service. Consider whether you want to limit this right to a specific number of invoices (e.g., \"any *unpaid* invoice\") or a specific total amount (e.g., \"if total unpaid invoices exceed $X\") to avoid suspending creditworthy customers due to minor administrative delays or one-off disputes.\n*   **Interest Rate:** A 1.5% monthly interest rate equates to 18% per annum. Ensure this aligns with your company's Treasury/Finance department's standard late fee policy and local usury laws or lending regulations, as some jurisdictions cap contractual interest rates.\n*   **Definition of \"Overdue\":** The clause states amounts accrue interest if they are \"overdue.\" Ensure the definition of \"overdue\" is consistent with the \"Net 15\" term. If an invoice is issued on Day 1 and paid on Day 16, it is 1 day overdue; if paid on Day 15, it is on time. The current language is clear, but ensure the system logic matches this strict interpretation.\n*   **Force Majeure/Dispute Exception:** While the instruction was to add no exceptions, be aware that in many jurisdictions, a suspension right triggered by a dispute (even a claimed debt) may be unenforceable unless there is a specific dispute resolution mechanism (like arbitration) or a cure period that allows the customer to contest the debt before suspension occurs.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.7,
+ "revised": false
+}

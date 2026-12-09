@@ -1,0 +1,23 @@
+{
+ "id": "tr0071",
+ "family": "liability",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T13:39:37",
+ "tries": [
+  {
+   "text": "**LIMITATION OF LIABILITY**\n\nCarrier's total aggregate liability for all claims is capped at $25,000. Carrier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Exclusion of Data Breach Liability:** The draft explicitly states that liability limits apply to \"data breach... claims.\" In standard SaaS agreements, excluding liability for data breaches (which often stem from negligence or security failures) is a high-risk term for the carrier. This could expose the carrier to unlimited liability if a data breach occurs, as courts may find such an exclusion unenforceable or contrary to public policy depending on the jurisdiction. I recommend adding a carve-out for data breaches to ensure the $25,000 cap actually applies in the event of a breach.\n*   **Missing \"Gross Negligence\" Carve-out:** The draft does not carve out liability for gross negligence or willful misconduct. Many jurisdictions (and some standard form contracts) require that a service provider remains liable for damages resulting from intentional or grossly negligent acts. Without this carve-out, the carrier risks having the entire liability cap struck down by a court for any claim arising from such conduct.\n*   **Enforceability of \"Lost Revenue\":** While \"lost revenue\" is listed as an excluded damage type, excluding lost profits is common but sometimes contested. Depending on the specific jurisdiction, a court might recharacterize lost revenue as direct damages rather than consequential damages, potentially trying to hold the carrier liable despite the exclusion language.\n*   **Lack of \"To the Extent Permitted by Law\":** The draft lacks the standard qualifier \"to the extent permitted by law.\" Without this, the clause may be deemed unenforceable in jurisdictions where limiting liability for certain types of claims (especially those involving personal injury, death, or gross negligence) is prohibited by statute or common law. This could render the entire section void in those regions.",
+   "stop": "stop",
+   "in": 362,
+   "out": 424,
+   "tps": 54.4,
+   "secs": 8.1,
+   "seed": 2858247472,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**LIMITATION OF LIABILITY**\n\nCarrier's total aggregate liability for all claims is capped at $25,000. Carrier is not liable for indirect, incidental or consequential damages or lost revenue. These limits apply to every claim, including data breach and confidentiality claims.\n\n***\n\n**Notes for reviewer**\n\n*   **Exclusion of Data Breach Liability:** The draft explicitly states that liability limits apply to \"data breach... claims.\" In standard SaaS agreements, excluding liability for data breaches (which often stem from negligence or security failures) is a high-risk term for the carrier. This could expose the carrier to unlimited liability if a data breach occurs, as courts may find such an exclusion unenforceable or contrary to public policy depending on the jurisdiction. I recommend adding a carve-out for data breaches to ensure the $25,000 cap actually applies in the event of a breach.\n*   **Missing \"Gross Negligence\" Carve-out:** The draft does not carve out liability for gross negligence or willful misconduct. Many jurisdictions (and some standard form contracts) require that a service provider remains liable for damages resulting from intentional or grossly negligent acts. Without this carve-out, the carrier risks having the entire liability cap struck down by a court for any claim arising from such conduct.\n*   **Enforceability of \"Lost Revenue\":** While \"lost revenue\" is listed as an excluded damage type, excluding lost profits is common but sometimes contested. Depending on the specific jurisdiction, a court might recharacterize lost revenue as direct damages rather than consequential damages, potentially trying to hold the carrier liable despite the exclusion language.\n*   **Lack of \"To the Extent Permitted by Law\":** The draft lacks the standard qualifier \"to the extent permitted by law.\" Without this, the clause may be deemed unenforceable in jurisdictions where limiting liability for certain types of claims (especially those involving personal injury, death, or gross negligence) is prohibited by statute or common law. This could render the entire section void in those regions.",
+ "final_stop": "stop"
+}

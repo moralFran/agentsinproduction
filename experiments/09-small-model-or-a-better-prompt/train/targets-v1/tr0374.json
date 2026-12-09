@@ -1,0 +1,23 @@
+{
+ "id": "tr0374",
+ "family": "payment",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:26:54",
+ "tries": [
+  {
+   "text": "Payment Clause: Invoices are payable within 45 days of the invoice date. Late amounts bear interest at 2% per 30-day period. Supplier may suspend the services if any amount is more than 20 days past due.\n\n**Notes for reviewer**\n*   **Suspension Threshold Mismatch:** The clause sets the interest penalty at 2% per 30-day period (approx. 6% per month) but allows the Supplier to suspend services after only 20 days of non-payment. This creates a scenario where a client could be charged significant interest and face service suspension for a delay period (20 days) that is shorter than the payment term (45 days) and shorter than the first interest period (30 days). Typically, suspension rights are triggered after the full payment term has expired or after a specific number of days past the due date (e.g., 10 days past due).\n*   **Notice/Cure Period:** The clause permits immediate suspension if an amount is \"more than 20 days past due,\" which likely implies suspension before the client has even had the opportunity to pay the full 45-day term or to cure a default if they were given a grace period elsewhere in the agreement. Without an explicit notice requirement or a defined cure period, this could be deemed an abrupt termination for non-payment.\n*   **Scope of \"Any Amount\":** The suspension trigger is based on \"any amount\" being more than 20 days past due, which could lead to suspension of *all* services even if only a single, minor invoice is overdue, potentially disrupting the entire relationship over a minor administrative delay.",
+   "stop": "stop",
+   "in": 357,
+   "out": 344,
+   "tps": 52.1,
+   "secs": 7.0,
+   "seed": 4216694209,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "Payment Clause: Invoices are payable within 45 days of the invoice date. Late amounts bear interest at 2% per 30-day period. Supplier may suspend the services if any amount is more than 20 days past due.\n\n**Notes for reviewer**\n*   **Suspension Threshold Mismatch:** The clause sets the interest penalty at 2% per 30-day period (approx. 6% per month) but allows the Supplier to suspend services after only 20 days of non-payment. This creates a scenario where a client could be charged significant interest and face service suspension for a delay period (20 days) that is shorter than the payment term (45 days) and shorter than the first interest period (30 days). Typically, suspension rights are triggered after the full payment term has expired or after a specific number of days past the due date (e.g., 10 days past due).\n*   **Notice/Cure Period:** The clause permits immediate suspension if an amount is \"more than 20 days past due,\" which likely implies suspension before the client has even had the opportunity to pay the full 45-day term or to cure a default if they were given a grace period elsewhere in the agreement. Without an explicit notice requirement or a defined cure period, this could be deemed an abrupt termination for non-payment.\n*   **Scope of \"Any Amount\":** The suspension trigger is based on \"any amount\" being more than 20 days past due, which could lead to suspension of *all* services even if only a single, minor invoice is overdue, potentially disrupting the entire relationship over a minor administrative delay.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,49 @@
+{
+ "id": "tr0205",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:01:12",
+ "tries": [
+  {
+   "text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Purchaser provides notice at least 120 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding unilateral termination:** The provision allows the Purchaser to stop the renewal with a 120-day notice, but it does not grant the Supplier the same right to terminate early. This creates an imbalance where the Supplier is locked in for the full term (potentially the entire 144 months if no notice is given) while the Purchaser can exit with 120 days' notice.\n    *   *Recommendation:* Make the termination right mutual by adding \"or the Supplier provides notice at least 120 days before the end of the current term.\"\n*   **Risk regarding fee increase timing:** The clause states fees increase \"at the start of each renewal term.\" In practice, suppliers often prefer increases to take effect at the end of the current term or pro-rata over the renewal period to match the billing cycle. An increase at the start of the new term means the Supplier must collect the increased amount immediately upon renewal, which might cause cash flow timing issues if the current term hasn't been fully billed.\n    *   *Recommendation:* Consider changing the timing to \"at the end of the current term\" or \"commencing with the first renewal term\" depending on your billing cycles, though strictly adhering to the request keeps it at the start of the renewal term.\n*   **Missing cap on increase:** A fixed 6% increase every 24 months (totaling 20% over the 4-year cycle) is significant. Without a cap (e.g., \"not to exceed 6%\") or an inflation index adjustment, the Purchaser bears the risk of the 6% being an arbitrary figure that might not reflect actual cost increases if costs are lower, or conversely, if the Supplier's costs rise faster than 6%, they have no mechanism to increase further without a separate amendment.\n    *   *Recommendation:* If the commercial intent was to allow for market fluctuations, consider adding language like \"up to 6%\" or an inflation-based formula, though this violates the instruction to keep terms exactly as given.\n*   **Lack of notice method:** The provision specifies the timing of the notice (\"at least 120 days\") but does not specify the method (e.g., \"in writing,\" \"via email,\" \"certified mail\"). If a notice is given verbally, disputes may arise later.\n    *   *Recommendation:* Add \"in writing\" to the notice requirement to ensure evidentiary clarity, though this adds a procedural requirement not explicitly requested.",
+   "stop": "stop",
+   "in": 372,
+   "out": 611,
+   "tps": 51.8,
+   "secs": 12.2,
+   "seed": 303841408,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**Renewal Provision**\n\nThis Agreement shall initially commence for a term of 48 months and shall automatically renew for successive 24-month terms unless the Purchaser provides notice of non-renewal at least 120 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Fee Increase Mechanism:** The clause states fees increase by 6% \"at the start of each renewal term.\" This creates a compounding effect where the base for the next 6% increase is the *already increased* fee from the previous term (e.g., Term 2 is 112% of Term 1; Term 3 is 119.04% of Term 1). If the commercial intent was a flat 6% add-on to the original contract price or a simple 6% annualized rate applied differently, this specific wording will cause the total cost to escalate faster than intended.\n*   **Definition of \"Fees\":** The term \"Fees\" is broad and undefined in this context. In a Master Services Agreement, \"Fees\" could ambiguously include taxes, third-party pass-throughs, or optional add-ons that may not be subject to the same escalation logic as the core service fees.\n*   **Notice Delivery Method:** The clause specifies the timing of the notice (\"at least 120 days before\") but does not specify the required method of delivery (e.g., certified mail, email, registered agent). Without this, the Purchaser might argue the notice was valid even if it was sent via an untracked method that was lost or arrived late, potentially leading to a dispute over whether the renewal was successfully stopped.",
+   "stop": "stop",
+   "in": 372,
+   "out": 370,
+   "tps": 51.4,
+   "secs": 7.6,
+   "seed": 2668087567,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "This Agreement shall initially remain in effect for a term of 48 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Purchaser provides notice of non-renewal at least 120 days before the current term ends. At the start of each renewal term, the Fees shall increase by 6%.\n\n**Notes for reviewer**\n*   **Risk:** The 6% annual fee increase is a significant escalation that compounds over time (approx. 82% over 4 years, or 132% over 8 years if renewed twice). This may impact the Purchaser's long-term budgeting.\n*   **Recommendation:** I would recommend adding a \"cap on the increase\" (e.g., \"Fees shall increase by 6% at the start of each renewal term, not to exceed [X]% in any single term\") to protect the Purchaser from inflation spikes or arbitrary hikes beyond the stated 6%.\n*   **Risk:** The clause lacks a specific reminder obligation. If the Purchaser misses the 120-day deadline due to administrative error, they are bound for another full 24 months.\n*   **Recommendation:** I would recommend adding a \"reminder obligation\" (e.g., \"The Purchaser acknowledges that it is responsible for monitoring the term end date and ensuring timely notice\") to shift the burden of compliance clearly to the Purchaser and potentially limit liability for missed notices.",
+   "stop": "stop",
+   "in": 372,
+   "out": 309,
+   "tps": 52.3,
+   "secs": 6.3,
+   "seed": 808072452,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**Renewal Provision**\n\nThe initial term of this Agreement shall be 48 months. Upon expiration of the initial term, this Agreement shall automatically renew for successive 24-month terms unless the Purchaser provides notice at least 120 days before the end of the current term. At the start of each renewal term, the Fees shall increase by 6%.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding unilateral termination:** The provision allows the Purchaser to stop the renewal with a 120-day notice, but it does not grant the Supplier the same right to terminate early. This creates an imbalance where the Supplier is locked in for the full term (potentially the entire 144 months if no notice is given) while the Purchaser can exit with 120 days' notice.\n    *   *Recommendation:* Make the termination right mutual by adding \"or the Supplier provides notice at least 120 days before the end of the current term.\"\n*   **Risk regarding fee increase timing:** The clause states fees increase \"at the start of each renewal term.\" In practice, suppliers often prefer increases to take effect at the end of the current term or pro-rata over the renewal period to match the billing cycle. An increase at the start of the new term means the Supplier must collect the increased amount immediately upon renewal, which might cause cash flow timing issues if the current term hasn't been fully billed.\n    *   *Recommendation:* Consider changing the timing to \"at the end of the current term\" or \"commencing with the first renewal term\" depending on your billing cycles, though strictly adhering to the request keeps it at the start of the renewal term.\n*   **Missing cap on increase:** A fixed 6% increase every 24 months (totaling 20% over the 4-year cycle) is significant. Without a cap (e.g., \"not to exceed 6%\") or an inflation index adjustment, the Purchaser bears the risk of the 6% being an arbitrary figure that might not reflect actual cost increases if costs are lower, or conversely, if the Supplier's costs rise faster than 6%, they have no mechanism to increase further without a separate amendment.\n    *   *Recommendation:* If the commercial intent was to allow for market fluctuations, consider adding language like \"up to 6%\" or an inflation-based formula, though this violates the instruction to keep terms exactly as given.\n*   **Lack of notice method:** The provision specifies the timing of the notice (\"at least 120 days\") but does not specify the method (e.g., \"in writing,\" \"via email,\" \"certified mail\"). If a notice is given verbally, disputes may arise later.\n    *   *Recommendation:* Add \"in writing\" to the notice requirement to ensure evidentiary clarity, though this adds a procedural requirement not explicitly requested.",
+ "final_stop": "stop"
+}

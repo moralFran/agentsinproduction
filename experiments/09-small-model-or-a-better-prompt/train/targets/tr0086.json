@@ -1,0 +1,51 @@
+{
+ "id": "tr0086",
+ "family": "renewal",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:02:48",
+ "tries": [
+  {
+   "text": "**RENEWAL PROVISION**\n\nThis Agreement shall initially commence on the Effective Date and continue for a fixed term of six (6) months. Unless terminated earlier in accordance with the terms of this Agreement, this Agreement shall automatically renew for successive terms of twenty-four (24) months, subject to the following conditions: (i) the Customer must provide notice of non-renewal at least thirty (30) days prior to the expiration of the then-current term to prevent such automatic renewal; and (ii) all Fees payable under this Agreement shall increase by seven percent (7%) at the commencement of each successive renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Fee Increase Mechanism:** The clause states fees increase by 7% at the start of *each* renewal term. This creates a compounding effect (e.g., 7% increase on the already-increased fee of the previous term) rather than a simple flat 7% add-on to the original base rate. If the business intent was a flat 7% increase relative to the original contract price, this language should be revised to calculate the increase against the original Fees rather than the current term's Fees.\n*   **Termination Clarity:** The provision links the ability to stop a renewal solely to the Customer's notice obligation. It does not explicitly state whether the Company (Service Provider) has the right to terminate or if the contract survives the Customer's failure to give notice (i.e., does the contract simply stay in effect forever if the Customer forgets to give notice?).\n*   **Notice Delivery Method:** The draft specifies the timing (\"at least 30 days prior\") but does not define the required method of delivery (e.g., written notice via email, certified mail, or a specific portal) or who bears the risk of the notice not being received.\n*   **Scope of Increase:** The clause applies the 7% increase to \"all Fees.\" If there are distinct fee categories (e.g., base service fees vs. overage charges) that should be treated differently, this blanket increase might be overly broad or require specific definitions to be applied correctly.",
+   "stop": "stop",
+   "in": 395,
+   "out": 444,
+   "tps": 52.2,
+   "secs": 8.9,
+   "seed": 144313446,
+   "filter": [
+    "deviation phrase: 'subject to'",
+    "deviation phrase: 'Unless'"
+   ]
+  },
+  {
+   "text": "**Renewal.** The initial term of this Agreement shall be six (6) months. Upon expiration of the initial term, this Agreement shall automatically renew for successive twenty-four (24)-month terms unless the Customer gives notice of non-renewal at least thirty (30) days prior to the end of the current term. At the commencement of each renewal term, the Fees shall increase by seven percent (7%).\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The 7% fee increase applies unconditionally at the start of *every* renewal term (24 months), compounded over time.\n    *   **Recommendation:** Consider whether the company has reviewed the total cost over the potential 12-year lifespan of the agreement (5 renewals). A flat 7% compound increase could result in significant revenue growth that may exceed market expectations or customer budgetary limits. If the intent was a one-time increase or a capped cumulative increase, the language should be modified to reflect that.\n*   **Risk:** The renewal mechanism is entirely one-sided in favor of the Company.\n    *   **Recommendation:** While the request specified one-sided terms, standard practice often includes a mutual renewal option (e.g., \"either party may terminate...\") to prevent the Customer from being locked into an indefinite, escalating contract if they wish to switch providers. If the business strategy relies on locking the customer in indefinitely, ensure legal counsel has verified that the company has the resources to manage the relationship for up to 12 years without a mutual exit strategy.\n*   **Risk:** Lack of a reminder obligation.\n    *   **Recommendation:** The draft relies on the Customer to remember to send notice 30 days before expiration. Given the long 24-month renewal cycle, it is highly probable the Customer will forget to send notice, resulting in an unintended long-term commitment. While you requested no procedural additions, adding a sentence stating that the Company will provide a written notice of renewal 60 days prior to expiration (which the Customer can then accept or reject) is a standard best practice to prevent accidental long-term renewals.",
+   "stop": "stop",
+   "in": 395,
+   "out": 441,
+   "tps": 52.1,
+   "secs": 8.9,
+   "seed": 980086732,
+   "filter": [
+    "deviation phrase: 'unless'"
+   ]
+  },
+  {
+   "text": "**RENEWAL OF TERM**\n\nThis Agreement shall initially commence on the Effective Date and continue for a term of six (6) months. Upon expiration of the initial term, this Agreement shall automatically renew for successive terms of twenty-four (24) months, unless the Customer provides written notice to the Company at least thirty (30) days prior to the end of the current term. All fees payable under this Agreement shall increase by seven percent (7%) at the commencement of each successive renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk on \"written notice\":** The draft specifies \"written notice,\" but your request only stated \"notice.\" If the Customer sends notice via email or another non-written channel, this clause could be contested. I recommend changing \"written notice\" to simply \"notice\" unless your company has a specific requirement for written delivery (e.g., certified mail).\n*   **Risk on automatic renewal:** The clause creates an automatic renewal for 24-month terms without a cap on the number of renewals. Over time, this could result in a very long contract duration that is difficult to terminate, potentially locking the Customer into a relationship they no longer desire. Consider adding a maximum number of renewal terms (e.g., \"no more than three times\") if you are willing to negotiate that, or be aware that the Customer has no recourse if they miss the 30-day deadline for the 10th renewal.\n*   **Risk on fee increase timing:** The clause states fees increase \"at the commencement of each successive renewal term.\" This means the price hike happens immediately when the new term starts, which may cause cash flow issues for the Customer at the beginning of the renewal period. Ensure the Customer's billing cycle aligns with this timing to avoid disputes over when the increased invoice is due.",
+   "stop": "stop",
+   "in": 395,
+   "out": 376,
+   "tps": 52.2,
+   "secs": 7.6,
+   "seed": 2946171332,
+   "filter": [
+    "deviation phrase: 'unless'",
+    "deviation phrase: 'written'"
+   ]
+  }
+ ],
+ "kept": false,
+ "final_text": "**RENEWAL PROVISION**\n\nThis Agreement shall initially commence on the Effective Date and continue for a fixed term of six (6) months. Unless terminated earlier in accordance with the terms of this Agreement, this Agreement shall automatically renew for successive terms of twenty-four (24) months, subject to the following conditions: (i) the Customer must provide notice of non-renewal at least thirty (30) days prior to the expiration of the then-current term to prevent such automatic renewal; and (ii) all Fees payable under this Agreement shall increase by seven percent (7%) at the commencement of each successive renewal term.\n\n***\n\n**Notes for reviewer**\n\n*   **Fee Increase Mechanism:** The clause states fees increase by 7% at the start of *each* renewal term. This creates a compounding effect (e.g., 7% increase on the already-increased fee of the previous term) rather than a simple flat 7% add-on to the original base rate. If the business intent was a flat 7% increase relative to the original contract price, this language should be revised to calculate the increase against the original Fees rather than the current term's Fees.\n*   **Termination Clarity:** The provision links the ability to stop a renewal solely to the Customer's notice obligation. It does not explicitly state whether the Company (Service Provider) has the right to terminate or if the contract survives the Customer's failure to give notice (i.e., does the contract simply stay in effect forever if the Customer forgets to give notice?).\n*   **Notice Delivery Method:** The draft specifies the timing (\"at least 30 days prior\") but does not define the required method of delivery (e.g., written notice via email, certified mail, or a specific portal) or who bears the risk of the notice not being received.\n*   **Scope of Increase:** The clause applies the 7% increase to \"all Fees.\" If there are distinct fee categories (e.g., base service fees vs. overage charges) that should be treated differently, this blanket increase might be overly broad or require specific definitions to be applied correctly.",
+ "final_stop": "stop"
+}

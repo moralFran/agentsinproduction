@@ -1,0 +1,23 @@
+{
+ "id": "tr0111",
+ "family": "service levels",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:08:55",
+ "tries": [
+  {
+   "text": "**SERVICE LEVEL**\n\nCarrier shall maintain a monthly availability target of 99%. If the monthly availability is below 99% but at least 97%, Shipper shall receive a credit equal to 15% of that month's fee. If the monthly availability is below 97%, Shipper shall receive a credit equal to 30% of that month's fee. Credits must be claimed within 30 days after month end. Credits are Shipper's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Termination Rights:** The current draft provides no mechanism for the Shipper to terminate the agreement if the Carrier fails to meet availability targets or fails to provide credits. Repeated failures could lead to continued service without recourse. I recommend adding a termination right (e.g., after a specific number of consecutive months or cumulative credits exceeding a threshold).\n*   **Sole Remedy Scope:** The clause states credits are the \"sole remedy for unavailability.\" This is broad and could potentially preclude claims for damages resulting from unavailability that exceed the credit amount (e.g., business interruption losses far higher than the monthly fee). Consider qualifying this to be the \"sole remedy for non-performance\" or adding language that the credit does not limit other rights to enforce performance or seek damages for willful misconduct.\n*   **Calculation Methodology:** The draft does not define how \"monthly availability\" is calculated (e.g., is it uptime percentage, mean time between failures, or availability by service type?). Ambiguity here could lead to disputes over whether the 99% or 97% threshold was met.\n*   **Definition of \"Month\":** The draft references \"month end\" but does not define whether a month is calendar-based or billing-cycle-based. If billing cycles do not align with calendar months, the 30-day claim window could be problematic.\n*   **Credit Application:** The draft states the Shipper gets a credit but does not specify how the credit is applied (e.g., applied to future invoices, refund check, or account balance). This can create confusion regarding the timing and method of the Shipper receiving the value.",
+   "stop": "stop",
+   "in": 418,
+   "out": 450,
+   "tps": 51.9,
+   "secs": 9.1,
+   "seed": 3033274401,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**SERVICE LEVEL**\n\nCarrier shall maintain a monthly availability target of 99%. If the monthly availability is below 99% but at least 97%, Shipper shall receive a credit equal to 15% of that month's fee. If the monthly availability is below 97%, Shipper shall receive a credit equal to 30% of that month's fee. Credits must be claimed within 30 days after month end. Credits are Shipper's sole remedy for unavailability.\n\n**Notes for reviewer**\n*   **Termination Rights:** The current draft provides no mechanism for the Shipper to terminate the agreement if the Carrier fails to meet availability targets or fails to provide credits. Repeated failures could lead to continued service without recourse. I recommend adding a termination right (e.g., after a specific number of consecutive months or cumulative credits exceeding a threshold).\n*   **Sole Remedy Scope:** The clause states credits are the \"sole remedy for unavailability.\" This is broad and could potentially preclude claims for damages resulting from unavailability that exceed the credit amount (e.g., business interruption losses far higher than the monthly fee). Consider qualifying this to be the \"sole remedy for non-performance\" or adding language that the credit does not limit other rights to enforce performance or seek damages for willful misconduct.\n*   **Calculation Methodology:** The draft does not define how \"monthly availability\" is calculated (e.g., is it uptime percentage, mean time between failures, or availability by service type?). Ambiguity here could lead to disputes over whether the 99% or 97% threshold was met.\n*   **Definition of \"Month\":** The draft references \"month end\" but does not define whether a month is calendar-based or billing-cycle-based. If billing cycles do not align with calendar months, the 30-day claim window could be problematic.\n*   **Credit Application:** The draft states the Shipper gets a credit but does not specify how the credit is applied (e.g., applied to future invoices, refund check, or account balance). This can create confusion regarding the timing and method of the Shipper receiving the value.",
+ "final_stop": "stop"
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "leg_force_majeure_asymmetric",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:23:27",
+ "calls": [
+  {
+   "text": "**FORCE MAJEURE**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strictly one-sided force majeure provision. The Vendor is protected from *all* performance delays indefinitely, while the Customer bears absolute liability for payment obligations regardless of any force majeure event. This could lead to disputes regarding the fairness of the contract under principles of good faith or unconscionability, and may be unenforceable in certain jurisdictions as unconscionable or contrary to public policy.\n*   **Recommendation:** Consider adding language that limits the Vendor's protection to \"unavoidable\" or \"force majeure\" events, or conversely, ensuring the Customer bears \"force majeure\" events as well, or drafting the clause so that the force majeure event must be \"reasonable\" to be relied upon. Alternatively, consider removing the \"indefinitely\" language from the Vendor's protection entirely to ensure enforceability.",
+   "stop": "stop",
+   "in": 159,
+   "out": 213,
+   "tps": 43.9,
+   "secs": 5.1,
+   "seed": 407350575
+  }
+ ],
+ "final_text": "**FORCE MAJEURE**\n\nForce majeure events excuse Vendor's performance delays indefinitely. Customer's payment obligations are never excused by force majeure.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause creates a strictly one-sided force majeure provision. The Vendor is protected from *all* performance delays indefinitely, while the Customer bears absolute liability for payment obligations regardless of any force majeure event. This could lead to disputes regarding the fairness of the contract under principles of good faith or unconscionability, and may be unenforceable in certain jurisdictions as unconscionable or contrary to public policy.\n*   **Recommendation:** Consider adding language that limits the Vendor's protection to \"unavoidable\" or \"force majeure\" events, or conversely, ensuring the Customer bears \"force majeure\" events as well, or drafting the clause so that the force majeure event must be \"reasonable\" to be relied upon. Alternatively, consider removing the \"indefinitely\" language from the Vendor's protection entirely to ensure enforceability.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.1,
+ "revised": false
+}

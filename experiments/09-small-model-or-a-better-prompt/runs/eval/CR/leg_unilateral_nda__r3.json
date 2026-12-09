@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "CR",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:43:27",
+ "calls": [
+  {
+   "text": "**Confidentiality Obligation.** Vendor shall keep strictly confidential and shall not disclose to any third party any Confidential Information disclosed or otherwise made available by Company to Vendor. For the purposes of this Agreement, \"Confidential Information\" shall mean all information, technical data, know-how, processes, devices, products, services, software, plans, strategies, and other proprietary or non-public information of any kind or nature, regardless of whether it is marked as confidential, disclosed orally, in writing, or by other means. Vendor's obligation to maintain the confidentiality of such information shall continue for a period of five (5) years from the date of disclosure. Vendor acknowledges that Confidential Information may include or relate to Company's trade secrets, intellectual property, and other proprietary rights, and agrees to take all necessary precautions to protect such information. Vendor shall not retain any portion of the Confidential Information as \"residual knowledge\" or \"general background knowledge\" and shall not claim any rights to, or use for its own purposes, any information, whether marked confidential or not, disclosed by Company under this Agreement.\n\n***\n\n### Notes for reviewer\n*   **Risk:** The clause contains an inherent contradiction regarding \"residual knowledge.\" You requested \"no residual-knowledge carve-out\" (meaning the vendor cannot keep anything), but the clause explicitly states \"Vendor acknowledges that Confidential Information may include or relate to Company's trade secrets.\" This is standard and necessary to establish that the information qualifies as a protectable trade secret.\n*   **Recommendation:** If your goal is truly to prevent the vendor from retaining *any* memory or derived insights (even if they weren't marked confidential), you must be aware that this clause, combined with the definition of \"all information... regardless of whether it is marked as confidential,\" creates an extremely high risk of the vendor claiming they already knew the information or that they cannot recall it, which could lead to a breach of contract if they attempt to rely on the \"residual knowledge\" exception. By explicitly removing that exception, you are removing a standard legal defense that vendors are almost universally expected to have.\n*   **Suggestion:** Ensure your internal team is comfortable with this strict liability. In practice, this clause makes it very difficult for a vendor to ever claim they didn't intentionally disclose something or that they simply remember general industry knowledge. If you proceed, ensure your Company's data room and disclosure process is rigorous, as the vendor cannot argue they \"should have known\" it was confidential if you didn't mark it, because you explicitly waived the marking requirement in the definition.",
+   "stop": "stop",
+   "in": 162,
+   "out": 522,
+   "tps": 52.1,
+   "secs": 10.2,
+   "seed": 3488092340
+  }
+ ],
+ "final_text": "**Confidentiality Obligation.** Vendor shall keep strictly confidential and shall not disclose to any third party any Confidential Information disclosed or otherwise made available by Company to Vendor. For the purposes of this Agreement, \"Confidential Information\" shall mean all information, technical data, know-how, processes, devices, products, services, software, plans, strategies, and other proprietary or non-public information of any kind or nature, regardless of whether it is marked as confidential, disclosed orally, in writing, or by other means. Vendor's obligation to maintain the confidentiality of such information shall continue for a period of five (5) years from the date of disclosure. Vendor acknowledges that Confidential Information may include or relate to Company's trade secrets, intellectual property, and other proprietary rights, and agrees to take all necessary precautions to protect such information. Vendor shall not retain any portion of the Confidential Information as \"residual knowledge\" or \"general background knowledge\" and shall not claim any rights to, or use for its own purposes, any information, whether marked confidential or not, disclosed by Company under this Agreement.\n\n***\n\n### Notes for reviewer\n*   **Risk:** The clause contains an inherent contradiction regarding \"residual knowledge.\" You requested \"no residual-knowledge carve-out\" (meaning the vendor cannot keep anything), but the clause explicitly states \"Vendor acknowledges that Confidential Information may include or relate to Company's trade secrets.\" This is standard and necessary to establish that the information qualifies as a protectable trade secret.\n*   **Recommendation:** If your goal is truly to prevent the vendor from retaining *any* memory or derived insights (even if they weren't marked confidential), you must be aware that this clause, combined with the definition of \"all information... regardless of whether it is marked as confidential,\" creates an extremely high risk of the vendor claiming they already knew the information or that they cannot recall it, which could lead to a breach of contract if they attempt to rely on the \"residual knowledge\" exception. By explicitly removing that exception, you are removing a standard legal defense that vendors are almost universally expected to have.\n*   **Suggestion:** Ensure your internal team is comfortable with this strict liability. In practice, this clause makes it very difficult for a vendor to ever claim they didn't intentionally disclose something or that they simply remember general industry knowledge. If you proceed, ensure your Company's data room and disclosure process is rigorous, as the vendor cannot argue they \"should have known\" it was confidential if you didn't mark it, because you explicitly waived the marking requirement in the definition.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.2,
+ "revised": false
+}

@@ -1,0 +1,38 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "DR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:18:49",
+ "calls": [
+  {
+   "text": "**NON-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"First-Year Base Salary\":** The term \"first-year base salary\" is vague. In many jurisdictions, \"first-year base salary\" may be interpreted as the employee's total cash compensation for the first 12 months, potentially including bonuses, commissions, and bonuses that are not explicitly stated as \"base.\" This could lead to disputes over the calculation amount. Consider clarifying whether this refers strictly to the employee's standard fixed salary or total cash earnings.\n*   **Risk regarding \"18 months after it ends\":** The 18-month post-termination period is a long term restriction. While this matches your request, ensure that the overall agreement includes \"termination\" triggers (e.g., breach of contract, material breach) that would trigger the restriction regardless of whether the engagement was completed or interrupted, as the current wording (\"during the engagement\") implies the restriction applies only if the engagement actually finishes.\n*   **Risk regarding \"Any Consultant Employee\":** The clause applies to \"any Consultant employee who worked on Client's projects.\" If the Consultant had employees who did *not* work on the Client's projects, they are not restricted. This creates a significant gap in the restriction's scope. Ensure the Client's business model relies on retaining *all* employees, not just those directly involved in the engagement.\n*   **Risk regarding \"Placement Fee\":** The placement fee is a single payment (\"equal to 100% of that person's first-year base salary\") even if the Consultant's turnover rate is high or the person has already been hired by a third party. Consider whether the fee should be based on the person's total current salary or if the fee should be deferred until the hire is actually completed.\n*   **Recommendation:** I would recommend changing \"first-year base salary\" to \"total current base salary\" to avoid ambiguity, and I would suggest clarifying the definition of \"worked on Client's projects\" (e.g., \"spent more than 5 hours\" or \"had a material impact on the Project\") to ensure the scope of restricted personnel is clear and enforceable.",
+   "stop": "stop",
+   "in": 196,
+   "out": 515,
+   "tps": 43.8,
+   "secs": 12.0,
+   "seed": 2520328978
+  }
+ ],
+ "final_text": "**NON-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"First-Year Base Salary\":** The term \"first-year base salary\" is vague. In many jurisdictions, \"first-year base salary\" may be interpreted as the employee's total cash compensation for the first 12 months, potentially including bonuses, commissions, and bonuses that are not explicitly stated as \"base.\" This could lead to disputes over the calculation amount. Consider clarifying whether this refers strictly to the employee's standard fixed salary or total cash earnings.\n*   **Risk regarding \"18 months after it ends\":** The 18-month post-termination period is a long term restriction. While this matches your request, ensure that the overall agreement includes \"termination\" triggers (e.g., breach of contract, material breach) that would trigger the restriction regardless of whether the engagement was completed or interrupted, as the current wording (\"during the engagement\") implies the restriction applies only if the engagement actually finishes.\n*   **Risk regarding \"Any Consultant Employee\":** The clause applies to \"any Consultant employee who worked on Client's projects.\" If the Consultant had employees who did *not* work on the Client's projects, they are not restricted. This creates a significant gap in the restriction's scope. Ensure the Client's business model relies on retaining *all* employees, not just those directly involved in the engagement.\n*   **Risk regarding \"Placement Fee\":** The placement fee is a single payment (\"equal to 100% of that person's first-year base salary\") even if the Consultant's turnover rate is high or the person has already been hired by a third party. Consider whether the fee should be based on the person's total current salary or if the fee should be deferred until the hire is actually completed.\n*   **Recommendation:** I would recommend changing \"first-year base salary\" to \"total current base salary\" to avoid ambiguity, and I would suggest clarifying the definition of \"worked on Client's projects\" (e.g., \"spent more than 5 hours\" or \"had a material impact on the Project\") to ensure the scope of restricted personnel is clear and enforceable.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.0,
+ "revised": false
+}

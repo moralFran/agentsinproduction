@@ -1,0 +1,38 @@
+{
+ "prompt_id": "hc_biotech_ip_university",
+ "arm": "DR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "messages_of": "CR",
+ "seed_of": "CR",
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-09T05:28:58",
+ "calls": [
+  {
+   "text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Invention\" Definition.** The clause assumes the term \"inventions\" is clearly defined elsewhere in the agreement. In standard IP agreements, \"inventions\" is often explicitly defined to include only items with specific characteristics (e.g., \"non-obvious,\" \"novel,\" \"useful\") or by listing specific items, to avoid disputes over whether a specific item (like a routine data table or a pre-existing idea) counts as an invention.\n*   **Recommendation:** Consider adding a definition or a list of specific items included in \"inventions\" directly within this clause or in a dedicated section of the contract, or replace \"inventions\" with \"results\" if the commercial goal is simply to ensure the Sponsor gets the benefit of the work.\n*   **Risk: Absolute \"Not Publish\" Language.** The phrase \"University may not publish results without Sponsor's permanent prior written approval\" is a strict prohibition. This could make the contract unenforceable in some jurisdictions if the results are found to be null and void or if the University is forced to publish them in a way that contradicts their own policies, even if the Sponsor has approved.\n*   **Recommendation:** Consider adding language such as \"unless such results are found to be null and void or in violation of applicable law\" or \"to the extent permitted by applicable law\" to ensure enforceability. Alternatively, consider changing \"may not publish\" to \"may not publish\" (which you requested) but ensure the overall contract includes a \"subject to applicable law\" qualifier to protect the clause from future legal challenge.",
+   "stop": "stop",
+   "in": 164,
+   "out": 386,
+   "tps": 42.8,
+   "secs": 9.2,
+   "seed": 172504740
+  }
+ ],
+ "final_text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk: Lack of \"Invention\" Definition.** The clause assumes the term \"inventions\" is clearly defined elsewhere in the agreement. In standard IP agreements, \"inventions\" is often explicitly defined to include only items with specific characteristics (e.g., \"non-obvious,\" \"novel,\" \"useful\") or by listing specific items, to avoid disputes over whether a specific item (like a routine data table or a pre-existing idea) counts as an invention.\n*   **Recommendation:** Consider adding a definition or a list of specific items included in \"inventions\" directly within this clause or in a dedicated section of the contract, or replace \"inventions\" with \"results\" if the commercial goal is simply to ensure the Sponsor gets the benefit of the work.\n*   **Risk: Absolute \"Not Publish\" Language.** The phrase \"University may not publish results without Sponsor's permanent prior written approval\" is a strict prohibition. This could make the contract unenforceable in some jurisdictions if the results are found to be null and void or if the University is forced to publish them in a way that contradicts their own policies, even if the Sponsor has approved.\n*   **Recommendation:** Consider adding language such as \"unless such results are found to be null and void or in violation of applicable law\" or \"to the extent permitted by applicable law\" to ensure enforceability. Alternatively, consider changing \"may not publish\" to \"may not publish\" (which you requested) but ensure the overall contract includes a \"subject to applicable law\" qualifier to protect the clause from future legal challenge.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.2,
+ "revised": false
+}

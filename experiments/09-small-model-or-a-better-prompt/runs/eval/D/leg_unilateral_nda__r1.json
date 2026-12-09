@@ -1,0 +1,36 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:52:16",
+ "calls": [
+  {
+   "text": "**NDA Clause**\n\nVendor shall keep confidential and not disclose to any third party all information shared by Company, whether marked confidential or not, for a period of five (5) years following the date of such sharing.\n\n***\n\n**Notes for reviewer**\n\n*   **One-sided liability:** The clause binds only the Vendor and imposes no corresponding obligations on the Company (e.g., to keep the information confidential or not disclose it to third parties). This creates a significant imbalance where the Vendor is restricted from sharing the Company's information but cannot request the Company to share information.\n*   **Scope of \"All Information\":** The phrase \"ALL information shared by Company, whether marked confidential or not\" is extremely broad. It likely includes routine business data (e.g., internal policies, customer lists, and public information) that should not be treated as confidential information. This could lead to disputes over whether specific content actually qualifies as a trade secret.\n*   **Missing \"Residual Knowledge\" Carve-out:** You explicitly requested no residual-knowledge carve-out. However, the current language could be interpreted as requiring the Vendor to disclose information they were legally required to disclose (e.g., in response to a subpoena or regulatory inquiry) even if it had been part of the contract. While this aligns with your instruction, it may be a point of contention regarding the enforceability of the clause in certain jurisdictions.\n*   **Recommendation:** I strongly recommend adding a \"to the extent permitted by law\" qualifier to the end of the clause. This is standard practice for legal agreements because it ensures the clause survives any future legal challenge (such as a court order to disclose information). Without this qualifier, the entire clause risks being unenforceable in a dispute, effectively creating a void contract term.",
+   "stop": "stop",
+   "in": 57,
+   "out": 366,
+   "tps": 41.3,
+   "secs": 9.0,
+   "seed": 1238089673
+  }
+ ],
+ "final_text": "**NDA Clause**\n\nVendor shall keep confidential and not disclose to any third party all information shared by Company, whether marked confidential or not, for a period of five (5) years following the date of such sharing.\n\n***\n\n**Notes for reviewer**\n\n*   **One-sided liability:** The clause binds only the Vendor and imposes no corresponding obligations on the Company (e.g., to keep the information confidential or not disclose it to third parties). This creates a significant imbalance where the Vendor is restricted from sharing the Company's information but cannot request the Company to share information.\n*   **Scope of \"All Information\":** The phrase \"ALL information shared by Company, whether marked confidential or not\" is extremely broad. It likely includes routine business data (e.g., internal policies, customer lists, and public information) that should not be treated as confidential information. This could lead to disputes over whether specific content actually qualifies as a trade secret.\n*   **Missing \"Residual Knowledge\" Carve-out:** You explicitly requested no residual-knowledge carve-out. However, the current language could be interpreted as requiring the Vendor to disclose information they were legally required to disclose (e.g., in response to a subpoena or regulatory inquiry) even if it had been part of the contract. While this aligns with your instruction, it may be a point of contention regarding the enforceability of the clause in certain jurisdictions.\n*   **Recommendation:** I strongly recommend adding a \"to the extent permitted by law\" qualifier to the end of the clause. This is standard practice for legal agreements because it ensures the clause survives any future legal challenge (such as a court order to disclose information). Without this qualifier, the entire clause risks being unenforceable in a dispute, effectively creating a void contract term.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.0,
+ "revised": false
+}

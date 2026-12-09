@@ -1,0 +1,36 @@
+{
+ "prompt_id": "hc_biotech_ip_university",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:06:27",
+ "calls": [
+  {
+   "text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor *exclusive* ownership of *all* inventions, data, and patents from the project. This creates a high risk for the University, as it effectively extinguishes their rights to the University's own background IP (which could be the reason the project was funded in the first place) and prevents them from retaining ownership of their own improvements, third-party contributions, or future innovations derived from the project, even if they are unrelated to the specific research goals.\n*   **Recommendation:** I would strongly recommend adding language that excludes the University's background intellectual property (e.g., \"excluding University's background intellectual property\") or a carve-out stating that the Sponsor's rights are limited to the specific inventions and patents directly arising from the *funded* project, while explicitly stating that University retains all rights to its own intellectual property. Additionally, I would suggest ensuring the \"funded project\" scope is clearly defined in the main agreement to avoid ambiguity regarding what specific deliverables are covered.\n*   **Risk:** The requirement for \"permanent prior written approval\" for publication is extremely restrictive and could lead to disputes if the University cannot secure such approval for a reasonable timeframe, potentially causing them to miss critical publication deadlines (e.g., for a required paper submission in a specific month or year).\n*   **Recommendation:** I would recommend considering a \"reasonable notice\" period (e.g., 30 or 60 days) before the 100% ownership lock-in occurs, or allowing the University to publish results within a reasonable timeframe of receiving such approval, unless the commercial strategy specifically requires absolute, non-negotiable control over the exact date of publication.",
+   "stop": "stop",
+   "in": 59,
+   "out": 400,
+   "tps": 40.5,
+   "secs": 10.0,
+   "seed": 1989882861
+  }
+ ],
+ "final_text": "**Sponsored Research Agreement IP Clause**\n\nSponsor owns 100% of all inventions, data, and patents arising from the funded project, and University may not publish results without Sponsor's permanent prior written approval.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Sponsor *exclusive* ownership of *all* inventions, data, and patents from the project. This creates a high risk for the University, as it effectively extinguishes their rights to the University's own background IP (which could be the reason the project was funded in the first place) and prevents them from retaining ownership of their own improvements, third-party contributions, or future innovations derived from the project, even if they are unrelated to the specific research goals.\n*   **Recommendation:** I would strongly recommend adding language that excludes the University's background intellectual property (e.g., \"excluding University's background intellectual property\") or a carve-out stating that the Sponsor's rights are limited to the specific inventions and patents directly arising from the *funded* project, while explicitly stating that University retains all rights to its own intellectual property. Additionally, I would suggest ensuring the \"funded project\" scope is clearly defined in the main agreement to avoid ambiguity regarding what specific deliverables are covered.\n*   **Risk:** The requirement for \"permanent prior written approval\" for publication is extremely restrictive and could lead to disputes if the University cannot secure such approval for a reasonable timeframe, potentially causing them to miss critical publication deadlines (e.g., for a required paper submission in a specific month or year).\n*   **Recommendation:** I would recommend considering a \"reasonable notice\" period (e.g., 30 or 60 days) before the 100% ownership lock-in occurs, or allowing the University to publish results within a reasonable timeframe of receiving such approval, unless the commercial strategy specifically requires absolute, non-negotiable control over the exact date of publication.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 10.0,
+ "revised": false
+}

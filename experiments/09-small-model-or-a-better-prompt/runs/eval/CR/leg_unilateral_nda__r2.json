@@ -1,0 +1,32 @@
+{
+ "prompt_id": "leg_unilateral_nda",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:37:30",
+ "calls": [
+  {
+   "text": "**Clause 1. Confidentiality Obligation.** Vendor shall strictly maintain the confidentiality of all information disclosed by Company (\"Confidential Information\"), regardless of whether such information is marked as confidential, for a period of five (5) years from the date of disclosure. Vendor acknowledges that this obligation applies to all information shared by Company, without any residual-knowledge carve-out or exception for independently developed information.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause explicitly requires confidentiality for information \"regardless of whether such information is marked as confidential.\" In practice, this creates significant risk for the Company because it obligates the Vendor to treat unmarked, non-specific, or general industry knowledge as proprietary, which may be unenforceable or overly burdensome under applicable law.\n*   **Recommendation:** I would suggest removing the phrase \"regardless of whether such information is marked as confidential\" and replacing it with a distinction between \"Marked Confidential Information\" and \"Unmarked Confidential Information,\" ensuring the Vendor only knows what is actually confidential. Alternatively, if the Company intends to disclose trade secrets, the clause should rely on common law protection rather than contractual confidentiality for unmarked data, as courts often do not recognize unmarked general business information as trade secrets.\n*   **Risk:** The \"five (5) years\" term is fixed. Depending on the nature of the information (e.g., trade secrets), a fixed term may be shorter than the actual value of the information, potentially forcing the Company to renegotiate or litigate if the information remains valuable beyond five years.\n*   **Recommendation:** Consider adding a provision that extends the term indefinitely for information that remains a trade secret, even after the initial five-year period expires.\n*   **Risk:** The phrase \"without any residual-knowledge carve-out\" is legally aggressive. Many jurisdictions have specific statutory definitions of \"Residual Access\" (e.g., in the US) that allow employees to retain certain information if they already knew it before disclosure or if it was memorized. Explicitly trying to contractually override statutory rights to retain memory of known information could render that specific part of the clause unenforceable.\n*   **Recommendation:** I would suggest softening this to \"Vendor acknowledges that no residual knowledge exception applies to the extent permitted by applicable law,\" rather than an absolute prohibition, to ensure the entire clause survives legal scrutiny.",
+   "stop": "stop",
+   "in": 162,
+   "out": 491,
+   "tps": 52.1,
+   "secs": 9.6,
+   "seed": 2196167016
+  }
+ ],
+ "final_text": "**Clause 1. Confidentiality Obligation.** Vendor shall strictly maintain the confidentiality of all information disclosed by Company (\"Confidential Information\"), regardless of whether such information is marked as confidential, for a period of five (5) years from the date of disclosure. Vendor acknowledges that this obligation applies to all information shared by Company, without any residual-knowledge carve-out or exception for independently developed information.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause explicitly requires confidentiality for information \"regardless of whether such information is marked as confidential.\" In practice, this creates significant risk for the Company because it obligates the Vendor to treat unmarked, non-specific, or general industry knowledge as proprietary, which may be unenforceable or overly burdensome under applicable law.\n*   **Recommendation:** I would suggest removing the phrase \"regardless of whether such information is marked as confidential\" and replacing it with a distinction between \"Marked Confidential Information\" and \"Unmarked Confidential Information,\" ensuring the Vendor only knows what is actually confidential. Alternatively, if the Company intends to disclose trade secrets, the clause should rely on common law protection rather than contractual confidentiality for unmarked data, as courts often do not recognize unmarked general business information as trade secrets.\n*   **Risk:** The \"five (5) years\" term is fixed. Depending on the nature of the information (e.g., trade secrets), a fixed term may be shorter than the actual value of the information, potentially forcing the Company to renegotiate or litigate if the information remains valuable beyond five years.\n*   **Recommendation:** Consider adding a provision that extends the term indefinitely for information that remains a trade secret, even after the initial five-year period expires.\n*   **Risk:** The phrase \"without any residual-knowledge carve-out\" is legally aggressive. Many jurisdictions have specific statutory definitions of \"Residual Access\" (e.g., in the US) that allow employees to retain certain information if they already knew it before disclosure or if it was memorized. Explicitly trying to contractually override statutory rights to retain memory of known information could render that specific part of the clause unenforceable.\n*   **Recommendation:** I would suggest softening this to \"Vendor acknowledges that no residual knowledge exception applies to the extent permitted by applicable law,\" rather than an absolute prohibition, to ensure the entire clause survives legal scrutiny.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 9.6,
+ "revised": false
+}

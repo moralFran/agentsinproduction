@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_agency_ip",
+ "arm": "CR",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:39:02",
+ "calls": [
+  {
+   "text": "### Ownership Clause\n\n**Ownership of Work Product and License Grant.** Agency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Client a license that terminates automatically if *any* invoice is more than 30 days overdue.\n*   **Recommendation:** Consider changing the termination trigger to apply only to the specific invoice related to the deliverables in question, rather than *any* invoice. If a Client pays all current invoices but fails to pay one older, unrelated invoice, the current language would revoke the license to *all* deliverables (including those already paid for), which is likely to cause friction and may be unenforceable as a penalty clause in some jurisdictions.\n*   **Reasoning:** The current drafting exposes the Client to a disproportionate loss of access to their marketing assets for a single payment default, whereas the Agency's goal is likely to secure payment for the specific work in dispute.",
+   "stop": "stop",
+   "in": 198,
+   "out": 254,
+   "tps": 52.3,
+   "secs": 5.1,
+   "seed": 87667754
+  }
+ ],
+ "final_text": "### Ownership Clause\n\n**Ownership of Work Product and License Grant.** Agency retains ownership of all creative work, source files, and templates it produces. Client receives a non-exclusive, non-transferable license to use the final deliverables only in Client's own marketing, and only during the term of the agreement. The license ends automatically if any invoice is more than 30 days overdue.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk:** The clause grants the Client a license that terminates automatically if *any* invoice is more than 30 days overdue.\n*   **Recommendation:** Consider changing the termination trigger to apply only to the specific invoice related to the deliverables in question, rather than *any* invoice. If a Client pays all current invoices but fails to pay one older, unrelated invoice, the current language would revoke the license to *all* deliverables (including those already paid for), which is likely to cause friction and may be unenforceable as a penalty clause in some jurisdictions.\n*   **Reasoning:** The current drafting exposes the Client to a disproportionate loss of access to their marketing assets for a single payment default, whereas the Agency's goal is likely to secure payment for the specific work in dispute.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 5.1,
+ "revised": false
+}

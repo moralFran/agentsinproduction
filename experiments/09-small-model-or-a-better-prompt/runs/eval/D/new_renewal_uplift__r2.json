@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_renewal_uplift",
+ "arm": "D",
+ "rep": 2,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:53:57",
+ "calls": [
+  {
+   "text": "**Renew**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Initial Term\":** The clause states \"Initial Term is 12 months\" but does not define what constitutes the \"Initial Term\" versus \"Renewal Term\" or \"Term\" within the document (e.g., whether the entire agreement is \"Initial Term\" or if the first 12 months are \"Initial Term\" and the rest are \"Renewal Term\"). This creates ambiguity regarding the start date of the 12-month duration.\n*   **Definition of \"Prior Term\":** The phrase \"fees for the prior term\" is slightly awkward and could lead to disputes over whether it refers to the previous term's fee amount or the fee amount at the time of the current term.\n*   **Successor Liability/Enforceability:** The clause imposes a continuous fee increase on the \"prior term\" without a defined \"prior term\" definition in the contract. If the \"Initial Term\" is considered the entire contract duration, this clause attempts to increase fees for a period that may not yet exist or has already expired, which could make the contract unenforceable in some jurisdictions.\n*   **Definition of \"Fees\":** The clause mentions \"fees\" but does not define the specific services or products covered by the fee structure, which could lead to disputes regarding what services are actually included.\n*   **Recommendation:** Consider adding a definition of \"Initial Term\" and \"Renewal Term\" (e.g., \"The Initial Term shall commence on [Start Date] and continue for an initial period of 12 months. Upon expiration or termination of the Initial Term, the Agreement shall automatically renew for successive 12-month terms...\"). Additionally, consider clarifying that \"Fees for each renewal term\" are defined as the \"Fees for the Initial Term\" or \"Fees for the Initial Term plus 9%,\" to ensure consistency and avoid calculation errors.",
+   "stop": "stop",
+   "in": 89,
+   "out": 474,
+   "tps": 40.6,
+   "secs": 11.9,
+   "seed": 1699391736
+  }
+ ],
+ "final_text": "**Renew**\n\nThe Initial Term is 12 months and then renews automatically for successive 12-month terms unless either party gives notice of non-renewal at least 90 days before the end of the current term. Fees for each renewal term increase by 9% over the fees for the prior term.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Initial Term\":** The clause states \"Initial Term is 12 months\" but does not define what constitutes the \"Initial Term\" versus \"Renewal Term\" or \"Term\" within the document (e.g., whether the entire agreement is \"Initial Term\" or if the first 12 months are \"Initial Term\" and the rest are \"Renewal Term\"). This creates ambiguity regarding the start date of the 12-month duration.\n*   **Definition of \"Prior Term\":** The phrase \"fees for the prior term\" is slightly awkward and could lead to disputes over whether it refers to the previous term's fee amount or the fee amount at the time of the current term.\n*   **Successor Liability/Enforceability:** The clause imposes a continuous fee increase on the \"prior term\" without a defined \"prior term\" definition in the contract. If the \"Initial Term\" is considered the entire contract duration, this clause attempts to increase fees for a period that may not yet exist or has already expired, which could make the contract unenforceable in some jurisdictions.\n*   **Definition of \"Fees\":** The clause mentions \"fees\" but does not define the specific services or products covered by the fee structure, which could lead to disputes regarding what services are actually included.\n*   **Recommendation:** Consider adding a definition of \"Initial Term\" and \"Renewal Term\" (e.g., \"The Initial Term shall commence on [Start Date] and continue for an initial period of 12 months. Upon expiration or termination of the Initial Term, the Agreement shall automatically renew for successive 12-month terms...\"). Additionally, consider clarifying that \"Fees for each renewal term\" are defined as the \"Fees for the Initial Term\" or \"Fees for the Initial Term plus 9%,\" to ensure consistency and avoid calculation errors.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 11.9,
+ "revised": false
+}

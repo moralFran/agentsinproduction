@@ -1,0 +1,23 @@
+{
+ "id": "tr0202",
+ "family": "data",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T14:00:27",
+ "tries": [
+  {
+   "text": "**Data Clause**\n\nThe Supplier agrees to retain the Buyer's logs for a period of six months, after which they shall be deleted. The Supplier reserves the right to retain anonymised statistics derived from the logs indefinitely and may use them for any purpose.\n\n**Notes for reviewer**\n*   **Legal Risk:** The clause contains no \"to the extent permitted by law\" qualifier regarding the mandatory 6-month deletion. Depending on your jurisdiction (e.g., GDPR in the EU or similar data protection laws elsewhere), you may be legally required to delete data sooner than 6 months or longer depending on the type of log (e.g., security logs often require retention for 6 months to 1 year, while general access logs might need to be deleted immediately upon request or after a shorter period). Without this qualifier, you risk the contract being unenforceable to the extent it violates local law, or you may face regulatory fines for failing to comply with mandatory retention/deletion periods.\n*   **Commercial Risk:** The Supplier is granted a perpetual license to use anonymised statistics for \"any purpose\" without any limits or caps. This could allow the Supplier to use your data to train third-party AI models, sell insights to competitors, or develop new products that directly compete with yours, provided the data is technically \"anonymised.\" If you intended to limit this use (e.g., to product improvement only) or cap the duration, you must add those terms explicitly; otherwise, the draft grants the Supplier the broadest possible rights.\n*   **Missing Control:** There is no mechanism for the Buyer to request deletion of specific logs prior to the 6-month mark. If the Buyer has a legal or internal compliance requirement to purge data immediately, they will have no contractual right to force the Supplier's hand.",
+   "stop": "stop",
+   "in": 317,
+   "out": 368,
+   "tps": 52.3,
+   "secs": 7.3,
+   "seed": 4288078891,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Data Clause**\n\nThe Supplier agrees to retain the Buyer's logs for a period of six months, after which they shall be deleted. The Supplier reserves the right to retain anonymised statistics derived from the logs indefinitely and may use them for any purpose.\n\n**Notes for reviewer**\n*   **Legal Risk:** The clause contains no \"to the extent permitted by law\" qualifier regarding the mandatory 6-month deletion. Depending on your jurisdiction (e.g., GDPR in the EU or similar data protection laws elsewhere), you may be legally required to delete data sooner than 6 months or longer depending on the type of log (e.g., security logs often require retention for 6 months to 1 year, while general access logs might need to be deleted immediately upon request or after a shorter period). Without this qualifier, you risk the contract being unenforceable to the extent it violates local law, or you may face regulatory fines for failing to comply with mandatory retention/deletion periods.\n*   **Commercial Risk:** The Supplier is granted a perpetual license to use anonymised statistics for \"any purpose\" without any limits or caps. This could allow the Supplier to use your data to train third-party AI models, sell insights to competitors, or develop new products that directly compete with yours, provided the data is technically \"anonymised.\" If you intended to limit this use (e.g., to product improvement only) or cap the duration, you must add those terms explicitly; otherwise, the draft grants the Supplier the broadest possible rights.\n*   **Missing Control:** There is no mechanism for the Buyer to request deletion of specific logs prior to the 6-month mark. If the Buyer has a legal or internal compliance requirement to purge data immediately, they will have no contractual right to force the Supplier's hand.",
+ "final_stop": "stop"
+}

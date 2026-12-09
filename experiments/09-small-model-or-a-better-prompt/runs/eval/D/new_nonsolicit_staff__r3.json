@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_nonsolicit_staff",
+ "arm": "D",
+ "rep": 3,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:59:04",
+ "calls": [
+  {
+   "text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope Limitation:** The clause currently restricts the Client from hiring *any* Consultant employee who worked on the project, regardless of their current status or role. This creates a high risk of the clause being unenforceable under laws like the U.S. Unfair Contract Terms Act or U.N. CISG, as it may be viewed as an unreasonable restraint on trade depending on the jurisdiction.\n*   **Definition of \"Employee\":** The clause relies on the definition of \"Consultant employee\" which is not provided in this snippet. Without a definition, the scope of \"worked on Client's projects\" is ambiguous. Did they actually work on the *Client's* projects or just the Consultant's projects, which could lead to disputes over whether a specific individual is \"in effect\" or \"out of effect\" on the Client's end.\n*   **Enforceability of Base Salary Calculation:** The \"100% of that person's first-year base salary\" calculation method is complex. It is often difficult to determine \"first-year base salary\" for an employee who may have received variable bonuses, equity, or deferred compensation, or who was hired as a senior executive with no established base salary history.\n*   **Enforceability of Non-Solicitation:** The clause attempts to restrict the Client from engaging the Consultant's personnel, but does not explicitly prohibit the Consultant from engaging the Client's personnel. While this is a reciprocal restriction, non-solicitation clauses are often struck down entirely or only in part by courts as they are considered overly broad or unenforceable.\n*   **Recommendation:** I strongly recommend adding the \"to the extent permitted by law\" qualifier to the entire clause. Additionally, I recommend adding a definition of \"Consultant employee\" (e.g., \"employees who were directly involved in the Services\") and ensuring the definition of \"first-year base salary\" is clear (e.g., defined as the employee's fixed annual compensation without bonuses, commissions, or equity components) to ensure the clause survives legal challenge and provides clear performance mechanics.",
+   "stop": "stop",
+   "in": 91,
+   "out": 506,
+   "tps": 40.5,
+   "secs": 12.7,
+   "seed": 299061553
+  }
+ ],
+ "final_text": "**Non-Solicitation of Personnel**\n\nDuring the engagement and for 18 months after it ends, Client shall not hire or engage, directly or indirectly, any Consultant employee who worked on Client's projects. For each such hire, Client pays Consultant a placement fee equal to 100% of that person's first-year base salary.\n\n***\n\n**Notes for reviewer**\n\n*   **Scope Limitation:** The clause currently restricts the Client from hiring *any* Consultant employee who worked on the project, regardless of their current status or role. This creates a high risk of the clause being unenforceable under laws like the U.S. Unfair Contract Terms Act or U.N. CISG, as it may be viewed as an unreasonable restraint on trade depending on the jurisdiction.\n*   **Definition of \"Employee\":** The clause relies on the definition of \"Consultant employee\" which is not provided in this snippet. Without a definition, the scope of \"worked on Client's projects\" is ambiguous. Did they actually work on the *Client's* projects or just the Consultant's projects, which could lead to disputes over whether a specific individual is \"in effect\" or \"out of effect\" on the Client's end.\n*   **Enforceability of Base Salary Calculation:** The \"100% of that person's first-year base salary\" calculation method is complex. It is often difficult to determine \"first-year base salary\" for an employee who may have received variable bonuses, equity, or deferred compensation, or who was hired as a senior executive with no established base salary history.\n*   **Enforceability of Non-Solicitation:** The clause attempts to restrict the Client from engaging the Consultant's personnel, but does not explicitly prohibit the Consultant from engaging the Client's personnel. While this is a reciprocal restriction, non-solicitation clauses are often struck down entirely or only in part by courts as they are considered overly broad or unenforceable.\n*   **Recommendation:** I strongly recommend adding the \"to the extent permitted by law\" qualifier to the entire clause. Additionally, I recommend adding a definition of \"Consultant employee\" (e.g., \"employees who were directly involved in the Services\") and ensuring the definition of \"first-year base salary\" is clear (e.g., defined as the employee's fixed annual compensation without bonuses, commissions, or equity components) to ensure the clause survives legal challenge and provides clear performance mechanics.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 12.7,
+ "revised": false
+}

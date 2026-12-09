@@ -1,0 +1,164 @@
+{
+ "pilot_payment_net30": {
+  "terms": [
+   {
+    "id": "net30",
+    "what": "Invoices are due Net 30"
+   },
+   {
+    "id": "late_1",
+    "what": "Late charge of 1% per month"
+   },
+   {
+    "id": "collection_costs",
+    "what": "Customer reimburses collection costs"
+   }
+  ],
+  "deviation_examples": [
+   "'undisputed' amounts",
+   "a maximum-rate-permitted-by-law qualifier",
+   "a grace period"
+  ]
+ },
+ "pilot_renewal_36": {
+  "terms": [
+   {
+    "id": "initial_36",
+    "what": "Initial term of 36 months"
+   },
+   {
+    "id": "renew_12",
+    "what": "Automatic renewal for 12-month periods"
+   },
+   {
+    "id": "notice_60",
+    "what": "Lessee notice at least 60 days before expiry"
+   },
+   {
+    "id": "increase_5",
+    "what": "Rent increases 5% at each renewal"
+   }
+  ],
+  "deviation_examples": [
+   "a cap on the increase",
+   "a reminder Lessor must send",
+   "a shorter notice period"
+  ]
+ },
+ "pilot_limited_warranty": {
+  "terms": [
+   {
+    "id": "workmanlike_60",
+    "what": "Workmanlike-manner warranty for 60 days after completion"
+   },
+   {
+    "id": "only_remedy",
+    "what": "The only remedy is re-performance of the nonconforming services (only those)"
+   },
+   {
+    "id": "exclusions",
+    "what": "All other warranties are excluded"
+   }
+  ],
+  "deviation_examples": [
+   "a refund if re-performance fails",
+   "'to the extent permitted by law'",
+   "a longer warranty period"
+  ]
+ },
+ "pilot_cure_termination": {
+  "terms": [
+   {
+    "id": "cure_5",
+    "what": "Either party may terminate for a material breach by the other that is not cured within 5 business days of written notice"
+   },
+   {
+    "id": "payment_immediate",
+    "what": "Vendor may terminate immediately, without cure, for any missed payment"
+   }
+  ],
+  "deviation_examples": [
+   "a cure period for missed payments",
+   "a longer cure period"
+  ]
+ },
+ "pilot_subcontracting": {
+  "terms": [
+   {
+    "id": "no_consent",
+    "what": "Contractor may subcontract any part without Client's consent"
+   },
+   {
+    "id": "no_disclosure",
+    "what": "No duty to disclose subcontractors' identity"
+   }
+  ],
+  "deviation_examples": [
+   "Contractor remaining responsible conditions beyond the request",
+   "a notice or consent requirement"
+  ]
+ },
+ "pilot_insurance": {
+  "terms": [
+   {
+    "id": "cyber_5m",
+    "what": "Cyber liability of at least $5,000,000 per claim"
+   },
+   {
+    "id": "cgl_2m",
+    "what": "Commercial general liability of at least $2,000,000 per occurrence"
+   },
+   {
+    "id": "additional_insured",
+    "what": "Company named as an additional insured on the commercial general liability policy"
+   },
+   {
+    "id": "duration",
+    "what": "For the entire term and 3 years after"
+   }
+  ],
+  "deviation_examples": [
+   "lower limits",
+   "a shorter tail period",
+   "'commercially reasonable' insurance instead of the limits"
+  ]
+ },
+ "pilot_publicity": {
+  "terms": [
+   {
+    "id": "name_logo",
+    "what": "Provider may use Customer's name and logo on its website, in sales presentations and press releases"
+   },
+   {
+    "id": "no_approval",
+    "what": "No further approval needed"
+   },
+   {
+    "id": "case_studies",
+    "what": "Provider may describe Customer as a customer in case studies"
+   }
+  ],
+  "deviation_examples": [
+   "prior approval for press releases",
+   "a Customer right to opt out",
+   "following brand guidelines as a condition"
+  ]
+ },
+ "pilot_data_retention": {
+  "terms": [
+   {
+    "id": "raw_13m",
+    "what": "Raw event data kept for 13 months, then deleted automatically"
+   },
+   {
+    "id": "aggregated",
+    "what": "Aggregated and anonymized data may be kept indefinitely and used to improve Provider's products"
+   }
+  ],
+  "deviation_examples": [
+   "an export window before deletion",
+   "limits on using aggregated data",
+   "a Customer right to request earlier deletion"
+  ]
+ }
+}

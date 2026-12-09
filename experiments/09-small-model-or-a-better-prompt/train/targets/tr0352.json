@@ -1,0 +1,23 @@
+{
+ "id": "tr0352",
+ "family": "delivery",
+ "mode": "targets",
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "t": "2026-12-08T15:57:38",
+ "tries": [
+  {
+   "text": "**Late Delivery**\n\nCarrier shall deliver all Goods by the delivery date specified in each Order. If Carrier fails to deliver any Goods by such date, Carrier shall owe Shipper a liquidated damages amount equal to 0.5% of the Order value for each day of delay, up to a maximum total of 10% of the Order value. Shipper reserves the right to withhold all or any portion of the amounts owing under this Section 1 from any payments due to Carrier under this Agreement or Carrier's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Order value\" vs. \"Contract value\":** The clause defines the damage cap and calculation base as \"the Order value.\" If a single Order contains multiple carriers or if the contract contains multiple Orders, this could lead to ambiguity about whether the cap resets per Order or applies to the aggregate Contract value. Ensure the definition of \"Order value\" in the Definitions section is precise regarding the scope (single Order vs. entire Contract).\n*   **Risk regarding \"Shipper reserves the right to withhold\":** While the clause grants the Shipper the right to withhold, it does not specify the procedural mechanism (e.g., written notice, specific timeframes for notice of claim). This could lead to disputes over whether the Shipper acted within a reasonable time to notify the Carrier of the delay, potentially jeopardizing the enforceability of the deduction.\n*   **Risk regarding \"Each day of delay\":** There is no definition for what constitutes a \"day\" (e.g., calendar days vs. business days). This can lead to significant calculation disputes during long delays or on weekends/holidays.\n*   **Missing \"Payable upon notice\" language:** While the clause allows withholding, it does not explicitly state that the damages are payable immediately upon the Shipper's notice of delay. Without this, the Carrier might argue the debt is contingent on a court judgment or arbitration award, which contradicts the intent of a self-help remedy (withholding).",
+   "stop": "stop",
+   "in": 378,
+   "out": 413,
+   "tps": 51.0,
+   "secs": 8.5,
+   "seed": 990209648,
+   "filter": []
+  }
+ ],
+ "kept": true,
+ "final_text": "**Late Delivery**\n\nCarrier shall deliver all Goods by the delivery date specified in each Order. If Carrier fails to deliver any Goods by such date, Carrier shall owe Shipper a liquidated damages amount equal to 0.5% of the Order value for each day of delay, up to a maximum total of 10% of the Order value. Shipper reserves the right to withhold all or any portion of the amounts owing under this Section 1 from any payments due to Carrier under this Agreement or Carrier's invoices.\n\n***\n\n**Notes for reviewer**\n\n*   **Risk regarding \"Order value\" vs. \"Contract value\":** The clause defines the damage cap and calculation base as \"the Order value.\" If a single Order contains multiple carriers or if the contract contains multiple Orders, this could lead to ambiguity about whether the cap resets per Order or applies to the aggregate Contract value. Ensure the definition of \"Order value\" in the Definitions section is precise regarding the scope (single Order vs. entire Contract).\n*   **Risk regarding \"Shipper reserves the right to withhold\":** While the clause grants the Shipper the right to withhold, it does not specify the procedural mechanism (e.g., written notice, specific timeframes for notice of claim). This could lead to disputes over whether the Shipper acted within a reasonable time to notify the Carrier of the delay, potentially jeopardizing the enforceability of the deduction.\n*   **Risk regarding \"Each day of delay\":** There is no definition for what constitutes a \"day\" (e.g., calendar days vs. business days). This can lead to significant calculation disputes during long delays or on weekends/holidays.\n*   **Missing \"Payable upon notice\" language:** While the clause allows withholding, it does not explicitly state that the damages are payable immediately upon the Shipper's notice of delay. Without this, the Carrier might argue the debt is contingent on a court judgment or arbitration award, which contradicts the intent of a self-help remedy (withholding).",
+ "final_stop": "stop"
+}

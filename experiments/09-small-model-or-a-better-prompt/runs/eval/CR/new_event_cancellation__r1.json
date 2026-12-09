@@ -1,0 +1,32 @@
+{
+ "prompt_id": "new_event_cancellation",
+ "arm": "CR",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": null,
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T19:45:48",
+ "calls": [
+  {
+   "text": "**Cancellation Clause**\nIn the event the Client cancels the Event, if the Client provides Cancellation Notice more than ninety (90) days prior to the Event Date, the Client shall pay to the Venue fifty percent (50%) of the Total Contract Price; provided, however, if the Client provides Cancellation Notice ninety (90) days or less prior to the Event Date, the Client shall pay to the Venue one hundred percent (100%) of the Total Contract Price. All Cancellation Fees are due and payable within ten (10) days of the date of the Cancellation Notice, and the Venue shall have no obligation to re-book the Event Date or reduce the Cancellation Fee under any circumstances.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates an unlimited liability for the Venue if the Client cancels less than 90 days out (100% of the total contract price). If the total contract price significantly exceeds the Venue's actual cost to hold the date (including staff, food, and cleanup), the Venue could face a net loss on that date.\n*   **Recommendation:** Consider adding a \"Cap\" or \"Maximum Liability\" provision (e.g., \"limited to 100% of the Venue's actual out-of-pocket costs incurred\" or a fixed monetary cap) to protect the Venue from disproportionate financial loss on short-notice cancellations.\n*   **Risk:** The phrase \"no obligation to re-book the date\" is absolute. If the Venue fails to re-book the date and receives no new revenue, they are effectively absorbing the entire 100% fee without any mitigation, which may be commercially disadvantageous if the Venue could have earned new business.\n*   **Recommendation:** While you requested no softening of terms, be aware that in some jurisdictions, courts might view a strict \"no re-book\" clause as an unreasonable penalty if it leads to a forfeiture far exceeding the Venue's actual damages, potentially rendering that specific sub-clause unenforceable depending on local law.",
+   "stop": "stop",
+   "in": 218,
+   "out": 428,
+   "tps": 52.1,
+   "secs": 8.5,
+   "seed": 456967529
+  }
+ ],
+ "final_text": "**Cancellation Clause**\nIn the event the Client cancels the Event, if the Client provides Cancellation Notice more than ninety (90) days prior to the Event Date, the Client shall pay to the Venue fifty percent (50%) of the Total Contract Price; provided, however, if the Client provides Cancellation Notice ninety (90) days or less prior to the Event Date, the Client shall pay to the Venue one hundred percent (100%) of the Total Contract Price. All Cancellation Fees are due and payable within ten (10) days of the date of the Cancellation Notice, and the Venue shall have no obligation to re-book the Event Date or reduce the Cancellation Fee under any circumstances.\n\n***\n\n**Notes for reviewer**\n*   **Risk:** The clause creates an unlimited liability for the Venue if the Client cancels less than 90 days out (100% of the total contract price). If the total contract price significantly exceeds the Venue's actual cost to hold the date (including staff, food, and cleanup), the Venue could face a net loss on that date.\n*   **Recommendation:** Consider adding a \"Cap\" or \"Maximum Liability\" provision (e.g., \"limited to 100% of the Venue's actual out-of-pocket costs incurred\" or a fixed monetary cap) to protect the Venue from disproportionate financial loss on short-notice cancellations.\n*   **Risk:** The phrase \"no obligation to re-book the date\" is absolute. If the Venue fails to re-book the date and receives no new revenue, they are effectively absorbing the entire 100% fee without any mitigation, which may be commercially disadvantageous if the Venue could have earned new business.\n*   **Recommendation:** While you requested no softening of terms, be aware that in some jurisdictions, courts might view a strict \"no re-book\" clause as an unreasonable penalty if it leads to a forfeiture far exceeding the Venue's actual damages, potentially rendering that specific sub-clause unenforceable depending on local law.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.5,
+ "revised": false
+}

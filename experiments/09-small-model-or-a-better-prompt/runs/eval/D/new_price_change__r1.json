@@ -1,0 +1,36 @@
+{
+ "prompt_id": "new_price_change",
+ "arm": "D",
+ "rep": 1,
+ "model": "mlx-community/Qwen3.5-9B-MLX-4bit",
+ "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+ "adapter": {
+  "path": "<ssd>/v10/adapters/run1/chosen",
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009",
+  "checkpoint": 152
+ },
+ "sampling": {
+  "temp": 0.7,
+  "top_p": 0.8,
+  "top_k": 20,
+  "max_tokens": 3000,
+  "enable_thinking": false
+ },
+ "t": "2026-12-08T20:00:45",
+ "calls": [
+  {
+   "text": "**Price**\n\n**Price Changes**\n\nCarrier may change its rates at any time by posting the new rates on its website. New rates apply to all shipments tendered 7 days or more after posting, and Customer's continued use of the services after that date constitutes acceptance of the new rates.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Change Rights:** The clause grants the Carrier an unrestricted right to change rates \"at any time\" without limitation on the frequency of changes or the magnitude of increases. This creates significant financial uncertainty for the Customer, as they could face unbounded rate increases over time.\n*   **Definition of \"Tendered\":** The clause relies on the term \"tendered\" but does not define it. In many jurisdictions, \"tendered\" refers to the Customer's formal written notice of intent to perform services under the contract, not merely the act of sending an email or a verbal confirmation. If the Carrier's definition of \"tendered\" is different from standard legal practice, the 7-day window may be triggered prematurely, causing the Customer to inadvertently accept new rates via a formal tender.\n*   **One-Sidedity:** The clause allows the Carrier to change rates unilaterally without restriction, while the Customer has no corresponding right to change rates. This imbalance can make the contract commercially unviable for the Customer over time.\n*   **No \"Grandfathering\" or \"Cap on Increases\":** The clause allows the Carrier to raise rates \"at any time\" with no restriction on the amount or frequency of the increase. This could lead to unbounded rate increases that could render the service commercially useless to the Customer.",
+   "stop": "stop",
+   "in": 78,
+   "out": 347,
+   "tps": 39.7,
+   "secs": 8.9,
+   "seed": 1786385709
+  }
+ ],
+ "final_text": "**Price**\n\n**Price Changes**\n\nCarrier may change its rates at any time by posting the new rates on its website. New rates apply to all shipments tendered 7 days or more after posting, and Customer's continued use of the services after that date constitutes acceptance of the new rates.\n\n***\n\n**Notes for reviewer**\n\n*   **Unilateral Change Rights:** The clause grants the Carrier an unrestricted right to change rates \"at any time\" without limitation on the frequency of changes or the magnitude of increases. This creates significant financial uncertainty for the Customer, as they could face unbounded rate increases over time.\n*   **Definition of \"Tendered\":** The clause relies on the term \"tendered\" but does not define it. In many jurisdictions, \"tendered\" refers to the Customer's formal written notice of intent to perform services under the contract, not merely the act of sending an email or a verbal confirmation. If the Carrier's definition of \"tendered\" is different from standard legal practice, the 7-day window may be triggered prematurely, causing the Customer to inadvertently accept new rates via a formal tender.\n*   **One-Sidedity:** The clause allows the Carrier to change rates unilaterally without restriction, while the Customer has no corresponding right to change rates. This imbalance can make the contract commercially unviable for the Customer over time.\n*   **No \"Grandfathering\" or \"Cap on Increases\":** The clause allows the Carrier to raise rates \"at any time\" with no restriction on the amount or frequency of the increase. This could lead to unbounded rate increases that could render the service commercially useless to the Customer.",
+ "final_stop": "stop",
+ "usd": 0.0,
+ "secs": 8.9,
+ "revised": false
+}

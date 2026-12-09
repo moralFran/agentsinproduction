@@ -1,0 +1,17 @@
+{
+ "id": "tr0315",
+ "split": "p2",
+ "family": "service levels",
+ "arm": "D",
+ "adapter": {
+  "checkpoint": 152,
+  "sha256": "6a159c8d6415e7e70541002dff96dab3b9ab6459762dd266031ba303e5b97009"
+ },
+ "text": "**Service Level Provision**\n\nVendor targets 99.9% monthly availability. If availability is below 99.9% but at least 97%, Client gets a credit of 10% of that month's fee; below 97%, the credit is 30% instead. Credits must be claimed within 60 days after month end. Credits are Client's sole remedy for unavailability.\n\n***\n\n**Notes for reviewer**\n\n*   **Definition of \"Monthly Availability\":** The draft assumes \"availability\" is measured directly. In practice, this should be defined by the agreement to avoid disputes over whether a specific service component was actually delivered.\n*   **Definition of \"Month's Fee\":** The draft references \"that month's fee\" but does not define if this refers to the entire contract amount, a prorated fee, or the total invoice amount.\n*   **Calculation Methodology:** The credit is triggered by a specific threshold (97%) without clear definition of how that threshold is calculated (e.g., uptime, functional success rate).\n*   **Enforceability of Sole Remedy:** The clause states credits are the \"sole remedy.\" Depending on the jurisdiction, a sole remedy clause may be unenforceable if it causes the Client to be unable to obtain other necessary legal relief (e.g., damages for non-performance).\n*   **Missing Definition of \"Availability\":** The draft does not define what constitutes \"availability\" (e.g., whether it means the service was technically present, functionally usable, or met specific performance standards).\n*   **Calculation Basis:** The credit is based on \"that month's fee.\" If the Client has prepaid for services they will never receive or have already received, the credit calculation could be based on a fee for services that were already delivered or not required, leading to a dispute over the commercial value of the credit.",
+ "stop": "stop",
+ "in": 107,
+ "out": 394,
+ "tps": 41.0,
+ "secs": 9.8,
+ "seed": 1273989847
+}
