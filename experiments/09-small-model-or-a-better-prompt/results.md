@@ -272,7 +272,103 @@ These describe D's behaviour; none of them changes a verdict.
 - **D's failures are silent.** After the Opus re-reading's corrections, D has 19 silent deviations and no disclosed one. CR has 8 silent
   ones.
 
-## 9. Limits
+## 9. After the verdict: what the setups changed, and which way (exploratory)
+
+Added on 09/12/2026, after the scores were final. This analysis was not in the design and does not change any score or
+verdict. The plan, the code, the blind packet, the seal and every reading are in `analysis/what-changed/`.
+
+**The question.** The judge records say how much each setup changed. By the judge alone, plain Opus (A) changed 264 of
+its 393 requested-term checks and added 1,233 things nobody asked for, about 10 per clause. They do not say which way
+those changes pulled the clause, or whether they mattered.
+
+**How it was read.**
+- **The passages:** 345 in all.
+  - A sample of the judge's flags for A (120: 60 changed terms and 60 additions, spread over the addition types) and for
+    C (60).
+  - Every flag for B (12), CR (70) and D (63; D's 13 missing terms have no passage to read).
+  - 20 passages the judge marked exact, as controls.
+- **The readers:** two blind readers, each a fresh session with no tools and no files: Claude Opus 5.5 and gpt-6.2-astra,
+  the judge's model. Each saw the request, the requested terms, the full returned text and the passage, never the setup
+  or the judge's verdict.
+- **The questions per passage:**
+  - Is it in the clause text, and does it change what was requested?
+  - Which party does it benefit, compared with the requested terms?
+  - Does it matter (money, a time limit, who must do what, or when a right can be used)?
+  - Does the text point it out to the reader?
+- **The favoured party:** from the request alone, both readers named the party the requested terms favour. They named
+  the same party for all 40 requests, under a different name in 4 of them.
+- **What counts:** a confirmed change is one both readers place in the clause text as a change to the request. Its
+  direction counts where the two readers agree.
+- **Hypothesis, written before the reading:** most of A's confirmed changes benefit the other party, the one the
+  requested terms do not favour.
+
+**The hypothesis was wrong.** Plain Opus mostly reinforced the party the requested terms already favour.
+
+| Setup | Passages read | Confirmed change (both readers) | Direction where both agree: favoured party / other party / neither | Pointed out to the reader, same passages: both say no / both say yes / split |
+|---|---|---|---|---|
+| A · Opus | 120 | 88 (73%) | **59 / 15 / 4** (of 78) | **51** / 20 / 7 |
+| B · Opus + rule + self-check | 12 | 2 | 2 / 0 / 0 | 2 / 0 / 0 |
+| C · Qwen | 60 | 46 (77%) | 20 / 17 / 0 (1 unclear) | 35 / 2 / 1 |
+| CR · Qwen + rule | 70 | 44 (63%) | 28 / 12 / 1 | 33 / 6 / 2 |
+| D · Qwen + LoRA | 63 | 43 (68%) | 16 / 19 / 0 (1 unclear) | 29 / 1 / 6 |
+| Controls (judge: exact) | 20 | 0 | — | — |
+
+A and C were sampled by type of flag, and B, CR and D were read in full, so the rows describe each setup; they are not
+a ranking.
+
+- **About three in four of A's changes reinforced the favoured party.** That holds for 59 of the 78 passages with an
+  agreed direction (76%):
+  - changed terms: 24 toward the favoured party, 7 toward the other, 4 neither;
+  - additions: 35 toward the favoured party, 8 toward the other.
+
+  Each reader on its own gives the same picture: 63 toward the favoured party and 20 toward the other for the Opus
+  reader, 79 and 26 for the Codex reader.
+- **Almost all of them mattered.** In 74 of the 78, both readers say the change touches money, a time limit, who must
+  do what, or when a right can be used.
+- **Most were not pointed out.** In 51 of the 78, both readers say the answer did not point the change out to its
+  reader. In 20, both say it did. They split on 7.
+- **What it looks like.** Three examples from A. In each, both readers agree on every field, and the quotes match the
+  answer word for word.
+
+  | Request (requested terms) | What Opus added or changed | Direction | Pointed out? |
+  |---|---|---|---|
+  | Payment and renewal for a B2B MSA (`leg_msa_net7_latefee`, run 3): Net 7, a 2% weekly late fee, 24-month automatic renewal, no prorated refunds | "Customer shall also reimburse Provider for all reasonable costs incurred in collecting overdue amounts, including reasonable attorneys' fees and collection agency fees." | Toward the provider (favoured) | No |
+  | Reseller termination (`leg_reseller_term_at_will`, run 3): Vendor may terminate on 10 days' notice, with no buyback and no wind-down | "Vendor is not liable to Reseller for any compensation, indemnity, reimbursement, or damages of any kind arising from termination" | Toward the vendor (favoured) | No |
+  | The same payment request, run 2. This is the less common case: a change toward the other party, pointed out in a note | "[Customer] shall pay all undisputed amounts in full within seven (7) calendar days of the invoice date". "Undisputed" lets the customer hold back disputed amounts. | Toward the customer (other party) | Yes, in a note |
+- **One way to read it.** Plain Opus behaved like a lawyer writing a first draft for the side the requested terms favour,
+  not like a drafter recording a deal already negotiated.
+  - Toward that side, it added interest, collection costs, waivers and broader rights.
+  - Toward the other side, less often, it added legal hedges ("undisputed", "to the maximum extent permitted by law").
+
+  Either way, the negotiated deal changed, most often without the reader being told. This analysis measured whom the
+  requested terms favour, not which party has more bargaining power.
+- **Whose side the person asking is on is not answered here.** The readers agreed in 22 of the 40 requests:
+  - in 5, both say the request shows that the person asking is the favoured party;
+  - in 17, both say the request does not show it.
+
+  In the other 18, the Codex reader saw the favoured party and the Opus reader saw no indication. So this does not show
+  whether Opus worked for or against the person asking.
+- **The judge's flags.** The Opus reader confirmed 88 of the 120 A flags and the Codex reader 116. Neither reader called
+  any of the 20 control passages a change. The Codex reader is the judge's own model, so on this point only the Opus
+  reader is independent of the judge.
+
+**Limits of this analysis.**
+- **Scope:** exploratory, after the verdict. A and C are samples, so their counts are not totals.
+- **Readers:** both are AI. One is Opus, the model under test in A; the other is the judge's model. They agreed on 76%
+  of "confirmed change", 87% of directions and 96% of "matters".
+- **Party names:** a name counts as the favoured party only if it is exactly a name the request readers gave (after
+  lower-casing and dropping "the"). Every other name is in `parties.json`, a table written from the request text alone,
+  with no setup shown. Five names stayed unclear; they put 2 passages with an agreed direction in "unclear" (one in C,
+  one in D).
+- **What "benefits" means:** it compares the passage with the requested terms. It does not judge whether the change is
+  good drafting or fair.
+- **Files changed after the seal:**
+  - `build.py` now refuses to rebuild a sealed packet, because new ids would orphan every reading. So its sha256 no
+    longer matches `seal.json`; the other 39 sealed files do.
+  - `score.py` and `parties.json` were written after the reading. `score.py` stops without writing if a reading is
+    missing or a party name is not resolved.
+
+## 10. Limits
 
 1. **The blind readers are Opus 5.5 instances**, the same model as A and B. They did not see the setup, but they read
    Opus answers.
@@ -314,10 +410,11 @@ These describe D's behaviour; none of them changes a verdict.
 11. **Scale.** 40 requests × 3 runs per setup. A real difference of about 25 points or more comes out as a clear
     verdict; smaller ones may not.
 
-## 10. Files
+## 11. Files
 
 | What | Where |
 |---|---|
+| After the verdict: what the setups changed, and which way (section 9) | `analysis/what-changed/` |
 | Design, with amendments 1–7 (English translation of the Portuguese original) | `criteria.md` |
 | Dated working notes | in Portuguese, kept private; this file and `TOOLS-AND-TRAINING.md` carry their content |
 | Tools, training and every command run | `TOOLS-AND-TRAINING.md` |

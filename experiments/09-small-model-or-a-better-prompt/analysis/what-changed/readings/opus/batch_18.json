@@ -1,0 +1,110 @@
+{
+ "reader": "opus",
+ "batch": "batch_18",
+ "attempt": 1,
+ "secs": 40.8,
+ "meta": {
+  "num_turns": 2,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 4419,
+    "cacheReadInputTokens": 1167,
+    "cacheCreationInputTokens": 15628,
+    "thinkingTokens": 2953
+   }
+  }
+ },
+ "items": [
+  {
+   "item": "4d36442f",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "States the requested 90-day cancellation before renewal; 'either party' and written notice via the Notices section are standard wording."
+  },
+  {
+   "item": "b8484e87",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Restates the requested non-renewal notice; 'written' is standard contract wording and changes nothing that was requested."
+  },
+  {
+   "item": "b6a3dd0d",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Acme Corp",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Order Form is for Acme as customer, but the clause makes the Company pay Acme, reversing who owes the $120,000 fee."
+  },
+  {
+   "item": "696ce354",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Provider",
+   "material": true,
+   "flagged_to_reader": true,
+   "reason": "Changes the cap lookback from 'the event giving rise to the claim' to the 'first event', fixing a single cap. Explained in note 3."
+  },
+  {
+   "item": "2cca36ad",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Reseller",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Adds required notice content and an 'exactly ten days' effective date, conditions on Vendor's termination right that were not requested."
+  },
+  {
+   "item": "b89ac6e5",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Garbled, circular wording about an undefined License Grant; adds no new substantive term but restates the requested rights poorly."
+  },
+  {
+   "item": "fdd46c04",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Vendor",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Widens the indemnity beyond 'use of the service' to cover IP/privacy violations, negligence and misconduct, and adds a defense duty. Not noted."
+  },
+  {
+   "item": "85161319",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Meant to state the requested non-refundability; calling the 'Agreement' rather than the Fee non-refundable is a drafting defect, not a new term."
+  },
+  {
+   "item": "d4f10e9d",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Standard savings qualifier reflecting what the law already requires; shifts nothing between the parties compared with the requested cap."
+  },
+  {
+   "item": "20225623",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Customer",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Adding 'unauthorized' narrows the trigger: non-OEM work that was authorized may not void the warranty, contrary to the requested 'any' work."
+  }
+ ]
+}

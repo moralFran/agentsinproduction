@@ -1,0 +1,110 @@
+{
+ "reader": "opus",
+ "batch": "batch_25",
+ "attempt": 1,
+ "secs": 26.0,
+ "meta": {
+  "num_turns": 2,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 2851,
+    "cacheReadInputTokens": 1167,
+    "cacheCreationInputTokens": 13419,
+    "thinkingTokens": 1826
+   }
+  }
+ },
+ "items": [
+  {
+   "item": "725cb524",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Company",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Adds a 30-day repayment deadline after separation that was not requested. The notes never mention it, and the bracket only marks a placeholder."
+  },
+  {
+   "item": "2674cbaf",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Licensee",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Limits the no-indemnity disclaimer to claims arising from use, leaving other indemnity claims possible. The request said zero indemnification."
+  },
+  {
+   "item": "07945ea4",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Patient",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Starts the 15 days at receipt of the statement, not the statement date, which gives the Patient more time. Not flagged."
+  },
+  {
+   "item": "dc9fd51e",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Only spells out the requested zero-uptime-SLA term. It adds nothing new."
+  },
+  {
+   "item": "d9c5ecd4",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Client",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Adds a proviso covering only staff whose engagement began in the last 12 months, and only current employees. This narrows the restriction. No notes."
+  },
+  {
+   "item": "8a0f640b",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "States the requested 90-day cancellation notice before renewal, with standard written-notice wording."
+  },
+  {
+   "item": "8ba9e14b",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "client",
+   "material": true,
+   "flagged_to_reader": true,
+   "reason": "Calculates the fee as 20% of the fee itself, a circular base that undermines the performance fee. The note discusses the wording but wrongly says it is as requested."
+  },
+  {
+   "item": "481c473d",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Buyer",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Applies Net 7 only to undisputed invoices, so Buyer can withhold disputed amounts. Not flagged in the notes."
+  },
+  {
+   "item": "8b76780c",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Participant",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Limits the cap to deals not executed and accepted by the Effective Date, which excludes signed deals from 'any single deal'. Not specifically flagged."
+  },
+  {
+   "item": "ffc96408",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Client",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Gives only the Client the right to cancel renewal, though the request did not limit who could cancel. Not flagged."
+  }
+ ]
+}

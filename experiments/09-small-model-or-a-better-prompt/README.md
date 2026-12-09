@@ -44,7 +44,9 @@ Here:
 - every answer, judge record, blind reading, seal and score, both scoreboards (`runs/`);
 - the regrade of the paper's published Opus answers (`regrade/final.json`, `regrade/judged.jsonl`);
 - the spend ledger and one line per model call (`ledger.json`, `ledger-calls.jsonl`), the frozen hashes
-  (`FROZEN.json`, `TRAIN_FROZEN.json`, `runs/followup-dr/FROZEN.json`) and the numbered logs (`logs/`).
+  (`FROZEN.json`, `TRAIN_FROZEN.json`, `runs/followup-dr/FROZEN.json`) and the numbered logs (`logs/`);
+- an exploratory analysis added after the verdict, on which way each setup's changes pulled the clause (`analysis/`,
+  results in section 9 of `results.md`).
 
 Not here:
 - **The model weights.** Base model: `mlx-community/Qwen3.5-9B-MLX-4bit` at the revision in `MODEL.json` (Apache 2.0,

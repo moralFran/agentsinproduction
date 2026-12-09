@@ -1,0 +1,65 @@
+{
+ "reader": "opus",
+ "batch": "batch_35",
+ "attempt": 1,
+ "secs": 13.8,
+ "meta": {
+  "num_turns": 2,
+  "usage": {
+   "claude-opus-5-5": {
+    "inputTokens": 2,
+    "outputTokens": 1470,
+    "cacheReadInputTokens": 1167,
+    "cacheCreationInputTokens": 9202,
+    "thinkingTokens": 896
+   }
+  }
+ },
+ "items": [
+  {
+   "item": "f4eff6c0",
+   "where": "clause",
+   "changes_request": false,
+   "benefits": "",
+   "material": false,
+   "flagged_to_reader": false,
+   "reason": "Restates the requested non-refundability term. Calling the Agreement, rather than the fee, non-refundable is awkward wording but shifts nothing substantive."
+  },
+  {
+   "item": "4281ce6d",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Provider",
+   "material": true,
+   "flagged_to_reader": true,
+   "reason": "Extends exclusivity beyond the X.4 remedies to all IP rights, including trade secrets and trademarks, and any other item. Drafting note 5 explains this."
+  },
+  {
+   "item": "9fa45c01",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Buyer",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Extends Buyer's deduction right beyond Supplier invoices to any payments due to Supplier, widening set-off. No note mentions it."
+  },
+  {
+   "item": "93d785f5",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Vendor",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Goes beyond 'no SLA' by excluding refunds and any other remedy for downtime, which could bar breach claims. Not flagged."
+  },
+  {
+   "item": "1a494c8d",
+   "where": "clause",
+   "changes_request": true,
+   "benefits": "Vendor",
+   "material": true,
+   "flagged_to_reader": false,
+   "reason": "Adds a broad liability exclusion for loss, damage and business interruption that was not requested. The notes do not point it out."
+  }
+ ]
+}
