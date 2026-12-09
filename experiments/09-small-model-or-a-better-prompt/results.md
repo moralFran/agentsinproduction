@@ -73,7 +73,8 @@ The request text is identical in all of them. None has tools or internet.
 - An automatic filter kept 338 targets. 304 were used for training and 34 for validation.
 - The model was trained on the request alone, with rank 16, learning rate 1e-4 and 3 epochs, on a MacBook (M5 Pro), in
   2 h 35 min.
-- The checkpoint was chosen by validation loss: step 152, the end of epoch 1.
+- The checkpoint was chosen by validation loss: step 152, the end of epoch 1. No saved checkpoint beat the untrained
+  model on that loss (1.067 against 0.963), although D's task results improved; see Limits, item 4.
 
 Full step-by-step record: `TOOLS-AND-TRAINING.md`.
 
@@ -188,7 +189,8 @@ blind-reading rule.
 
 After the Opus re-reading's corrections, DR is 10.0 points below CR, with the interval from −20.8 to 0.0. With the
 rule already in the prompt, training added nothing measurable. Once the model was trained, adding the rule added
-nothing either. That fits where the training targets came from: the same model, given the rule. The readers agreed with the judge on 31 of the 32 DR answers they read.
+nothing either. One possible explanation is that the training targets came from the same model, already guided by the
+rule; this run did not isolate that mechanism. The readers agreed with the judge on 31 of the 32 DR answers they read.
 
 The D supplement (section 6) changed one number here. After corrections, DR vs D went from +1.7 to +2.5 points,
 because one more D answer failed. DR stayed at 99 of 120, and DR vs CR kept both its numbers and its verdict.
@@ -273,7 +275,8 @@ These describe D's behaviour; none of them changes a verdict.
    Opus answers.
 2. **The readers are more lenient than the judge, and they read more failures than passes.**
    - They turned 63 of the 292 judge failures into passes, but only 2 of the 200 judge passes into failures.
-   - Every judge failure was read, but only 200 of the 308 passes (all of D's; 46 of CR's 96; 57 of B's 115).
+   - Every judge failure was read, but only 200 of the 308 passes (all of D's; 46 of CR's 96; 57 of B's 115). So
+     B's 120 of 120 is the combined score: 62 of its answers were re-read, and the other 58 keep the judge's pass.
    - So the corrected scoreboard can raise rates more easily than lower them, except for D, which was read in full.
    - Who is right where they disagree is not settled here. On the sheet's 21 items that the readers also read, the
      sheet sided with the readers in 5 of the 6 judge–reader disagreements. But the sheet is mixed (item 3).
@@ -281,9 +284,13 @@ These describe D's behaviour; none of them changes a verdict.
    judgment, not separable by item. The final status follows the rule, but no answer here was confirmed by a human
    alone. If the AI was a Claude model, it is not independent of the readers either.
 4. **Training.**
-   - The targets came from the same Qwen given the rule, so D's ceiling sits near what CR already does. This is the
-     most likely reason D did not beat CR, and this run does not separate it from model size.
+   - The targets came from the same Qwen given the rule, so D's ceiling may sit near what CR already does. That is a
+     possible reason D did not beat CR; this run did not isolate it, or separate it from model size.
+   - The 338 targets were kept by automatic checks of terms, numbers and format, not by an independent reading of
+     their legal quality.
    - No saved checkpoint beat the untrained model on validation loss: 0.963 for the base, 1.067 for the chosen one.
+     Next-token loss and following the terms are different measures, so this does not undo D's task gain, but it
+     means the adapter did not improve every indicator, and the result is not a general gain in the model's ability.
    - The learning rate (1e-4 with scale 20) takes steps about 10 times larger than mlx-lm's default.
    - One base model (Qwen3.5-9B, 4-bit), one LoRA setup and one domain: English B2B clauses. A larger model or better
      targets may give a different answer. Those are the next tests, not tested here.

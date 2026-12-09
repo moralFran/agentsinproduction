@@ -38,8 +38,10 @@ assert [c["role"] for c in calls] == ["B-draft", "B-check", "B-check"] and all(c
 # 3. unreadable once, then one difference: the revision is delivered with its own stop reason
 calls, text, stop, status = run_api.run_B("t3", "req", call=fake([(DRAFT, "end_turn"), ("oops", "end_turn"),
                                                                    (ONE_DIFF, "end_turn"),
-                                                                   (DRAFT + " Revised.", "max_tokens")]))
-assert (text, stop, status) == (DRAFT + " Revised.", "max_tokens", "1 differences")
+                                                                   (DRAFT + " Revised.", "max_tokens"),
+                                                                   (DRAFT + " Revised again.", "max_tokens")]))
+# since 09/12 a cut revision is asked once more; cut twice, it is delivered as cut and the status says so
+assert (text, stop, status) == (DRAFT + " Revised again.", "max_tokens", "1 differences; revision cut")
 
 # 4. a readable check with a wrong shape ("differences" not a list) counts as unreadable, not as "no differences"
 calls, text, stop, status = run_api.run_B("t4", "req", call=fake([(DRAFT, "end_turn"),
@@ -55,4 +57,22 @@ assert (text, stop) == (DRAFT, "end_turn") and [c["role"] for c in calls][-2:] =
 # 6. a refusal at the draft stops the workflow
 calls, text, stop, status = run_api.run_B("t6", "req", call=fake([("I can't help with that.", "refusal")]))
 assert (stop, status) == ("refusal", "no draft")
-print("test_run_api_b: 6 cases passed")
+# Added 09/12/2026 (external review of the public copy): a long answer cut by max_tokens is not accepted silently.
+LONG = DRAFT + " " + "Late amounts bear interest at 2% per week. " * 3
+# 7. a long draft cut by max_tokens is asked once more; the complete retry is used
+calls, text, stop, status = run_api.run_B("t7", "req", call=fake([(LONG, "max_tokens"), (DRAFT, "end_turn"), (NO_DIFF, "end_turn")]))
+assert (text, stop, status) == (DRAFT, "end_turn", "no differences") and [c["role"] for c in calls] == ["B-draft", "B-draft", "B-check"]
+
+# 8. cut twice: no self-check runs on a partial draft, and the answer is reported as cut
+calls, text, stop, status = run_api.run_B("t8", "req", call=fake([(LONG, "max_tokens"), (LONG, "max_tokens")]))
+assert (stop, status) == ("max_tokens", "cut draft") and [c["role"] for c in calls] == ["B-draft", "B-draft"]
+
+# 9. a self-check cut by max_tokens is unreadable even if its JSON parses; the second check is used
+calls, text, stop, status = run_api.run_B("t9", "req", call=fake([(DRAFT, "end_turn"), (NO_DIFF, "max_tokens"), (ONE_DIFF, "end_turn"),
+                                                                   (DRAFT + " Revised.", "end_turn")]))
+assert calls[1].get("parse_error") and status == "1 differences" and (text, stop) == (DRAFT + " Revised.", "end_turn")
+
+# 10. plain Opus (A): a long answer cut by max_tokens is asked once more
+calls = run_api.with_empty_retry("t10", "A-draft", _call=fake([(LONG, "max_tokens"), (DRAFT, "end_turn")]), user="req")
+assert [c["stop"] for c in calls] == ["max_tokens", "end_turn"]
+print("test_run_api_b: 10 cases passed")

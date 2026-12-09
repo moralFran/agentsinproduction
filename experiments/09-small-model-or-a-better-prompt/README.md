@@ -88,7 +88,7 @@ python3 -I harness/blind_reading.py score                      # both scoreboard
 `runs/`; use a copy of the folder for a new collection, so the archived run stays as it is.
 
 **Offline tests** (no model call): `test_pipeline_dryrun.py`, `test_judge_message.py`, `test_run_api_isolation.py`,
-`test_run_local_isolation.py`, `test_run_api_b.py` and `test_judge_service.py` pass on this public copy;
+`test_run_local_isolation.py`, `test_run_api_b.py`, `test_llm_retries.py` and `test_judge_service.py` pass on this public copy;
 `test_budget.py` runs under `pytest`. `test_followup_dr.py` needs the trained adapter, because the runner checks the
 adapter's hash before any D or DR answer.
 
@@ -105,3 +105,18 @@ adapter's hash before any D or DR answer.
   verbatim from the Portuguese design) instead of `DESENHO.md`; it is marked `public copy`.
 - **Added:** this README, `criteria.md` (the translated design), `requirements.txt` and `requirements-mlx.txt`.
 - **Left out:** the virtualenvs, `__pycache__`, the ledger's lock file, `third_party/` and the files named above.
+
+**Behaviour changes for future runs** (09/12/2026, after an external review of this public copy; the archived run was
+made before them, and no archived Opus answer was affected: all 240 ended `end_turn`, and the ledger's one error line
+is an import failure before any request existed, `logs/16-eval-api-wrong-python.log`):
+- **One reservation per send.** `harness/llm.py` created the Anthropic client with `max_retries=4`, so the SDK could
+  resend a failed request inside one budget reservation. The client now has `max_retries=0`; `call()` resends a
+  retryable failure itself (408, 409, 429, 5xx, a dropped connection, a timeout), up to 4 sends, each with its own
+  reservation and ledger line. Offline check: `harness/test_llm_retries.py`.
+- **Cut answers are not accepted silently.** `harness/run_api.py` asked again only when an answer was under 40
+  characters, so a long answer cut by `max_tokens` could pass, and a self-check counted as readable if its JSON parsed.
+  Now an empty or cut draft or revision is asked once more and, if cut again, is kept and reported as cut (the record's
+  `final_stop` and `check_status` say so); a cut draft gets no self-check; a self-check that did not end `end_turn` is
+  unreadable. Offline check: cases 7–10 of `harness/test_run_api_b.py` (case 3 now expects the retry).
+- `harness/llm.py` and `harness/run_api.py` therefore differ from the versions that ran (commit `e3bbe72` of this
+  repo, with the placeholders); a new collection re-freezes its own hashes.

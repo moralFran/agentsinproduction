@@ -26,6 +26,8 @@ MODEL = "claude-opus-5-5"
 PRICE = {"input": 4.0, "write5m": 5.0, "write1h": 8.0, "read": 0.20, "output": 20.0}   # US$ per million tokens
 CAPS = {"claude": 25.0, "judge": 6.0}
 NOT_BILLED = {400, 401, 403, 404, 413, 422}
+RETRYABLE = {408, 409, 429, 500, 502, 503, 504, 529}   # resent by call(), each send with its own reservation
+SENDS = 4                                             # at most this many sends per call() (the SDK default was 4 retries)
 ROOT = pathlib.Path(__file__).resolve().parent.parent          # .../v10-specialist
 LEDGER = ROOT / "ledger.json"
 CALLS = ROOT / "ledger-calls.jsonl"
@@ -49,7 +51,10 @@ def client():
                              capture_output=True, text=True).stdout.strip()
         if not key:
             raise RuntimeError("no Anthropic key in the keychain (service 'anthropic', account 'ANTHROPIC_API_KEY')")
-        _client = anthropic.Anthropic(api_key=key, max_retries=4, timeout=900)
+        # max_retries=0 (external review of the public copy, 09/12/2026): the SDK must never resend on its own, because
+        # one reservation would then stand for several sends. call() retries itself, one reservation and one ledger
+        # line per send. The archived collection ran with max_retries=4; every Opus answer in it ended end_turn.
+        _client = anthropic.Anthropic(api_key=key, max_retries=0, timeout=900)
     return _client
 
 
@@ -119,9 +124,12 @@ def worst_case(kw):
     return (est_in * PRICE["write5m"] + kw["max_tokens"] * PRICE["output"]) / 1e6
 
 
-def call(tag, role, **kw):
-    """One Messages API call (streamed) booked to the claude bucket under `tag`. Returns the final message."""
-    kw.setdefault("model", MODEL)
+def _retryable(err):
+    return getattr(err, "status_code", None) in RETRYABLE or type(err).__name__ in ("APIConnectionError", "APITimeoutError")
+
+
+def _send(tag, role, kw, attempt):
+    """One send: its own worst-case reservation and its own ledger line. Returns (message or None, error or None)."""
     worst = worst_case(kw)
     cid = _reserve("claude", tag, role, worst)
     t0 = time.time(); msg = None; err = None
@@ -133,7 +141,7 @@ def call(tag, role, **kw):
     not_billed = getattr(err, "status_code", None) in NOT_BILLED
     usd = cost_of(msg.usage) if msg is not None else 0.0
     _settle(cid, usd, unknown=None if (msg is not None or not_billed) else repr(err))
-    rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "id": cid, "bucket": "claude", "tag": tag, "role": role,
+    rec = {"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "id": cid, "bucket": "claude", "tag": tag, "role": role, "attempt": attempt,
            "usd": round(usd, 6), "secs": round(time.time() - t0, 1), "error": repr(err)[:300] if err else None,
            "unreconciled_worst": round(worst, 6) if (msg is None and not not_billed) else None}
     if msg is not None:
@@ -142,9 +150,21 @@ def call(tag, role, **kw):
                     "cw": getattr(u, "cache_creation_input_tokens", 0), "cr": getattr(u, "cache_read_input_tokens", 0)})
     with open(CALLS, "a") as f:
         f.write(json.dumps(rec) + "\n")
-    if err:
-        raise err
-    return msg
+    return msg, err
+
+
+def call(tag, role, **kw):
+    """One Messages API call (streamed) booked to the claude bucket under `tag`. Returns the final message.
+    A send that fails with a retryable error (RETRYABLE, a dropped connection, a timeout) is sent again, up to SENDS
+    sends, each with a new reservation and ledger line; a send whose cost is unknown stays unreconciled."""
+    kw.setdefault("model", MODEL)
+    for attempt in range(1, SENDS + 1):
+        msg, err = _send(tag, role, kw, attempt)
+        if err is None:
+            return msg
+        if isinstance(err, KeyboardInterrupt) or not _retryable(err) or attempt == SENDS:
+            raise err
+        time.sleep(min(60, 2 ** attempt))
 
 
 # --- the judge: Gemini on Vertex AI (the channel's GCP project), booked in the "judge" bucket ------------------------

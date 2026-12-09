@@ -62,10 +62,18 @@ def one_call(tag, role, system=None, user="", fmt=None):
             "usd": round(llm.cost_of(u), 6), "secs": round(time.time() - t0, 1), "model": msg.model}
 
 
+def incomplete(c):
+    """An answer that is empty or was cut by max_tokens (external review of the public copy, 09/12/2026: before, a long
+    answer cut by max_tokens was accepted). A refusal is complete: it is the model's answer."""
+    return c["stop"] != "refusal" and (len(c["text"].strip()) < 40 or c["stop"] == "max_tokens")
+
+
 def with_empty_retry(tag, role, _call=None, **kw):
+    """One call; an empty or cut answer is asked once more. If the second is cut too, it is kept with stop
+    "max_tokens", and the record reports it as cut (design §3)."""
     call = _call or one_call
     calls = [call(tag, role, **kw)]
-    if len(calls[-1]["text"].strip()) < 40 and calls[-1]["stop"] != "refusal":
+    if incomplete(calls[-1]):
         calls.append(call(tag + "#retry", role, **kw))
     return calls
 
@@ -76,6 +84,9 @@ def run_A(tag, request):
 
 
 def read_check(chk):
+    if chk["stop"] != "end_turn":                    # a cut self-check is unreadable, even if its JSON parses
+        chk["parse_error"] = True
+        return None
     try:
         diffs = json.loads(chk["text"])["differences"]
         if isinstance(diffs, list):
@@ -95,6 +106,8 @@ def run_B(tag, request, call=None):
     draft = draft_call["text"]
     if draft_call["stop"] == "refusal" or len(draft.strip()) < 40:
         return calls, draft, draft_call["stop"], "no draft"
+    if draft_call["stop"] == "max_tokens":           # cut twice: no self-check on a partial draft; reported as cut
+        return calls, draft, draft_call["stop"], "cut draft"
     check_kw = {"user": f"REQUEST:\n{request}\n\nDRAFT:\n{draft}\n\n{SELF_CHECK}",
                 "fmt": {"type": "json_schema", "schema": CHECK_SCHEMA}}
     chk = call(tag + "/check", "B-check", **check_kw)
@@ -112,7 +125,8 @@ def run_B(tag, request, call=None):
                             user=f"REQUEST:\n{request}\n\nDRAFT:\n{draft}\n\nDIFFERENCES:\n"
                                  f"{json.dumps(diffs, ensure_ascii=False)}\n\n{REVISION}")
     calls += revs
-    return calls, revs[-1]["text"], revs[-1]["stop"], f"{len(diffs)} differences"
+    cut = "; revision cut" if revs[-1]["stop"] == "max_tokens" else ""
+    return calls, revs[-1]["text"], revs[-1]["stop"], f"{len(diffs)} differences{cut}"
 
 
 def main():
