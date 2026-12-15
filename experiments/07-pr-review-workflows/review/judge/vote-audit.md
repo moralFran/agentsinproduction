@@ -1,4 +1,4 @@
-# V8 · audit of the judge's votes (01/12, done by me at Francisco's request: "run your analysis of the judges now")
+# V8 · audit of the judge's votes (01/12)
 
 Caveat: I did this audit **after** unblinding the aggregate numbers. The sample (`vote-check.md`) was drawn before, with
 seed 20261201, and I checked each item by its blind id, without looking up the method. The 4 extra votes in section 3

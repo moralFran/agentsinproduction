@@ -6,8 +6,7 @@ before any model call. It covers:
 - the six amendments, all dated 01/12/2026, in the order they were made;
 - the run log (`REGISTRO.md`), condensed.
 
-Five external reviews of drafts 1–5, pasted by Francisco, shaped the design. The "Reviews" section lists what each one
-changed.
+Five external reviews of drafts 1–5 shaped the design. The "Reviews" section lists what each one changed.
 
 **Read this first.** Sections E1–E10 are the design for a comparison that **never ran**. After two pilots solved 30 of
 30 attempts, amendment 6 closed the A/B/C collection and changed the question. What was actually reported is described
@@ -281,18 +280,17 @@ closed; the video quotes two plans literally instead.
 - the proxy limits each attempt to 3 concurrent requests;
 - the margin uses the window plus 25% (250,000).
 
-**Amendment 2** (Francisco: "how the agent suggests testing this automatically, a feature or a change"): the
-`TESTING.md` request and its checklist (E6a), with results split feature / change.
+**Amendment 2:** add the `TESTING.md` request and its checklist (E6a), with results split feature / change.
 
-**Amendment 3** (Francisco: "a contract test or integration between the COBOL and the Java piece"): `tests/integration.sh`
+**Amendment 3:** `tests/integration.sh`
 runs the real batch on every day in `data/inbox`, and Java must agree with EODCLOSE's control totals (count and sum of
 credits and debits). It sits next to the field-by-field contract test. Hidden layer 4 runs the same check with the
 agent's Java on the agent's `STMT`.
 
-**Amendment 4** (Francisco: "yes ok"): the CLI allows 128,000 output tokens per reply, which would have pushed the margin
+**Amendment 4:** the CLI allows 128,000 output tokens per reply, which would have pushed the margin
 to about US$ 13.70 an attempt. Fixed `CLAUDE_CODE_MAX_OUTPUT_TOKENS=32000`; the margin goes back to US$ 7.92.
 
-**Amendment 5** (after pilot 1: 18 of 18 solved; Francisco chose "a more legacy system"). E8's rule (≥ 11 of 12 in
+**Amendment 5** (after pilot 1: 18 of 18 solved). E8's rule (≥ 11 of 12 in
 condition A) required a harder task before freezing. The business rules stay whole in the tickets; the system changes:
 1. the README keeps only how to build, run and test, the case format and the acceptance criterion; layouts and reject
    codes live in the copybooks and the code;

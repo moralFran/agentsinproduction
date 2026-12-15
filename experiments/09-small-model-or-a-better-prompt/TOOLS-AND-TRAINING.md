@@ -98,11 +98,14 @@ file covers only the "how".
 
 ## 2. Where everything is
 
+`<ssd>` is the path placeholder used in the archived commands. For a new run, replace it with a local storage
+directory and update the model and adapter paths consistently; an external drive is not required.
+
 | What | Where |
 |---|---|
-| Base model weights (5.6 GB) | `<ssd>/models/qwen3.5-9b-mlx-4bit/` (external SSD) |
+| Base model weights (5.6 GB) | `<ssd>/models/qwen3.5-9b-mlx-4bit/` |
 | Weight hashes | `.../qwen3.5-9b-mlx-4bit.SHA256SUMS` and `MODEL.json` |
-| Hugging Face cache | `<ssd>/hf-cache/` (SSD, never the internal disk) |
+| Hugging Face cache | `<ssd>/hf-cache/` |
 | MLX environment | `pipeline/.venv-mlx/` (not in git) |
 | Training requests (400) and the 20 for P2 | `train/requests.jsonl`, `train/p2_ids.json` (read-only) |
 | Training freeze | `TRAIN_FROZEN.json` |
@@ -153,7 +156,7 @@ python3.13 -m venv .venv-mlx
 Installed: `mlx==0.32.5`, `mlx-lm==0.32.2`, `transformers==5.27.0`, `huggingface_hub==2.6.0`, `safetensors==0.8.0`,
 `numpy==2.5.5`.
 
-### 3.3 Downloading the weights to the SSD
+### 3.3 Downloading the weights
 
 ```bash
 HF_HOME=<ssd>/hf-cache HF_HUB_DISABLE_TELEMETRY=1 \

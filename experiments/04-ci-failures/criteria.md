@@ -113,8 +113,7 @@ Decision of Francisco, after the smoke test and **before the first v1 attempt**;
     box (Kata, no network); no third-party repository runs on the Mac.
 
 ## Amendment of 12/11/2026: judging delegated to Codex (before opening the key)
-26. Francisco explicitly delegated the remaining decisions to Codex: "julga e decidi por mim esses ja" ("judge and
-    decide these for me now").
+26. Francisco explicitly delegated the remaining decisions to Codex.
     The records made under this delegation get `source=codex_delegated`, `reviewer=Codex` and `user_delegated=true`,
     keeping the note and the record that the second opinion was visible. For these records, this replaces the
     attribution to the human judge of amendment 25: they are not an independent human assessment, nor a second

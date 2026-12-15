@@ -9,8 +9,8 @@
 > one app test case is omitted. Where the harness refers to the Firebase emulator projects, the public code uses
 > `app-test`, `app-rules-test` and `demo-app-e2e-fn` in place of the private ids (this file names none of them).
 > `tasks/` is the private analysis folder (it holds the app's code and is not published). "The script" is the video's
-> narration script, whose "Protocol" section is the method. Francisco's words, and the agent's question to him, are
-> kept in Portuguese with a translation in parentheses. Nothing else was changed, shortened or reworded in substance.
+> narration script, whose "Protocol" section is the method. Conversational approvals and personal logistics are
+> summarized or omitted; experimental decisions, their timing, and limitations are preserved.
 
 Protocol approved by Francisco: [the video's narration script, in the private production repository], section
 "Protocol" (draft 4, 12/11/2026).
@@ -78,7 +78,7 @@ any agent result.
   no k6 and no network. None of their cases enters an F2P or P2P list. The project notes given to the agent
   (`agent/project.txt`, the same in both setups) say not to run them.
 
-## Amendment of 15/11/2026, evening (time measurement in the box; approved by Francisco: "Pode ser" ("That works"); before any model call)
+## Amendment of 15/11/2026, evening (time measurement in the box; approved by Francisco; before any model call)
 
 - **E10 · Validation in two stages** (the reduction E3 foresaw; replaces "all P2P pass 3/3" of E2).
   Measured in the box: the Flutter suite takes about 10 min (4 CPUs) and the functions suite about 13 min across 3 pods
@@ -158,7 +158,7 @@ changed because of them. Applies equally to both setups and to the controls.
   `T3-gold.before-E18.json`.
   Accepted limit: a patch that breaks a case only at the hours when the owner's fix also fails is not detected.
 
-## Amendment of 16/11/2026, 07:50 UTC (Francisco's decision on the options from the quote: "ok pode ir" ("ok, go ahead"); before any attempt of the experiment)
+## Amendment of 16/11/2026, 07:50 UTC (decision on the options from the quote; before any attempt of the experiment)
 
 - **E19 · Per-attempt limit and number of repetitions (deviation from the script, which foresaw 3 fixed
   repetitions).** The 48 attempts do not fit with certainty in the US$ 14.27 left of the cap without a per-attempt limit
@@ -221,13 +221,9 @@ with his decision before any new model call.
 
 ## Amendment of 16/11/2026, 10:35 UTC (written after the incident, with the machine stopped and before any new model call; applied at 10:41 UTC)
 
-**How it was approved (literal record):** the proposal was explained to Francisco (which the 10 runs are, what failed,
-why T7-B is redone too). He answered "Ah entendi..." ("Ah, I see..."), said he would put in about US$ 13 of credit
-and, after receiving the request for the two confirmations (redo the 10; turn the machine on), answered **"Feito"**
-("Done"). The agent read that as credit on the account and an ok to go on; the reading is the agent's, not words of
-his. Since nothing was deleted, the decision can be undone: the 10 original lines are in `results/voided-c1.jsonl`.
-**Explicit confirmation, afterwards:** told that the "Feito" had been read as an ok to redo the 10 and turn the machine
-on, Francisco answered **"Sim ok pode seguir"** ("Yes ok, go ahead") (16/11, with the collection already resumed).
+**Decision record:** the 10 affected attempts, including T7-B, were voided and rerun after the gateway fix.
+The agent resumed collection after interpreting a reply as approval; Francisco explicitly confirmed continuation
+after collection had resumed. The 10 original records remain in `results/voided-c1.jsonl`.
 
 **Application, 10:38 to 10:42 UTC:** machine turned on at 32 vCPUs; gateway swapped for the new code with its state
 intact (US$ 3.1928 and 282 requests before and after); `cases/void_tries.py` run: 6 lines in the journal, 10 in
@@ -388,11 +384,10 @@ Each point was checked in the code and in the VM's records before entering here.
 
 ## Amendment of 16/11/2026, 13:32 UTC (new rule, created AFTER seeing the validator's verdicts and before any judging; written before running the revalidation)
 
-**Origin and approval (literal record):** two external reviews pasted by Francisco found that the validator passed a
-case in a file that ended with an error and that the case-by-case results were not kept. The agent asked "Posso
-revalidar em 32 vCPUs?" ("Can I revalidate on 32 vCPUs?"); his answer was two more pasted reviews, with no text of his
-own, both saying to revalidate before judging, on 32 vCPUs, after fixing two defects of the first fix. The agent read
-the paste as his request; the reading is the agent's.
+**Origin:** external reviews found that the validator passed a case in a file that ended with an error and did
+not preserve case-by-case results. Follow-up reviews identified two defects in the first fix and recommended
+revalidation on 32 vCPUs before judging. The agent treated the forwarded reviews as a request to proceed; no explicit
+authorization accompanied them.
 
 - **E22 · A file that did not finish clean does not pass a case; every result is kept; the saved patches are
   validated again.**
@@ -464,9 +459,8 @@ finishes; no verdict had been given.
 
 ## Amendment of 16/11/2026, 16:14:48 UTC (new rule, decided AFTER seeing the result of the revalidation; written before running, which started at 16:14:56)
 
-**Approval (literal record):** the agent showed the two options for patch `c1-t1-a-r2-t2` (follow the rule as it was,
-or treat the termination by the limit as a sample that is not a result and redo it once), recommending option 2.
-Francisco answered **"Pode ser a 2"** ("Option 2 is fine").
+**Decision:** for patch `c1-t1-a-r2-t2`, Francisco approved treating termination before any reported case as a
+sample without a result and rerunning it once. This replaced applying the earlier rule to that sample.
 
 - **E23 · A file ended by the limit before reporting any case is not a verdict.** A test file that has a required case
   and was ended by the per-file limit (code 124) **without reporting any case** says nothing about the patch. The
@@ -500,10 +494,8 @@ Francisco answered **"Pode ser a 2"** ("Option 2 is fine").
 
 ## Record of 16/11/2026 · judging delegated to Codex, after E23
 
-**Francisco's literal authorization:** "pode julgar la pra mim please" ("go ahead and judge them there for me,
-please"). The judge of this round becomes **Codex by delegation of the user**. This does not constitute independent
-human judging. The authorization was recorded on the VM before the votes; this record consolidates the result after
-the check of what was recorded.
+**Judge:** Codex, by delegation of Francisco. This does not constitute independent human judging. The delegation
+was recorded on the VM before the votes; this entry consolidates the result after checking those records.
 
 - The 27 eligible packets were reviewed, comparing task statement, patch, reference commit and relevant excerpts of
   the original tree. The four categories and the definition of a fix from E21 were kept.
@@ -523,11 +515,10 @@ the check of what was recorded.
 
 ## Blind judging, 16/11/2026 (record written BEFORE opening the key)
 
-- **Who judged:** **Codex**, by delegation of Francisco ("pode julgar la pra mim please" ("go ahead and judge them
-  there for me, please"), recorded in `results/blind/codex-review-2026-11-16/review.json` on the VM). To the agent
-  (Claude) he wrote: **"Feito pelo Codex, aprovado por mim. Pode continuar."** ("Done by Codex, approved by me. You can
-  carry on."). E21 and the script said that Francisco would judge; the judging is Codex's, with his approval. The video
-  says so ("judged blind by another model, Codex, and approved by me"), not "my own blind judgment".
+- **Who judged:** **Codex**, by delegation of Francisco, recorded in
+  `results/blind/codex-review-2026-11-16/review.json` on the VM. E21 and the script had specified Francisco as the
+  judge; the actual judging was by Codex, with his approval. It is reported as model judging, not independent human
+  assessment.
 - **How:** static review of the task statements, the patches, the reference commit and the base code the patches
   touch; without running anything beyond the required validation that already existed. The verdicts were recorded
   through the page's API (27 lines in `verdicts.jsonl`, all at 17:22:34 UTC, origin `codex_delegated`, each with a
@@ -541,7 +532,7 @@ the check of what was recorded.
 - **Key opened at about 17:29 UTC, after the record above.** Fixes (resolved + equivalent/valid): **A 7 of 16, B 9
   of 16**; spent per fix A US$ 0.571, B US$ 0.630. Detail in `report/c1-summary.md` and `report/c1-blind.csv`.
 
-## Machine stopped, 16/11/2026 19:33:15 UTC (Francisco's ok: "Pode" ("Go ahead"))
+## Machine stopped, 16/11/2026 19:33:15 UTC
 
 - **Before stopping:** the collection logs that serve the scenes were copied to the SSD, in [the video's capture
   folder, on the author's external disk] (outside git), **with metadata only**: driver logs (collection, revalidation,
@@ -550,15 +541,15 @@ the check of what was recorded.
   outcomes. Left out: the final text, the review text, the commands, the validator's file names and the patches. The
   search for paths and code extensions in the copied files found nothing.
 - **Stopped, not deleted:** `aip-ci-01` in TERMINATED at 19:33:15 UTC; the 200 GB disk keeps billing. Patches, blind
-  packets, judging notes, key and the Secret with the API key remain on the disk. Delete only with his ok.
+  packets, judging notes, key and the Secret with the API key remain on the disk at this point.
 - **Periods for the machine cost:** n2-standard-8 from 16:08 to 19:33 UTC joins the previous list of periods.
 
 ## Francisco's review of the notes of tasks 4 and 5, 16/11/2026 (after opening the key; no verdict changes)
 
 An external review pasted by him asked him to read the notes of the two tasks that account for 8 of the 11 worse
-before locking the script, because the video says "approved by me". The VM stayed stopped ("nao precisa ligar" ("no
-need to turn it on")): the notes came from the agent's session history, and the reference side of each note was
-checked in his commits, read-only. The patches' side is still only Codex's static reading.
+before locking the script, because the video says "approved by me". The VM stayed stopped: the notes came from the
+agent's session history, and the reference side of each note was checked in his commits, read-only. The patches' side
+is still only Codex's static reading.
 
 - **Task 5 (bottom sheet margins on Android), 4 worse.** One patch (single agent, rep. 1) keeps the fixed minimum that
   the task said to remove (with a 16 px bar it gives 40 instead of 32). The other three ignore, on Android, the
@@ -577,7 +568,7 @@ checked in his commits, read-only. The patches' side is still only Codex's stati
   and becomes task 4's; the line says that the judging read the code without running it and that he checked those
   decisions.
 
-## VM deleted, 16/11/2026 21:55:41 UTC (Francisco's ok: "pod3 copiar sim, ai depois apaga" ("yes, you can copy it, then delete it"))
+## VM deleted, 16/11/2026 21:55:41 UTC
 
 - **Before deleting:** the VM was turned on at 21:42 UTC only to copy the audit record to the SSD ([an archive on the
   author's external disk], `aip-ci-01-v06-team-20261116.tgz`, 14 MB, outside git): journal of the attempts with the

@@ -1,7 +1,7 @@
 # V8: smoke test (29/11/2026)
 
 Case outside the sample: celery #9604 (+46/−4, 4 files; a reserve from the search, not proven, not scored). Opus 5.5, the
-four methods once, US$ 10 cap approved by Francisco ("Yes, US$ 10 cap"). Limits: 16,000 output tokens per call, 40 turns
+four methods once, approved US$ 10 cap. Limits: 16,000 output tokens per call, 40 turns
 and 60 tool calls per agent; verifiers 8,000 / 15 / 20.
 
 | method | cost | time | turns | tools | found the known bug? |

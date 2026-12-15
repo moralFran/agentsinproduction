@@ -189,8 +189,8 @@ below.
 - **Checked by the agent (Claude) before opening the key, 23:3x UTC:** `results/blind/verdicts.jsonl` has 3 lines, one
   per packet, all `pior`, `source: codex_delegated`, reviewer Codex, all at 23:14:04 UTC. `key.jsonl` was last read at
   22:34:11.077 UTC, the moment it was written (its atime is older than its mtime, so any later read would have moved
-  it): not opened. Francisco pasted Codex's report in the chat as his own message. The key is opened now.
-- **Correction to what the agent told Francisco at 22:50:** "the suites of the three areas were clean" was too broad.
+  it): not opened. Codex's report was received before the key was opened.
+- **Correction to the validation summary at 22:50:** "the suites of the three areas were clean" was too broad.
   Every required case passed in a clean file; four files outside the frozen lists fail to run in every candidate and in
   the baseline and reference controls alike (Codex's check above), which is why they are not in the lists.
 - **Key opened (after the two points above):** 35204297 = `v1-t8-l0-r1` (L0); b8c82d73 = `v1-t8-l2-r1` (L2);
@@ -200,7 +200,7 @@ below.
   condition and zero fixes, nothing here says one condition fixes better (E5a); the extra defects of the two L2
   patches are one observation, not a measured difference. Cost per accepted fix has no finite value in this round.
 
-## E12 · Lab closed (23/11/2026, 23:23 UTC, Francisco: "sim ok")
+## E12 · Lab closed (23/11/2026, 23:23 UTC)
 - Audit record copied to the SSD: `arquivo-privado/aip-ctx-01-v07-cache-20261123.tgz` (sha256 `cec2e131…`, the same on
   the VM and on the SSD): journals (live, voided, infra, before-void and before-verdicts copies), patches (voided one
   included), verdicts, blind packets, key, Codex's review and evidence, validator and pod logs, kept samples, the

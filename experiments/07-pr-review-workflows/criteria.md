@@ -11,7 +11,7 @@ This file records that protocol as run, translated, and every later change with 
 ## C1 · Question and comparisons (23/11; draft 3, 29/11)
 - **Question:** which way of asking an agent to review a PR finds the real bug, which bugs it misses, how many
   unfounded claims it makes, and what it costs. Effectiveness first; cost and time after.
-- **Draft 3 (29/11):** Plain replaces the earlier "D · Sequential". Francisco: "SIM melhor trocar pelo plain".
+- **Draft 3 (29/11):** Plain replaces the earlier "D · Sequential".
   - Plain is the floor: how most people ask today.
   - A × D was the finest difference, and expensive under the budget.
 - **Comparisons for known-bug detection,** paired by case: A, B and C each against P; C against A; B against A.
@@ -20,7 +20,7 @@ This file records that protocol as run, translated, and every later change with 
     isolates no single cause.
 - **No fifth method.** If B beats A, "delegate vs focus" becomes a candidate for its own video.
 
-## C2 · The four methods (29/11, with proposals 8–10 approved the same day: "Sim, concordo")
+## C2 · The four methods (29/11, with proposals 8–10 approved the same day)
 | Id | How it works |
 |---|---|
 | P · Plain | one agent; only "Review this pull request." plus the PR material |
@@ -41,8 +41,7 @@ This file records that protocol as run, translated, and every later change with 
 - **What gets scored:** the report the user receives. Findings dropped in B's synthesis are diagnostics only.
 
 ## C3 · Same means and limits (23/11–29/11)
-- **Model:** `claude-opus-5-5` with adaptive thinking for every method and role. Francisco, 27/11: experiments use
-  Opus 5.5.
+- **Model:** `claude-opus-5-5` with adaptive thinking for every method and role, selected on 27/11.
 - **Tools:**
   - **What every reviewer gets:** read-only tools in a copy of the PR's head with no `.git` and no history:
     `read_file`, `search`, `list_dir` and `view_diff`.
@@ -54,14 +53,14 @@ This file records that protocol as run, translated, and every later change with 
   - Reaching a limit is a recorded outcome, not a failure.
 - **Same cap for every method:** the same cap per review, every stage included. Spending is not equalized: the cap is
   equal, and the spend may differ.
-- **Where it runs:** on the Mac (Francisco, 29/11: "pode rodar tudo na minha máquina mesmo").
+- **Where it runs:** on a Mac (selected on 29/11).
   - The collection is a Python harness with no shell.
   - Each answer-key proof runs in one Docker container per case, with no network after the dependencies are installed.
   - Third-party code is read by the reviewers and is never executed on the host.
 
 ## C4 · Cases and answer key (draft 2, 23/11; external review of the mining, 29/11)
 **Bug cases.** Each is a PR that introduced a defect, paired with a later fix that cites it, with a regression test.
-- **Sources** (Francisco, 29/11: "só pegar repos confiáveis"): established open-source projects, run by organizations
+- **Sources** (criteria fixed on 29/11): established open-source projects, run by organizations
   or foundations, with open licenses and active maintainers.
 - **Languages:** Python and Go.
 - **Dates:** PRs merged after 2026-07-01, so recent; each PR's date is recorded.
@@ -100,18 +99,18 @@ hash archived in `review/skills/ponytail-review/`. The reserve choice was the Co
 skills.
 
 ## C6 · Block 2: "Or just turn on the bot" (29/11)
-- **Codex** (Francisco: "codex vamos usar a opção do code review dele mesmo na cli aqui"):
+- **Codex:**
   - **Command:** `codex review --base main` as shipped, with its built-in prompt and no extra instructions.
-  - **Version and model:** codex-cli 0.172.0, his configured model and effort.
+  - **Version and model:** codex-cli 0.172.0, using the model and effort configured for the run.
   - **Sandbox:** read-only, with no network.
   - **Scoring:** the same answer key and noise measure.
   - **Status:** descriptive, a separate track, because the model changes too.
-- **Copilot is out** (Francisco will not subscribe). The video does not name it. It says the review bots built into
-  GitHub or GitLab were not tested, and gives his view from use as an opinion, not a measurement.
+- **Not evaluated:** Copilot and the review bots built into GitHub or GitLab. Comments about those tools in the
+  video are opinions from use, not measurements from this experiment.
 - **Judge family:** with Codex in, the judge must come from neither OpenAI nor Anthropic.
 
 ## C7 · Judging and measures (draft 2, 23/11; judge fixed 29/11)
-**The judge:** `gemini-4-hydrogen` on Vertex AI (Francisco, 29/11), at temperature 0, with JSON output. It works blind:
+**The judge:** `gemini-4-hydrogen` on Vertex AI (selected on 29/11), at temperature 0, with JSON output. It works blind:
 - report ids are shuffled with seed 20261130;
 - the method key is kept out of its input;
 - absolute paths are stripped.
@@ -136,13 +135,13 @@ It is only partly blind, because wording can reveal style.
 after quality.
 
 ## C8 · Frozen reading (29/11, after the smoke, before any review of the sample)
-- **Sample** (`cases/sample.json`, seed 20261129). Francisco, after the smoke: "US$ 60: 14 casos + 4 controles".
+- **Sample** (`cases/sample.json`, seed 20261129), fixed after the smoke: 14 bug cases and 4 controls.
   - **14 bug cases:** the 20 proven, minus the 4 with a proof caveat, minus one of each correlated pair.
   - **4 controls:** 2 per language, closest in changed lines to the bug cases' median.
   - **One review per method per case.** Cases are in a seeded order; within a case, the four methods run as a block,
     in a seeded order.
 - **Budget:**
-  - **Total:** US$ 60 of model calls, smoke and judging included. It was US$ 25 in draft 3 and was raised by Francisco
+  - **Total:** US$ 60 of model calls, smoke and judging included. It was US$ 25 in draft 3 and was raised
     after the smoke.
   - **Per review:** US$ 6.
   - **Before a block starts:** the block's estimate must fit under the total minus the judging reserve. The reserve was
@@ -161,7 +160,7 @@ after quality.
   apart.
 - **Codex:** reported with the same measures, descriptively. It enters none of the five comparisons.
 
-## C9 · Smoke (29/11, cap US$ 10 approved: "Sim, teto US$ 10")
+## C9 · Smoke (29/11, approved cap US$ 10)
 - **Case:** celery #9604, outside the sample (not proven, not scored).
 - **Runs:** each method once, with the limits of C3.
 - **Cost:** P US$ 0.139, A US$ 0.178, C US$ 0.159, B US$ 1.074, for US$ 1.549 in 91 calls (`review/smoke.md`).

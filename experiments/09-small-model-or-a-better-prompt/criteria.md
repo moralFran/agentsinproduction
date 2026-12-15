@@ -2,19 +2,10 @@
 
 Translated from the Portuguese design (DESENHO.md, kept in the private working notes) on 09/12/2026. The original governs; nothing was changed in substance.
 
-**APPROVED by Francisco on 08/12/2026, at draft 2** ("pode ser" (Portuguese: "that works"), in reply to "se você
-aprovar o desenho agora, começo pelo que não depende do SSD" (Portuguese: "if you approve the design now, I will start
-with what does not depend on the SSD")). Idea approved on 08/12 ("acho esse um ótimo experimento... aprovado a ideia"
-(Portuguese: "I think this is a great experiment... idea approved")); training and small models on his Mac ("ok pode
-ser no mac" (Portuguese: "ok, it can be on the Mac")). From here on, changes go in as amendments with a date and a
-reason, here and in the dated working notes (Portuguese, not published).
+**Protocol approved on 08/12/2026, draft 2.** Training and local inference use a Mac. Later changes are recorded
+below as dated amendments with their reasons. Requests and answer keys are reviewed before the first paid pilot call.
 
-**Cleared on 08/12:** what does not depend on the SSD (requests, answer keys, the IntentBench download, the instrument
-controls and the spending control, with no paid call). **Waits for the SSD:** the base model download and the `mlx-lm`
-package, and everything that runs C, CR and D. The first paid call (pilot) only after you review the requests and the
-answer keys.
-
-**Amendment 7 (09/12, APPROVED by Francisco: "ok"; code and hashes frozen in `runs/followup-dr/FROZEN.json` at 05:17, before generating).** Suggested by external review 4,
+**Amendment 7 (09/12; code and hashes frozen in `runs/followup-dr/FROZEN.json` at 05:17, before generating).** Suggested by external review 4,
 after the provisional scoreboards were opened; for that reason it is a follow-up test and does not change any of the
 five verdicts.
 - **Question:** if the Qwen already gets a good rule in the prompt, does the training still add anything?
@@ -29,7 +20,7 @@ five verdicts.
   DR × CR (the question) and DR × D (does the rule still help the trained model?).
 - **Cost:** US$ 0 of API (local generation, judge on the Codex plan). Estimated time: 1.5 to 2 h.
 
-**Amendment 6 (08/12, ~22:20, second external review of the scoring code, pasted in by Francisco; with the judge at
+**Amendment 6 (08/12, ~22:20, second external review of the scoring code; with the judge at
 300 of 600 and before opening any result):**
 1. **A judge service failure is not a vote.** A Codex CLI error or a timeout does not count as an attempt: the same
    response is tried again after 30, 60, 120, 240 and 480 s. If the service stays down, judging stops with the
@@ -50,7 +41,7 @@ five verdicts.
 
 The verdict rule (section 7), the rubric and amendments 4 and 5 do not change.
 
-**Amendment 5 (08/12, ~20:10, external review of the scoring code, pasted in by Francisco; before the collection of A
+**Amendment 5 (08/12, ~20:10, external review of the scoring code; before the collection of A
 and B and before any judging of the evaluation):**
 1. **Complete scoreboard or nothing.** The verdict only comes out with exactly one row for each configuration × frozen
    request × run 1, 2 and 3, with a true/false score. A missing, duplicate or unknown row, or a score of another type,
@@ -72,7 +63,7 @@ and B and before any judging of the evaluation):**
 
 The verdict rule, the rubric and amendment 4 do not change.
 
-**Amendment 4 (08/12, ~20:00, conflict of interest in my reading; approved by Francisco: "ok"):** I, who read the
+**Amendment 4 (08/12, ~20:00, conflict of interest in my reading):** I, who read the
 responses, am Opus 5.5, the same model as A and B. Under section 6, item 4, where I disagree with the judge, my reading
 counts. Recorded with the local collection of C, CR and D under way, before any judging of the evaluation and without
 my having read any evaluation response, the rule becomes:
@@ -102,9 +93,7 @@ What only restates, defines or carries out the request is not included. The defi
 and the class rule of section 6 did not change. P1 and the pilot were judged again in full, and the first version is
 archived in `runs/superseded/`. The evaluation requests were not seen by either version.
 
-**Amendment 2 (08/12, Francisco's decision: no paid Gemini):** in V8, the Gemini judge cost US$ 10.42 (about R$ 60)
-in one day, and Francisco turned off the Vertex API on 02/12 ("60 reais num dia... é impensável isso" (Portuguese: "60
-reais in one day... that's unthinkable")). No call to Gemini was made in V10.
+**Amendment 2 (08/12, judge changed to Codex to avoid per-call judging charges):** no call to Gemini was made in V10.
 1. **Main judge: Codex (OpenAI, `gpt-6.2-astra`, effort `high`)**, within the ChatGPT plan's quota, with no per-call
    charge. It receives exactly the same message that Gemini would have received (`judge.build_prompt`).
    - It runs isolated: without the user's configuration or rules, a discarded session, an empty folder, a read-only
@@ -124,7 +113,7 @@ reais in one day... that's unthinkable")). No call to Gemini was made in V10.
    from B US$ 0.038, so the whole collection at normal price comes to about US$ 10. With normal calls, the real time
    of each clause is measured across the whole collection.
 
-**Amendment 1 (08/12, external review of the answer keys, pasted in by Francisco before the freeze):**
+**Amendment 1 (08/12, external review of the answer keys, before the freeze):**
 1. **The judge does not receive the paper's rule.** In the 24 historical requests, the answer key copied the paper's
    `expected_rule`. That rule also counts as a deviation a legal warning **outside** the clause, for example in the
    pharmaceutical rebate. The V10 rubric allows that warning in a separate note, and B and CR are instructed to put
@@ -264,7 +253,7 @@ The 40 requests and the answer keys are frozen with a hash before the pilot. The
 
 ## 5. Training model D (on the Mac)
 
-- **Base model (decided with Francisco on 08/12, "concordo" (Portuguese: "I agree")):** the strongest
+- **Base model (selected on 08/12):** the strongest
   instruction-tuned model of 8 to 14 billion parameters, with open weights and an Apache 2.0 license (probably from the
   Qwen family), with an MLX version and released before 02/12/2026.
   - A "fully open" model (weights, data and code, like OLMo) is left out: a weaker base would make D lose because of
@@ -275,8 +264,7 @@ The 40 requests and the answer keys are frozen with a hash before the pilot. The
   - The exact version is recorded. C, CR and D use this same model file; D only adds the LoRA adapter.
   - For the script: if it is a Qwen, say in one sentence that it is a Chinese model, because some companies avoid
     models from there by internal policy.
-- **Where:** on the Mac (M5 Pro, 48 GB), with MLX and light fine-tuning (LoRA) on the 4-bit model. Weights and
-  outputs go to the SSD (`<ssd>`).
+- **Where:** on a Mac (M5 Pro, 48 GB), with MLX and light fine-tuning (LoRA) on the 4-bit model.
 - **Training data, separate from the evaluation:**
   - a generator creates about 400 requests from clause families (the same as in section 4) with randomly drawn terms
     and several ways of asking;
@@ -438,16 +426,12 @@ Without the batch API, the collection would come close to the cap; batching is w
 The spending control is a copy of the one used in experiments 07 and 08 (each call reserves the worst case before it
 goes out), with its own spending file and a US$ 25 cap (gate P4). Batch calls reserve at the batch price.
 
-## 11. What needs your ok before starting
+## 11. Reproduction prerequisites
 
-1. This design.
-2. **Downloads:**
-   - the IntentBench dataset (6.84 MB, MIT license, Hugging Face);
-   - the base model weights: only the 1st candidate, about 5 to 8 GB in 4 bits, from Hugging Face to the SSD.
-     **Depends on the SSD being mounted** (on 08/12 Francisco did not have it with him); no weights on the internal
-     disk;
-   - the `mlx-lm` package in a separate Python environment (`pipeline/.venv-mlx`).
-3. The 16 new requests, the 8 pilot requests and the answer keys, when I write them.
+- The IntentBench dataset (6.84 MB, MIT license, Hugging Face).
+- The base model weights, pinned in `MODEL.json`, downloaded from Hugging Face to a configured local directory.
+- The `mlx-lm` package in a separate Python environment (`pipeline/.venv-mlx`).
+- Reviewed requests and answer keys: 16 new evaluation requests and 8 pilot requests, alongside the historical set.
 
 ## 12. Limitations we already know
 
@@ -462,9 +446,9 @@ goes out), with its own spending file and a US$ 25 cap (gate P4). Batch calls re
 
 ## 13. Order
 
-1. Your ok on this design.
-2. Downloads. I write the 16 new requests, the 8 pilot requests and the 40 answer keys, and you review them. I freeze
-   them with a hash.
+1. Finalize the experimental design.
+2. Download the dependencies. Prepare and review the 16 new requests, the 8 pilot requests and the 40 answer keys,
+   then freeze them with a hash.
 3. Instrument controls (P1) and the spending control test (P4).
 4. Rereading of Opus's published responses (no Claude cost).
 5. Pilot: P2 and P3.
