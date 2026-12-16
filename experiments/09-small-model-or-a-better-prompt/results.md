@@ -69,8 +69,10 @@ The request text is identical in all of them. None has tools or internet.
 | DR (follow-up) | D's adapter given CR's exact prompt | Rule + request, with CR's seeds | Locally |
 
 **How D was trained.**
-- About 400 training requests were generated from 17 clause families, with terms drawn at random. Candidates too close
-  to an evaluation or pilot request (shared 5-word sequences) were dropped; 58 were.
+- About 400 training requests were generated from 17 clause families, with terms drawn at random. A candidate was
+  dropped if more than 25% of its 5-word sequences matched an evaluation or pilot request, or if it repeated an
+  evaluation request's exact set of numbers. 58 were dropped: 57 by the number rule (often a lone "1", as in
+  "1-paragraph") and 1 that repeated an earlier candidate. None came near the wording limit: the highest share was 19%.
 - The base Qwen wrote the target answers itself, given the rule, the request and a checklist of the required terms.
   Claude outputs were not allowed as training targets.
 - An automatic filter kept 338 targets. 304 were used for training and 34 for validation.
